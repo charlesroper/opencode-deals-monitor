@@ -151,8 +151,10 @@ def build_feed(entries: list[HistoryEntry], settings: Settings) -> str:
     """Render up to the latest history entries as an Atom 1.0 document."""
     feed = ET.Element("feed", {"xmlns": ATOM_NS})
     base = settings.public_base_url.rstrip("/")
-    ET.SubElement(feed, "id").text = f"tag:{base}"
+    ET.SubElement(feed, "id").text = base
     ET.SubElement(feed, "title").text = settings.feed_title
+    author = ET.SubElement(feed, "author")
+    ET.SubElement(author, "name").text = settings.feed_title
     ET.SubElement(feed, "updated").text = (
         max(entry["timestamp"] for entry in entries) if entries else "1970-01-01T00:00:00Z"
     )

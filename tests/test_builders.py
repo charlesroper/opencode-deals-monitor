@@ -97,10 +97,13 @@ def _history(**overrides) -> HistoryEntry:
 
 
 def test_feed_is_valid_atom() -> None:
-    feed_xml = build_feed([_history()], _settings(Path("/tmp/opencode/test-tmp")))
+    settings = _settings(Path("/tmp/opencode/test-tmp"))
+    feed_xml = build_feed([_history()], settings)
     root = ET.fromstring(feed_xml)
     assert root.tag == f"{ATOM}feed"
     assert root.findtext(f"{ATOM}title") == "OpenCode Go Deals Monitor"
+    assert root.findtext(f"{ATOM}id") == settings.public_base_url
+    assert root.findtext(f"{ATOM}author/{ATOM}name") == "OpenCode Go Deals Monitor"
     assert root.find(f"{ATOM}link[@rel='self']") is not None
     assert root.find(f"{ATOM}link[@rel='alternate']") is not None
     entry = root.find(f"{ATOM}entry")
