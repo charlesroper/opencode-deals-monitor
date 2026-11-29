@@ -31,8 +31,16 @@ from .models import HistoryEntry, ModelEntry, Snapshot, brave_ai_url
 # Days a model stays flagged New, or a change stays flagged Recently changed.
 RECENT_WINDOW_DAYS = 7
 
-# Inline destination icons (Artificial Analysis, Brave). Embedded as
-# data URIs so the page keeps making no external asset requests.
+# Inline site and destination icons. Embedded as data URIs so the page keeps
+# making no external asset requests.
+_FAVICON_SITE = (
+    "data:image/svg+xml;base64,"
+    "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2"
+    "NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMWExYTFhIiByeD0iMTQiLz48"
+    "cGF0aCBmaWxsPSIjZmZkOWEwIiBkPSJNMTIgMTRoMjJsMTYgMTYtMjQgMjQtMTQtMTR6Ii8+PHBh"
+    "dGggZmlsbD0iIzFhMWExYSIgZD0ibTE4IDMzIDYgNiAxOC0yMCA2IDYtMjQgMjItMTEtMTFaIi8+"
+    "PC9zdmc+"
+)
 
 _FAVICON_AA = (
     "data:image/png;base64,"
@@ -1108,6 +1116,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(settings.feed_title)}</title>
+<link rel="icon" type="image/svg+xml" href="{_FAVICON_SITE}">
 <link rel="alternate" type="application/atom+xml" title="OpenCode Go Deals" href="feed.xml">
 <style>{_STYLESHEET}</style>
 </head>

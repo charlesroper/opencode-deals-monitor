@@ -184,6 +184,22 @@ def test_page_structure_and_accessibility() -> None:
     assert "tabular-nums" in page
 
 
+def test_site_favicon_is_embedded_svg() -> None:
+    import base64
+
+    from bs4 import BeautifulSoup
+
+    page = build_page(_snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-favicon")))
+    link = BeautifulSoup(page, "html.parser").select_one('link[rel="icon"]')
+    assert link is not None
+    assert link["type"] == "image/svg+xml"
+    href = link["href"]
+    assert href.startswith("data:image/svg+xml;base64,")
+    svg = base64.b64decode(href.split(",", 1)[1], validate=True)
+    root = ET.fromstring(svg)
+    assert root.tag == "{http://www.w3.org/2000/svg}svg"
+    assert root.get("viewBox") == "0 0 64 64"
+
 
 def test_tables_are_collapsible_and_closed() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp9"))
