@@ -152,5 +152,44 @@
     "names": {
       "seaglassalphafree": "Seaglass Alpha Free"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-11-29:d4f27b236a",
+    "timestamp": "2026-11-29T05:10:01Z",
+    "title": "4 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "gemini4argon",
+        "field": "input_cost_per_m",
+        "old": 2,
+        "new": 4
+      },
+      {
+        "key": "gemini4argon",
+        "field": "output_cost_per_m",
+        "old": 10,
+        "new": 20
+      },
+      {
+        "key": "gemini4carbon",
+        "field": "input_cost_per_m",
+        "old": 2,
+        "new": 4
+      },
+      {
+        "key": "gemini4carbon",
+        "field": "output_cost_per_m",
+        "old": 10,
+        "new": 20
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "gemini4argon": "Gemini 4 Argon",
+      "gemini4carbon": "Gemini 4 Carbon"
+    }
   }
 ]
