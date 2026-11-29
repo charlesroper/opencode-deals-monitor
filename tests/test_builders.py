@@ -843,6 +843,7 @@ def test_brave_research_links_cover_changelog_and_feed() -> None:
     assert research.name == "p"
     assert research.find("ul") is None
     assert "Brave Ask:" in research.get_text()
+    assert research.select_one(".linkIcon--brave") is not None
     links = research.select("a")
     assert [link.get_text() for link in links] == ["Model A", "Model B", "Model C"]
     assert [link["href"] for link in links] == [

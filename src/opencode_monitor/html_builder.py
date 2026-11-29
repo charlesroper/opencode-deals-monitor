@@ -483,9 +483,20 @@ _STYLESHEET = """
   }
 
   .changesLog-research {
-    margin-top: var(--space-xs);
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+    margin-top: var(--space-s);
     font-size: 0.8125rem;
   }
+
+  .changesLog-research > .linkIcon {
+    flex: none;
+    width: 1rem;
+    margin-right: 0;
+  }
+
+  .changesLog-researchText { flex: 1 1 auto; min-width: 0; }
 
   .changesLog-researchLabel { color: var(--color-text-muted); }
 
@@ -1087,8 +1098,10 @@ def _changes_log(
             )
             details.append(
                 '<p class="changesLog-research">'
+                '<span class="linkIcon linkIcon--brave" aria-hidden="true"></span>'
+                '<span class="changesLog-researchText">'
                 '<span class="changesLog-researchLabel">Brave Ask:</span> '
-                f"{research_links}</p>"
+                f"{research_links}</span></p>"
             )
         if entry["degraded"]:
             details.append(
