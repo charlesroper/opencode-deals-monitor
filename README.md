@@ -54,10 +54,10 @@ assets and needs a few lines of inline JavaScript for sorting.
   any column to re-sort; ties fall back to Go order.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
   column and each changelog item carry the same marker.
-- **Links.** A Links column follows each model name: Brave AI search
+- **Links.** A Links column follows each model name: Brave Ask research
   first, then the OpenCode model page, Artificial Analysis and Epoch AI
   pages where they exist. Model names link to the OpenCode page when
-  there is one.
+  there is one. External model links open in a new tab.
 - **Heat tiers.** Rows are tinted in five tiers by Go allowance: unlimited,
   $100 and up, $50 and up, $20 and up, then lower paid tiers.
 - **Unlisted models.** Rows for models with no Go or Go Plus allowance and no
@@ -67,7 +67,8 @@ assets and needs a few lines of inline JavaScript for sorting.
   or that changed in the last 7 days, are flagged. The starting inventory is
   never flagged New.
 - **Recent changes.** Lists every deal event, newest first. Each entry has a
-  permalink, and Atom entries link straight to their changelog entry.
+  permalink and Brave Ask research links for its affected models. Atom entries
+  link straight to their changelog entry and include the same research links.
 
 ## Data sources
 

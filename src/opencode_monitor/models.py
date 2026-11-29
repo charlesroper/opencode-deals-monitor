@@ -33,7 +33,7 @@ def allowance_value(value: str | None) -> float:
 
 
 def brave_ai_url(name: str) -> str:
-    """Brave Search AI mode for a model without a verified review page.
+    """Brave Ask research link for a model without a verified review page.
 
     Opens Ask with the existing prompt for a summary grounded in search results.
     """

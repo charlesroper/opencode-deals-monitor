@@ -9,7 +9,7 @@ from datetime import datetime
 from typing import Any
 
 from .config import Settings
-from .models import HistoryEntry
+from .models import HistoryEntry, brave_ai_url
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 
@@ -114,6 +114,15 @@ def _model_name(names: dict[str, str], key: str) -> str:
 
 def _entry_content_html(entry: HistoryEntry) -> str:
     names = entry.get("names") or {}
+    affected_keys = list(
+        dict.fromkeys(
+            [
+                *entry["added"],
+                *(change["key"] for change in entry["changed"]),
+                *entry["removed"],
+            ]
+        )
+    )
     lines: list[str] = []
     if entry.get("note"):
         lines.append(f"<p>{_escape(entry['note'])}</p>")
@@ -138,6 +147,16 @@ def _entry_content_html(entry: HistoryEntry) -> str:
         lines.append("<p>Ended:</p>")
         lines.append("<ul>")
         lines.extend(f"<li>{_escape(_model_name(names, key))}</li>" for key in entry["removed"])
+        lines.append("</ul>")
+    if affected_keys:
+        lines.append("<p>Brave Ask research:</p>")
+        lines.append("<ul>")
+        for key in affected_keys:
+            name = _model_name(names, key)
+            lines.append(
+                f'<li><a href="{_escape(brave_ai_url(name))}" '
+                f'target="_blank" rel="noopener noreferrer">{_escape(name)}</a></li>'
+            )
         lines.append("</ul>")
     if entry["degraded"]:
         lines.append(

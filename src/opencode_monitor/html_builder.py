@@ -732,18 +732,21 @@ def _model_heading_cell(entry: ModelEntry) -> str:
     icon_tag = (
         f'<span class="linkIcon linkIcon--{icon_variant}" aria-hidden="true"></span>'
     )
-    return f'<th scope="row">{icon_tag}<a href="{_esc(href)}">{name}</a></th>'
+    return (
+        f'<th scope="row">{icon_tag}<a href="{_esc(href)}" '
+        f'target="_blank" rel="noopener noreferrer">{name}</a></th>'
+    )
 
 
 def _links_cell(entry: ModelEntry) -> str:
-    """Destinations in a fixed order: Brave, OpenCode, AA, then Epoch."""
+    """Destinations in a fixed order: Brave Ask, OpenCode, AA, then Epoch."""
     name = entry["name"]
     destinations = [
         (
             "brave",
             brave_ai_url(name),
-            "Brave",
-            f"Brave AI search for {name}",
+            "Brave Ask",
+            f"Brave Ask research for {name}",
         )
     ]
     if entry.get("opencode_url"):
@@ -760,6 +763,7 @@ def _links_cell(entry: ModelEntry) -> str:
         )
     links = "".join(
         f'<a class="linksCell-link" href="{_esc(href)}" '
+        f'target="_blank" rel="noopener noreferrer" '
         f'aria-label="{_esc(aria)}">'
         f'<span class="linkIcon linkIcon--{variant}" aria-hidden="true"></span>'
         f'<span>{_esc(label)}</span></a>'
@@ -1011,6 +1015,15 @@ def _changes_log(
     for entry in reversed(history):
         anchor = entry_anchor(entry["id"])
         names = entry.get("names") or {}
+        affected_keys = list(
+            dict.fromkeys(
+                [
+                    *entry["added"],
+                    *(change["key"] for change in entry["changed"]),
+                    *entry["removed"],
+                ]
+            )
+        )
 
         def label(key: str, entry_names: dict[str, str] = names) -> str:
             return _model_label(entry_names, models, key)
@@ -1056,6 +1069,21 @@ def _changes_log(
             details.append(
                 f'<p class="changesLog-label">Ended</p>'
                 f'<ul class="changesLog-items">{ended}</ul>'
+            )
+        if affected_keys:
+            research_items: list[str] = []
+            for key in affected_keys:
+                name = label(key)
+                research_items.append(
+                    f'<li><a href="{_esc(brave_ai_url(name))}" '
+                    f'target="_blank" rel="noopener noreferrer" '
+                    f'aria-label="Brave Ask research for {_esc(name)}">'
+                    f"{_esc(name)}</a></li>"
+                )
+            details.append(
+                '<p class="changesLog-label">Brave Ask research</p>'
+                f'<ul class="changesLog-items changesLog-research">'
+                f'{"".join(research_items)}</ul>'
             )
         if entry["degraded"]:
             details.append(
@@ -1143,9 +1171,9 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <p>Data: <a href="deals.json">deals.json</a>
 &middot; sources: models.dev and the OpenCode Go console.</p>
 <p>Model names link to the OpenCode model page, or to Artificial
-Analysis or a Brave AI search where no page exists. The Links
-column lists Brave, OpenCode, Artificial Analysis and Epoch AI
-destinations where they exist.</p>
+Analysis or a Brave Ask search where no page exists. The Links
+column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
+destinations where they exist. External model links open in a new tab.</p>
 </footer>
 </div>
 <script>{_SCRIPT}</script>

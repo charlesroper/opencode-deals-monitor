@@ -793,6 +793,7 @@ def test_changelog_is_readable_anchored_and_newest_first() -> None:
     permalink = newest.select_one(".changesLog-permalink")
     assert permalink["href"] == "#chg-2026-11-23-abc123"
     assert permalink.get("aria-label") == "Link to this entry"
+    assert permalink.get("target") is None
     assert "#chg-2026-11-23-abc123" in page  # target highlight rule present
     assert "changesLog-entry:target" in page
 
@@ -815,6 +816,50 @@ def test_changelog_falls_back_to_snapshot_names() -> None:
     text = soup.select_one(".changesLog").get_text(" ", strip=True)
     assert "GLM-5.3" in text
     assert "Free tier from no to yes" in text
+
+
+def test_brave_research_links_cover_changelog_and_feed() -> None:
+    from bs4 import BeautifulSoup
+
+    from opencode_monitor.models import brave_ai_url
+
+    settings = _settings(Path("/tmp/opencode/test-research-links"))
+    history = [
+        _history(
+            title="3 models affected",
+            added=["a"],
+            changed=[
+                {"key": "b", "field": "go_allowance", "old": "$60", "new": "$120"},
+                {"key": "b", "field": "is_free", "old": False, "new": True},
+            ],
+            removed=["c"],
+            names={"a": "Model A", "b": "Model B", "c": "Model C"},
+        )
+    ]
+    page = build_page(_snapshot(), history, settings)
+    soup = BeautifulSoup(page, "html.parser")
+    research = soup.select_one(".changesLog-research")
+    assert research is not None
+    links = research.select("a")
+    assert [link.get_text() for link in links] == ["Model A", "Model B", "Model C"]
+    assert [link["href"] for link in links] == [
+        brave_ai_url("Model A"),
+        brave_ai_url("Model B"),
+        brave_ai_url("Model C"),
+    ]
+    for link in links:
+        assert link["target"] == "_blank"
+        assert link["rel"] == ["noopener", "noreferrer"]
+
+    root = ET.fromstring(build_feed(history, settings))
+    content = root.findtext(f"{ATOM}entry/{ATOM}content") or ""
+    feed_links = BeautifulSoup(content, "html.parser").select("a")
+    assert [link.get_text() for link in feed_links] == ["Model A", "Model B", "Model C"]
+    assert [link["href"] for link in feed_links] == [
+        brave_ai_url("Model A"),
+        brave_ai_url("Model B"),
+        brave_ai_url("Model C"),
+    ]
 
 
 def test_atom_entry_links_match_changelog_anchors() -> None:
@@ -944,7 +989,7 @@ def test_model_names_link_when_verified() -> None:
     assert icon is not None
     assert "linkIcon--aa" in icon.get("class", [])
     assert icon.get("aria-hidden") == "true"
-    assert "Brave AI search" in page
+    assert "Brave Ask research" in page
 
 
 def test_uncovered_models_link_to_brave_ai() -> None:
@@ -969,6 +1014,8 @@ def test_uncovered_models_link_to_brave_ai() -> None:
     icon = link.find_previous_sibling("span")
     assert icon is not None
     assert "linkIcon--brave" in icon.get("class", [])
+    assert link["target"] == "_blank"
+    assert link["rel"] == ["noopener", "noreferrer"]
 
 
 def test_section_spacing_is_consistent() -> None:
@@ -1041,19 +1088,28 @@ def test_links_column_order_and_presence() -> None:
         for th in soup.select(".modelsTable tbody th")
     }
     full_links = [a.get_text() for a in cells["Full Model"].select("a")]
-    assert full_links == ["Brave", "OpenCode", "AA", "Epoch"]
+    assert full_links == ["Brave Ask", "OpenCode", "AA", "Epoch"]
     aa_links = [a.get_text() for a in cells["AA Only"].select("a")]
-    assert aa_links == ["Brave", "AA"]
+    assert aa_links == ["Brave Ask", "AA"]
     bare_links = [a.get_text() for a in cells["Bare"].select("a")]
-    assert bare_links == ["Brave"]
+    assert bare_links == ["Brave Ask"]
     # Destinations are named for assistive tech, not just by icon.
     assert cells["Full Model"].select_one("a")["aria-label"] == (
-        "Brave AI search for Full Model"
+        "Brave Ask research for Full Model"
     )
     labels = [a["aria-label"] for a in cells["Full Model"].select("a")]
     assert labels[1] == "OpenCode page for Full Model"
     assert labels[2] == "Artificial Analysis page for Full Model"
     assert labels[3] == "Epoch AI page for Full Model"
+    for cell in cells.values():
+        for link in cell.select("a"):
+            assert link["target"] == "_blank"
+            assert link["rel"] == ["noopener", "noreferrer"]
+    for heading in soup.select(".modelsTable tbody th"):
+        link = heading.find("a")
+        assert link is not None
+        assert link["target"] == "_blank"
+        assert link["rel"] == ["noopener", "noreferrer"]
     # The new column appears in every table.
     for table in soup.find_all("table"):
         headers = [th.find("button").get_text() for th in table.thead.find_all("th")]
