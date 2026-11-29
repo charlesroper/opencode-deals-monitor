@@ -840,6 +840,9 @@ def test_brave_research_links_cover_changelog_and_feed() -> None:
     soup = BeautifulSoup(page, "html.parser")
     research = soup.select_one(".changesLog-research")
     assert research is not None
+    assert research.name == "p"
+    assert research.find("ul") is None
+    assert "Brave Ask:" in research.get_text()
     links = research.select("a")
     assert [link.get_text() for link in links] == ["Model A", "Model B", "Model C"]
     assert [link["href"] for link in links] == [
@@ -989,7 +992,7 @@ def test_model_names_link_when_verified() -> None:
     assert icon is not None
     assert "linkIcon--aa" in icon.get("class", [])
     assert icon.get("aria-hidden") == "true"
-    assert "Brave Ask research" in page
+    assert "Brave Ask" in page
 
 
 def test_uncovered_models_link_to_brave_ai() -> None:

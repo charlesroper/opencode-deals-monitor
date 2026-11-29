@@ -482,6 +482,13 @@ _STYLESHEET = """
     font-size: 0.8125rem;
   }
 
+  .changesLog-research {
+    margin-top: var(--space-xs);
+    font-size: 0.8125rem;
+  }
+
+  .changesLog-researchLabel { color: var(--color-text-muted); }
+
   .changesLog-items { margin-top: var(--space-xs); }
   .changesLog-items li + li { margin-top: var(--space-xs); }
 
@@ -1071,19 +1078,17 @@ def _changes_log(
                 f'<ul class="changesLog-items">{ended}</ul>'
             )
         if affected_keys:
-            research_items: list[str] = []
-            for key in affected_keys:
-                name = label(key)
-                research_items.append(
-                    f'<li><a href="{_esc(brave_ai_url(name))}" '
-                    f'target="_blank" rel="noopener noreferrer" '
-                    f'aria-label="Brave Ask research for {_esc(name)}">'
-                    f"{_esc(name)}</a></li>"
-                )
+            research_links = ", ".join(
+                f'<a href="{_esc(brave_ai_url(label(key)))}" '
+                f'target="_blank" rel="noopener noreferrer" '
+                f'aria-label="Brave Ask research for {_esc(label(key))}">'
+                f"{_esc(label(key))}</a>"
+                for key in affected_keys
+            )
             details.append(
-                '<p class="changesLog-label">Brave Ask research</p>'
-                f'<ul class="changesLog-items changesLog-research">'
-                f'{"".join(research_items)}</ul>'
+                '<p class="changesLog-research">'
+                '<span class="changesLog-researchLabel">Brave Ask:</span> '
+                f"{research_links}</p>"
             )
         if entry["degraded"]:
             details.append(
