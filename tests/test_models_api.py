@@ -146,12 +146,11 @@ def test_opencode_model_url() -> None:
     assert opencode_model_url("no-slash") is None
 
 
-def test_duckduckgo_ai_url() -> None:
-    from opencode_monitor.models import duckduckgo_ai_url
+def test_brave_ai_url() -> None:
+    from opencode_monitor.models import brave_ai_url
 
-    url = duckduckgo_ai_url("Icy Model")
-    assert url.startswith("https://duckduckgo.com/?q=")
-    assert url.endswith("&ia=chat&prompt=1")
+    url = brave_ai_url("Icy Model")
+    assert url.startswith("https://search.brave.com/ask?q=")
     assert "What+is+Icy+Model%3F" in url
     assert "community+opinion+and+sentiment" in url
     assert "Hacker+News%2C+Lobsters%2C+Reddit" in url

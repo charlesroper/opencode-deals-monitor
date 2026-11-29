@@ -54,9 +54,9 @@ assets and needs a few lines of inline JavaScript for sorting.
   any column to re-sort; ties fall back to Go order.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
   column and each changelog item carry the same marker.
-- **Links.** A Links column follows each model name: DuckDuckGo AI
-  search first, then the OpenCode model page, Artificial Analysis and Epoch
-  AI pages where they exist. Model names link to the OpenCode page when
+- **Links.** A Links column follows each model name: Brave AI search
+  first, then the OpenCode model page, Artificial Analysis and Epoch AI
+  pages where they exist. Model names link to the OpenCode page when
   there is one.
 - **Heat tiers.** Rows are tinted in five tiers by Go allowance: unlimited,
   $100 and up, $50 and up, $20 and up, then lower paid tiers.
@@ -230,7 +230,7 @@ or a test double library. The tests use `httpx.MockTransport` instead.
 ## Licence
 
 The code is released under the MIT licence. The destination icons for
-OpenCode, DuckDuckGo, Artificial Analysis and Epoch AI remain the trademarks
+OpenCode, Brave, Artificial Analysis and Epoch AI remain the trademarks
 of their owners. They appear only as link markers.
 
 The bundled `maintainable-css` skill in `.agents/skills/` keeps its own

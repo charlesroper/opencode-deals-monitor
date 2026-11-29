@@ -184,6 +184,7 @@ def test_page_structure_and_accessibility() -> None:
     assert "tabular-nums" in page
 
 
+
 def test_tables_are_collapsible_and_closed() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp9"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
@@ -463,7 +464,7 @@ def test_page_has_no_external_assets() -> None:
     assert 'background-image: url("data:image/png;base64,' in page
     assert "@import" not in page
     # External destinations exist only as user-facing links.
-    assert 'href="https://duckduckgo.com/?q=' in page
+    assert 'href="https://search.brave.com/ask?q=' in page
 
 
 def test_degraded_page_shows_status_banner() -> None:
@@ -927,10 +928,10 @@ def test_model_names_link_when_verified() -> None:
     assert icon is not None
     assert "linkIcon--aa" in icon.get("class", [])
     assert icon.get("aria-hidden") == "true"
-    assert "DuckDuckGo AI search" in page
+    assert "Brave AI search" in page
 
 
-def test_uncovered_models_link_to_duckduckgo_ai() -> None:
+def test_uncovered_models_link_to_brave_ai() -> None:
     from urllib.parse import quote_plus
 
     from bs4 import BeautifulSoup
@@ -942,17 +943,16 @@ def test_uncovered_models_link_to_duckduckgo_ai() -> None:
     link = soup.find("a", string="Plain Model")
     assert link is not None
     href = link["href"]
-    assert href.startswith("https://duckduckgo.com/?q=")
+    assert href.startswith("https://search.brave.com/ask?q=")
     expected_prompt = (
         "What is Plain Model? Summarise its context window, price and coding "
         "benchmarks, plus community opinion and sentiment from Hacker News, "
         "Lobsters, Reddit and similar sites. Cite sources."
     )
-    assert quote_plus(expected_prompt) in href
-    assert href.endswith("&ia=chat&prompt=1")
+    assert href == "https://search.brave.com/ask?q=" + quote_plus(expected_prompt)
     icon = link.find_previous_sibling("span")
     assert icon is not None
-    assert "linkIcon--ddg" in icon.get("class", [])
+    assert "linkIcon--brave" in icon.get("class", [])
 
 
 def test_section_spacing_is_consistent() -> None:
@@ -1025,14 +1025,14 @@ def test_links_column_order_and_presence() -> None:
         for th in soup.select(".modelsTable tbody th")
     }
     full_links = [a.get_text() for a in cells["Full Model"].select("a")]
-    assert full_links == ["DDG", "OpenCode", "AA", "Epoch"]
+    assert full_links == ["Brave", "OpenCode", "AA", "Epoch"]
     aa_links = [a.get_text() for a in cells["AA Only"].select("a")]
-    assert aa_links == ["DDG", "AA"]
+    assert aa_links == ["Brave", "AA"]
     bare_links = [a.get_text() for a in cells["Bare"].select("a")]
-    assert bare_links == ["DDG"]
+    assert bare_links == ["Brave"]
     # Destinations are named for assistive tech, not just by icon.
     assert cells["Full Model"].select_one("a")["aria-label"] == (
-        "DuckDuckGo AI search for Full Model"
+        "Brave AI search for Full Model"
     )
     labels = [a["aria-label"] for a in cells["Full Model"].select("a")]
     assert labels[1] == "OpenCode page for Full Model"

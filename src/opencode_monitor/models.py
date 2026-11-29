@@ -32,18 +32,17 @@ def allowance_value(value: str | None) -> float:
         return float("-inf")
 
 
-def duckduckgo_ai_url(name: str) -> str:
-    """DuckDuckGo AI search for a model without a verified review page.
+def brave_ai_url(name: str) -> str:
+    """Brave Search AI mode for a model without a verified review page.
 
-    Lands on the AI chat tab with a prompt that asks for a sourced summary,
-    so the answer is grounded in search results.
+    Opens Ask with the existing prompt for a summary grounded in search results.
     """
     prompt = (
         f"What is {name}? Summarise its context window, price and coding "
         "benchmarks, plus community opinion and sentiment from Hacker News, "
         "Lobsters, Reddit and similar sites. Cite sources."
     )
-    return "https://duckduckgo.com/?q=" + quote_plus(prompt) + "&ia=chat&prompt=1"
+    return "https://search.brave.com/ask?q=" + quote_plus(prompt)
 
 
 def _model_slug(name: str) -> str:

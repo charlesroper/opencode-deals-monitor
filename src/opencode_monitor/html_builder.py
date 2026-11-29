@@ -26,13 +26,14 @@ from typing import Any
 from .atom_builder import entry_anchor, field_label, format_timestamp, format_value
 from .config import Settings
 from .differ import change_direction
-from .models import HistoryEntry, ModelEntry, Snapshot, duckduckgo_ai_url
+from .models import HistoryEntry, ModelEntry, Snapshot, brave_ai_url
 
 # Days a model stays flagged New, or a change stays flagged Recently changed.
 RECENT_WINDOW_DAYS = 7
 
-# Inline destination icons (Artificial Analysis, DuckDuckGo). Embedded as
+# Inline destination icons (Artificial Analysis, Brave). Embedded as
 # data URIs so the page keeps making no external asset requests.
+
 _FAVICON_AA = (
     "data:image/png;base64,"
     "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAGZklEQVR42rVXXYxdVRX+vrX3vTMV"
@@ -67,41 +68,27 @@ _FAVICON_AA = (
     "TdKdw8dznjHqpLM8Pf270bc+yHj+HxNj5Q4WrjzpAAAAAElFTkSuQmCC"
 )
 
-_FAVICON_DDG = (
+_FAVICON_BRAVE = (
     "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAHC0lEQVR42p2XX2xT9xXHP/f6+k/8"
-    "J3HIXJZQFpuyaKST6tZhQ5tEwiahpRpSKqhEaAU8jIg9THQND9ukDaJO6h5KC2waDF4AjUIlsoVm"
-    "Kqx9IKmqUhW8uWsIazaIM4YTYkJMnFw7zvX97eHaN76JU8J+kqWrn3+/c77n/M75nnMklrmG21r8"
-    "eddUmw2pWQjCyAQR+AGQSKETFxIxgei3ZSt7Qj19qeXIlR6pePuGIELbJ2Sx21S4jCXglIy9K3T+"
-    "k/j/BWC4rcVPxdQBIaRXinuudRHc61uoaIygBGqR3T4AdDVNLj7E7MgQ6rU+sjej80Ak6bCc0bpC"
-    "PbHUsgEMb98QFMxdAYIA3o1bqN62ByVQtyzrtWSCyQsnmf6wt7gVl7BvKueNRQCGd6wPC13/MxBU"
-    "AnWs7HwDR32DaenDS+fIDkbRkqNoyQQAsseHo74Bd1MLnqZmE6iWTDD62t7iubgkyy+E3r4WWxJA"
-    "qeW+jVtYsetVZLcPLZlg5m4cp8OJrqaZudaPGu1Dn0mX9YC3eQvVWw2P6Wqa5LEu1Ot9ZT1hAXB7"
-    "e2QYCLqbWljZ+QYADy+dY+rKRfwv/xSpth5H1QocDgdaMsHEmTeLghct2e3Dv62DqtZ2AO4f7yLd"
-    "32uAyOafLcaEzbS+/bm3QPqBEqjjqz8/imR3Mtl9gslzv0OfeoD60XuoVy4yW1mD88k1OCqr8X5n"
-    "M/ZAHbmRIXTV6g0xlyPz2VWQoKIxgqsxwszVD9DVtF/Yba6jA4m/mh4ouH4YYPXRd1ECdTy8dI4H"
-    "Zw6ZAh2b2qh58ce4qmvKWlxi4aK1YmcnVa3t5EaGuPuzHQXX20Oh85/EZQCduQPFaFcCdWjJBKnu"
-    "E/PKW1+i9ke/WFK5oeTVJbMkdeEEWjKBo74B78YtRkCLuVcA5OHdYb8EuwGqt+0BYLL75HyAVT/B"
-    "yh0/4fN/jvH+h18wrc4uUvDvkQmuDk4w19pRFoCupkke76JUhySza7gt7FfyWblNLpBM0frpElfa"
-    "vvV9FEXB43GyubG8hWvra1hbX4Ou1nCn21c2O7KDUXQ1jRKow9UYITsY9edd9jZZQmoGcK9vAWDm"
-    "er/lon31WlPJtDrLWLJ86v3+zMdcHbyPa11kyWd6+N45ANxNhi4berMiSYQR4CyQzaK0cnnMz85f"
-    "9+KtcNLVuRmv22k59nHUSO1vBGqXBFCk6IrGSJGmw0qRbh1BA0BuZMhyaa7AdgDfjQQNolmgHOCP"
-    "R4zonrwwYPCAC7xPQ8VqSF4GPQtachQAxQQpgkqxwpmFZcH7aekp83vn1qb5P/JpmPgLqFbAvie/"
-    "wNcBSmXB6juG8iI1l+pC4FceWVnG4uRyORwOh3V/8CXIJRYdV+yg64bi9ABM3/hy8QoSKQR+XU0j"
-    "u31mJphcPTpCJpOxAsgMmcozd2D8omGlUgl6bt7icvRcTMtiIyMDcQBtfOH7FNboMLMPJ617jlqw"
-    "GcJsLpALIaFNLa0cMKtqLl58NimuIPgMCGduRnEEG3Cti5AdjFouqrduwNeC8xs2HzT8AW7vxxFI"
-    "sHoP5JJW5UoV5MbhXs/8XjHVZwuBLgkRk3VEX2n6VT3fvpjJBj5F0zTrprsBvvkumqeD9A2jB1Oq"
-    "jJ+eNd4/edl6xdPUvCDVRb9ic+k9Ytb2VnYw6teSiVKmKomDODMzM1RVVS0Clx6A1KVHd0mldcaU"
-    "ndV75NCpWErA6WINAAjsPYDs8ZV0KjfIpibKCrYvKED/qrXx3xrZGnwen6XOFMrwqVBPLCUDyCJ/"
-    "GGC6v5dcfAglUEf1Vmthydy+CcD0XJrPH/ydGW3aIMrG55jwyahOiT99285vWx1cDluzu3prR5k6"
-    "k+8y0hAInY/Fb7VHjkiCfffe3M+q35ylsrUdfSbNZKEs6wOfktnwPS7f7eX08DEAnq56hvHsGMkX"
-    "neh5HUmWkMDigeqtHYYsNc3oa3uNlxccWfNOLA5gnpSd+YNAvNhqAfi3dVCzsxPZ40MajZPNWnPs"
-    "HxN/Y0xNmM1dXssD8MArIXt81OzsxL/N8GTyWJfZnD71TtRs9U0AoVOxlER+ExCf7u/l3qH96Gqa"
-    "ytZ2Vr1+Fu/qNWQmJ3iq8usIIQyv6Dp2zY5dsxP8zyyRm1m89zOssH+FVa+fNS1PHi9tSvObHqst"
-    "r/3l8fk2W9PIigwvv/9DPPZK9od/xbNPrDe7HoDK59tNxsuNDHHv0P6Stjz/QujtWGwZg0k4KLDN"
-    "DyYlbXYxEL1235cPJt0nSxubuER+U+h87NGDSem61R45LAn2ma1BYwR3UwvO+gYcwQYLt2vjo2Ru"
-    "RlGv91k4RAiOyLP5g481mpXxxkFg13IHUyRSQue0LOUPl7P6sQDMD6thf94lt8lILUjSMyCs4zlS"
-    "XBJSLE++35bVe5ayeOH6H4mSK5ie2NSCAAAAAElFTkSuQmCC"
+    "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"
 )
 
 
@@ -396,7 +383,7 @@ _STYLESHEET = """
 
   .linkIcon--aa { background-image: url("__FAVICON_AA__"); }
 
-  .linkIcon--ddg { background-image: url("__FAVICON_DDG__"); }
+  .linkIcon--brave { background-image: url("__FAVICON_BRAVE__"); }
 
   .linkIcon--epoch { background-image: url("__FAVICON_EPOCH__"); }
 
@@ -514,7 +501,7 @@ _STYLESHEET = """
 
 _STYLESHEET = (
     _STYLESHEET.replace("__FAVICON_AA__", _FAVICON_AA)
-    .replace("__FAVICON_DDG__", _FAVICON_DDG)
+    .replace("__FAVICON_BRAVE__", _FAVICON_BRAVE)
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
 )
@@ -733,7 +720,7 @@ def _model_heading_cell(entry: ModelEntry) -> str:
     elif entry.get("info_url"):
         icon_variant, href = "aa", entry["info_url"]
     else:
-        icon_variant, href = "ddg", duckduckgo_ai_url(entry["name"])
+        icon_variant, href = "brave", brave_ai_url(entry["name"])
     icon_tag = (
         f'<span class="linkIcon linkIcon--{icon_variant}" aria-hidden="true"></span>'
     )
@@ -741,14 +728,14 @@ def _model_heading_cell(entry: ModelEntry) -> str:
 
 
 def _links_cell(entry: ModelEntry) -> str:
-    """Destinations in a fixed order: DuckDuckGo, OpenCode, AA, then Epoch."""
+    """Destinations in a fixed order: Brave, OpenCode, AA, then Epoch."""
     name = entry["name"]
     destinations = [
         (
-            "ddg",
-            duckduckgo_ai_url(name),
-            "DDG",
-            f"DuckDuckGo AI search for {name}",
+            "brave",
+            brave_ai_url(name),
+            "Brave",
+            f"Brave AI search for {name}",
         )
     ]
     if entry.get("opencode_url"):
@@ -1147,8 +1134,8 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <p>Data: <a href="deals.json">deals.json</a>
 &middot; sources: models.dev and the OpenCode Go console.</p>
 <p>Model names link to the OpenCode model page, or to Artificial
-Analysis or a DuckDuckGo AI search where no page exists. The Links
-column lists DuckDuckGo, OpenCode, Artificial Analysis and Epoch AI
+Analysis or a Brave AI search where no page exists. The Links
+column lists Brave, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist.</p>
 </footer>
 </div>
