@@ -16,7 +16,7 @@ from .config import Settings
 from .console_html import parse_console_html
 from .differ import diff_snapshots, trend_for_changes
 from .fetcher import FetchError, fetch_text, make_client, url_exists
-from .html_builder import build_page
+from .html_builder import SITE_ICON_PNG, build_page
 from .merger import merge_snapshot
 from .models import (
     ApiModel,
@@ -383,6 +383,7 @@ def main(argv: list[str] | None = None) -> int:
     page = build_page(snapshot, history, settings)
     write_text_atomic(settings.feed_path, feed)
     write_text_atomic(settings.html_path, page)
+    settings.icon_path.write_bytes(SITE_ICON_PNG)
     write_json_atomic(settings.deals_path, snapshot)
 
     _append_step_summary(snapshot, diff, first_run=first_run, settings=settings)

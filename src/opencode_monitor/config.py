@@ -52,5 +52,9 @@ class Settings:
         return self.public_dir / "index.html"
 
     @property
+    def icon_path(self) -> Path:
+        return self.public_dir / "icon.png"
+
+    @property
     def deals_path(self) -> Path:
         return self.public_dir / "deals.json"

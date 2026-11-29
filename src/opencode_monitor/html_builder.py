@@ -19,6 +19,7 @@ Design notes:
 
 from __future__ import annotations
 
+import base64
 import html
 from datetime import date
 from typing import Any
@@ -40,6 +41,27 @@ _FAVICON_SITE = (
     "cGF0aCBmaWxsPSIjZmZkOWEwIiBkPSJNMTIgMTRoMjJsMTYgMTYtMjQgMjQtMTQtMTR6Ii8+PHBh"
     "dGggZmlsbD0iIzFhMWExYSIgZD0ibTE4IDMzIDYgNiAxOC0yMCA2IDYtMjQgMjItMTEtMTFaIi8+"
     "PC9zdmc+"
+)
+# Feed readers ignore data URIs and render SVG unreliably, so the feed icon is
+# published as a file: the site icon rasterised to a 128px PNG.
+SITE_ICON_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAUVBMVEUaGhoAAAC9ono9Ny7K"
+    "rYBJQTXauopVSzychmYnJSGpkW39157+2aDnxpJnWkfPsYMgHx1GPzRcUUB2Z1DApHuFc1gh"
+    "IB6QfV+2nHUxLScZGRmHfJiGAAAAAnRSTlP/AOW3MEoAAALmSURBVHja7ZtBb+IwFAbNFoDg"
+    "ON2FLTTv///QlXOI1JGzKtgvXyV4VyRmYpKJDzhsyhNajy2QgiucsyxA/HoOwR/PAdAfzwES"
+    "/HWGAv54DgX8+RwK+PM5FAirz1eBIBiVAAyCip9nFghPJQCDAP6TCYRJIDyZAAyCgv8SgMJr"
+    "XvNDZ7xjOg/+e/r+fI7WXiD1d0w2EArE2UAgAAOBAAwEAjAQCMBAIAADgQAMBAIwEAjAQCEA"
+    "A4HAbCAUyAb7PyZdgXTW3gNpMOlTEC/aDsTbVVrCeOyk74J46sRvw86k+4Htm3Q/0O93Jt2S"
+    "7Q8m3ZSms25XvBxAOxxHcxVgAMnf8+3sIbAcwCF/BQwcBBYDeEnYoTQUYAALiOtH6iMMHAQW"
+    "A9jdYv4MBg0FGEDyjxN/NnATKAfQulPmz5LpYE4C5QDaCP7gdQ+UA2hvv/JH84DfUKAcQNtt"
+    "+8rrp0Ccv7AcQOaP/EqBjI80YACb8Ckw89PHkGCwGMAhkV8nkC//tAtGg/IO0Kb89uBXCGT8"
+    "+3C1AAMEEPkFv0Igr/5tzBgYIIDIL/gVAtPq55kNIgPI/JJfJRC3efW/GjCAzC/5dQKXkCkw"
+    "YACZX/IrBObOwQABZH7JrxDo0xmYc+ojA8j8sv9VTwEN8hoggMgfr7+2A4VfgQFsyqdAyQB8"
+    "5pf8OoHSDfc7YOb8tuCzhDTgML/t+KH77JcMmF/yG81YNmB+3fjBlg2YXz7//gbML6/f34D5"
+    "Jd/fgPkl38eA+fP6/WEQabAin2vA/HL9/Q2QX38+DM7G/PrzuQbIrysfBjFOBob8gu//K0z5"
+    "jeSvaPAX+ffnw6Bfef1hgPHnw0DAh4GADwMBHwYCPgxkfBgI+ChSK749YAC+YA1a8jePGJDv"
+    "LgCDSj4E7H6DQ0P8Q3/tNgeBp/53/eaJBfRnTPTHfKQCP+qo10YtIDAQH3gMyiOfPHEpMFCf"
+    "uv3PwWfFuWPMKngIYNahQwDjicf8A9dvtMzJFfWrAAAAAElFTkSuQmCC"
 )
 
 _FAVICON_AA = (

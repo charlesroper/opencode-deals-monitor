@@ -106,6 +106,7 @@ def test_feed_is_valid_atom() -> None:
     assert root.findtext(f"{ATOM}author/{ATOM}name") == "OpenCode Go Deals Monitor"
     assert root.find(f"{ATOM}link[@rel='self']") is not None
     assert root.find(f"{ATOM}link[@rel='alternate']") is not None
+    assert root.findtext(f"{ATOM}icon") == f"{settings.public_base_url}/icon.png"
     entry = root.find(f"{ATOM}entry")
     assert entry is not None
     assert entry.findtext(f"{ATOM}id") == "urn:opencode-deals:2026-11-23:abc123"
@@ -520,6 +521,7 @@ def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert state["console_html_degraded"] is False
     assert len(state["models"]) > 25
     assert settings.deals_path.exists()
+    assert settings.icon_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
     page = settings.html_path.read_text(encoding="utf-8")
     assert 'role="status"' not in page
     feed = ET.fromstring(settings.feed_path.read_text(encoding="utf-8"))

@@ -170,6 +170,7 @@ def build_feed(entries: list[HistoryEntry], settings: Settings) -> str:
     base = settings.public_base_url.rstrip("/")
     ET.SubElement(feed, "id").text = base
     ET.SubElement(feed, "title").text = settings.feed_title
+    ET.SubElement(feed, "icon").text = f"{base}/icon.png"
     author = ET.SubElement(feed, "author")
     ET.SubElement(author, "name").text = settings.feed_title
     ET.SubElement(feed, "updated").text = (
