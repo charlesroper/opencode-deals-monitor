@@ -107,5 +107,50 @@
     "removed": [],
     "degraded": false,
     "note": ""
+  },
+  {
+    "id": "urn:opencode-deals:2026-11-23:5869ea82b7",
+    "timestamp": "2026-11-23T20:19:11Z",
+    "title": "1 model started",
+    "added": [
+      "qwen4maxfree"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "qwen4maxfree": "Qwen4 Max Free"
+    }
+  },
+  {
+    "id": "urn:opencode-deals:2026-11-24:3869612eda",
+    "timestamp": "2026-11-24T19:33:29Z",
+    "title": "1 model started",
+    "added": [
+      "hungergfree"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "hungergfree": "HungerG Free"
+    }
+  },
+  {
+    "id": "urn:opencode-deals:2026-11-26:bd4db53951",
+    "timestamp": "2026-11-26T18:28:52Z",
+    "title": "1 model started",
+    "added": [
+      "seaglassalphafree"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "seaglassalphafree": "Seaglass Alpha Free"
+    }
   }
 ]
