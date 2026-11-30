@@ -208,5 +208,117 @@
       "hy4flash": "Hy4 flash",
       "step5": "Step 5"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-11-30:d5bd9c6025",
+    "timestamp": "2026-11-30T17:15:06Z",
+    "title": "14 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "hungergfree",
+        "field": "go_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "hungergfree",
+        "field": "go_plus_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "hungergfree",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited time"
+        ],
+        "new": []
+      },
+      {
+        "key": "hy4flash",
+        "field": "go_allowance",
+        "old": null,
+        "new": "$100"
+      },
+      {
+        "key": "hy4flash",
+        "field": "go_plus_allowance",
+        "old": null,
+        "new": "$200"
+      },
+      {
+        "key": "hy4flash",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New"
+        ]
+      },
+      {
+        "key": "hy4flashfree",
+        "field": "go_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "hy4flashfree",
+        "field": "go_plus_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "hy4flashfree",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited time"
+        ],
+        "new": []
+      },
+      {
+        "key": "step5",
+        "field": "go_allowance",
+        "old": null,
+        "new": "$15"
+      },
+      {
+        "key": "step5",
+        "field": "go_plus_allowance",
+        "old": null,
+        "new": "$60"
+      },
+      {
+        "key": "step5",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New"
+        ]
+      },
+      {
+        "key": "step5preview",
+        "field": "go_allowance",
+        "old": "$15",
+        "new": null
+      },
+      {
+        "key": "step5preview",
+        "field": "go_plus_allowance",
+        "old": "$60",
+        "new": null
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "hungergfree": "HungerG Free",
+      "hy4flash": "Hy4 flash",
+      "hy4flashfree": "Hy4 flash Free",
+      "step5": "Step 5",
+      "step5preview": "Step 5 Preview"
+    }
   }
 ]
