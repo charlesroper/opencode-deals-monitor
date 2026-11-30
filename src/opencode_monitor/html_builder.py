@@ -10,8 +10,9 @@ Design notes:
 - Cascade layers: ``reset, tokens, base, layout, components``.
 - Collapsible tables: every table ships inside a closed ``<details>``
   panel; opening needs no JavaScript.
-- Sortable tables: each column header holds a ``<button>`` and the ``<th>``
-  carries ``aria-sort``; the inline script sorts rows by ``data-value``.
+- Sortable tables: column headers ship as plain ``<th>`` with ``aria-sort`` and
+  ``data-sort-type``; the inline script injects ``<button>`` controls when JS runs
+  and sorts rows by ``data-value``.
 - WCAG 2.2 AA: skip link, landmarks, table captions, ``th scope``, scrollable
   regions with ``role="region"``, ``<time>`` stamps, text labels for badges
   (never colour alone), and contrast-checked light/dark tokens.
@@ -636,6 +637,25 @@ _STYLESHEET = (
 
 _SCRIPT = """
 "use strict";
+const STATE_KEY = "opencode-deals-ui-state";
+
+function readState() {
+  try {
+    const raw = window.sessionStorage.getItem(STATE_KEY);
+    if (!raw) { return null; }
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeState(state) {
+  try {
+    window.sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch (_) {}
+}
+
 function sortValue(cell, type) {
   const raw = cell.dataset.value !== undefined ? cell.dataset.value
     : cell.textContent.trim();
@@ -645,55 +665,171 @@ function sortValue(cell, type) {
   }
   return raw.toLowerCase();
 }
-document.querySelectorAll("table").forEach(function (table) {
+
+function disclosureIdFor(el) {
+  const disclosure = el.closest("details.tablePanel");
+  const title = disclosure ? disclosure.querySelector(".tablePanel-title") : null;
+  return title ? title.id : "";
+}
+
+function headCells(table) {
+  return table.tHead ? Array.from(table.tHead.rows[0].cells) : [];
+}
+
+function sortTable(table, th, direction) {
   const body = table.tBodies[0];
-  if (!body || !table.tHead) { return; }
-  const headers = Array.from(table.tHead.rows[0].cells);
-  const goIndex = headers.findIndex(function (th) {
-    const button = th.querySelector("button");
-    return button !== null && button.textContent.trim() === "Go";
+  const headers = headCells(table);
+  if (!body || !headers.length) { return; }
+  const index = headers.indexOf(th);
+  if (index < 0) { return; }
+  const goIndex = headers.findIndex(function (cell) {
+    return cell.textContent.trim() === "Go";
   });
-  headers.forEach(function (th, index) {
-    const button = th.querySelector("button");
-    if (!button) { return; }
+  headers.forEach(function (other) {
+    other.setAttribute("aria-sort", "none");
+  });
+  th.setAttribute("aria-sort", direction);
+  const type = th.dataset.sortType || "text";
+  const rows = Array.from(body.rows);
+  rows.sort(function (a, b) {
+    const left = sortValue(a.cells[index], type);
+    const right = sortValue(b.cells[index], type);
+    const order = left < right ? -1 : left > right ? 1 : 0;
+    if (order !== 0) {
+      return direction === "ascending" ? order : -order;
+    }
+    // Every column falls back to the Go column: ties order by the
+    // most generous allowance first.
+    if (goIndex < 0) { return 0; }
+    const goLeft = sortValue(a.cells[goIndex], "num");
+    const goRight = sortValue(b.cells[goIndex], "num");
+    return goLeft < goRight ? 1 : goLeft > goRight ? -1 : 0;
+  });
+  rows.forEach(function (row) { body.appendChild(row); });
+}
+
+const filterInput = document.querySelector(".rowFilter-input");
+const disclosures = Array.from(document.querySelectorAll("details.tablePanel"));
+const tables = Array.from(document.querySelectorAll("table"));
+
+function collectState() {
+  const openDisclosures = {};
+  disclosures.forEach(function (disclosure) {
+    const id = disclosureIdFor(disclosure);
+    if (id) { openDisclosures[id] = disclosure.open; }
+  });
+  const sorts = {};
+  tables.forEach(function (table) {
+    const id = disclosureIdFor(table);
+    if (!id) { return; }
+    const active = headCells(table).find(function (th) {
+      const sort = th.getAttribute("aria-sort");
+      return sort === "ascending" || sort === "descending";
+    });
+    if (active) {
+      sorts[id] = { col: active.textContent.trim(), dir: active.getAttribute("aria-sort") };
+    }
+  });
+  return {
+    filterChecked: filterInput ? filterInput.checked : true,
+    disclosures: openDisclosures,
+    sorts: sorts,
+    scrollY: window.scrollY,
+  };
+}
+
+function saveState() {
+  writeState(collectState());
+}
+
+tables.forEach(function (table) {
+  const headers = headCells(table);
+  if (!table.tBodies[0] || !headers.length) { return; }
+  const tableClass = table.classList[0] || "dealsTable";
+  headers.forEach(function (th) {
+    let button = th.querySelector("button");
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = tableClass + "-sort";
+      button.textContent = th.textContent;
+      th.replaceChildren(button);
+    }
     button.addEventListener("click", function () {
       const direction = th.getAttribute("aria-sort") === "ascending"
         ? "descending" : "ascending";
-      headers.forEach(function (other) {
-        other.setAttribute("aria-sort", "none");
-      });
-      th.setAttribute("aria-sort", direction);
-      const type = button.dataset.sortType || "text";
-      const rows = Array.from(body.rows);
-      rows.sort(function (a, b) {
-        const left = sortValue(a.cells[index], type);
-        const right = sortValue(b.cells[index], type);
-        const order = left < right ? -1 : left > right ? 1 : 0;
-        if (order !== 0) {
-          return direction === "ascending" ? order : -order;
-        }
-        // Every column falls back to the Go column: ties order by the
-        // most generous allowance first.
-        if (goIndex < 0) { return 0; }
-        const goLeft = sortValue(a.cells[goIndex], "num");
-        const goRight = sortValue(b.cells[goIndex], "num");
-        return goLeft < goRight ? 1 : goLeft > goRight ? -1 : 0;
-      });
-      rows.forEach(function (row) { body.appendChild(row); });
+      sortTable(table, th, direction);
+      saveState();
     });
   });
 });
-const filterInput = document.querySelector(".rowFilter-input");
-function applyRowFilter() {
-  const hide = Boolean(filterInput && filterInput.checked);
-  document.querySelectorAll(".tableRow--unavailable").forEach(function (row) {
-    row.hidden = hide;
-  });
+
+let isRestoring = false;
+
+function restoreState() {
+  const saved = readState();
+  if (!saved) { return; }
+  isRestoring = true;
+  if (filterInput && typeof saved.filterChecked === "boolean") {
+    filterInput.checked = saved.filterChecked;
+  }
+  if (saved.disclosures && typeof saved.disclosures === "object") {
+    disclosures.forEach(function (disclosure) {
+      const id = disclosureIdFor(disclosure);
+      if (id && typeof saved.disclosures[id] === "boolean") {
+        disclosure.open = saved.disclosures[id];
+      }
+    });
+  }
+  if (saved.sorts && typeof saved.sorts === "object") {
+    tables.forEach(function (table) {
+      const id = disclosureIdFor(table);
+      const spec = id ? saved.sorts[id] : null;
+      if (!spec || (spec.dir !== "ascending" && spec.dir !== "descending")) { return; }
+      const th = headCells(table).find(function (cell) {
+        return cell.textContent.trim() === spec.col;
+      });
+      if (th && th.getAttribute("aria-sort") !== spec.dir) {
+        sortTable(table, th, spec.dir);
+      }
+    });
+  }
+  if (
+    !window.location.hash
+    && typeof saved.scrollY === "number"
+    && Number.isFinite(saved.scrollY)
+  ) {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, saved.scrollY);
+  } else if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "auto";
+  }
+  setTimeout(function () { isRestoring = false; }, 0);
 }
+
+restoreState();
+
 if (filterInput) {
-  filterInput.addEventListener("change", applyRowFilter);
-  applyRowFilter();
+  filterInput.addEventListener("change", saveState);
 }
+disclosures.forEach(function (disclosure) {
+  disclosure.addEventListener("toggle", function () {
+    if (!isRestoring) { saveState(); }
+  });
+});
+
+let scrollTimer = 0;
+window.addEventListener("scroll", function () {
+  if (isRestoring) { return; }
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(saveState, 100);
+}, { passive: true });
+window.addEventListener("pagehide", saveState);
+window.addEventListener("pageshow", function (event) {
+  if (event.persisted) { restoreState(); }
+});
 """
 
 
@@ -839,11 +975,10 @@ def _badges(entry: ModelEntry) -> str:
     return _badge_list(badges)
 
 
-def _th(label: str, module: str, sort_type: str, *, default: str = "none") -> str:
+def _th(label: str, sort_type: str, *, default: str = "none") -> str:
     return (
-        f'<th scope="col" aria-sort="{default}">'
-        f'<button type="button" class="{module}-sort" '
-        f'data-sort-type="{sort_type}">{_esc(label)}</button></th>'
+        f'<th scope="col" aria-sort="{default}" '
+        f'data-sort-type="{sort_type}">{_esc(label)}</th>'
     )
 
 
@@ -1041,15 +1176,15 @@ def _deal_table(
     if not entries:
         return f'<p class="emptyState">{_esc(empty_text)}</p>'
     head = (
-        f'<tr>{_th("Trend", module, "text")}'
-        f"{_th('Model', module, 'text')}"
-        f"{_th('Links', module, 'text')}"
-        f"{_th('Go', module, 'num', default='descending')}"
-        f"{_th('Go Plus', module, 'num')}"
-        f"{_th('Badges', module, 'text')}"
-        f"{_th('In $/M', module, 'num')}"
-        f"{_th('Out $/M', module, 'num')}"
-        f"{_th('Active since', module, 'text')}</tr>"
+        f'<tr>{_th("Trend", "text")}'
+        f"{_th('Model', 'text')}"
+        f"{_th('Links', 'text')}"
+        f"{_th('Go', 'num', default='descending')}"
+        f"{_th('Go Plus', 'num')}"
+        f"{_th('Badges', 'text')}"
+        f"{_th('In $/M', 'num')}"
+        f"{_th('Out $/M', 'num')}"
+        f"{_th('Active since', 'text')}</tr>"
     )
     rows = "".join(_deal_row(entry, module) for entry in _order_by_allowance(entries))
     table = (
@@ -1069,20 +1204,20 @@ def _all_models_table(
     entries: list[ModelEntry], today: str, baseline_date: str | None
 ) -> str:
     head = (
-        f'<tr>{_th("Trend", "modelsTable", "text")}'
-        f'{_th("Model", "modelsTable", "text")}'
-        f'{_th("Links", "modelsTable", "text")}'
-        f'{_th("Go", "modelsTable", "num", default="descending")}'
-        f'{_th("Go Plus", "modelsTable", "num")}'
-        f'{_th("Badges", "modelsTable", "text")}'
-        f'{_th("In $/M", "modelsTable", "num")}'
-        f'{_th("Out $/M", "modelsTable", "num")}'
-        f'{_th("ID", "modelsTable", "text")}'
-        f'{_th("Providers", "modelsTable", "text")}'
-        f'{_th("Context", "modelsTable", "num")}'
-        f'{_th("Output cap", "modelsTable", "num")}'
-        f'{_th("First seen", "modelsTable", "text")}'
-        f'{_th("Last changed", "modelsTable", "text")}</tr>'
+        f'<tr>{_th("Trend", "text")}'
+        f'{_th("Model", "text")}'
+        f'{_th("Links", "text")}'
+        f'{_th("Go", "num", default="descending")}'
+        f'{_th("Go Plus", "num")}'
+        f'{_th("Badges", "text")}'
+        f'{_th("In $/M", "num")}'
+        f'{_th("Out $/M", "num")}'
+        f'{_th("ID", "text")}'
+        f'{_th("Providers", "text")}'
+        f'{_th("Context", "num")}'
+        f'{_th("Output cap", "num")}'
+        f'{_th("First seen", "text")}'
+        f'{_th("Last changed", "text")}</tr>'
     )
     ordered = _order_by_allowance(entries)
     rows = "".join(_model_row(entry, today, baseline_date) for entry in ordered)

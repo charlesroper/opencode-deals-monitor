@@ -171,7 +171,7 @@ def test_page_structure_and_accessibility() -> None:
     assert '<main id="main-content">' in page
     assert 'role="status"' not in page  # not degraded
     assert "<caption>" in page
-    assert '<th scope="col" aria-sort="none">' in page
+    assert 'scope="col" aria-sort="none"' in page
     assert '<th scope="row">' in page
     assert ">Alpha</a></th>" in page
     assert '<time datetime="2026-11-23T08:23:00Z">' in page
@@ -264,6 +264,11 @@ def test_row_colour_key_appears_above_tables() -> None:
     assert checkbox.get("type") == "checkbox"
     assert checkbox.has_attr("checked")
     assert "main:has(.rowFilter-input:checked) .tableRow--unavailable { display: none; }" in page
+    assert "row.hidden" not in page
+    assert "sessionStorage" in page
+    assert "scrollRestoration" in page
+    assert "pageshow" in page
+    assert "location.hash" in page
     assert "position: sticky;" in page
     children = [child.name for child in main_el.find_all(recursive=False)]
     assert children.index("div") < children.index("details")
@@ -282,10 +287,8 @@ def test_every_column_is_sortable() -> None:
         assert headers
         for th in headers:
             assert th.get("aria-sort") is not None
-            button = th.find("button")
-            assert button is not None, "every column needs a sort button"
-            assert button.get("data-sort-type") in {"text", "num"}
-            assert button.get("type") == "button"
+            assert th.get("data-sort-type") in {"text", "num"}
+            assert th.find("button") is None, "plain th ships without dead buttons for no-JS"
 
 
 def test_new_free_and_limited_time_tables() -> None:
@@ -359,9 +362,9 @@ def test_all_models_columns_match_deal_table_order() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp14"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    deals_head = [th.find("button").get_text() for th in soup.select(".dealsTable thead th")]
+    deals_head = [th.get_text() for th in soup.select(".dealsTable thead th")]
     models_head = [
-        th.find("button").get_text() for th in soup.select(".modelsTable thead th")
+        th.get_text() for th in soup.select(".modelsTable thead th")
     ]
     # The shared columns keep the same relative order in both tables.
     shared = ["Trend", "Model", "Links", "Go", "Go Plus", "Badges", "In $/M", "Out $/M"]
@@ -399,7 +402,7 @@ def test_go_column_defaults_to_descending_sort() -> None:
     for table in soup.find_all("table"):
         headers = table.thead.find_all("th")
         for th in headers:
-            expected = "descending" if th.find("button").get_text() == "Go" else "none"
+            expected = "descending" if th.get_text() == "Go" else "none"
             assert th.get("aria-sort") == expected
 
 
@@ -1014,7 +1017,7 @@ def test_trend_column_shows_direction() -> None:
     assert by_name["Flat"].find("td").get_text() == "—"
     # First column in every table.
     for table in soup.find_all("table"):
-        assert table.thead.find("th").find("button").get_text() == "Trend"
+        assert table.thead.find("th").get_text() == "Trend"
     assert "--color-up" in page and "--color-down" in page
     assert "trend--down" in page
 
@@ -1215,7 +1218,7 @@ def test_links_column_order_and_presence() -> None:
         assert link["rel"] == ["noopener", "noreferrer"]
     # The new column appears in every table.
     for table in soup.find_all("table"):
-        headers = [th.find("button").get_text() for th in table.thead.find_all("th")]
+        headers = [th.get_text() for th in table.thead.find_all("th")]
         assert "Links" in headers
 
 
