@@ -654,6 +654,37 @@ def test_force_rebuilds_public_only(
     assert settings.feed_path.exists()
 
 
+def test_render_only_rebuilds_public_from_saved_state(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _settings(tmp_path)
+    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
+    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state_before = settings.state_path.read_text(encoding="utf-8")
+    history_before = settings.history_path.read_text(encoding="utf-8")
+    for path in (settings.html_path, settings.feed_path, settings.icon_path, settings.deals_path):
+        path.unlink()
+    settings.public_dir.rmdir()
+
+    assert main(["--render-only"]) == 0
+    assert settings.state_path.read_text(encoding="utf-8") == state_before
+    assert settings.history_path.read_text(encoding="utf-8") == history_before
+    for path in (settings.html_path, settings.feed_path, settings.icon_path, settings.deals_path):
+        assert path.exists()
+
+
+def test_render_only_without_state_returns_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _settings(tmp_path)
+    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
+    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    assert main(["--render-only"]) == 1
+    assert not settings.html_path.exists()
+    assert not settings.feed_path.exists()
+
+
 def test_missing_json_fixture_is_fatal(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1269,3 +1300,4 @@ def test_step_summary_written(
     text = summary.read_text(encoding="utf-8")
     assert "Status: initialised" in text
     assert "Models tracked:" in text
+

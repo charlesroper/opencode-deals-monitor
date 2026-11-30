@@ -234,6 +234,16 @@ def _refresh_model_links(snapshot: Snapshot, today: str) -> bool:
     return changed
 
 
+def _publish_outputs(
+    snapshot: Snapshot, history: list[HistoryEntry], settings: Settings
+) -> None:
+    """Write all static public outputs atomically."""
+    write_text_atomic(settings.feed_path, build_feed(history, settings))
+    write_text_atomic(settings.html_path, build_page(snapshot, history, settings))
+    settings.icon_path.write_bytes(SITE_ICON_PNG)
+    write_json_atomic(settings.deals_path, snapshot)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="opencode-monitor",
@@ -249,6 +259,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="rebuild public outputs even when no diff is detected",
     )
+    parser.add_argument(
+        "--render-only",
+        action="store_true",
+        help="rebuild public outputs from saved state without fetching",
+    )
     parser.add_argument("--verbose", action="store_true", help="log quiet runs")
     parser.add_argument(
         "--no-link-check",
@@ -262,7 +277,18 @@ def main(argv: list[str] | None = None) -> int:
         "--html-fixture", metavar="PATH", help="read Console HTML from a local file"
     )
     args = parser.parse_args(argv)
+    if args.render_only and args.dry_run:
+        parser.error("--render-only cannot be combined with --dry-run")
     settings = Settings.from_env()
+    if args.render_only:
+        saved = _to_snapshot(load_json(settings.state_path))
+        if saved is None:
+            print(f"error: no saved state at {settings.state_path}", file=sys.stderr)
+            return 1
+        history: list[HistoryEntry] = load_json(settings.history_path) or []
+        _publish_outputs(saved, history, settings)
+        print("Rebuilt public outputs from saved state.")
+        return 0
     now = datetime.now(UTC)
     timestamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -379,12 +405,7 @@ def main(argv: list[str] | None = None) -> int:
         write_json_atomic(settings.state_path, snapshot)
 
     # 4. Publish the static outputs atomically.
-    feed = build_feed(history, settings)
-    page = build_page(snapshot, history, settings)
-    write_text_atomic(settings.feed_path, feed)
-    write_text_atomic(settings.html_path, page)
-    settings.icon_path.write_bytes(SITE_ICON_PNG)
-    write_json_atomic(settings.deals_path, snapshot)
+    _publish_outputs(snapshot, history, settings)
 
     _append_step_summary(snapshot, diff, first_run=first_run, settings=settings)
 

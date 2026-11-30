@@ -148,6 +148,7 @@ Flags:
 
 - `--dry-run`: print the computed diff without writing files.
 - `--force`: rebuild the public outputs even when nothing changed.
+- `--render-only`: rebuild `public/` from saved `data/` files without fetching.
 - `--json-fixture=<path>`: read the models.dev payload from a local file.
 - `--html-fixture=<path>`: read the console page from a local file.
 - `--no-link-check`: skip the link check against the review sites.
