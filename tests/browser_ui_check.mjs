@@ -49,11 +49,11 @@ const browser = await chromium.launch({
 });
 
 function disclosureFor(page, headingId) {
-  return page.locator('details.tablePanel').filter({ has: page.locator(`#${headingId}`) });
+  return page.locator('details.disclosure').filter({ has: page.locator(`#${headingId}`) });
 }
 
 async function isNotInGoVisible(page) {
-  return page.locator('.modelsTable .tableRow--unavailable').first().evaluate(
+  return page.locator('[aria-labelledby="all-models-heading"] .modelTable-row-isNotInGo').first().evaluate(
     (el) => getComputedStyle(el).display !== 'none',
   );
 }
@@ -94,7 +94,7 @@ try {
     assert.equal(await allDisclosure.evaluate((d) => d.open), false);
 
     // Go filter hides Not in Go rows initially, reveals on uncheck, stays synced after Back
-    const filterInput = page.locator('.rowFilter-input');
+    const filterInput = page.locator('.goFilter-input');
     assert.equal(await filterInput.isChecked(), true);
     assert.equal(await isNotInGoVisible(page), false);
 
@@ -122,6 +122,26 @@ try {
     const btnCount = await page.locator('thead th button[type="button"]').count();
     assert.ok(thCount > 0 && thCount === btnCount, 'JS enabled: every thead th should get a sort button');
 
+    // Focus outline (via keyboard Tab) and WCAG 2.2 AA tap target sizes (>= 24x24px)
+    const firstDisclosure = disclosureFor(page, 'all-models-heading');
+    await firstDisclosure.locator('summary').click();
+    await page.keyboard.press('Tab'); // .tableScroll
+    await page.keyboard.press('Tab'); // first sort button (Trend)
+    const focusMetrics = await page.evaluate(() => {
+      const el = document.activeElement;
+      const s = getComputedStyle(el);
+      return { tag: el.tagName, cls: el.className, outlineStyle: s.outlineStyle, outlineWidth: parseFloat(s.outlineWidth) };
+    });
+    assert.equal(focusMetrics.cls, 'modelTable-sort', `Tab from disclosure must reach sort button, got ${JSON.stringify(focusMetrics)}`);
+    assert.ok(focusMetrics.outlineStyle === 'solid' && focusMetrics.outlineWidth >= 2, `Sort button must keep :focus-visible outline, got ${JSON.stringify(focusMetrics)}`);
+    const goRect = await firstDisclosure.locator('thead button', { hasText: /^Go$/ }).boundingBox();
+    assert.ok(goRect && goRect.width >= 24 && goRect.height >= 24, `Go sort button must be >= 24x24, got ${JSON.stringify(goRect)}`);
+    const linkRect = await firstDisclosure.locator('.linksCell-link').first().boundingBox();
+    assert.ok(linkRect && linkRect.height >= 24, `linksCell-link must be >= 24px tall, got ${JSON.stringify(linkRect)}`);
+    const permalinkRect = await page.locator('.changesLog-permalink').first().boundingBox();
+    assert.ok(permalinkRect && permalinkRect.width >= 24 && permalinkRect.height >= 24, `changesLog-permalink must be >= 24x24, got ${JSON.stringify(permalinkRect)}`);
+    await firstDisclosure.locator('summary').click();
+
     // Verify sorting works across all four tables
     for (const headingId of ['new-heading', 'free-heading', 'limited-heading', 'all-models-heading']) {
       const panel = disclosureFor(page, headingId);
@@ -145,7 +165,7 @@ try {
     await freeDisclosure.locator('summary').click();
     await allDisclosure.locator('summary').click();
 
-    const filterInput = page.locator('.rowFilter-input');
+    const filterInput = page.locator('.goFilter-input');
     await filterInput.uncheck();
     assert.equal(await isNotInGoVisible(page), true);
 
@@ -211,8 +231,8 @@ try {
 
     // Simulated bfcache pageshow (persisted: true) resyncs state from sessionStorage
     await page.evaluate(() => {
-      document.querySelector('.rowFilter-input').checked = true;
-      document.querySelectorAll('details.tablePanel').forEach((d) => { d.open = false; });
+      document.querySelector('.goFilter-input').checked = true;
+      document.querySelectorAll('details.disclosure').forEach((d) => { d.open = false; });
       window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
     });
     assert.equal(await filterInput.isChecked(), false, 'pageshow persisted resyncs Go filter');
@@ -221,8 +241,8 @@ try {
     // Fresh tab starts clean
     const freshPage = await context.newPage();
     await freshPage.goto(baseUrl, { waitUntil: 'load' });
-    assert.equal(await freshPage.locator('.rowFilter-input').isChecked(), true);
-    assert.equal(await freshPage.locator('details.tablePanel[open]').count(), 0);
+    assert.equal(await freshPage.locator('.goFilter-input').isChecked(), true);
+    assert.equal(await freshPage.locator('details.disclosure[open]').count(), 0);
     assert.equal(await freshPage.evaluate(() => window.scrollY), 0);
     await freshPage.close();
 
@@ -242,7 +262,7 @@ try {
       } catch {}
     });
     await page.goto(baseUrl, { waitUntil: 'load' });
-    assert.equal(await page.locator('.rowFilter-input').isChecked(), true);
+    assert.equal(await page.locator('.goFilter-input').isChecked(), true);
     assert.deepEqual(errors, [], 'corrupt sessionStorage must not throw');
 
     const page2 = await context.newPage();
@@ -253,8 +273,8 @@ try {
       });
     });
     await page2.goto(baseUrl, { waitUntil: 'load' });
-    await page2.locator('details.tablePanel > summary').first().click();
-    await page2.locator('.rowFilter-input').uncheck();
+    await page2.locator('details.disclosure > summary').first().click();
+    await page2.locator('.goFilter-input').uncheck();
     assert.deepEqual(errors2, [], 'blocked sessionStorage must not throw');
 
     await context.close();

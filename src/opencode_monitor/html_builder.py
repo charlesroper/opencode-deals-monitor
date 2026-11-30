@@ -225,8 +225,6 @@ _STYLESHEET = """
   h2 { font-size: 1.25rem; line-height: 1.3; }
   h3 { font-size: 1rem; line-height: 1.4; }
 
-  p + p { margin-top: var(--space-s); }
-
   a { color: var(--color-text); text-decoration: underline; }
 
   :focus-visible {
@@ -244,12 +242,12 @@ _STYLESHEET = """
 
   .page > * + * { margin-top: var(--space-xl); }
 
-  main > * + * { margin-top: var(--space-xl); }
+  .page-main > * + * { margin-top: var(--space-xl); }
 
   @media (max-width: 40rem) {
     .page { padding: var(--space-m); }
     .page > * + * { margin-top: var(--space-l); }
-    main > * + * { margin-top: var(--space-l); }
+    .page-main > * + * { margin-top: var(--space-l); }
   }
 }
 
@@ -280,13 +278,18 @@ _STYLESHEET = """
     top: 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto auto;
+    justify-content: start;
     align-items: start;
-    gap: var(--space-s) var(--space-l);
+    gap: var(--space-s) var(--space-xl);
     padding: var(--space-s) 0;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
     font-size: 0.8125rem;
+  }
+
+  @media (max-width: 40rem) {
+    .tableControls { gap: var(--space-s) var(--space-m); font-size: 0.75rem; }
   }
 
   .rowKey { display: contents; }
@@ -312,6 +315,10 @@ _STYLESHEET = """
     align-items: center;
     gap: var(--space-xs) var(--space-m);
     color: var(--color-text-muted);
+  }
+
+  @media (max-width: 40rem) {
+    .rowKey-list { gap: var(--space-xs) var(--space-s); }
   }
 
   .rowKey-item {
@@ -358,25 +365,24 @@ _STYLESHEET = """
     box-shadow: inset 5px 0 0 var(--color-changed-accent);
   }
 
-  .rowFilter {
+  .goFilter {
     grid-column: 2;
     grid-row: 2;
     align-self: end;
-    justify-self: end;
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
+    min-height: 24px;
     font-size: 0.8125rem;
     cursor: pointer;
   }
 
   @media (max-width: 40rem) {
-    .tableControls { gap: var(--space-s) var(--space-m); font-size: 0.75rem; }
-    .rowKey-list { gap: var(--space-xs) var(--space-s); }
-    .rowFilter { font-size: 0.75rem; }
+    .goFilter { font-size: 0.75rem; }
   }
 
-  .rowFilter-input {
+  .goFilter-input {
     width: 1rem;
     height: 1rem;
     margin: 0;
@@ -384,13 +390,13 @@ _STYLESHEET = """
     cursor: pointer;
   }
 
-  .tablePanel {
+  .disclosure {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
     overflow: hidden;
   }
 
-  .tablePanel-toggle {
+  .disclosure-toggle {
     display: flex;
     align-items: center;
     gap: var(--space-s);
@@ -399,15 +405,15 @@ _STYLESHEET = """
     list-style: none;
   }
 
-  .tablePanel-toggle:hover { background: var(--color-surface); }
+  .disclosure-toggle:hover { background: var(--color-surface); }
 
-  .tablePanel-toggle:focus-visible { outline-offset: -2px; }
+  .disclosure-toggle:focus-visible { outline-offset: -2px; }
 
-  .tablePanel-toggle::-webkit-details-marker { display: none; }
+  .disclosure-toggle::-webkit-details-marker { display: none; }
 
   /* Disclosure triangle: a CSS shape, so it never enters the accessible
      name, sized up and coloured for a clear collapsed/open cue. */
-  .tablePanel-toggle::before {
+  .disclosure-toggle::before {
     content: "";
     flex: none;
     width: 0;
@@ -418,31 +424,30 @@ _STYLESHEET = """
     transition: transform 120ms ease;
   }
 
-  .tablePanel[open] > .tablePanel-toggle::before {
+  .disclosure[open] > .disclosure-toggle::before {
     transform: rotate(90deg);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tablePanel-toggle::before { transition: none; }
+    .disclosure-toggle::before { transition: none; }
   }
 
-  .tablePanel-title { font-size: 1.0625rem; margin: 0; }
+  .disclosure-title { font-size: 1.0625rem; margin: 0; }
 
   .tableScroll {
     overflow-x: auto;
   }
 
-  .dealsTable, .freeTable, .modelsTable { width: 100%; }
+  .modelTable { width: 100%; }
 
-  .dealsTable caption, .freeTable caption, .modelsTable caption {
+  .modelTable-caption {
     padding: 0 var(--space-m) var(--space-m);
     text-align: left;
     color: var(--color-text-muted);
   }
 
-  .dealsTable th, .dealsTable td,
-  .freeTable th, .freeTable td,
-  .modelsTable th, .modelsTable td {
+  .modelTable-headCell,
+  .modelTable-cell {
     padding: var(--space-s) var(--space-m);
     border-top: 1px solid var(--color-border);
     text-align: left;
@@ -451,16 +456,70 @@ _STYLESHEET = """
     white-space: nowrap;
   }
 
-  .dealsTable-sort, .freeTable-sort, .modelsTable-sort {
-    all: unset;
-    cursor: pointer;
-    font: inherit;
+  .modelTable-headCell-isSortable { padding: 0; }
+
+  .modelTable-cell--first {
+    box-shadow: inset 4px 0 0 var(--row-accent, transparent);
   }
 
-  .dealsTable-sort:hover, .freeTable-sort:hover, .modelsTable-sort:hover,
-  .dealsTable-sort:focus-visible, .freeTable-sort:focus-visible,
-  .modelsTable-sort:focus-visible {
+  .modelTable-sort {
+    display: block;
+    width: 100%;
+    min-height: 24px;
+    padding: var(--space-s) var(--space-m);
+    border: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .modelTable-sort:hover,
+  .modelTable-sort:focus-visible {
     text-decoration: underline;
+  }
+
+  .modelTable-sort:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .modelTable-row--tier1 {
+    background: var(--color-tier1-bg);
+    --row-accent: var(--color-tier1-accent);
+  }
+  .modelTable-row--tier2 {
+    background: var(--color-tier2-bg);
+    --row-accent: var(--color-tier2-accent);
+  }
+  .modelTable-row--tier3 {
+    background: var(--color-tier3-bg);
+    --row-accent: var(--color-tier3-accent);
+  }
+  .modelTable-row--tier4 {
+    background: var(--color-tier4-bg);
+    --row-accent: var(--color-tier4-accent);
+  }
+  .modelTable-row--tier5 {
+    background: var(--color-tier5-bg);
+    --row-accent: var(--color-tier5-accent);
+  }
+
+  /* Models not in Go (no Go or Go Plus allowance and no badge).
+     0.72 keeps text above WCAG AA on both backgrounds. */
+  .modelTable-row-isNotInGo { opacity: 0.72; }
+
+  main:has(.goFilter-input:checked) .modelTable-row-isNotInGo { display: none; }
+
+  /* Recency states override tier tints when both apply. */
+  .modelTable-row-isNew {
+    background: var(--color-new-bg);
+    --row-accent: var(--color-new-accent);
+  }
+  .modelTable-row-isChanged {
+    background: var(--color-changed-bg);
+    --row-accent: var(--color-changed-accent);
   }
 
   .badges {
@@ -500,6 +559,12 @@ _STYLESHEET = """
     background-repeat: no-repeat;
   }
 
+  .linkIcon--research {
+    flex: none;
+    width: 1rem;
+    margin-right: 0;
+  }
+
   .linkIcon--aa { background-image: url("__FAVICON_AA__"); }
 
   .linkIcon--brave { background-image: url("__FAVICON_BRAVE__"); }
@@ -517,14 +582,9 @@ _STYLESHEET = """
   .linksCell-link {
     display: inline-flex;
     align-items: center;
+    min-height: 24px;
     white-space: nowrap;
   }
-
-  .changesLog-marker { flex: none; width: 1em; color: var(--color-up); }
-
-  .changesLog-marker--down { color: var(--color-down); }
-
-  .changesSection-heading { margin-bottom: var(--space-m); }
 
   .visuallyHidden {
     position: absolute;
@@ -538,41 +598,23 @@ _STYLESHEET = """
     border: 0;
   }
 
-  .tableRow--tier1 { background: var(--color-tier1-bg); }
-  .tableRow--tier2 { background: var(--color-tier2-bg); }
-  .tableRow--tier3 { background: var(--color-tier3-bg); }
-  .tableRow--tier4 { background: var(--color-tier4-bg); }
-  .tableRow--tier5 { background: var(--color-tier5-bg); }
-
-  .tableRow--tier1 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier1-accent); }
-  .tableRow--tier2 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier2-accent); }
-  .tableRow--tier3 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier3-accent); }
-  .tableRow--tier4 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier4-accent); }
-  .tableRow--tier5 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier5-accent); }
-
-  /* Recency marks override tier tints when both apply. */
-  /* Models with no Go or Go Plus allowance and no badge are outside the
-     curated sets. 0.72 keeps text above WCAG AA on both backgrounds. */
-  .tableRow--unavailable { opacity: 0.72; }
-
-  main:has(.rowFilter-input:checked) .tableRow--unavailable { display: none; }
-
-  .tableRow--new { background: var(--color-new-bg); }
-  .tableRow--changed { background: var(--color-changed-bg); }
-  .tableRow--new > :first-child { box-shadow: inset 4px 0 0 var(--color-new-accent); }
-  .tableRow--changed > :first-child { box-shadow: inset 4px 0 0 var(--color-changed-accent); }
-
   .emptyState {
     padding: var(--space-m);
     border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
   }
 
+  .changesLog-heading { margin-bottom: var(--space-m); }
+
   .changesLog-entry {
     margin-top: var(--space-m);
     padding-top: var(--space-m);
     border-top: 1px solid var(--color-border);
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 8rem;
+  }
+
+  @media (max-width: 40rem) {
+    .changesLog-entry { scroll-margin-top: 13rem; }
   }
 
   .changesLog-entry:first-child {
@@ -593,7 +635,14 @@ _STYLESHEET = """
 
   .changesLog-time { color: var(--color-text-muted); font-weight: 400; }
 
-  .changesLog-permalink { font-weight: 400; }
+  .changesLog-permalink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    font-weight: 400;
+  }
 
   .changesLog-detail { margin-top: var(--space-s); }
 
@@ -611,30 +660,30 @@ _STYLESHEET = """
     font-size: 0.8125rem;
   }
 
-  .changesLog-research > .linkIcon {
-    flex: none;
-    width: 1rem;
-    margin-right: 0;
-  }
-
   .changesLog-researchText { flex: 1 1 auto; min-width: 0; }
 
   .changesLog-researchLabel { color: var(--color-text-muted); }
 
   .changesLog-items { margin-top: var(--space-xs); }
-  .changesLog-items li + li { margin-top: var(--space-xs); }
 
   /* Two-column rows: the marker column is fixed, so wrapped lines always
      align under the text. */
-  .changesLog-items li {
+  .changesLog-item {
     display: flex;
     align-items: baseline;
     gap: var(--space-s);
   }
 
+  .changesLog-item + .changesLog-item { margin-top: var(--space-xs); }
+
+  .changesLog-marker { flex: none; width: 1em; color: var(--color-up); }
+
+  .changesLog-marker--down { color: var(--color-down); }
+
   .changesLog-text { flex: 1 1 auto; min-width: 0; }
 
   .changesLog-note { color: var(--color-text-muted); }
+  .changesLog-note + .changesLog-note { margin-top: var(--space-s); }
 
   .pageFooter {
     padding-top: var(--space-m);
@@ -643,11 +692,14 @@ _STYLESHEET = """
     font-size: 0.875rem;
   }
 
+  .pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }
+
   .pageFooter-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-xs) var(--space-s);
+    margin-top: var(--space-s);
     font-size: 0.75rem;
   }
 
@@ -701,8 +753,8 @@ function sortValue(cell, type) {
 }
 
 function disclosureIdFor(el) {
-  const disclosure = el.closest("details.tablePanel");
-  const title = disclosure ? disclosure.querySelector(".tablePanel-title") : null;
+  const disclosure = el.closest("details.disclosure");
+  const title = disclosure ? disclosure.querySelector(".disclosure-title") : null;
   return title ? title.id : "";
 }
 
@@ -724,26 +776,30 @@ function sortTable(table, th, direction) {
   });
   th.setAttribute("aria-sort", direction);
   const type = th.dataset.sortType || "text";
-  const rows = Array.from(body.rows);
-  rows.sort(function (a, b) {
-    const left = sortValue(a.cells[index], type);
-    const right = sortValue(b.cells[index], type);
-    const order = left < right ? -1 : left > right ? 1 : 0;
-    if (order !== 0) {
-      return direction === "ascending" ? order : -order;
-    }
+  const dir = direction === "ascending" ? 1 : -1;
+  // Precompute sort keys once per row to avoid DOM reads inside the comparator.
+  const keyed = Array.from(body.rows, function (row) {
+    return {
+      row: row,
+      primary: sortValue(row.cells[index], type),
+      go: goIndex >= 0 ? sortValue(row.cells[goIndex], "num") : 0,
+    };
+  });
+  keyed.sort(function (a, b) {
+    if (a.primary < b.primary) { return -dir; }
+    if (a.primary > b.primary) { return dir; }
     // Every column falls back to the Go column: ties order by the
     // most generous allowance first.
     if (goIndex < 0) { return 0; }
-    const goLeft = sortValue(a.cells[goIndex], "num");
-    const goRight = sortValue(b.cells[goIndex], "num");
-    return goLeft < goRight ? 1 : goLeft > goRight ? -1 : 0;
+    return a.go < b.go ? 1 : a.go > b.go ? -1 : 0;
   });
-  rows.forEach(function (row) { body.appendChild(row); });
+  const frag = document.createDocumentFragment();
+  keyed.forEach(function (item) { frag.appendChild(item.row); });
+  body.appendChild(frag);
 }
 
-const filterInput = document.querySelector(".rowFilter-input");
-const disclosures = Array.from(document.querySelectorAll("details.tablePanel"));
+const filterInput = document.querySelector(".goFilter-input");
+const disclosures = Array.from(document.querySelectorAll("details.disclosure"));
 const tables = Array.from(document.querySelectorAll("table"));
 
 function collectState() {
@@ -779,15 +835,15 @@ function saveState() {
 tables.forEach(function (table) {
   const headers = headCells(table);
   if (!table.tBodies[0] || !headers.length) { return; }
-  const tableClass = table.classList[0] || "dealsTable";
   headers.forEach(function (th) {
     let button = th.querySelector("button");
     if (!button) {
       button = document.createElement("button");
       button.type = "button";
-      button.className = tableClass + "-sort";
+      button.className = "modelTable-sort";
       button.textContent = th.textContent;
       th.replaceChildren(button);
+      th.classList.add("modelTable-headCell-isSortable");
     }
     button.addEventListener("click", function () {
       const direction = th.getAttribute("aria-sort") === "ascending"
@@ -959,7 +1015,7 @@ def _allowance_tier(entry: ModelEntry) -> int:
 
 def _tier_class(entry: ModelEntry) -> str:
     tier = _allowance_tier(entry)
-    return f" tableRow--tier{tier}" if tier else ""
+    return f" modelTable-row--tier{tier}" if tier else ""
 
 
 def _days_before(today: str, date_str: str | None) -> int | None:
@@ -1034,14 +1090,14 @@ def _badges(entry: ModelEntry) -> str:
 
 def _th(label: str, sort_type: str, *, default: str = "none") -> str:
     return (
-        f'<th scope="col" aria-sort="{default}" '
+        f'<th class="modelTable-headCell" scope="col" aria-sort="{default}" '
         f'data-sort-type="{sort_type}">{_esc(label)}</th>'
     )
 
 
-def _td(content: str, *, value: str | None = None) -> str:
+def _td(content: str, *, value: str | None = None, extra_class: str = "") -> str:
     data = f' data-value="{_esc(value)}"' if value is not None else ""
-    return f"<td{data}>{content}</td>"
+    return f'<td class="modelTable-cell{extra_class}"{data}>{content}</td>'
 
 
 def _model_heading_cell(entry: ModelEntry) -> str:
@@ -1056,7 +1112,7 @@ def _model_heading_cell(entry: ModelEntry) -> str:
         f'<span class="linkIcon linkIcon--{icon_variant}" aria-hidden="true"></span>'
     )
     return (
-        f'<th scope="row">{icon_tag}<a href="{_esc(href)}" '
+        f'<th class="modelTable-cell" scope="row">{icon_tag}<a href="{_esc(href)}" '
         f'target="_blank" rel="noopener noreferrer">{name}</a></th>'
     )
 
@@ -1092,7 +1148,7 @@ def _links_cell(entry: ModelEntry) -> str:
         f'<span>{_esc(label)}</span></a>'
         for variant, href, label, aria in destinations
     )
-    return f'<td class="linksCell">{links}</td>'
+    return f'<td class="modelTable-cell"><div class="linksCell">{links}</div></td>'
 
 
 def _trend_cell(entry: ModelEntry) -> str:
@@ -1109,7 +1165,7 @@ def _trend_cell(entry: ModelEntry) -> str:
         )
     else:
         content = "—"
-    return _td(content, value=trend or "")
+    return _td(content, value=trend or "", extra_class=" modelTable-cell--first")
 
 
 def _change_marker(direction: int) -> str:
@@ -1140,7 +1196,7 @@ def _in_curated_set(entry: ModelEntry) -> bool:
     )
 
 
-def _deal_row(entry: ModelEntry, module: str) -> str:
+def _deal_row(entry: ModelEntry) -> str:
     go = _esc(entry["go_allowance"] or "—")
     go_plus = _esc(entry["go_plus_allowance"] or "—")
     go_value = _allowance_sort_value(entry["go_allowance"])
@@ -1152,9 +1208,9 @@ def _deal_row(entry: ModelEntry, module: str) -> str:
     out_value = _cost_sort_value(entry["output_cost_per_m"])
     since = _fmt_date(entry["allowance_since"])
     since_value = _date_sort_value(entry["allowance_since"])
-    row_classes = "tableRow" + _tier_class(entry)
+    row_classes = "modelTable-row" + _tier_class(entry)
     if not _in_curated_set(entry):
-        row_classes += " tableRow--unavailable"
+        row_classes += " modelTable-row-isNotInGo"
     return (
         f'<tr class="{row_classes}">'
         f"{_trend_cell(entry)}"
@@ -1196,11 +1252,11 @@ def _model_row(
         badges.append("Not in Go")
     badges = list(dict.fromkeys(badges))  # dedupe, preserve order
     row_classes = (
-        "tableRow"
+        "modelTable-row"
         + _tier_class(entry)
-        + (" tableRow--new" if "New" in flags else "")
-        + (" tableRow--changed" if "Recently changed" in flags else "")
-        + ("" if _in_curated_set(entry) else " tableRow--unavailable")
+        + (" modelTable-row-isNew" if "New" in flags else "")
+        + (" modelTable-row-isChanged" if "Recently changed" in flags else "")
+        + ("" if _in_curated_set(entry) else " modelTable-row-isNotInGo")
     )
     badge_block = _badge_list(badges) if badges else "—"
     return (
@@ -1226,7 +1282,6 @@ def _model_row(
 def _deal_table(
     entries: list[ModelEntry],
     heading_id: str,
-    module: str,
     caption: str,
     empty_text: str,
 ) -> str:
@@ -1243,10 +1298,10 @@ def _deal_table(
         f"{_th('Out $/M', 'num')}"
         f"{_th('Active since', 'text')}</tr>"
     )
-    rows = "".join(_deal_row(entry, module) for entry in _order_by_allowance(entries))
+    rows = "".join(_deal_row(entry) for entry in _order_by_allowance(entries))
     table = (
-        f'<table class="{module}">'
-        f"<caption>{_esc(caption)}</caption>"
+        f'<table class="modelTable">'
+        f'<caption class="modelTable-caption">{_esc(caption)}</caption>'
         f"<thead>{head}</thead>"
         f"<tbody>{rows}</tbody>"
         f"</table>"
@@ -1281,8 +1336,9 @@ def _all_models_table(
     return (
         f'<div class="tableScroll" tabindex="0" role="region" '
         f'aria-labelledby="all-models-heading">'
-        f'<table class="modelsTable">'
-        f"<caption>All tracked models from models.dev and the Go console. "
+        f'<table class="modelTable">'
+        f'<caption class="modelTable-caption">'
+        f"All tracked models from models.dev and the Go console. "
         f"Sorted by Go allowance, with ties broken in Go order. "
         f"Unlisted models are untinted.</caption>"
         f"<thead>{head}</thead>"
@@ -1344,8 +1400,8 @@ _ROW_CONTROLS = (
         "trend",
     )
     + "</div>"
-    + '<label class="rowFilter">'
-    + '<input class="rowFilter-input" type="checkbox" checked>'
+    + '<label class="goFilter">'
+    + '<input class="goFilter-input" type="checkbox" checked>'
     + "Hide models not in Go"
     + "</label>"
     + "</div>"
@@ -1355,9 +1411,9 @@ _ROW_CONTROLS = (
 def _panel(heading_id: str, title: str, inner: str) -> str:
     # Tables ship collapsed: no `open` attribute, so the page opens small.
     return (
-        f'<details class="tablePanel">'
-        f'<summary class="tablePanel-toggle">'
-        f'<h2 class="tablePanel-title" id="{heading_id}">{_esc(title)}</h2>'
+        f'<details class="disclosure">'
+        f'<summary class="disclosure-toggle">'
+        f'<h2 class="disclosure-title" id="{heading_id}">{_esc(title)}</h2>'
         f"</summary>"
         f"{inner}</details>"
     )
@@ -1409,7 +1465,7 @@ def _changes_log(
             details.append(f'<p class="changesLog-note">{_esc(entry["note"])}</p>')
         if entry["added"]:
             starting = "".join(
-                f'<li>{_change_marker(1)}'
+                f'<li class="changesLog-item">{_change_marker(1)}'
                 f'<span class="changesLog-text">{_esc(label(key))}</span></li>'
                 for key in entry["added"]
             )
@@ -1424,7 +1480,7 @@ def _changes_log(
                     change["field"], change["old"], change["new"]
                 )
                 changed_items += (
-                    f'<li>{_change_marker(direction)}'
+                    f'<li class="changesLog-item">{_change_marker(direction)}'
                     f'<span class="changesLog-text">'
                     f"<strong>{_esc(label(change['key']))}</strong>: "
                     f"{_esc(field_label(change['field']))} from "
@@ -1438,7 +1494,7 @@ def _changes_log(
             )
         if entry["removed"]:
             ended = "".join(
-                f'<li>{_change_marker(-1)}'
+                f'<li class="changesLog-item">{_change_marker(-1)}'
                 f'<span class="changesLog-text">{_esc(label(key))}</span></li>'
                 for key in entry["removed"]
             )
@@ -1456,7 +1512,8 @@ def _changes_log(
             )
             details.append(
                 '<p class="changesLog-research">'
-                '<span class="linkIcon linkIcon--brave" aria-hidden="true"></span>'
+                '<span class="linkIcon linkIcon--brave linkIcon--research" '
+                'aria-hidden="true"></span>'
                 '<span class="changesLog-researchText">'
                 '<span class="changesLog-researchLabel">Brave Ask:</span> '
                 f"{research_links}</span></p>"
@@ -1473,9 +1530,9 @@ def _changes_log(
         items.append(
             f'<li class="changesLog-entry" id="{_esc(anchor)}">'
             f'<h3 class="changesLog-entryTitle">'
-            f'<span class="changesLog-title">{_esc(entry["title"])}</span>'
+            f'<span>{_esc(entry["title"])}</span> '
             f'<time class="changesLog-time" datetime="{_esc(timestamp)}">'
-            f"{_esc(format_timestamp(timestamp))}</time>"
+            f"{_esc(format_timestamp(timestamp))}</time> "
             f'<a class="changesLog-permalink" href="#{_esc(anchor)}" '
             f'aria-label="Link to this entry">#</a>'
             f"</h3>"
@@ -1502,21 +1559,18 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
     news = _deal_table(
         new_entries,
         "new-heading",
-        "dealsTable",
         "Models marked New on the Go console.",
         "No models are marked New.",
     )
     frees = _deal_table(
         free_entries,
         "free-heading",
-        "freeTable",
         "Models with a free tier.",
         "No models have a free tier.",
     )
     limiteds = _deal_table(
         limited_entries,
         "limited-heading",
-        "dealsTable",
         "Models marked Limited time on the Go console.",
         "No models are marked Limited time.",
     )
@@ -1541,7 +1595,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <time datetime="{_esc(updated)}">{_esc(updated_human)}</time></p>
 <p class="pageHeader-meta">Subscribe: <a href="feed.xml">Atom feed</a></p>
 </header>
-<main id="main-content">
+<main id="main-content" class="page-main">
 {_banner(snapshot)}
 {_ROW_CONTROLS}
 {_panel("new-heading", "New", news)}
@@ -1549,21 +1603,21 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 {_panel("limited-heading", "Limited time", limiteds)}
 {_panel("all-models-heading", "All tracked models", all_models)}
 <section aria-labelledby="changes-heading">
-<h2 class="changesSection-heading" id="changes-heading">Recent changes</h2>
+<h2 class="changesLog-heading" id="changes-heading">Recent changes</h2>
 {_changes_log(history, models)}
 </section>
 </main>
 <footer class="pageFooter">
-<p>Data: <a href="deals.json">deals.json</a>
+<p class="pageFooter-text">Data: <a href="deals.json">deals.json</a>
 &middot; sources: models.dev and the OpenCode Go console.</p>
-<p>Model names link to the OpenCode model page, or to Artificial
+<p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
 Analysis or a Brave Ask search where no page exists. The Links
 column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. External links open in a new tab.</p>
 <p class="pageFooter-meta"><a class="pageFooter-link" href="{_REPO_URL}"
 target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a>
 <span aria-hidden="true">&middot;</span>
-<span class="pageFooter-version">{_esc(_source_version())}</span></p>
+<span>{_esc(_source_version())}</span></p>
 </footer>
 </div>
 <script>{_SCRIPT}</script>

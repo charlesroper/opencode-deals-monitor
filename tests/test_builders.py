@@ -168,11 +168,11 @@ def test_page_structure_and_accessibility() -> None:
     page = build_page(_snapshot(alpha=_entry()), [_history()], settings)
     assert '<link rel="alternate" type="application/atom+xml"' in page
     assert '<a class="skipLink" href="#main-content">Skip to main content</a>' in page
-    assert '<main id="main-content">' in page
+    assert '<main id="main-content" class="page-main">' in page
     assert 'role="status"' not in page  # not degraded
-    assert "<caption>" in page
+    assert '<caption class="modelTable-caption">' in page
     assert 'scope="col" aria-sort="none"' in page
-    assert '<th scope="row">' in page
+    assert '<th class="modelTable-cell" scope="row">' in page
     assert ">Alpha</a></th>" in page
     assert '<time datetime="2026-11-23T08:23:00Z">' in page
     assert 'tabindex="0" role="region"' in page
@@ -183,6 +183,7 @@ def test_page_structure_and_accessibility() -> None:
     assert "prefers-color-scheme: dark" in page
     assert "--font-mono" in page
     assert "tabular-nums" in page
+    assert "all: unset" not in page
 
 
 def test_site_favicon_is_embedded_svg() -> None:
@@ -208,13 +209,13 @@ def test_tables_are_collapsible_and_closed() -> None:
     assert page.count("<details") == 4  # new, free, limited time, all models
     assert page.count("<summary") == 4
     assert "<details open" not in page  # collapsed by default
-    assert '<details class="tablePanel">' in page
-    assert '<summary class="tablePanel-toggle">' in page
+    assert '<details class="disclosure">' in page
+    assert '<summary class="disclosure-toggle">' in page
     assert "overflow: hidden;" in page
-    assert '<h2 class="tablePanel-title" id="new-heading">New</h2>' in page
-    assert '<h2 class="tablePanel-title" id="free-heading">Free models</h2>' in page
-    assert '<h2 class="tablePanel-title" id="limited-heading">Limited time</h2>' in page
-    assert '<h2 class="tablePanel-title" id="all-models-heading">All tracked models</h2>' in page
+    assert '<h2 class="disclosure-title" id="new-heading">New</h2>' in page
+    assert '<h2 class="disclosure-title" id="free-heading">Free models</h2>' in page
+    assert '<h2 class="disclosure-title" id="limited-heading">Limited time</h2>' in page
+    assert '<h2 class="disclosure-title" id="all-models-heading">All tracked models</h2>' in page
 
 
 def test_row_colour_key_appears_above_tables() -> None:
@@ -256,14 +257,16 @@ def test_row_colour_key_appears_above_tables() -> None:
         "rowKey-swatch--new",
         "rowKey-swatch--changed",
     ]
-    filter_label = controls.select_one("label.rowFilter")
+    filter_label = controls.select_one("label.goFilter")
     assert filter_label is not None
     assert filter_label.get_text(strip=True) == "Hide models not in Go"
-    checkbox = filter_label.select_one("input.rowFilter-input")
+    checkbox = filter_label.select_one("input.goFilter-input")
     assert checkbox is not None
     assert checkbox.get("type") == "checkbox"
     assert checkbox.has_attr("checked")
-    assert "main:has(.rowFilter-input:checked) .tableRow--unavailable { display: none; }" in page
+    assert "main:has(.goFilter-input:checked) .modelTable-row-isNotInGo { display: none; }" in page
+    assert "grid-template-columns: auto auto;" in page
+    assert "justify-content: start;" in page
     assert "row.hidden" not in page
     assert "sessionStorage" in page
     assert "scrollRestoration" in page
@@ -316,9 +319,9 @@ def test_new_free_and_limited_time_tables() -> None:
     news = soup.select_one("#new-heading").find_parent("details")
     frees = soup.select_one("#free-heading").find_parent("details")
     limited = soup.select_one("#limited-heading").find_parent("details")
-    new_names = [th.get_text() for th in news.select(".dealsTable tbody th")]
-    free_names = [th.get_text() for th in frees.select(".freeTable tbody th")]
-    limited_names = [th.get_text() for th in limited.select(".dealsTable tbody th")]
+    new_names = [th.get_text() for th in news.select(".modelTable tbody th")]
+    free_names = [th.get_text() for th in frees.select(".modelTable tbody th")]
+    limited_names = [th.get_text() for th in limited.select(".modelTable tbody th")]
     # Deal tables default to the most generous Go allowance first.
     assert new_names == ["Gamma", "Alpha"]
     assert free_names == ["Gamma", "Beta"]
@@ -338,11 +341,11 @@ def test_sort_values_are_machine_readable() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp13"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    row = soup.select_one(".modelsTable tbody tr")
+    row = soup.select_one('[aria-labelledby="all-models-heading"] .modelTable tbody tr')
     cells = row.find_all("td")
     # Column order matches the deal tables, then the models-only columns.
     assert cells[0]["data-value"] == ""  # trend: no recorded change
-    assert cells[1].get("class") == ["linksCell"]  # links: no sort value
+    assert cells[1].select_one(".linksCell") is not None  # links: no sort value
     assert cells[2]["data-value"] == "60"  # Go: $60
     assert cells[3]["data-value"] == "120"  # Go Plus: $120
     assert cells[4]["data-value"] == "New"  # badges sort as text
@@ -362,9 +365,13 @@ def test_all_models_columns_match_deal_table_order() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp14"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    deals_head = [th.get_text() for th in soup.select(".dealsTable thead th")]
+    deals_head = [
+        th.get_text()
+        for th in soup.select('[aria-labelledby="new-heading"] .modelTable thead th')
+    ]
     models_head = [
-        th.get_text() for th in soup.select(".modelsTable thead th")
+        th.get_text()
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable thead th')
     ]
     # The shared columns keep the same relative order in both tables.
     shared = ["Trend", "Model", "Links", "Go", "Go Plus", "Badges", "In $/M", "Out $/M"]
@@ -389,7 +396,10 @@ def test_all_models_default_sorted_by_go_descending() -> None:
     )
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    names = [th.get_text() for th in soup.select(".modelsTable tbody th")]
+    names = [
+        th.get_text()
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
+    ]
     assert names == ["Unlimited", "Paid 500", "Paid 60", "No allowance"]
 
 
@@ -425,15 +435,16 @@ def test_heat_tiers_are_granular() -> None:
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
     by_name = {
-        th.get_text(): th.find_parent("tr") for th in soup.select(".modelsTable tbody th")
+        th.get_text(): th.find_parent("tr")
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
-    assert "tableRow--tier1" in by_name["Unlimited"].get("class", [])
-    assert "tableRow--tier2" in by_name["Top"].get("class", [])
-    assert "tableRow--tier2" in by_name["High"].get("class", [])
-    assert "tableRow--tier3" in by_name["Mid"].get("class", [])
-    assert "tableRow--tier4" in by_name["Low"].get("class", [])
-    assert "tableRow--tier5" in by_name["Basic"].get("class", [])
-    assert by_name["Unlisted"].get("class", []) == ["tableRow"]
+    assert "modelTable-row--tier1" in by_name["Unlimited"].get("class", [])
+    assert "modelTable-row--tier2" in by_name["Top"].get("class", [])
+    assert "modelTable-row--tier2" in by_name["High"].get("class", [])
+    assert "modelTable-row--tier3" in by_name["Mid"].get("class", [])
+    assert "modelTable-row--tier4" in by_name["Low"].get("class", [])
+    assert "modelTable-row--tier5" in by_name["Basic"].get("class", [])
+    assert by_name["Unlisted"].get("class", []) == ["modelTable-row"]
     assert "Top allowance" not in page  # the single hot flag is gone
 
 
@@ -447,10 +458,10 @@ def test_heat_tiers_apply_to_deal_tables_too() -> None:
     )
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    promo_row = soup.select_one(".dealsTable tbody tr")
-    free_row = soup.select_one(".freeTable tbody tr")
-    assert "tableRow--tier2" in promo_row.get("class", [])
-    assert "tableRow--tier3" in free_row.get("class", [])  # default $60
+    promo_row = soup.select_one('[aria-labelledby="new-heading"] .modelTable tbody tr')
+    free_row = soup.select_one('[aria-labelledby="free-heading"] .modelTable tbody tr')
+    assert "modelTable-row--tier2" in promo_row.get("class", [])
+    assert "modelTable-row--tier3" in free_row.get("class", [])  # default $60
 
 
 def test_allowance_tier_thresholds() -> None:
@@ -489,17 +500,18 @@ def test_new_and_recently_changed_flags() -> None:
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
     by_name = {
-        th.get_text(): th.find_parent("tr") for th in soup.select(".modelsTable tbody th")
+        th.get_text(): th.find_parent("tr")
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
     fresh = by_name["Fresh"]
-    assert "tableRow--new" in fresh.get("class", [])
+    assert "modelTable-row-isNew" in fresh.get("class", [])
     assert "New" in fresh.get_text()
     updated = by_name["Updated"]
-    assert "tableRow--changed" in updated.get("class", [])
+    assert "modelTable-row-isChanged" in updated.get("class", [])
     assert "Recently changed" in updated.get_text()
     stale = by_name["Stale"]
-    assert "tableRow--new" not in (stale.get("class", []))
-    assert "tableRow--changed" not in (stale.get("class", []))
+    assert "modelTable-row-isNew" not in (stale.get("class", []))
+    assert "modelTable-row-isChanged" not in (stale.get("class", []))
 
 
 def test_baseline_inventory_is_not_flagged_new() -> None:
@@ -522,13 +534,13 @@ def test_baseline_inventory_is_not_flagged_new() -> None:
     )
     page = build_page(snapshot, history, settings)
     soup = BeautifulSoup(page, "html.parser")
-    assert soup.select(".tableRow--new") == []
+    assert soup.select(".modelTable-row-isNew") == []
 
     # Monitoring began earlier: models first seen after that date get flagged.
     history = [_history(timestamp="2026-11-20T08:23:00Z", title="Monitoring started")]
     page = build_page(snapshot, history, settings)
     soup = BeautifulSoup(page, "html.parser")
-    flagged = [th.get_text() for th in soup.select(".tableRow--new th")]
+    flagged = [th.get_text() for th in soup.select(".modelTable-row-isNew th")]
     assert flagged == ["Launchday", "Postlaunch"]
 
 
@@ -1006,7 +1018,8 @@ def test_trend_column_shows_direction() -> None:
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
     by_name = {
-        th.get_text(): th.find_parent("tr") for th in soup.select(".modelsTable tbody th")
+        th.get_text(): th.find_parent("tr")
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
     up_cell = by_name["Up"].find("td")
     assert "▲" in up_cell.get_text()
@@ -1126,11 +1139,14 @@ def test_uncovered_models_link_to_brave_ai() -> None:
 
 def test_section_spacing_is_consistent() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp28"))
-    page = build_page(_snapshot(), [], settings)
-    assert "main > * + * { margin-top: var(--space-xl); }" in page
-    assert '<h2 class="changesSection-heading" id="changes-heading">' in page
-    assert ".changesSection-heading { margin-bottom: var(--space-m); }" in page
-    assert "p + p { margin-top: var(--space-s); }" in page
+    page = build_page(_snapshot(), [_history()], settings)
+    assert ".page-main > * + * { margin-top: var(--space-xl); }" in page
+    assert '<h2 class="changesLog-heading" id="changes-heading">' in page
+    assert ".changesLog-heading { margin-bottom: var(--space-m); }" in page
+    assert ".pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }" in page
+    # Changelog heading tokens are space-separated in DOM text.
+    assert "</span> <time class=\"changesLog-time\"" in page
+    assert "</time> <a class=\"changesLog-permalink\"" in page
     # Wrapped changelog lines align under the text: marker and text are
     # separate flex columns.
     assert ".changesLog-marker { flex: none; width: 1em;" in page
@@ -1191,7 +1207,7 @@ def test_links_column_order_and_presence() -> None:
     soup = BeautifulSoup(page, "html.parser")
     cells = {
         th.get_text(): th.find_parent("tr").select_one(".linksCell")
-        for th in soup.select(".modelsTable tbody th")
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
     full_links = [a.get_text() for a in cells["Full Model"].select("a")]
     assert full_links == ["Brave Ask", "OpenCode", "AA", "Epoch"]
@@ -1211,7 +1227,7 @@ def test_links_column_order_and_presence() -> None:
         for link in cell.select("a"):
             assert link["target"] == "_blank"
             assert link["rel"] == ["noopener", "noreferrer"]
-    for heading in soup.select(".modelsTable tbody th"):
+    for heading in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th'):
         link = heading.find("a")
         assert link is not None
         assert link["target"] == "_blank"
@@ -1270,24 +1286,27 @@ def test_models_outside_the_go_sets_are_faded() -> None:
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
     by_name = {
-        th.get_text(): th.find_parent("tr") for th in soup.select(".modelsTable tbody th")
+        th.get_text(): th.find_parent("tr")
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
-    assert "tableRow--unavailable" in by_name["Unlisted"].get("class", [])
+    assert "modelTable-row-isNotInGo" in by_name["Unlisted"].get("class", [])
     assert "Not in Go" in by_name["Unlisted"].get_text()
     muted = by_name["Unlisted"].select_one(".badges-item--muted")
     assert muted is not None and muted.get_text() == "Not in Go"
-    assert "tableRow--unavailable" not in by_name["Listed"].get("class", [])
+    assert "modelTable-row-isNotInGo" not in by_name["Listed"].get("class", [])
     assert "Not in Go" not in by_name["Listed"].get_text()
-    # A badge keeps a model inside the curated set, even with no allowance.
-    assert "tableRow--unavailable" not in by_name["Badged"].get("class", [])
+    # A badge keeps a model inside the Go set, even with no allowance.
+    assert "modelTable-row-isNotInGo" not in by_name["Badged"].get("class", [])
     assert "Not in Go" not in by_name["Badged"].get_text()
-    # Free-only models without an allowance are outside the set too.
+    # Free-only models without an allowance are not in Go either.
     free_row = next(
-        row for row in soup.select(".freeTable tbody tr") if "Free Only" in row.get_text()
+        row
+        for row in soup.select('[aria-labelledby="free-heading"] .modelTable tbody tr')
+        if "Free Only" in row.get_text()
     )
-    assert "tableRow--unavailable" in free_row.get("class", [])
+    assert "modelTable-row-isNotInGo" in free_row.get("class", [])
     assert "Not in Go" in free_row.get_text()
-    assert ".tableRow--unavailable { opacity: 0.72; }" in page
+    assert ".modelTable-row-isNotInGo { opacity: 0.72; }" in page
     assert ".badges-item--muted {" in page
 
 
