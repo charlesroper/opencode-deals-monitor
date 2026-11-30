@@ -191,5 +191,22 @@
       "gemini4argon": "Gemini 4 Argon",
       "gemini4carbon": "Gemini 4 Carbon"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-11-30:313e54855d",
+    "timestamp": "2026-11-30T16:06:52Z",
+    "title": "2 model starteds",
+    "added": [
+      "hy4flash",
+      "step5"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "hy4flash": "Hy4 flash",
+      "step5": "Step 5"
+    }
   }
 ]
