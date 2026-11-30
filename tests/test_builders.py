@@ -1363,3 +1363,26 @@ def test_inline_script_is_valid_javascript() -> None:
         tmp.flush()
         result = subprocess.run([node, "--check", tmp.name], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_footer_shows_calver_hash_and_github_link(monkeypatch: pytest.MonkeyPatch) -> None:
+    import re
+    from importlib.metadata import version
+
+    from bs4 import BeautifulSoup
+
+    monkeypatch.setenv("GITHUB_SHA", "abcdef1234567890")
+    page = build_page(_snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-footer")))
+    soup = BeautifulSoup(page, "html.parser")
+    footer = soup.find("footer")
+    assert footer is not None
+    repo_link = footer.find("a", href="https://github.com/charlesroper/opencode-deals-monitor")
+    assert repo_link is not None
+    assert repo_link["target"] == "_blank"
+    assert repo_link["rel"] == ["noopener", "noreferrer"]
+    svg = repo_link.find("svg")
+    assert svg is not None
+    assert svg.get("aria-hidden") == "true"
+    pkg_ver = version("opencode-deals-monitor")
+    assert re.match(r"^\d{4}\.\d{1,2}\.\d{1,2}", pkg_ver), f"expected CalVer, got {pkg_ver}"
+    assert f"{pkg_ver}+abcdef1" in footer.get_text()

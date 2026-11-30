@@ -22,7 +22,11 @@ from __future__ import annotations
 
 import base64
 import html
+import os
+import subprocess
 from datetime import date
+from functools import lru_cache
+from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
 from .atom_builder import entry_anchor, field_label, format_timestamp, format_value
@@ -32,6 +36,20 @@ from .models import HistoryEntry, ModelEntry, Snapshot, brave_ai_url
 
 # Days a model stays flagged New, or a change stays flagged Recently changed.
 RECENT_WINDOW_DAYS = 7
+
+_REPO_URL = "https://github.com/charlesroper/opencode-deals-monitor"
+_GITHUB_ICON = (
+    '<svg class="pageFooter-icon" viewBox="0 0 16 16" width="14" height="14" '
+    'aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 '
+    "3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37"
+    "-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 "
+    "1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64"
+    "-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 "
+    "2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 "
+    "1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25"
+    ".54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 "
+    '16 8c0-4.42-3.58-8-8-8"/></svg>'
+)
 
 # Inline site and destination icons. Embedded as data URIs so the page keeps
 # making no external asset requests.
@@ -625,6 +643,22 @@ _STYLESHEET = """
     font-size: 0.875rem;
   }
 
+  .pageFooter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+    font-size: 0.75rem;
+  }
+
+  .pageFooter-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .pageFooter-icon { flex: none; }
+
 }
 """
 
@@ -835,6 +869,29 @@ window.addEventListener("pageshow", function (event) {
 
 def _esc(value: Any) -> str:
     return html.escape(str(value), quote=True)
+
+
+@lru_cache(maxsize=1)
+def _git_short_sha() -> str | None:
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=2,
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out or None
+
+
+def _source_version() -> str:
+    try:
+        calver = version("opencode-deals-monitor")
+    except PackageNotFoundError:
+        calver = "dev"
+    sha = os.environ.get("GITHUB_SHA", "").strip()[:7] or _git_short_sha()
+    return f"{calver}+{sha}" if sha else calver
 
 
 def _fmt_cost(value: float | None) -> str:
@@ -1503,6 +1560,10 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 Analysis or a Brave Ask search where no page exists. The Links
 column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. External links open in a new tab.</p>
+<p class="pageFooter-meta"><a class="pageFooter-link" href="{_REPO_URL}"
+target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a>
+<span aria-hidden="true">&middot;</span>
+<span class="pageFooter-version">{_esc(_source_version())}</span></p>
 </footer>
 </div>
 <script>{_SCRIPT}</script>
