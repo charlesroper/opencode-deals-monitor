@@ -9,13 +9,14 @@ Design notes:
   with the owning module.
 - Cascade layers: ``reset, tokens, base, layout, components``.
 - Collapsible tables: every table ships inside a closed ``<details>``
-  panel; opening needs no JavaScript.
+  Disclosure; opening needs no JavaScript.
 - Sortable tables: column headers ship as plain ``<th>`` with ``aria-sort`` and
   ``data-sort-type``; the inline script injects ``<button>`` controls when JS runs
   and sorts rows by ``data-value``.
 - WCAG 2.2 AA: skip link, landmarks, table captions, ``th scope``, scrollable
-  regions with ``role="region"``, ``<time>`` stamps, text labels for badges
-  (never colour alone), and contrast-checked light/dark tokens.
+  regions with ``role="region"``, ``<time>`` stamps, visible ``:focus-visible``
+  outlines, >= 24x24px interactive targets, text labels for badges (never colour
+  alone), and contrast-checked light/dark tokens.
 """
 
 from __future__ import annotations
@@ -1080,7 +1081,7 @@ def _badges(entry: ModelEntry) -> str:
     badges = list(entry["badges"])
     if entry["is_free"] and "Free" not in badges:
         badges.append("Free")
-    if not _in_curated_set(entry):
+    if not _is_go_model(entry):
         badges.append("Not in Go")
     badges = list(dict.fromkeys(badges))
     if not badges:
@@ -1187,8 +1188,8 @@ def _has_badge(entry: ModelEntry, badge: str) -> bool:
     return badge in entry["badges"]
 
 
-def _in_curated_set(entry: ModelEntry) -> bool:
-    """True when the Go console lists the model: an allowance or a badge."""
+def _is_go_model(entry: ModelEntry) -> bool:
+    """True when the Go console lists the model with an allowance or a badge."""
     return bool(
         entry["badges"]
         or entry["go_allowance"] is not None
@@ -1209,7 +1210,7 @@ def _deal_row(entry: ModelEntry) -> str:
     since = _fmt_date(entry["allowance_since"])
     since_value = _date_sort_value(entry["allowance_since"])
     row_classes = "modelTable-row" + _tier_class(entry)
-    if not _in_curated_set(entry):
+    if not _is_go_model(entry):
         row_classes += " modelTable-row-isNotInGo"
     return (
         f'<tr class="{row_classes}">'
@@ -1248,7 +1249,7 @@ def _model_row(
     badges = [*entry["badges"], *flags]
     if entry["is_free"]:
         badges.append("Free")
-    if not _in_curated_set(entry):
+    if not _is_go_model(entry):
         badges.append("Not in Go")
     badges = list(dict.fromkeys(badges))  # dedupe, preserve order
     row_classes = (
@@ -1256,7 +1257,7 @@ def _model_row(
         + _tier_class(entry)
         + (" modelTable-row-isNew" if "New" in flags else "")
         + (" modelTable-row-isChanged" if "Recently changed" in flags else "")
-        + ("" if _in_curated_set(entry) else " modelTable-row-isNotInGo")
+        + ("" if _is_go_model(entry) else " modelTable-row-isNotInGo")
     )
     badge_block = _badge_list(badges) if badges else "—"
     return (
@@ -1340,7 +1341,7 @@ def _all_models_table(
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
         f"Sorted by Go allowance, with ties broken in Go order. "
-        f"Unlisted models are untinted.</caption>"
+        f"Models not in Go are untinted.</caption>"
         f"<thead>{head}</thead>"
         f"<tbody>{rows}</tbody>"
         f"</table></div>"
@@ -1408,7 +1409,7 @@ _ROW_CONTROLS = (
 )
 
 
-def _panel(heading_id: str, title: str, inner: str) -> str:
+def _disclosure(heading_id: str, title: str, inner: str) -> str:
     # Tables ship collapsed: no `open` attribute, so the page opens small.
     return (
         f'<details class="disclosure">'
@@ -1598,10 +1599,10 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <main id="main-content" class="page-main">
 {_banner(snapshot)}
 {_ROW_CONTROLS}
-{_panel("new-heading", "New", news)}
-{_panel("free-heading", "Free models", frees)}
-{_panel("limited-heading", "Limited time", limiteds)}
-{_panel("all-models-heading", "All tracked models", all_models)}
+{_disclosure("new-heading", "New", news)}
+{_disclosure("free-heading", "Free models", frees)}
+{_disclosure("limited-heading", "Limited time", limiteds)}
+{_disclosure("all-models-heading", "All tracked models", all_models)}
 <section aria-labelledby="changes-heading">
 <h2 class="changesLog-heading" id="changes-heading">Recent changes</h2>
 {_changes_log(history, models)}

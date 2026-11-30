@@ -9,6 +9,16 @@ import { pathToFileURL } from 'node:url';
 const repoRoot = path.resolve(import.meta.dirname, '..');
 const tmpPublic = fs.mkdtempSync(path.join(os.tmpdir(), 'opencode-browser-test-'));
 
+const shotIdx = process.argv.indexOf('--screenshots');
+const shotDir = shotIdx >= 0
+  ? (process.argv[shotIdx + 1] && !process.argv[shotIdx + 1].startsWith('--')
+    ? path.resolve(process.argv[shotIdx + 1])
+    : fs.mkdtempSync(path.join(os.tmpdir(), 'opencode-shots-')))
+  : null;
+if (shotDir) {
+  fs.mkdirSync(shotDir, { recursive: true });
+}
+
 // Build fresh HTML from current src + saved data/ so tests always exercise latest code.
 execFileSync('uv', ['run', 'opencode-monitor', '--render-only'], {
   cwd: repoRoot,
@@ -140,20 +150,24 @@ try {
     assert.ok(linkRect && linkRect.height >= 24, `linksCell-link must be >= 24px tall, got ${JSON.stringify(linkRect)}`);
     const permalinkRect = await page.locator('.changesLog-permalink').first().boundingBox();
     assert.ok(permalinkRect && permalinkRect.width >= 24 && permalinkRect.height >= 24, `changesLog-permalink must be >= 24x24, got ${JSON.stringify(permalinkRect)}`);
+    const filterRect = await page.locator('.goFilter').boundingBox();
+    assert.ok(filterRect && filterRect.height >= 24, `goFilter label must be >= 24px tall, got ${JSON.stringify(filterRect)}`);
+    const toggleRect = await firstDisclosure.locator('summary').boundingBox();
+    assert.ok(toggleRect && toggleRect.height >= 24, `disclosure summary must be >= 24px tall, got ${JSON.stringify(toggleRect)}`);
     await firstDisclosure.locator('summary').click();
 
     // Verify sorting works across all four tables
     for (const headingId of ['new-heading', 'free-heading', 'limited-heading', 'all-models-heading']) {
-      const panel = disclosureFor(page, headingId);
-      await panel.locator('summary').click();
-      const table = panel.locator('table');
+      const disclosure = disclosureFor(page, headingId);
+      await disclosure.locator('summary').click();
+      const table = disclosure.locator('table');
       await table.locator('thead button', { hasText: 'Model' }).click();
       assert.equal(
         await table.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'),
         'ascending',
         `${headingId}: Model column should sort ascending`,
       );
-      await panel.locator('summary').click();
+      await disclosure.locator('summary').click();
     }
 
     // Open Free models and All tracked models, uncheck Go filter, sort All tracked models by Model
@@ -278,6 +292,42 @@ try {
     assert.deepEqual(errors2, [], 'blocked sessionStorage must not throw');
 
     await context.close();
+  }
+
+  // 4. Light & dark reflow check across required viewports (and optional --screenshots)
+  {
+    const viewports = [
+      { width: 320, height: 568 },
+      { width: 390, height: 844 },
+      { width: 768, height: 1024 },
+      { width: 1280, height: 800 },
+    ];
+    for (const colorScheme of ['light', 'dark']) {
+      const context = await browser.newContext({ colorScheme });
+      const page = await context.newPage();
+      const errors = trackPageErrors(page);
+      for (const vp of viewports) {
+        await page.setViewportSize(vp);
+        await page.goto(baseUrl, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        const overflow = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        }));
+        assert.ok(
+          overflow.scrollWidth <= overflow.innerWidth,
+          `${colorScheme} ${vp.width}x${vp.height} horizontal overflow: ${JSON.stringify(overflow)}`,
+        );
+        if (shotDir && (vp.width === 1280 || (vp.width === 320 && colorScheme === 'light'))) {
+          await page.locator('details.disclosure').first().locator('summary').click();
+          const shotPath = path.join(shotDir, `${colorScheme}-${vp.width}.png`);
+          await page.screenshot({ path: shotPath, fullPage: false });
+          console.log(`SCREENSHOT: ${shotPath}`);
+        }
+      }
+      assert.deepEqual(errors, [], `${colorScheme} reflow check must have no page errors`);
+      await context.close();
+    }
   }
 
   console.log('browser_ui_check: ALL CHECKS PASSED');

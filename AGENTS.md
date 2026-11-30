@@ -1,18 +1,19 @@
 # opencode-deals-monitor
 
-Run project Python commands through uv. Before finishing a code change,
+Run project Python commands through `uv`. Before finishing a code change,
 `uv run ruff check . && uv run ty check && uv run pytest` must pass.
+Enable the tracked pre-commit hook once per clone: `git config core.hooksPath .githooks`.
+Before pushing to `main`, run `git fetch && git pull --ff-only` (`.github/workflows/monitor.yml` commits `data/` updates directly to `main`).
 
 Local runs and flags: README "Run it yourself". To rebuild `public/` from
 saved `data/` files for local preview, run `uv run opencode-monitor --render-only`.
 
 ## Where things live
 
-- `src/opencode_monitor/cli.py` — CLI flags, summary counts (`_is_promo` counts any badged or free model, unlike the page's `New`/`Limited time` panels), and the fetch → merge → publish pipeline.
-- `src/opencode_monitor/html_builder.py` — status page HTML, CSS and changelog rendering.
-- `tests/test_builders.py` — page, feed, contrast and changelog builder tests. Search `src/` and `tests/*.py` so minified files in `tests/fixtures/` do not flood grep output.
-- `tests/browser_ui_check.mjs` — headless Chromium suite for JS-off baseline, table sorting, and `sessionStorage` state restore. Run `node tests/browser_ui_check.mjs` after HTML/CSS/JS changes (requires `~/.config/agent/browsers.json`).
-- Visual checks — verify light and dark layouts against rendered `public/index.html` using `~/.config/agent/browsers.json`.
+- `src/opencode_monitor/cli.py` — CLI flags, summary counts, and the fetch → merge → publish pipeline.
+- `src/opencode_monitor/html_builder.py` — status page HTML, CSS, JS, and changelog rendering. For HTML/CSS/JS changes or review, read `CODING_STANDARDS.md` and `.agents/skills/maintainable-css/SKILL.md`.
+- `tests/test_builders.py` — page, feed, contrast, MaintainableCSS, and changelog tests. Search `src/` and `tests/*.py` so minified files in `tests/fixtures/` do not flood grep output.
+- `tests/browser_ui_check.mjs` — headless Chromium suite (JS-off baseline, sorting, `sessionStorage`, tap targets, and light/dark reflow across `320`–`1280px`). Run `node tests/browser_ui_check.mjs` (or `--screenshots <dir>` for visual inspection) after HTML/CSS/JS changes (requires `~/.config/agent/browsers.json`).
 
 ## Agent skills
 

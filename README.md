@@ -47,9 +47,10 @@ command. One run follows six steps:
 ## The status page
 
 The page uses a monospace design and system fonts. It loads no external
-assets and needs a few lines of inline JavaScript for sorting.
+assets, works with JavaScript disabled and uses a few lines of inline
+JavaScript for sorting and session state.
 
-- **Panels.** New, Free models, Limited time and All tracked models start collapsed.
+- **Disclosures.** New, Free models, Limited time and All tracked models start collapsed.
 - **Sorting.** Every table opens sorted by Go allowance, largest first. Click
   any column to re-sort; ties fall back to Go order.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
@@ -58,17 +59,42 @@ assets and needs a few lines of inline JavaScript for sorting.
   first, then the OpenCode model page, Artificial Analysis and Epoch AI
   pages where they exist. Model names link to the OpenCode page when
   there is one. External model links open in a new tab.
-- **Heat tiers.** Rows are tinted in five tiers by Go allowance: unlimited,
-  $100 and up, $50 and up, $20 and up, then lower paid tiers.
-- **Unlisted models.** Rows for models with no Go or Go Plus allowance and no
-  badge are faded and marked **Not in Go**. They come from the opencode price
-  list, not the Go console.
+- **Heat tiers.** Rows are tinted in five tiers by Go allowance using the
+  colourblind-safe Okabe-Ito palette: unlimited, $100 and up, $50 and up,
+  $20 and up, then lower paid tiers.
+- **Models not in Go.** Rows for models with no Go or Go Plus allowance and no
+  badge are faded and marked **Not in Go**. They come from the OpenCode price
+  list rather than the Go console, and the **Go filter**
+  (`Hide models not in Go`) hides them by default.
 - **New and Recently changed.** Models that arrived after monitoring began,
   or that changed in the last 7 days, are flagged. The starting inventory is
   never flagged New.
 - **Recent changes.** Lists every deal event, newest first. Each entry has a
   permalink and Brave Ask research links for its affected models. Atom entries
   link straight to their changelog entry and include the same research links.
+
+## Accessibility
+
+The status page targets WCAG 2.2 AA while keeping plain HTML usable without
+JavaScript:
+
+- **Colour and meaning.** Heat-tier row accents and light or dark
+  `prefers-color-scheme` themes use the colourblind-safe Okabe-Ito palette.
+  Text tokens are tested to meet at least 4.5:1 contrast on every
+  background, and every colour tint or symbol (`▲`, `▼`, **Not in Go**) is
+  paired with visible or screen-reader text rather than colour alone.
+- **Keyboard and targets.** A skip link jumps to the main content, all
+  controls keep `:focus-visible` outlines, wide tables scroll inside
+  keyboard-focusable regions (`tabindex="0"` and `role="region"`) and
+  interactive targets (sort buttons, model links, changelog permalinks, the
+  **Go filter** toggle and **Disclosure** headers) meet a 24x24px minimum.
+- **Semantics and no-JS baseline.** Landmarks, table captions, `<th scope>`,
+  `aria-sort` attributes and `<time>` elements expose structure to assistive
+  technology. With JavaScript disabled, native `<details>` **Disclosures**
+  and the CSS `:has()` **Go filter** still work, and column headers render as
+  plain `<th>` elements without dead buttons.
+- **Reflow.** Automated browser checks verify zero horizontal page overflow
+  in light and dark modes from `320x568` (WCAG Reflow) up to `1280x800`.
 
 ## Data sources
 

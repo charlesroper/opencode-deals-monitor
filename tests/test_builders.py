@@ -1405,3 +1405,55 @@ def test_footer_shows_calver_hash_and_github_link(monkeypatch: pytest.MonkeyPatc
     pkg_ver = version("opencode-deals-monitor")
     assert re.match(r"^\d{4}\.\d{1,2}\.\d{1,2}", pkg_ver), f"expected CalVer, got {pkg_ver}"
     assert f"{pkg_ver}+abcdef1" in footer.get_text()
+
+
+def test_stylesheet_follows_maintainable_css_rules() -> None:
+    import re
+
+    from opencode_monitor.html_builder import _STYLESHEET
+
+    assert _STYLESHEET.lstrip().startswith(
+        "@layer reset, tokens, base, layout, components;"
+    )
+    assert "all: unset" not in _STYLESHEET
+
+    # Strip comments and url(...) literals before checking selector headers for #id.
+    stripped = re.sub(r"/\*.*?\*/", "", _STYLESHEET, flags=re.DOTALL)
+    stripped = re.sub(r"url\([^)]*\)", "", stripped)
+    selectors = re.findall(r"([^{};]+)\{", stripped)
+    id_selectors = [
+        sel.strip()
+        for sel in selectors
+        if not sel.lstrip().startswith("@") and "#" in sel
+    ]
+    assert id_selectors == []
+
+
+def test_html_classes_follow_maintainable_css_and_glossary() -> None:
+    import re
+
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-classes"))
+    snapshot = _snapshot(
+        listed=_entry(key="listed", id="listed", name="Listed", last_trend="up"),
+        changed=_entry(
+            key="changed", id="changed", name="Changed", last_trend="down",
+            first_seen="2026-11-23", last_changed="2026-11-23",
+        ),
+        unlisted=_entry(
+            key="unlisted", id="unlisted", name="Unlisted",
+            go_allowance=None, go_plus_allowance=None, badges=[],
+        ),
+    )
+    page = build_page(snapshot, [_history()], settings)
+    soup = BeautifulSoup(page, "html.parser")
+    classes = {cls for el in soup.find_all(class_=True) for cls in el.get("class", [])}
+    grammar = re.compile(r"^[a-z][a-zA-Z0-9]*(?:-[a-z][a-zA-Z0-9]*)*(?:--[a-z][a-zA-Z0-9]*)?$")
+    drifted = ("unavailable", "unlisted", "panel", "rowfilter", "curated")
+    assert classes
+    for cls in classes:
+        assert grammar.match(cls), f"class {cls!r} breaks MaintainableCSS lowerCamelCase grammar"
+        lowered = cls.lower()
+        for term in drifted:
+            assert term not in lowered, f"class {cls!r} uses drifted glossary term {term!r}"

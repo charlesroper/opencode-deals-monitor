@@ -53,6 +53,7 @@ def _diff_title(diff: DiffResult) -> str:
 
 
 def _is_promo(entry: ModelEntry) -> bool:
+    """Count any badged or free model (broader than the New and Limited time Disclosures)."""
     return bool(entry["badges"]) or entry["is_free"]
 
 
