@@ -139,15 +139,22 @@ _STYLESHEET = """
     --color-text-muted: #565656;
     --color-border: #767676;
     --color-notice-bg: #fff4d6;
-    --color-tier1-bg: #ffd9a0;
-    --color-tier2-bg: #ffe8c2;
-    --color-tier3-bg: #fff1da;
-    --color-tier4-bg: #fdf6e9;
-    --color-tier5-bg: #fbfcf7;
-    --color-new-bg: #e4f3e4;
-    --color-changed-bg: #e3eefc;
-    --color-up: #1a7f37;
-    --color-down: #cf222e;
+    --color-tier1-bg: #f8f3e6;
+    --color-tier2-bg: #fbf1e6;
+    --color-tier3-bg: #f8ece6;
+    --color-tier4-bg: #f6edf2;
+    --color-tier5-bg: #e6f1f8;
+    --color-new-bg: #e6f2ef;
+    --color-changed-bg: #e8edfb;
+    --color-tier1-accent: #e0c200;
+    --color-tier2-accent: #c86800;
+    --color-tier3-accent: #8f2900;
+    --color-tier4-accent: #9e4279;
+    --color-tier5-accent: #0077b6;
+    --color-new-accent: #007a58;
+    --color-changed-accent: #1d4ed8;
+    --color-up: #146c2e;
+    --color-down: #b91c1c;
     --font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo,
                  Consolas, "DejaVu Sans Mono", monospace;
     --space-xs: 0.25rem;
@@ -163,18 +170,25 @@ _STYLESHEET = """
       --color-bg: #141414;
       --color-surface: #1e1e1e;
       --color-text: #f2f2f2;
-      --color-text-muted: #b0b0b0;
+      --color-text-muted: #b8b8b8;
       --color-border: #6e6e6e;
       --color-notice-bg: #2b2617;
-      --color-tier1-bg: #3a2c10;
-      --color-tier2-bg: #30250f;
-      --color-tier3-bg: #271e0e;
-      --color-tier4-bg: #1f180c;
-      --color-tier5-bg: #191509;
-      --color-new-bg: #152318;
-      --color-changed-bg: #14202e;
+      --color-tier1-bg: #33311a;
+      --color-tier2-bg: #312711;
+      --color-tier3-bg: #2f1e11;
+      --color-tier4-bg: #2e2229;
+      --color-tier5-bg: #1d2a32;
+      --color-new-bg: #112721;
+      --color-changed-bg: #192131;
+      --color-tier1-accent: #f0e442;
+      --color-tier2-accent: #e69f00;
+      --color-tier3-accent: #d55e00;
+      --color-tier4-accent: #cc79a7;
+      --color-tier5-accent: #56b4e9;
+      --color-new-accent: #009e73;
+      --color-changed-accent: #3b73e0;
       --color-up: #3fb950;
-      --color-down: #f85149;
+      --color-down: #ff7b72;
     }
   }
 }
@@ -242,9 +256,119 @@ _STYLESHEET = """
     border-radius: var(--radius-s);
   }
 
+  .tableControls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-s) var(--space-l);
+    padding: var(--space-s) 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.8125rem;
+  }
+
+  .rowKey { display: contents; }
+
+  .rowKey-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .rowKey-group--allowance { grid-column: 1; grid-row: 1; }
+  .rowKey-group--recent { grid-column: 2; grid-row: 1; }
+  .rowKey-group--trend { grid-column: 1; grid-row: 2; }
+
+  .rowKey-heading {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .rowKey-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-m);
+    color: var(--color-text-muted);
+  }
+
+  .rowKey-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    white-space: nowrap;
+  }
+
+  .rowKey-swatch {
+    flex: none;
+    width: 1rem;
+    height: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+  }
+
+  .rowKey-swatch--tier1 {
+    background: var(--color-tier1-bg);
+    box-shadow: inset 5px 0 0 var(--color-tier1-accent);
+  }
+  .rowKey-swatch--tier2 {
+    background: var(--color-tier2-bg);
+    box-shadow: inset 5px 0 0 var(--color-tier2-accent);
+  }
+  .rowKey-swatch--tier3 {
+    background: var(--color-tier3-bg);
+    box-shadow: inset 5px 0 0 var(--color-tier3-accent);
+  }
+  .rowKey-swatch--tier4 {
+    background: var(--color-tier4-bg);
+    box-shadow: inset 5px 0 0 var(--color-tier4-accent);
+  }
+  .rowKey-swatch--tier5 {
+    background: var(--color-tier5-bg);
+    box-shadow: inset 5px 0 0 var(--color-tier5-accent);
+  }
+  .rowKey-swatch--new {
+    background: var(--color-new-bg);
+    box-shadow: inset 5px 0 0 var(--color-new-accent);
+  }
+  .rowKey-swatch--changed {
+    background: var(--color-changed-bg);
+    box-shadow: inset 5px 0 0 var(--color-changed-accent);
+  }
+
+  .rowFilter {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 40rem) {
+    .tableControls { gap: var(--space-s) var(--space-m); font-size: 0.75rem; }
+    .rowKey-list { gap: var(--space-xs) var(--space-s); }
+    .rowFilter { font-size: 0.75rem; }
+  }
+
+  .rowFilter-input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--color-text);
+    cursor: pointer;
+  }
+
   .tablePanel {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
+    overflow: hidden;
   }
 
   .tablePanel-toggle {
@@ -257,6 +381,8 @@ _STYLESHEET = """
   }
 
   .tablePanel-toggle:hover { background: var(--color-surface); }
+
+  .tablePanel-toggle:focus-visible { outline-offset: -2px; }
 
   .tablePanel-toggle::-webkit-details-marker { display: none; }
 
@@ -399,13 +525,23 @@ _STYLESHEET = """
   .tableRow--tier4 { background: var(--color-tier4-bg); }
   .tableRow--tier5 { background: var(--color-tier5-bg); }
 
+  .tableRow--tier1 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier1-accent); }
+  .tableRow--tier2 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier2-accent); }
+  .tableRow--tier3 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier3-accent); }
+  .tableRow--tier4 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier4-accent); }
+  .tableRow--tier5 > :first-child { box-shadow: inset 4px 0 0 var(--color-tier5-accent); }
+
   /* Recency marks override tier tints when both apply. */
   /* Models with no Go or Go Plus allowance and no badge are outside the
      curated sets. 0.72 keeps text above WCAG AA on both backgrounds. */
   .tableRow--unavailable { opacity: 0.72; }
 
+  main:has(.rowFilter-input:checked) .tableRow--unavailable { display: none; }
+
   .tableRow--new { background: var(--color-new-bg); }
   .tableRow--changed { background: var(--color-changed-bg); }
+  .tableRow--new > :first-child { box-shadow: inset 4px 0 0 var(--color-new-accent); }
+  .tableRow--changed > :first-child { box-shadow: inset 4px 0 0 var(--color-changed-accent); }
 
   .emptyState {
     padding: var(--space-m);
@@ -417,7 +553,7 @@ _STYLESHEET = """
     margin-top: var(--space-m);
     padding-top: var(--space-m);
     border-top: 1px solid var(--color-border);
-    scroll-margin-top: var(--space-m);
+    scroll-margin-top: 5rem;
   }
 
   .changesLog-entry:first-child {
@@ -547,6 +683,17 @@ document.querySelectorAll("table").forEach(function (table) {
     });
   });
 });
+const filterInput = document.querySelector(".rowFilter-input");
+function applyRowFilter() {
+  const hide = Boolean(filterInput && filterInput.checked);
+  document.querySelectorAll(".tableRow--unavailable").forEach(function (row) {
+    row.hidden = hide;
+  });
+}
+if (filterInput) {
+  filterInput.addEventListener("change", applyRowFilter);
+  applyRowFilter();
+}
 """
 
 
@@ -788,8 +935,8 @@ def _change_marker(direction: int) -> str:
     return '<span class="changesLog-marker" aria-hidden="true"></span>'
 
 
-def _is_promo(entry: ModelEntry) -> bool:
-    return bool(entry["badges"]) and not entry["is_free"]
+def _has_badge(entry: ModelEntry, badge: str) -> bool:
+    return badge in entry["badges"]
 
 
 def _in_curated_set(entry: ModelEntry) -> bool:
@@ -944,19 +1091,73 @@ def _all_models_table(
         f'aria-labelledby="all-models-heading">'
         f'<table class="modelsTable">'
         f"<caption>All tracked models from models.dev and the Go console. "
-        f"Trend shows the direction of the latest change: "
-        f'<span class="trend" aria-hidden="true">▲</span> better, '
-        f'<span class="trend trend--down" aria-hidden="true">▼</span> worse. '
-        f"Rows are tinted in five tiers by Go monthly allowance: unlimited, "
-        f"$100 and up, $50 and up, $20 and up, then lower paid tiers; models "
-        f"with no Go listing are untinted. New and Recently changed mark "
-        f"models from the last {RECENT_WINDOW_DAYS} days. Rows start sorted "
-        f"by Go allowance, and sorting any column falls back to Go order "
-        f"when values tie.</caption>"
+        f"Sorted by Go allowance, with ties broken in Go order. "
+        f"Unlisted models are untinted.</caption>"
         f"<thead>{head}</thead>"
         f"<tbody>{rows}</tbody>"
         f"</table></div>"
     )
+
+
+def _key_group(heading: str, items: list[str], modifier: str) -> str:
+    return (
+        f'<div class="rowKey-group rowKey-group--{modifier}">'
+        f'<span class="rowKey-heading">{_esc(heading)}</span>'
+        f'<ul class="rowKey-list">{"".join(items)}</ul>'
+        "</div>"
+    )
+
+
+def _swatch_item(variant: str, label: str) -> str:
+    return (
+        f'<li class="rowKey-item">'
+        f'<span class="rowKey-swatch rowKey-swatch--{variant}" aria-hidden="true"></span>'
+        f"{_esc(label)}</li>"
+    )
+
+
+_ROW_CONTROLS = (
+    '<div class="tableControls">'
+    '<div class="rowKey" role="group" aria-label="Table key">'
+    + _key_group(
+        "Go allowance",
+        [
+            _swatch_item(variant, label)
+            for variant, label in [
+                ("tier1", "Unlimited"),
+                ("tier2", "$100+"),
+                ("tier3", "$50+"),
+                ("tier4", "$20+"),
+                ("tier5", "Under $20"),
+            ]
+        ],
+        "allowance",
+    )
+    + _key_group(
+        f"Last {RECENT_WINDOW_DAYS} days",
+        [
+            _swatch_item("new", "New"),
+            _swatch_item("changed", "Changed"),
+        ],
+        "recent",
+    )
+    + _key_group(
+        "Trend",
+        [
+            '<li class="rowKey-item">'
+            '<span class="trend" aria-hidden="true">▲</span>Better deal</li>',
+            '<li class="rowKey-item">'
+            '<span class="trend trend--down" aria-hidden="true">▼</span>Worse deal</li>',
+        ],
+        "trend",
+    )
+    + "</div>"
+    + '<label class="rowFilter">'
+    + '<input class="rowFilter-input" type="checkbox" checked>'
+    + "Hide models not in Go"
+    + "</label>"
+    + "</div>"
+)
 
 
 def _panel(heading_id: str, title: str, inner: str) -> str:
@@ -978,8 +1179,7 @@ def _banner(snapshot: Snapshot) -> str:
     return (
         f'<div class="statusBanner" role="status">'
         f"<p>Go and Go Plus allowances could not be refreshed. "
-        f"The figures below are carried forward from the last successful check "
-        f"on {when}.</p></div>"
+        f"Showing figures from the last successful check on {when}.</p></div>"
     )
 
 
@@ -1098,27 +1298,35 @@ def _changes_log(
 def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settings) -> str:
     """Render the full self-contained status page."""
     models = snapshot["models"]
-    promo_entries = [entry for entry in models.values() if _is_promo(entry)]
+    new_entries = [entry for entry in models.values() if _has_badge(entry, "New")]
     free_entries = [entry for entry in models.values() if entry["is_free"]]
+    limited_entries = [
+        entry for entry in models.values() if _has_badge(entry, "Limited time")
+    ]
     updated = snapshot["updated_at"]
     updated_human = format_timestamp(updated)
     today = updated.split("T")[0]
     baseline_date = history[0]["timestamp"].split("T")[0] if history else None
-    promos = _deal_table(
-        promo_entries,
-        "promos-heading",
+    news = _deal_table(
+        new_entries,
+        "new-heading",
         "dealsTable",
-        "Models with an active promotion, tinted by Go allowance tier. "
-        "Trend: ▲ better, ▼ worse.",
-        "No active promotions right now.",
+        "Models marked New on the Go console.",
+        "No models are marked New.",
     )
     frees = _deal_table(
         free_entries,
         "free-heading",
         "freeTable",
-        "Models with a free tier, tinted by Go allowance tier. "
-        "Trend: ▲ better, ▼ worse.",
-        "No free models right now.",
+        "Models with a free tier.",
+        "No models have a free tier.",
+    )
+    limiteds = _deal_table(
+        limited_entries,
+        "limited-heading",
+        "dealsTable",
+        "Models marked Limited time on the Go console.",
+        "No models are marked Limited time.",
     )
     all_models = _all_models_table(list(models.values()), today, baseline_date)
 
@@ -1143,8 +1351,10 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 </header>
 <main id="main-content">
 {_banner(snapshot)}
-{_panel("promos-heading", "Promos", promos)}
+{_ROW_CONTROLS}
+{_panel("new-heading", "New", news)}
 {_panel("free-heading", "Free models", frees)}
+{_panel("limited-heading", "Limited time", limiteds)}
 {_panel("all-models-heading", "All tracked models", all_models)}
 <section aria-labelledby="changes-heading">
 <h2 class="changesSection-heading" id="changes-heading">Recent changes</h2>
@@ -1157,7 +1367,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <p>Model names link to the OpenCode model page, or to Artificial
 Analysis or a Brave Ask search where no page exists. The Links
 column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
-destinations where they exist. External model links open in a new tab.</p>
+destinations where they exist. External links open in a new tab.</p>
 </footer>
 </div>
 <script>{_SCRIPT}</script>

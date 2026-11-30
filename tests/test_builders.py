@@ -205,14 +205,68 @@ def test_site_favicon_is_embedded_svg() -> None:
 def test_tables_are_collapsible_and_closed() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp9"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
-    assert page.count("<details") == 3  # promos, free, all models
-    assert page.count("<summary") == 3
+    assert page.count("<details") == 4  # new, free, limited time, all models
+    assert page.count("<summary") == 4
     assert "<details open" not in page  # collapsed by default
     assert '<details class="tablePanel">' in page
     assert '<summary class="tablePanel-toggle">' in page
-    assert '<h2 class="tablePanel-title" id="promos-heading">Promos</h2>' in page
+    assert "overflow: hidden;" in page
+    assert '<h2 class="tablePanel-title" id="new-heading">New</h2>' in page
     assert '<h2 class="tablePanel-title" id="free-heading">Free models</h2>' in page
+    assert '<h2 class="tablePanel-title" id="limited-heading">Limited time</h2>' in page
     assert '<h2 class="tablePanel-title" id="all-models-heading">All tracked models</h2>' in page
+
+
+def test_row_colour_key_appears_above_tables() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-row-key"))
+    page = build_page(_snapshot(alpha=_entry()), [], settings)
+    soup = BeautifulSoup(page, "html.parser")
+    main_el = soup.find("main")
+    assert main_el is not None
+    controls = main_el.select_one("div.tableControls")
+    assert controls is not None
+    key = controls.select_one(".rowKey")
+    assert key is not None
+    assert key.get("aria-label") == "Table key"
+    groups = {
+        group.select_one(".rowKey-heading").get_text(): [
+            li.get_text() for li in group.select(".rowKey-item")
+        ]
+        for group in key.select(".rowKey-group")
+    }
+    assert groups == {
+        "Go allowance": ["Unlimited", "$100+", "$50+", "$20+", "Under $20"],
+        "Last 7 days": ["New", "Changed"],
+        "Trend": ["▲Better deal", "▼Worse deal"],
+    }
+    swatches = [
+        cls
+        for span in key.select(".rowKey-swatch")
+        for cls in span.get("class", [])
+        if cls.startswith("rowKey-swatch--")
+    ]
+    assert swatches == [
+        "rowKey-swatch--tier1",
+        "rowKey-swatch--tier2",
+        "rowKey-swatch--tier3",
+        "rowKey-swatch--tier4",
+        "rowKey-swatch--tier5",
+        "rowKey-swatch--new",
+        "rowKey-swatch--changed",
+    ]
+    filter_label = controls.select_one("label.rowFilter")
+    assert filter_label is not None
+    assert filter_label.get_text(strip=True) == "Hide models not in Go"
+    checkbox = filter_label.select_one("input.rowFilter-input")
+    assert checkbox is not None
+    assert checkbox.get("type") == "checkbox"
+    assert checkbox.has_attr("checked")
+    assert "main:has(.rowFilter-input:checked) .tableRow--unavailable { display: none; }" in page
+    assert "position: sticky;" in page
+    children = [child.name for child in main_el.find_all(recursive=False)]
+    assert children.index("div") < children.index("details")
 
 
 def test_every_column_is_sortable() -> None:
@@ -234,27 +288,38 @@ def test_every_column_is_sortable() -> None:
             assert button.get("type") == "button"
 
 
-def test_promos_and_free_models_are_separate() -> None:
+def test_new_free_and_limited_time_tables() -> None:
     from bs4 import BeautifulSoup
 
     settings = _settings(Path("/tmp/opencode/test-tmp11"))
     snapshot = _snapshot(
-        alpha=_entry(badges=["New"]),  # promo only
-        beta=_entry(key="beta", id="beta", name="Beta", is_free=True),  # free only
+        alpha=_entry(badges=["New"]),  # new only
+        beta=_entry(key="beta", id="beta", name="Beta", is_free=True, badges=[]),  # free only
         gamma=_entry(
             key="gamma", id="gamma", name="Gamma", is_free=True,
-            badges=["Limited time"], go_allowance="$120",
+            badges=["New", "Limited time"], go_allowance="$120",
+        ),
+        delta=_entry(
+            key="delta", id="delta", name="Delta",
+            badges=["Limited regions"], go_allowance="$60",
+        ),
+        epsilon=_entry(
+            key="epsilon", id="epsilon", name="Epsilon",
+            badges=["Limited time"], go_allowance="$30",
         ),
     )
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    promos = soup.select_one("#promos-heading").find_parent("details")
+    news = soup.select_one("#new-heading").find_parent("details")
     frees = soup.select_one("#free-heading").find_parent("details")
-    promo_names = [th.get_text() for th in promos.select(".dealsTable tbody th")]
+    limited = soup.select_one("#limited-heading").find_parent("details")
+    new_names = [th.get_text() for th in news.select(".dealsTable tbody th")]
     free_names = [th.get_text() for th in frees.select(".freeTable tbody th")]
-    assert promo_names == ["Alpha"]  # free models never appear in promos
+    limited_names = [th.get_text() for th in limited.select(".dealsTable tbody th")]
     # Deal tables default to the most generous Go allowance first.
+    assert new_names == ["Gamma", "Alpha"]
     assert free_names == ["Gamma", "Beta"]
+    assert limited_names == ["Gamma", "Epsilon"]
 
 
 def test_models_table_has_last_changed_column() -> None:
@@ -503,8 +568,9 @@ def test_page_escapes_html() -> None:
 
 def test_empty_states_render_copy() -> None:
     page = build_page(_snapshot(), [], _settings(Path("/tmp/opencode/test-tmp8")))
-    assert "No active promotions right now." in page
-    assert "No free models right now." in page
+    assert "No models are marked New." in page
+    assert "No models have a free tier." in page
+    assert "No models are marked Limited time." in page
     assert "No changes recorded yet." in page
 
 

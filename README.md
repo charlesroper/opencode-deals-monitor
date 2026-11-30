@@ -49,7 +49,7 @@ command. One run follows six steps:
 The page uses a monospace design and system fonts. It loads no external
 assets and needs a few lines of inline JavaScript for sorting.
 
-- **Panels.** Promos, Free models and All tracked models start collapsed.
+- **Panels.** New, Free models, Limited time and All tracked models start collapsed.
 - **Sorting.** Every table opens sorted by Go allowance, largest first. Click
   any column to re-sort; ties fall back to Go order.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
