@@ -1012,9 +1012,9 @@ def test_uncovered_models_link_to_brave_ai() -> None:
     href = link["href"]
     assert href.startswith("https://search.brave.com/ask?q=")
     expected_prompt = (
-        "What is Plain Model? Summarise its context window, price and coding "
-        "benchmarks, plus community opinion and sentiment from Hacker News, "
-        "Lobsters, Reddit and similar sites. Cite sources."
+        "What is Plain Model? Summarise OpenCode announcements and changelog "
+        "notes, plus wider context window, pricing, coding benchmarks and "
+        "broad community opinion. Cite sources."
     )
     assert href == "https://search.brave.com/ask?q=" + quote_plus(expected_prompt)
     icon = link.find_previous_sibling("span")

@@ -38,9 +38,9 @@ def brave_ai_url(name: str) -> str:
     Opens Ask with the existing prompt for a summary grounded in search results.
     """
     prompt = (
-        f"What is {name}? Summarise its context window, price and coding "
-        "benchmarks, plus community opinion and sentiment from Hacker News, "
-        "Lobsters, Reddit and similar sites. Cite sources."
+        f"What is {name}? Summarise OpenCode announcements and changelog "
+        "notes, plus wider context window, pricing, coding benchmarks and "
+        "broad community opinion. Cite sources."
     )
     return "https://search.brave.com/ask?q=" + quote_plus(prompt)
 

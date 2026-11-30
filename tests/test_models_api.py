@@ -152,6 +152,6 @@ def test_brave_ai_url() -> None:
     url = brave_ai_url("Icy Model")
     assert url.startswith("https://search.brave.com/ask?q=")
     assert "What+is+Icy+Model%3F" in url
-    assert "community+opinion+and+sentiment" in url
-    assert "Hacker+News%2C+Lobsters%2C+Reddit" in url
+    assert "OpenCode+announcements+and+changelog" in url
+    assert "broad+community+opinion" in url
     assert "Cite+sources" in url
