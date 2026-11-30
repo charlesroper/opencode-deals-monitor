@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T05:10:01Z",
-  "console_html_verified_at": "2026-11-29T05:10:01Z",
+  "updated_at": "2026-11-30T16:06:52Z",
+  "console_html_verified_at": "2026-11-30T16:06:52Z",
   "console_html_degraded": false,
   "models": {
     "beamfree": {
@@ -2454,6 +2454,33 @@
       "opencode_url": "https://opencode.ai/data/tencent/hy4",
       "opencode_checked": "2026-11-22"
     },
+    "hy4flash": {
+      "key": "hy4flash",
+      "id": "hy4-flash",
+      "name": "Hy4 flash",
+      "canonical_model_id": "tencent/hy4-flash",
+      "providers": [
+        "opencode-go"
+      ],
+      "context_limit": 1048576,
+      "output_limit": 65536,
+      "input_cost_per_m": 0.07,
+      "output_cost_per_m": 0.281,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "badges": [],
+      "is_free": false,
+      "first_seen": "2026-11-30",
+      "allowance_since": null,
+      "last_changed": "2026-11-30",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-11-30",
+      "epoch_url": null,
+      "epoch_checked": "2026-11-30",
+      "opencode_url": "https://opencode.ai/data/tencent/hy4-flash",
+      "opencode_checked": "2026-11-30"
+    },
     "hy4flashfree": {
       "key": "hy4flashfree",
       "id": "hy4-flash-free",
@@ -4395,6 +4422,33 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
       "opencode_checked": "2026-11-22"
+    },
+    "step5": {
+      "key": "step5",
+      "id": "step-5",
+      "name": "Step 5",
+      "canonical_model_id": null,
+      "providers": [
+        "opencode-go"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 65536,
+      "input_cost_per_m": 1,
+      "output_cost_per_m": 2.7,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "badges": [],
+      "is_free": false,
+      "first_seen": "2026-11-30",
+      "allowance_since": null,
+      "last_changed": "2026-11-30",
+      "last_trend": "up",
+      "info_url": "https://artificialanalysis.ai/models/step-5",
+      "info_checked": "2026-11-30",
+      "epoch_url": null,
+      "epoch_checked": "2026-11-30",
+      "opencode_url": null,
+      "opencode_checked": "2026-11-30"
     },
     "step5preview": {
       "key": "step5preview",
