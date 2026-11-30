@@ -1301,3 +1301,45 @@ def test_step_summary_written(
     assert "Status: initialised" in text
     assert "Models tracked:" in text
 
+
+def test_css_tokens_meet_wcag_aa_contrast() -> None:
+    import re
+
+    from opencode_monitor.html_builder import _STYLESHEET
+
+    def rel_lum(hex_colour: str) -> float:
+        channels = []
+        for idx in (1, 3, 5):
+            c = int(hex_colour[idx : idx + 2], 16) / 255.0
+            channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+    def contrast(c1: str, c2: str) -> float:
+        l1, l2 = rel_lum(c1), rel_lum(c2)
+        return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+    dark_marker = "@media (prefers-color-scheme: dark)"
+    light_css, dark_css = _STYLESHEET.split(dark_marker, 1)
+    token_re = re.compile(r"--(color-[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;")
+    light_tokens = dict(token_re.findall(light_css))
+    dark_tokens = {**light_tokens, **dict(token_re.findall(dark_css))}
+
+    bg_names = [
+        "color-bg",
+        "color-surface",
+        "color-notice-bg",
+        "color-tier1-bg",
+        "color-tier2-bg",
+        "color-tier3-bg",
+        "color-tier4-bg",
+        "color-tier5-bg",
+        "color-new-bg",
+        "color-changed-bg",
+    ]
+    fg_names = ["color-text", "color-text-muted", "color-up", "color-down"]
+
+    for mode, tokens in (("light", light_tokens), ("dark", dark_tokens)):
+        for bg in bg_names:
+            for fg in fg_names:
+                ratio = contrast(tokens[bg], tokens[fg])
+                assert ratio >= 4.5, f"{mode} {fg} on {bg} contrast {ratio:.2f} < 4.5"
