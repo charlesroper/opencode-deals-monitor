@@ -1,9 +1,10 @@
 # opencode-deals-monitor
 
-Run project Python commands through `uv`. Before finishing a code change,
-`uv run ruff check . && uv run ty check && uv run pytest` must pass.
-Enable the tracked pre-commit hook once per clone: `git config core.hooksPath .githooks`.
+Run project Python commands through `uv`. Use `GLOSSARY.md` terms in all prose, comments, tests, and identifiers.
+Before finishing a code change, `uv run ruff check . && uv run ty check && uv run pytest` must pass.
+Enable the tracked hooks once per clone: `git config core.hooksPath .githooks` (`pre-commit` runs `ruff` and `ty`; `pre-push` runs `pytest` and `browser_ui_check.mjs`).
 Before pushing to `main`, run `git fetch && git pull --ff-only` (`.github/workflows/monitor.yml` commits `data/` updates directly to `main`).
+Pushing to `main` runs `ci.yml` only; run `gh workflow run monitor.yml -f force=true` to deploy status-page changes immediately.
 
 Local runs and flags: README "Run it yourself". To rebuild `public/` from
 saved `data/` files for local preview, run `uv run opencode-monitor --render-only`.

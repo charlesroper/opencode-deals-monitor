@@ -1436,13 +1436,13 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
 
     settings = _settings(Path("/tmp/opencode/test-classes"))
     snapshot = _snapshot(
-        listed=_entry(key="listed", id="listed", name="Listed", last_trend="up"),
+        listed=_entry(key="listed", id="listed", name="Go Alpha", last_trend="up"),
         changed=_entry(
             key="changed", id="changed", name="Changed", last_trend="down",
             first_seen="2026-11-23", last_changed="2026-11-23",
         ),
-        unlisted=_entry(
-            key="unlisted", id="unlisted", name="Unlisted",
+        outside=_entry(
+            key="outside", id="outside", name="Outside Go",
             go_allowance=None, go_plus_allowance=None, badges=[],
         ),
     )
@@ -1457,3 +1457,15 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
         lowered = cls.lower()
         for term in drifted:
             assert term not in lowered, f"class {cls!r} uses drifted glossary term {term!r}"
+
+    for tag in soup(["script", "style"]):
+        tag.decompose()
+    visible_text = soup.get_text(" ", strip=True)
+    drifted_copy = re.search(
+        r"\b(?:unavailable|unlisted|panels?|accordion|drawer|curated|row filter)\b",
+        visible_text,
+        re.IGNORECASE,
+    )
+    assert drifted_copy is None, (
+        f"visible HTML copy uses drifted glossary term {drifted_copy.group(0)!r}"
+    )

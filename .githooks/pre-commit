@@ -3,10 +3,3 @@ set -euo pipefail
 
 uv run ruff check .
 uv run ty check
-uv run pytest -q
-
-if command -v node >/dev/null 2>&1 && [ -f "$HOME/.config/agent/browsers.json" ]; then
-  if git diff --cached --name-only | grep -qE '^(src/opencode_monitor/html_builder\.py|tests/browser_ui_check\.mjs)$'; then
-    node tests/browser_ui_check.mjs
-  fi
-fi

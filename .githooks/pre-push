@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+uv run pytest -q
+
+if command -v node >/dev/null 2>&1 && [ -f "$HOME/.config/agent/browsers.json" ]; then
+  node tests/browser_ui_check.mjs
+fi
