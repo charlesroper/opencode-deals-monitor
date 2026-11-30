@@ -1346,3 +1346,20 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
             for fg in fg_names:
                 ratio = contrast(tokens[bg], tokens[fg])
                 assert ratio >= 4.5, f"{mode} {fg} on {bg} contrast {ratio:.2f} < 4.5"
+
+
+def test_inline_script_is_valid_javascript() -> None:
+    import shutil
+    import subprocess
+    import tempfile
+
+    from opencode_monitor.html_builder import _SCRIPT
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node not installed")
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as tmp:
+        tmp.write(_SCRIPT)
+        tmp.flush()
+        result = subprocess.run([node, "--check", tmp.name], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
