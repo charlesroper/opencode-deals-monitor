@@ -1013,7 +1013,7 @@ def test_no_link_check_flag_skips_verification(
     assert state["models"]["glm53"]["info_url"] is None
 
 
-def test_changelog_is_readable_anchored_and_newest_first() -> None:
+def test_recent_changes_is_readable_anchored_and_newest_first() -> None:
     from bs4 import BeautifulSoup
 
     settings = _settings(Path("/tmp/opencode/test-tmp21"))
@@ -1067,7 +1067,7 @@ def test_changelog_is_readable_anchored_and_newest_first() -> None:
     assert "changesLog-entry:target" in page
 
 
-def test_changelog_falls_back_to_snapshot_names() -> None:
+def test_recent_changes_falls_back_to_snapshot_names() -> None:
     from bs4 import BeautifulSoup
 
     settings = _settings(Path("/tmp/opencode/test-tmp22"))
@@ -1087,7 +1087,7 @@ def test_changelog_falls_back_to_snapshot_names() -> None:
     assert "Free tier from no to yes" in text
 
 
-def test_brave_research_links_cover_changelog_and_feed() -> None:
+def test_brave_research_links_cover_recent_changes_and_feed() -> None:
     from bs4 import BeautifulSoup
 
     from opencode_monitor.models import brave_ai_url
@@ -1135,7 +1135,7 @@ def test_brave_research_links_cover_changelog_and_feed() -> None:
     ]
 
 
-def test_atom_entry_links_match_changelog_anchors() -> None:
+def test_atom_entry_links_match_recent_changes_anchors() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp23"))
     history = [
         _history(
@@ -1240,7 +1240,7 @@ def test_trend_column_shows_direction() -> None:
     assert "trend--down" in page
 
 
-def test_changelog_markers_show_direction() -> None:
+def test_recent_changes_markers_show_direction() -> None:
     from bs4 import BeautifulSoup
 
     settings = _settings(Path("/tmp/opencode/test-tmp25"))
@@ -1285,7 +1285,7 @@ def test_changelog_markers_show_direction() -> None:
         assert "▼" not in item.get_text()
 
 
-def test_changelog_started_and_ended_markers() -> None:
+def test_recent_changes_started_and_ended_markers() -> None:
     from bs4 import BeautifulSoup
 
     settings = _settings(Path("/tmp/opencode/test-tmp26"))
@@ -1720,6 +1720,22 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
         assert grammar.match(cls), f"CSS class {cls!r} breaks MaintainableCSS grammar"
         assert not cls.startswith("is"), f"Unprefixed state class {cls!r} in CSS"
 
+    allowed_zero_js = {
+        ".disclosure[open] > .disclosure-toggle::before",
+        "main:has(.goFilter-input:checked) .modelTable-row-isNotInGo",
+    }
+    for header in selectors:
+        if header in allowed_zero_js:
+            continue
+        roots = {
+            root
+            for part in header.split(",")
+            for root in re.findall(r"\.([a-z][a-zA-Z0-9]*)", part)
+        }
+        assert len(roots) <= 1, (
+            f"Selector header {header!r} couples multiple root modules: {sorted(roots)}"
+        )
+
     _, components_css = stripped.split("@layer components {", 1)
     component_selectors = [
         part.strip()
@@ -1729,10 +1745,6 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
     ]
     single_class_re = re.compile(r"^\.[a-z][a-zA-Z0-9-]*(?::+[\w-]+)*$")
     sibling_re = re.compile(r"^(\.[a-z][a-zA-Z0-9-]*) \+ \1$")
-    allowed_zero_js = {
-        ".disclosure[open] > .disclosure-toggle::before",
-        "main:has(.goFilter-input:checked) .modelTable-row-isNotInGo",
-    }
     for sel in component_selectors:
         assert (
             single_class_re.match(sel)
@@ -1741,7 +1753,78 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
         ), f"Selector {sel!r} in @layer components breaks MaintainableCSS single-class rule"
 
 
+def test_stylesheet_has_no_unused_css_classes() -> None:
+    import re
+
+    from bs4 import BeautifulSoup
+
+    from opencode_monitor.html_builder import _SCRIPT, _STYLESHEET
+
+    stripped = re.sub(r"/\*.*?\*/", "", _STYLESHEET, flags=re.DOTALL)
+    stripped = re.sub(r"url\([^)]*\)", "", stripped)
+    selectors = [
+        sel.strip()
+        for sel in re.findall(r"([^{};]+)\{", stripped)
+        if not sel.lstrip().startswith("@")
+    ]
+    css_classes = {
+        cls for sel in selectors for cls in re.findall(r"\.([a-zA-Z0-9_-]+)", sel)
+    }
+
+    full_snapshot = _snapshot(
+        unlimited=_entry(
+            key="u", id="u", name="Unlimited", go_allowance="$∞",
+            last_trend="up", first_seen="2026-11-23", last_changed="2026-11-23",
+            badges=["New", "Free", "Limited time"], opencode_url="https://opencode.ai/data/u",
+            info_url="https://artificialanalysis.ai/models/u",
+            epoch_url="https://epoch.ai/models/u",
+        ),
+        top=_entry(
+            key="t", id="t", name="Top", go_allowance="$200",
+            last_trend="down", first_seen="2026-11-01", last_changed="2026-11-22",
+            info_url="https://artificialanalysis.ai/models/t", badges=[],
+        ),
+        mid=_entry(key="m", id="m", name="Mid", go_allowance="$60", badges=[]),
+        low=_entry(key="l", id="l", name="Low", go_allowance="$20", badges=[]),
+        basic=_entry(key="b", id="b", name="Basic", go_allowance="$10", badges=[]),
+        outside=_entry(
+            key="o", id="o", name="Outside",
+            go_allowance=None, go_plus_allowance=None, badges=[],
+        ),
+    )
+    full_snapshot["console_html_degraded"] = True
+    full_history = [
+        _history(
+            timestamp="2026-11-01T08:00:00Z",
+            note="Baseline snapshot",
+            degraded=True,
+            added=["u"],
+            changed=[
+                {"key": "u", "field": "go_allowance", "old": "$60", "new": "$∞"},
+                {"key": "t", "field": "go_allowance", "old": "$500", "new": "$200"},
+            ],
+            removed=["gone"],
+            names={"u": "Unlimited", "t": "Top", "gone": "Gone"},
+        )
+    ]
+    settings = _settings(Path("/tmp/opencode/test-css-cov"))
+    emitted_classes: set[str] = set()
+    for snap, hist in ((full_snapshot, full_history), (_snapshot(), [])):
+        soup = BeautifulSoup(build_page(snap, hist, settings), "html.parser")
+        emitted_classes.update(
+            cls for el in soup.find_all(class_=True) for cls in el.get("class", [])
+        )
+    for match in re.findall(
+        r"(?:className\s*=|classList\.(?:add|toggle)\()\s*([^;\n)]+)", _SCRIPT
+    ):
+        for token in re.findall(r"""['"]([a-z][a-zA-Z0-9-\s]+)['"]""", match):
+            emitted_classes.update(token.split())
+    unused_css = sorted(css_classes - emitted_classes)
+    assert unused_css == [], f"Unused CSS classes in _STYLESHEET: {unused_css}"
+
+
 def test_html_classes_follow_maintainable_css_and_glossary() -> None:
+    import ast
     import re
 
     from bs4 import BeautifulSoup
@@ -1758,29 +1841,63 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
             go_allowance=None, go_plus_allowance=None, badges=[],
         ),
     )
-    page = build_page(snapshot, [_history()], settings)
+    snapshot["console_html_degraded"] = True
+    history = [
+        _history(
+            note="Snapshot note",
+            degraded=True,
+            added=["listed"],
+            changed=[{"key": "changed", "field": "go_allowance", "old": "$60", "new": "$120"}],
+            removed=["gone"],
+            names={"listed": "Go Alpha", "changed": "Changed", "gone": "Gone"},
+        )
+    ]
+    page = build_page(snapshot, history, settings)
     soup = BeautifulSoup(page, "html.parser")
     classes = {cls for el in soup.find_all(class_=True) for cls in el.get("class", [])}
     grammar = re.compile(r"^[a-z][a-zA-Z0-9]*(?:-[a-z][a-zA-Z0-9]*)*(?:--[a-z][a-zA-Z0-9]*)?$")
-    drifted = ("unavailable", "unlisted", "panel", "rowfilter", "curated")
+    drifted_terms = (
+        "unavailable",
+        "unlisted",
+        "panel",
+        "accordion",
+        "drawer",
+        "curated",
+        "changelog",
+        "history log",
+        "row filter",
+    )
+    class_drift = tuple(term.replace(" ", "") for term in drifted_terms)
     assert classes
     for cls in classes:
         assert grammar.match(cls), f"class {cls!r} breaks MaintainableCSS lowerCamelCase grammar"
         lowered = cls.lower()
-        for term in drifted:
+        for term in class_drift:
             assert term not in lowered, f"class {cls!r} uses drifted glossary term {term!r}"
 
     for tag in soup(["script", "style"]):
         tag.decompose()
     visible_text = soup.get_text(" ", strip=True)
-    drifted_copy = re.search(
-        r"\b(?:unavailable|unlisted|panels?|accordion|drawer|curated|row filter)\b",
-        visible_text,
-        re.IGNORECASE,
+    copy_pattern = "|".join(
+        rf"{re.escape(term)}s?" if not term.endswith("s") else re.escape(term)
+        for term in drifted_terms
     )
+    drifted_copy = re.search(rf"\b(?:{copy_pattern})\b", visible_text, re.IGNORECASE)
     assert drifted_copy is None, (
         f"visible HTML copy uses drifted glossary term {drifted_copy.group(0)!r}"
     )
+
+    test_name_drift = re.compile(
+        "|".join(re.escape(term.replace(" ", "_")) for term in drifted_terms),
+        re.IGNORECASE,
+    )
+    for test_file in sorted(Path(__file__).resolve().parent.glob("test_*.py")):
+        tree = ast.parse(test_file.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                assert not test_name_drift.search(node.name), (
+                    f"{test_file}:{node.lineno} {node.name} uses drifted glossary term"
+                )
 
 
 def test_page_headings_follow_outline_and_reset_margins() -> None:
@@ -1818,19 +1935,18 @@ def test_page_headings_follow_outline_and_reset_margins() -> None:
         )
 
 
-def test_disclosure_tables_and_recent_changes_stay_within_dom_and_containment_budget() -> None:
+def test_disclosure_tables_stay_within_dom_and_containment_budget() -> None:
     import re
 
     from bs4 import BeautifulSoup
 
     from opencode_monitor.html_builder import _STYLESHEET
 
-    assert _STYLESHEET.count("content-visibility:") == 2
-    for selector in (r"\.tableScroll", r"\.changesLog-entry"):
-        block = re.search(rf"{selector}\s*\{{([^}}]*)\}}", _STYLESHEET)
-        assert block is not None, f"Missing CSS block for {selector}"
-        assert "content-visibility: auto;" in block.group(1)
-        assert "contain-intrinsic-size:" in block.group(1)
+    assert _STYLESHEET.count("content-visibility:") == 1
+    block = re.search(r"\.tableScroll\s*\{([^}]*)\}", _STYLESHEET)
+    assert block is not None, "Missing CSS block for .tableScroll"
+    assert "content-visibility: auto;" in block.group(1)
+    assert "contain-intrinsic-size:" in block.group(1)
 
     settings = _settings(Path("/tmp/opencode/test-budget"))
     snapshot = _snapshot(

@@ -713,8 +713,6 @@ _STYLESHEET = """
   .changesLog-heading { margin-bottom: var(--space-m); }
 
   .changesLog-entry {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 10rem;
     margin-top: var(--space-m);
     padding-top: var(--space-m);
     border-top: 1px solid var(--color-border);
@@ -881,7 +879,7 @@ function sortValue(cell, type) {
     : cell.textContent.trim();
   if (type === "num") {
     const number = Number.parseFloat(raw);
-    return Number.isFinite(number) ? number : -Infinity;
+    return Number.isNaN(number) ? -Infinity : number;
   }
   return raw.toLowerCase();
 }

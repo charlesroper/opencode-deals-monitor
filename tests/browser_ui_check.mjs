@@ -89,6 +89,17 @@ async function assertClearsStickyBar(locator, msg) {
   );
 }
 
+async function columnEnds(table, headerText) {
+  return table.evaluate((t, label) => {
+    const idx = Array.from(t.tHead.rows[0].cells).findIndex((c) => c.textContent.trim() === label);
+    const rows = t.tBodies[0].rows;
+    return {
+      first: rows[0].cells[idx].textContent.trim(),
+      last: rows[rows.length - 1].cells[idx].textContent.trim(),
+    };
+  }, headerText);
+}
+
 async function assertTableScrollFocusOnTab(page, disclosure) {
   await disclosure.locator('summary').focus();
   await page.keyboard.press('Tab');
@@ -229,7 +240,29 @@ try {
     assert.equal(await isNotInGoVisible(page), true);
 
     const modelsTable = allDisclosure.locator('table');
-    // Re-click Model once (was ascending -> descending) then verify saved descending sort & rows
+    // Column widths stay aligned top-to-bottom (no size-contained table-row collapse)
+    const widthParity = await modelsTable.evaluate((table) => {
+      const head = Array.from(table.tHead.rows[0].cells, (c) => Math.round(c.getBoundingClientRect().width));
+      const last = Array.from(table.tBodies[0].rows[table.tBodies[0].rows.length - 1].cells, (c) => Math.round(c.getBoundingClientRect().width));
+      return { head, last };
+    });
+    assert.deepEqual(widthParity.head, widthParity.last, 'All tracked models header and last row column widths must match');
+
+    // Numeric Go column sort keeps Infinity above paid allowances (not -Infinity)
+    await modelsTable.locator('thead button', { hasText: /^Go$/ }).click();
+    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go$/ }).getAttribute('aria-sort'), 'ascending');
+    const ascGo = await columnEnds(modelsTable, 'Go');
+    assert.equal(ascGo.first, '—', `Go ascending must start with empty allowance, got ${JSON.stringify(ascGo)}`);
+    assert.equal(ascGo.last, '∞', `Go ascending must end with Infinity allowance, got ${JSON.stringify(ascGo)}`);
+
+    await modelsTable.locator('thead button', { hasText: /^Go$/ }).click();
+    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go$/ }).getAttribute('aria-sort'), 'descending');
+    const descGo = await columnEnds(modelsTable, 'Go');
+    assert.equal(descGo.first, '∞', `Go descending must start with Infinity allowance, got ${JSON.stringify(descGo)}`);
+    assert.equal(descGo.last, '—', `Go descending must end with empty allowance, got ${JSON.stringify(descGo)}`);
+
+    // Click Model twice (none -> ascending -> descending) then verify saved descending sort & rows
+    await modelsTable.locator('thead button', { hasText: 'Model' }).click();
     await modelsTable.locator('thead button', { hasText: 'Model' }).click();
     assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'descending');
     const sortedFirstRows = await modelsTable.locator('tbody th a').evaluateAll((els) => els.slice(0, 5).map((e) => e.textContent));
