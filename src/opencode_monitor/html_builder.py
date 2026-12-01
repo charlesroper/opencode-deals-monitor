@@ -605,7 +605,7 @@ _STYLESHEET = """
      0.72 keeps text above WCAG AA on both backgrounds. */
   .modelTable-row-isNotInGo { opacity: 0.72; }
 
-  main:has(.goFilter-input:checked) .modelTable-row-isNotInGo { display: none; }
+  main:has(.goFilter-input:not(:checked)) .modelTable-row-isNotInGo { display: none; }
 
   /* Recency states override tier tints when both apply. */
   .modelTable-row-isNew {
@@ -953,7 +953,7 @@ function collectState() {
     }
   });
   return {
-    filterChecked: filterInput ? filterInput.checked : true,
+    showNotInGo: filterInput ? filterInput.checked : false,
     disclosures: openDisclosures,
     sorts: sorts,
     scrollY: window.scrollY,
@@ -992,8 +992,8 @@ function restoreState() {
   const saved = readState();
   if (!saved) { return; }
   isRestoring = true;
-  if (filterInput && typeof saved.filterChecked === "boolean") {
-    filterInput.checked = saved.filterChecked;
+  if (filterInput && typeof saved.showNotInGo === "boolean") {
+    filterInput.checked = saved.showNotInGo;
   }
   if (saved.disclosures && typeof saved.disclosures === "object") {
     disclosures.forEach(function (disclosure) {
@@ -1548,8 +1548,8 @@ _ROW_CONTROLS = (
     )
     + "</div>"
     + '<label class="goFilter">'
-    + '<input class="goFilter-input" type="checkbox" checked>'
-    + "Hide models not in Go"
+    + '<input class="goFilter-input" type="checkbox">'
+    + "Show models not in Go"
     + "</label>"
     + "</div>"
 )

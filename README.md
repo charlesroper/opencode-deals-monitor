@@ -65,7 +65,7 @@ a few lines of inline JavaScript for sorting and session state.
 - **Models not in Go.** Rows for models with no Go or Go Plus allowance and no
   badge are faded and marked **Not in Go**. They come from the OpenCode price
   list rather than the Go console, and the **Go filter**
-  (`Hide models not in Go`) hides them by default.
+  (`Show models not in Go`) leaves them hidden until checked.
 - **New and Recently changed.** Models that arrived after monitoring began,
   or that changed in the last 7 days, are flagged. The starting inventory is
   never flagged New.

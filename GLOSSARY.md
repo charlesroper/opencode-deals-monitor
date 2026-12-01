@@ -17,7 +17,7 @@ A collapsible section on the status page that holds one model table (`New`, `Fre
 _Avoid_: Panel, accordion, drawer
 
 **Go filter**:
-The status-page toggle (`Hide models not in Go`) that controls whether **Not in Go** models appear in tables.
+The status-page toggle (`Show models not in Go`) that controls whether **Not in Go** models appear in tables.
 _Avoid_: Unavailable filter, row filter
 
 **Model started**:

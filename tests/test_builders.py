@@ -360,12 +360,15 @@ def test_row_colour_key_appears_above_tables() -> None:
     ]
     filter_label = controls.select_one("label.goFilter")
     assert filter_label is not None
-    assert filter_label.get_text(strip=True) == "Hide models not in Go"
+    assert filter_label.get_text(strip=True) == "Show models not in Go"
     checkbox = filter_label.select_one("input.goFilter-input")
     assert checkbox is not None
     assert checkbox.get("type") == "checkbox"
-    assert checkbox.has_attr("checked")
-    assert "main:has(.goFilter-input:checked) .modelTable-row-isNotInGo { display: none; }" in page
+    assert not checkbox.has_attr("checked")
+    assert (
+        "main:has(.goFilter-input:not(:checked)) .modelTable-row-isNotInGo "
+        "{ display: none; }"
+    ) in page
     assert "grid-template-columns: auto auto;" in page
     assert "justify-content: start;" in page
     assert "row.hidden" not in page
@@ -1722,7 +1725,7 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
 
     allowed_zero_js = {
         ".disclosure[open] > .disclosure-toggle::before",
-        "main:has(.goFilter-input:checked) .modelTable-row-isNotInGo",
+        "main:has(.goFilter-input:not(:checked)) .modelTable-row-isNotInGo",
     }
     for header in selectors:
         if header in allowed_zero_js:

@@ -151,17 +151,17 @@ try {
     await allDisclosure.locator('summary').click();
     assert.equal(await allDisclosure.evaluate((d) => d.open), false);
 
-    // Go filter hides Not in Go rows initially, reveals on uncheck, stays synced after Back
+    // Go filter hides Not in Go rows initially, reveals when checked, stays synced after Back
     const filterInput = page.locator('.goFilter-input');
-    assert.equal(await filterInput.isChecked(), true);
+    assert.equal(await filterInput.isChecked(), false);
     assert.equal(await isNotInGoVisible(page), false);
 
-    await filterInput.uncheck();
+    await filterInput.check();
     assert.equal(await isNotInGoVisible(page), true);
 
     await page.goto(crossOriginExternalUrl, { waitUntil: 'load' });
     await page.goBack({ waitUntil: 'load' });
-    assert.equal(await isNotInGoVisible(page), !(await filterInput.isChecked()));
+    assert.equal(await isNotInGoVisible(page), await filterInput.isChecked());
 
     assert.deepEqual(errors, [], 'JS-disabled baseline must have no page or console errors');
     await context.close();
@@ -236,7 +236,7 @@ try {
     await allDisclosure.locator('summary').click();
 
     const filterInput = page.locator('.goFilter-input');
-    await filterInput.uncheck();
+    await filterInput.check();
     assert.equal(await isNotInGoVisible(page), true);
 
     const modelsTable = allDisclosure.locator('table');
@@ -278,7 +278,7 @@ try {
     await page.waitForTimeout(50);
 
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'manual');
-    assert.equal(await filterInput.isChecked(), false, 'Go filter stays unchecked after Back');
+    assert.equal(await filterInput.isChecked(), true, 'Go filter stays checked after Back');
     assert.equal(await isNotInGoVisible(page), true, 'Not in Go rows remain visible after Back');
     assert.equal(await newDisclosure.evaluate((d) => d.open), false);
     assert.equal(await freeDisclosure.evaluate((d) => d.open), true, 'Free models Disclosure stays open after Back');
@@ -295,7 +295,7 @@ try {
     // Reload tab also preserves filter, Disclosures, active sort, and scrollY
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(50);
-    assert.equal(await filterInput.isChecked(), false, 'Go filter persists across reload');
+    assert.equal(await filterInput.isChecked(), true, 'Go filter persists across reload');
     assert.equal(await freeDisclosure.evaluate((d) => d.open), true, 'Free models Disclosure persists across reload');
     assert.equal(await allDisclosure.evaluate((d) => d.open), true, 'All tracked models Disclosure persists across reload');
     assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'descending', 'Sort state persists across reload');
@@ -330,18 +330,18 @@ try {
 
     // Simulated bfcache pageshow (persisted: true) resyncs state from sessionStorage
     await page.evaluate(() => {
-      document.querySelector('.goFilter-input').checked = true;
+      document.querySelector('.goFilter-input').checked = false;
       document.querySelectorAll('details.disclosure').forEach((d) => { d.open = false; });
       window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
     });
-    assert.equal(await filterInput.isChecked(), false, 'pageshow persisted resyncs Go filter');
+    assert.equal(await filterInput.isChecked(), true, 'pageshow persisted resyncs Go filter');
     assert.equal(await allDisclosure.evaluate((d) => d.open), true, 'pageshow persisted resyncs Disclosures');
 
     // Fresh tab starts clean
     const freshPage = await context.newPage();
     const freshErrors = trackPageErrors(freshPage);
     await freshPage.goto(baseUrl, { waitUntil: 'load' });
-    assert.equal(await freshPage.locator('.goFilter-input').isChecked(), true);
+    assert.equal(await freshPage.locator('.goFilter-input').isChecked(), false);
     assert.equal(await freshPage.locator('details.disclosure[open]').count(), 0);
     assert.equal(await freshPage.evaluate(() => window.scrollY), 0);
     assert.deepEqual(freshErrors, []);
@@ -363,7 +363,7 @@ try {
       } catch {}
     });
     await page.goto(baseUrl, { waitUntil: 'load' });
-    assert.equal(await page.locator('.goFilter-input').isChecked(), true);
+    assert.equal(await page.locator('.goFilter-input').isChecked(), false);
     assert.deepEqual(errors, [], 'corrupt sessionStorage must not throw');
 
     const page2 = await context.newPage();
@@ -375,7 +375,7 @@ try {
     });
     await page2.goto(baseUrl, { waitUntil: 'load' });
     await page2.locator('details.disclosure > summary').first().click();
-    await page2.locator('.goFilter-input').uncheck();
+    await page2.locator('.goFilter-input').check();
     assert.deepEqual(errors2, [], 'blocked sessionStorage must not throw');
 
     await context.close();
