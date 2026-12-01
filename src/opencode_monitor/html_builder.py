@@ -30,9 +30,13 @@ from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
-from .atom_builder import entry_anchor, field_label, format_timestamp, format_value
+from .atom_builder import (
+    entry_anchor,
+    format_change_text,
+    format_timestamp,
+    group_changes_by_model,
+)
 from .config import Settings
-from .differ import change_direction
 from .models import HistoryEntry, ModelEntry, Snapshot, brave_ai_url
 
 # Days a model stays flagged New, or a change stays flagged Recently changed.
@@ -139,13 +143,23 @@ _FAVICON_OPENCODE = (
     "HYHgndXaOh/2QYyhL8YapH93esCkh1x60CaGfWLiXNc/BA8P0wSsq9EAAAAASUVORK5CYII="
 )
 
+_ICON_FEED = (
+    "data:image/svg+xml;base64,"
+    "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2"
+    "NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNlZTgwMmYiLz48"
+    "Y2lyY2xlIGN4PSIxOCIgY3k9IjQ2IiByPSI2IiBmaWxsPSIjZmZmIi8+PHBhdGggZmlsbD0ibm9u"
+    "ZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIg"
+    "ZD0iTTE4IDI4YTE4IDE4IDAgMCAxIDE4IDE4TTE4IDE0YTMyIDMyIDAgMCAxIDMyIDMyIi8+PC9z"
+    "dmc+"
+)
+
 
 _STYLESHEET = """
 @layer reset, tokens, base, layout, components;
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
-  body, h1, h2, h3, p, ul, ol, figure { margin: 0; }
+  body, h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
   ul, ol { padding: 0; list-style: none; }
   table { border-collapse: collapse; }
 }
@@ -225,6 +239,7 @@ _STYLESHEET = """
   h1 { font-size: 1.5rem; line-height: 1.25; }
   h2 { font-size: 1.25rem; line-height: 1.3; }
   h3 { font-size: 1rem; line-height: 1.4; }
+  h4 { font-size: 0.9375rem; line-height: 1.4; }
 
   a { color: var(--color-text); text-decoration: underline; }
 
@@ -243,11 +258,14 @@ _STYLESHEET = """
 
   .page > * + * { margin-top: var(--space-xl); }
 
+  .page-main { margin-top: var(--space-l); }
+
   .page-main > * + * { margin-top: var(--space-xl); }
 
   @media (max-width: 40rem) {
     .page { padding: var(--space-m); }
     .page > * + * { margin-top: var(--space-l); }
+    .page-main { margin-top: 1rem; }
     .page-main > * + * { margin-top: var(--space-l); }
   }
 }
@@ -265,7 +283,7 @@ _STYLESHEET = """
 
   .pageHeader-title { margin-top: var(--space-s); }
   .pageHeader-meta { color: var(--color-text-muted); font-size: 0.875rem; }
-  .pageHeader-meta + .pageHeader-meta { margin-top: var(--space-xs); }
+  .pageHeader-meta + .pageHeader-meta { margin-top: var(--space-s); }
 
   .statusBanner {
     padding: var(--space-m);
@@ -572,6 +590,8 @@ _STYLESHEET = """
 
   .linkIcon--epoch { background-image: url("__FAVICON_EPOCH__"); }
 
+  .linkIcon--feed { background-image: url("__ICON_FEED__"); }
+
   .linkIcon--opencode { background-image: url("__FAVICON_OPENCODE__"); }
 
   .linksCell {
@@ -630,11 +650,17 @@ _STYLESHEET = """
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--space-s);
+    gap: var(--space-xs) var(--space-s);
     font-size: 0.9375rem;
   }
 
-  .changesLog-time { color: var(--color-text-muted); font-weight: 400; }
+  .changesLog-time {
+    order: -1;
+    flex: 0 0 100%;
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
 
   .changesLog-permalink {
     display: inline-flex;
@@ -683,6 +709,25 @@ _STYLESHEET = """
 
   .changesLog-text { flex: 1 1 auto; min-width: 0; }
 
+  .changesLog-modelGroup { margin-top: var(--space-xs); }
+  .changesLog-modelGroup + .changesLog-modelGroup { margin-top: var(--space-s); }
+
+  .changesLog-model {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+    font-size: 0.9375rem;
+  }
+
+  .changesLog-modelItems {
+    margin-top: var(--space-xs);
+    margin-left: calc(1em + var(--space-s));
+    padding-left: var(--space-m);
+    list-style: disc;
+  }
+
+  .changesLog-modelItem + .changesLog-modelItem { margin-top: var(--space-xs); }
+
   .changesLog-note { color: var(--color-text-muted); }
   .changesLog-note + .changesLog-note { margin-top: var(--space-s); }
 
@@ -719,6 +764,7 @@ _STYLESHEET = (
     _STYLESHEET.replace("__FAVICON_AA__", _FAVICON_AA)
     .replace("__FAVICON_BRAVE__", _FAVICON_BRAVE)
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
+    .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
 )
 
@@ -918,9 +964,9 @@ window.addEventListener("scroll", function () {
   scrollTimer = setTimeout(saveState, 100);
 }, { passive: true });
 window.addEventListener("pagehide", saveState);
-window.addEventListener("pageshow", function (event) {
-  if (event.persisted) { restoreState(); }
-});
+// Re-apply saved UI state on every pageshow so non-bfcache back navigations
+// cannot overwrite checkbox or scroll state after synchronous script execution.
+window.addEventListener("pageshow", restoreState);
 """
 
 
@@ -1475,23 +1521,23 @@ def _changes_log(
                 f'<ul class="changesLog-items">{starting}</ul>'
             )
         if entry["changed"]:
-            changed_items = ""
-            for change in entry["changed"]:
-                direction = change_direction(
-                    change["field"], change["old"], change["new"]
+            groups: list[str] = []
+            for key, trend, group in group_changes_by_model(entry["changed"]):
+                direction = 1 if trend == "up" else -1 if trend == "down" else 0
+                items_html = "".join(
+                    f'<li class="changesLog-modelItem">'
+                    f"{_esc(format_change_text(change))}</li>"
+                    for change in group
                 )
-                changed_items += (
-                    f'<li class="changesLog-item">{_change_marker(direction)}'
-                    f'<span class="changesLog-text">'
-                    f"<strong>{_esc(label(change['key']))}</strong>: "
-                    f"{_esc(field_label(change['field']))} from "
-                    f"{_esc(format_value(change['field'], change['old']))} to "
-                    f"{_esc(format_value(change['field'], change['new']))}"
-                    f"</span></li>"
+                groups.append(
+                    f'<div class="changesLog-modelGroup">'
+                    f'<h4 class="changesLog-model">{_change_marker(direction)}'
+                    f'<span class="changesLog-text">{_esc(label(key))}</span></h4>'
+                    f'<ul class="changesLog-modelItems">{items_html}</ul>'
+                    f"</div>"
                 )
             details.append(
-                f'<p class="changesLog-label">Changed</p>'
-                f'<ul class="changesLog-items">{changed_items}</ul>'
+                f'<p class="changesLog-label">Changed</p>{"".join(groups)}'
             )
         if entry["removed"]:
             ended = "".join(
@@ -1594,7 +1640,8 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <h1 class="pageHeader-title">{_esc(settings.feed_title)}</h1>
 <p class="pageHeader-meta">Last updated
 <time datetime="{_esc(updated)}">{_esc(updated_human)}</time></p>
-<p class="pageHeader-meta">Subscribe: <a href="feed.xml">Atom feed</a></p>
+<p class="pageHeader-meta">Subscribe: <span class="linkIcon linkIcon--feed"
+aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 </header>
 <main id="main-content" class="page-main">
 {_banner(snapshot)}

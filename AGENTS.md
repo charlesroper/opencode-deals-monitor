@@ -7,13 +7,15 @@ Before pushing to `main`, run `git fetch && git pull --ff-only` (`.github/workfl
 Pushing to `main` runs `ci.yml` only; run `gh workflow run monitor.yml -f force=true` to deploy status-page changes immediately.
 
 Local runs and flags: README "Run it yourself". To rebuild `public/` from
-saved `data/` files for local preview, run `uv run opencode-monitor --render-only`.
+saved `data/` files for local preview, run `uv run opencode-monitor --render-only`
+and serve `public/` on `127.0.0.1:8000` (run `pgrep -af http.server` first to reuse an active server).
 
 ## Where things live
 
 - `src/opencode_monitor/cli.py` — CLI flags, summary counts, and the fetch → merge → publish pipeline.
-- `src/opencode_monitor/html_builder.py` — status page HTML, CSS, JS, and changelog rendering. For HTML/CSS/JS changes or review, read `CODING_STANDARDS.md` and `.agents/skills/maintainable-css/SKILL.md`.
-- `tests/test_builders.py` — page, feed, contrast, MaintainableCSS, and changelog tests. Search `src/` and `tests/*.py` so minified files in `tests/fixtures/` do not flood grep output.
+- `src/opencode_monitor/atom_builder.py` — Atom feed and shared **Recent changes** formatting helpers used by `html_builder.py`.
+- `src/opencode_monitor/html_builder.py` — status page HTML, CSS, JS, and **Recent changes** rendering. For HTML/CSS/JS changes or review, read `CODING_STANDARDS.md` and `.agents/skills/maintainable-css/SKILL.md`.
+- `tests/test_builders.py` — page, feed, contrast, MaintainableCSS, and **Recent changes** tests. Search `src/` and `tests/*.py` so minified files in `tests/fixtures/` do not flood grep output.
 - `tests/browser_ui_check.mjs` — headless Chromium suite (JS-off baseline, sorting, `sessionStorage`, tap targets, and light/dark reflow across `320`–`1280px`). Run `node tests/browser_ui_check.mjs` (or `--screenshots <dir>` for visual inspection) after HTML/CSS/JS changes (requires `~/.config/agent/browsers.json`).
 
 ## Agent skills

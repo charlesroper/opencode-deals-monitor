@@ -11,7 +11,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-from .atom_builder import build_feed, entry_id
+from .atom_builder import build_feed, entry_id, format_diff_title
 from .config import Settings
 from .console_html import parse_console_html
 from .differ import diff_snapshots, trend_for_changes
@@ -37,19 +37,8 @@ from .state_store import load_json, write_json_atomic, write_text_atomic
 INFO_RECHECK_DAYS = 30
 
 
-def _plural(count: int, noun: str) -> str:
-    return f"{count} {noun}" if count == 1 else f"{count} {noun}s"
-
-
 def _diff_title(diff: DiffResult) -> str:
-    parts: list[str] = []
-    if diff.added:
-        parts.append(_plural(len(diff.added), "model started"))
-    if diff.changed:
-        parts.append(_plural(len(diff.changed), "change"))
-    if diff.removed:
-        parts.append(_plural(len(diff.removed), "model ended"))
-    return ", ".join(parts) or "No changes"
+    return format_diff_title(len(diff.added), len(diff.changed), len(diff.removed))
 
 
 def _is_promo(entry: ModelEntry) -> bool:

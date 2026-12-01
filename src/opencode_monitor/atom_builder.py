@@ -9,7 +9,8 @@ from datetime import datetime
 from typing import Any
 
 from .config import Settings
-from .models import HistoryEntry, brave_ai_url
+from .differ import trend_for_changes
+from .models import Change, HistoryEntry, brave_ai_url
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 
@@ -94,22 +95,72 @@ def _plain(value: Any) -> str:
 def _entry_title(entry: HistoryEntry) -> str:
     if entry["title"]:
         return entry["title"]
+    return format_diff_title(
+        len(entry["added"]),
+        len(entry["changed"]),
+        len(entry["removed"]),
+    )
+
+
+def _plural(count: int, singular: str, plural: str | None = None) -> str:
+    if count == 1:
+        return f"{count} {singular}"
+    return f"{count} {plural or f'{singular}s'}"
+
+
+def format_diff_title(added_count: int, changed_count: int, removed_count: int) -> str:
+    """Summary title for snapshot additions, changes, and removals."""
     parts: list[str] = []
-    if entry["added"]:
-        parts.append(_plural(len(entry["added"]), "model started"))
-    if entry["changed"]:
-        parts.append(_plural(len(entry["changed"]), "change"))
-    if entry["removed"]:
-        parts.append(_plural(len(entry["removed"]), "model ended"))
+    if added_count:
+        parts.append(_plural(added_count, "model started", "models started"))
+    if changed_count:
+        parts.append(_plural(changed_count, "change"))
+    if removed_count:
+        parts.append(_plural(removed_count, "model ended", "models ended"))
     return ", ".join(parts) or "No changes"
-
-
-def _plural(count: int, noun: str) -> str:
-    return f"{count} {noun}" if count == 1 else f"{count} {noun}s"
 
 
 def _model_name(names: dict[str, str], key: str) -> str:
     return names.get(key) or key
+
+
+def format_change_text(change: dict[str, Any]) -> str:
+    """Plain human-readable description of a single tracked-field update."""
+    field = change["field"]
+    return (
+        f"{field_label(field)} from "
+        f"{format_value(field, change['old'])} to "
+        f"{format_value(field, change['new'])}"
+    )
+
+
+def group_changes_by_model(
+    changed: list[dict[str, Any]],
+) -> list[tuple[str, str | None, list[dict[str, Any]]]]:
+    """Group field changes by model key in first-seen order, with overall trend."""
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for change in changed:
+        grouped.setdefault(change["key"], []).append(change)
+    result: list[tuple[str, str | None, list[dict[str, Any]]]] = []
+    for key, items in grouped.items():
+        trend = trend_for_changes(
+            [
+                Change(key=key, field=item["field"], old=item["old"], new=item["new"])
+                for item in items
+            ]
+        )
+        result.append((key, trend, items))
+    return result
+
+
+def _atom_marker(trend: str | None) -> str:
+    # Mid-tone colours keep 3:1+ contrast on both light and dark reader themes;
+    # readers that strip inline styles fall back to monochrome glyphs.
+    if trend == "up":
+        return '<span style="color:#16a34a">▲</span> '
+    if trend == "down":
+        return '<span style="color:#dc2626">▼</span> '
+    return ""
 
 
 def _entry_content_html(entry: HistoryEntry) -> str:
@@ -129,24 +180,27 @@ def _entry_content_html(entry: HistoryEntry) -> str:
     if entry["added"]:
         lines.append("<p>Starting:</p>")
         lines.append("<ul>")
-        lines.extend(f"<li>{_escape(_model_name(names, key))}</li>" for key in entry["added"])
+        lines.extend(
+            f"<li>{_atom_marker('up')}{_escape(_model_name(names, key))}</li>"
+            for key in entry["added"]
+        )
         lines.append("</ul>")
     if entry["changed"]:
         lines.append("<p>Changed:</p>")
-        lines.append("<ul>")
-        for change in entry["changed"]:
-            item = (
-                f"{_escape(_model_name(names, change['key']))}: "
-                f"{_escape(field_label(change['field']))} from "
-                f"{_escape(format_value(change['field'], change['old']))} to "
-                f"{_escape(format_value(change['field'], change['new']))}"
+        for key, trend, group in group_changes_by_model(entry["changed"]):
+            lines.append(f"<h4>{_atom_marker(trend)}{_escape(_model_name(names, key))}</h4>")
+            lines.append("<ul>")
+            lines.extend(
+                f"<li>{_escape(format_change_text(change))}</li>" for change in group
             )
-            lines.append(f"<li>{item}</li>")
-        lines.append("</ul>")
+            lines.append("</ul>")
     if entry["removed"]:
         lines.append("<p>Ended:</p>")
         lines.append("<ul>")
-        lines.extend(f"<li>{_escape(_model_name(names, key))}</li>" for key in entry["removed"])
+        lines.extend(
+            f"<li>{_atom_marker('down')}{_escape(_model_name(names, key))}</li>"
+            for key in entry["removed"]
+        )
         lines.append("</ul>")
     if affected_keys:
         research_links = ", ".join(

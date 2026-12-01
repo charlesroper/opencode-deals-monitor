@@ -150,6 +150,13 @@ try {
     assert.ok(linkRect && linkRect.height >= 24, `linksCell-link must be >= 24px tall, got ${JSON.stringify(linkRect)}`);
     const permalinkRect = await page.locator('.changesLog-permalink').first().boundingBox();
     assert.ok(permalinkRect && permalinkRect.width >= 24 && permalinkRect.height >= 24, `changesLog-permalink must be >= 24x24, got ${JSON.stringify(permalinkRect)}`);
+    const timeRect = await page.locator('.changesLog-time').first().boundingBox();
+    const titleRect = await page.locator('.changesLog-entryTitle > span').first().boundingBox();
+    assert.ok(timeRect && titleRect && timeRect.y + timeRect.height <= titleRect.y + 1, `changesLog-time must sit visually above entry title: time=${JSON.stringify(timeRect)}, title=${JSON.stringify(titleRect)}`);
+    const modelRect = await page.locator('.changesLog-model').first().boundingBox();
+    const modelItemsRect = await page.locator('.changesLog-modelItems').first().boundingBox();
+    assert.ok(modelRect && modelItemsRect && modelRect.y + modelRect.height <= modelItemsRect.y + 1, `changesLog-modelItems must sit below changesLog-model: model=${JSON.stringify(modelRect)}, items=${JSON.stringify(modelItemsRect)}`);
+    assert.ok(modelItemsRect.x > modelRect.x, `changesLog-modelItems must indent under changesLog-model: model=${JSON.stringify(modelRect)}, items=${JSON.stringify(modelItemsRect)}`);
     const filterRect = await page.locator('.goFilter').boundingBox();
     assert.ok(filterRect && filterRect.height >= 24, `goFilter label must be >= 24px tall, got ${JSON.stringify(filterRect)}`);
     const toggleRect = await firstDisclosure.locator('summary').boundingBox();
@@ -318,11 +325,20 @@ try {
           overflow.scrollWidth <= overflow.innerWidth,
           `${colorScheme} ${vp.width}x${vp.height} horizontal overflow: ${JSON.stringify(overflow)}`,
         );
-        if (shotDir && (vp.width === 1280 || (vp.width === 320 && colorScheme === 'light'))) {
-          await page.locator('details.disclosure').first().locator('summary').click();
-          const shotPath = path.join(shotDir, `${colorScheme}-${vp.width}.png`);
-          await page.screenshot({ path: shotPath, fullPage: false });
-          console.log(`SCREENSHOT: ${shotPath}`);
+        if (shotDir && (vp.width === 320 || vp.width === 1280)) {
+          const firstDisclosure = page.locator('details.disclosure').first();
+          if (!(await firstDisclosure.evaluate((d) => d.open))) {
+            await firstDisclosure.locator('summary').click();
+          }
+          const topShot = path.join(shotDir, `${colorScheme}-${vp.width}.png`);
+          await page.screenshot({ path: topShot, fullPage: false });
+          console.log(`SCREENSHOT: ${topShot}`);
+          await firstDisclosure.locator('summary').click();
+
+          await page.locator('#changes-heading').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+          const changesShot = path.join(shotDir, `${colorScheme}-${vp.width}-changes.png`);
+          await page.screenshot({ path: changesShot, fullPage: false });
+          console.log(`SCREENSHOT: ${changesShot}`);
         }
       }
       assert.deepEqual(errors, [], `${colorScheme} reflow check must have no page errors`);

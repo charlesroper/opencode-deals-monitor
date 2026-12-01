@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id
+from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id, format_diff_title
 from opencode_monitor.cli import main
 from opencode_monitor.config import Settings
 from opencode_monitor.html_builder import build_page
@@ -147,6 +147,24 @@ def test_entry_id_deterministic_per_day_and_content() -> None:
     assert a != c
 
 
+def test_format_diff_title_pluralises_started_and_ended() -> None:
+    assert format_diff_title(1, 1, 1) == "1 model started, 1 change, 1 model ended"
+    assert format_diff_title(2, 3, 4) == "2 models started, 3 changes, 4 models ended"
+    assert format_diff_title(0, 0, 0) == "No changes"
+
+
+def test_saved_history_titles_have_valid_pluralisation() -> None:
+    import re
+
+    history_path = Path(__file__).resolve().parents[1] / "data" / "history.json"
+    if not history_path.exists():
+        pytest.skip("data/history.json not present")
+    entries = json.loads(history_path.read_text(encoding="utf-8"))
+    for entry in entries:
+        title = entry.get("title", "")
+        assert not re.search(r"\b\d+ model (?:started|ended)s\b", title), title
+
+
 def test_feed_content_escapes_model_names() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp3"))
     evil = _history(added=["<script>&boom"])
@@ -167,6 +185,11 @@ def test_page_structure_and_accessibility() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp4"))
     page = build_page(_snapshot(alpha=_entry()), [_history()], settings)
     assert '<link rel="alternate" type="application/atom+xml"' in page
+    assert (
+        '<span class="linkIcon linkIcon--feed"\n'
+        'aria-hidden="true"></span><a href="feed.xml">Atom feed</a>'
+    ) in page
+    assert "__ICON_FEED__" not in page
     assert '<a class="skipLink" href="#main-content">Skip to main content</a>' in page
     assert '<main id="main-content" class="page-main">' in page
     assert 'role="status"' not in page  # not degraded
@@ -894,6 +917,8 @@ def test_changelog_is_readable_anchored_and_newest_first() -> None:
         "chg-2026-11-20-old111",
     ]
     newest = entries[0]
+    assert newest.select_one("h4.changesLog-model") is not None
+    assert len(newest.select(".changesLog-modelItem")) == 2
     text = newest.get_text(" ", strip=True)
     assert "GLM-5.3" in text
     assert "Go allowance from $500 to $200" in text
@@ -999,11 +1024,61 @@ def test_atom_entry_links_match_changelog_anchors() -> None:
     assert link is not None
     assert link.get("href", "").endswith("/#chg-2026-11-23-abc123")
     content = entry.findtext(f"{ATOM}content") or ""
-    assert "GLM-5.3: Input price from $1.40/M to $2.75/M" in content
+    assert '<h4><span style="color:#dc2626">▼</span> GLM-5.3</h4>' in content
+    assert "<li>Input price from $1.40/M to $2.75/M</li>" in content
 
     snapshot = _snapshot(glm53=_entry(key="glm53", id="glm-5.3", name="GLM-5.3"))
     page = build_page(snapshot, history, settings)
     assert 'id="chg-2026-11-23-abc123"' in page
+
+
+def test_feed_groups_changed_models_with_coloured_markers() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-feed-grouped"))
+    history = [
+        _history(
+            added=["newbie"],
+            changed=[
+                {"key": "up", "field": "go_allowance", "old": "$60", "new": "$120"},
+                {"key": "up", "field": "badges", "old": [], "new": ["New"]},
+                {"key": "down", "field": "input_cost_per_m", "old": 1.0, "new": 2.0},
+                {"key": "mixed", "field": "go_allowance", "old": "$60", "new": "$120"},
+                {"key": "mixed", "field": "input_cost_per_m", "old": 1.0, "new": 2.0},
+            ],
+            removed=["leaver"],
+            names={
+                "newbie": "Newbie",
+                "up": "Up Model",
+                "down": "Down Model",
+                "mixed": "Mixed Model",
+                "leaver": "Leaver",
+            },
+        )
+    ]
+    root = ET.fromstring(build_feed(history, settings))
+    content = root.findtext(f"{ATOM}entry/{ATOM}content") or ""
+    soup = BeautifulSoup(content, "html.parser")
+    headings = soup.find_all("h4")
+    assert [h.get_text(" ", strip=True) for h in headings] == [
+        "▲ Up Model",
+        "▼ Down Model",
+        "Mixed Model",
+    ]
+    assert headings[0].find("span", style="color:#16a34a") is not None
+    assert headings[1].find("span", style="color:#dc2626") is not None
+    assert headings[2].find("span") is None
+    lists = [h.find_next_sibling("ul") for h in headings]
+    assert [li.get_text() for li in lists[0].find_all("li")] == [
+        "Go allowance from $60 to $120",
+        "Badges from none to New",
+    ]
+    assert [li.get_text() for li in lists[1].find_all("li")] == [
+        "Input price from $1.00/M to $2.00/M",
+    ]
+    all_uls = soup.find_all("ul")
+    assert all_uls[0].find("span", style="color:#16a34a").get_text() == "▲"
+    assert all_uls[-1].find("span", style="color:#dc2626").get_text() == "▼"
 
 
 def test_trend_column_shows_direction() -> None:
@@ -1041,30 +1116,43 @@ def test_changelog_markers_show_direction() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp25"))
     history = [
         _history(
-            title="3 changes",
+            title="5 changes",
             added=[],
             changed=[
                 {"key": "a", "field": "go_allowance", "old": "$60", "new": "$120"},
-                {"key": "a", "field": "input_cost_per_m", "old": 1.0, "new": 2.0},
                 {"key": "a", "field": "badges", "old": ["New"], "new": ["New", "Promo"]},
+                {"key": "b", "field": "input_cost_per_m", "old": 1.0, "new": 2.0},
+                {"key": "c", "field": "go_allowance", "old": "$60", "new": "$120"},
+                {"key": "c", "field": "input_cost_per_m", "old": 1.0, "new": 2.0},
             ],
-            names={"a": "Model A"},
+            names={"a": "Model A", "b": "Model B", "c": "Model C"},
         )
     ]
     page = build_page(_snapshot(), history, settings)
     soup = BeautifulSoup(page, "html.parser")
-    items = soup.select(".changesLog-items li")
-    # Allowance up: green up triangle with hidden "Better:" text.
-    assert "▲" in items[0].get_text()
-    assert "Better:" in items[0].get_text()
-    # Cost up: red down triangle with hidden "Worse:" text.
-    assert "▼" in items[1].get_text()
-    assert "Worse:" in items[1].get_text()
-    # Badge count up: better.
-    assert "Better:" in items[2].get_text()
-    # Glyphs are hidden from assistive tech; the direction is spoken as a word.
-    assert items[0].find("span", class_="changesLog-marker").get("aria-hidden") == "true"
-    assert items[1].find("span", class_="changesLog-marker--down") is not None
+    heads = soup.select("h4.changesLog-model")
+    assert len(heads) == 3
+    # All better: green up triangle on heading with hidden "Better:" text.
+    assert "▲" in heads[0].get_text()
+    assert "Better:" in heads[0].get_text()
+    assert heads[0].find("span", class_="changesLog-marker").get("aria-hidden") == "true"
+    # Single worse change: still grouped under h4 with red down triangle.
+    assert "▼" in heads[1].get_text()
+    assert "Worse:" in heads[1].get_text()
+    assert heads[1].find("span", class_="changesLog-marker--down") is not None
+    # Mixed changes: blank marker slot, no ▲/▼ or Better/Worse label.
+    assert "▲" not in heads[2].get_text()
+    assert "▼" not in heads[2].get_text()
+    assert "Better:" not in heads[2].get_text()
+    assert "Worse:" not in heads[2].get_text()
+    assert heads[2].find("span", class_="changesLog-marker") is not None
+    # Field <li> items under model subheads carry no direction markers.
+    field_items = soup.select(".changesLog-modelItem")
+    assert len(field_items) == 5
+    for item in field_items:
+        assert item.find("span", class_="changesLog-marker") is None
+        assert "▲" not in item.get_text()
+        assert "▼" not in item.get_text()
 
 
 def test_changelog_started_and_ended_markers() -> None:
@@ -1140,13 +1228,18 @@ def test_uncovered_models_link_to_brave_ai() -> None:
 def test_section_spacing_is_consistent() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp28"))
     page = build_page(_snapshot(), [_history()], settings)
+    assert ".page-main { margin-top: var(--space-l); }" in page
     assert ".page-main > * + * { margin-top: var(--space-xl); }" in page
+    assert ".pageHeader-meta + .pageHeader-meta { margin-top: var(--space-s); }" in page
     assert '<h2 class="changesLog-heading" id="changes-heading">' in page
     assert ".changesLog-heading { margin-bottom: var(--space-m); }" in page
     assert ".pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }" in page
-    # Changelog heading tokens are space-separated in DOM text.
+    # Changelog heading tokens are space-separated in DOM text, and the time
+    # sits visually above the title via flex order without altering DOM order.
     assert "</span> <time class=\"changesLog-time\"" in page
     assert "</time> <a class=\"changesLog-permalink\"" in page
+    assert "order: -1;" in page
+    assert "flex: 0 0 100%;" in page
     # Wrapped changelog lines align under the text: marker and text are
     # separate flex columns.
     assert ".changesLog-marker { flex: none; width: 1em;" in page
@@ -1420,13 +1513,26 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
     # Strip comments and url(...) literals before checking selector headers for #id.
     stripped = re.sub(r"/\*.*?\*/", "", _STYLESHEET, flags=re.DOTALL)
     stripped = re.sub(r"url\([^)]*\)", "", stripped)
-    selectors = re.findall(r"([^{};]+)\{", stripped)
-    id_selectors = [
+    selectors = [
         sel.strip()
-        for sel in selectors
-        if not sel.lstrip().startswith("@") and "#" in sel
+        for sel in re.findall(r"([^{};]+)\{", stripped)
+        if not sel.lstrip().startswith("@")
     ]
+    id_selectors = [sel for sel in selectors if "#" in sel]
     assert id_selectors == []
+    chained_classes = [
+        sel for sel in selectors if re.search(r"\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+", sel)
+    ]
+    assert chained_classes == []
+    grammar = re.compile(
+        r"^[a-z][a-zA-Z0-9]*(?:-[a-z][a-zA-Z0-9]*)*(?:--[a-z][a-zA-Z0-9]*)?$"
+    )
+    css_classes = {
+        cls for sel in selectors for cls in re.findall(r"\.([a-zA-Z0-9_-]+)", sel)
+    }
+    for cls in sorted(css_classes):
+        assert grammar.match(cls), f"CSS class {cls!r} breaks MaintainableCSS grammar"
+        assert not cls.startswith("is"), f"Unprefixed state class {cls!r} in CSS"
 
 
 def test_html_classes_follow_maintainable_css_and_glossary() -> None:
@@ -1469,3 +1575,38 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
     assert drifted_copy is None, (
         f"visible HTML copy uses drifted glossary term {drifted_copy.group(0)!r}"
     )
+
+
+def test_page_headings_follow_outline_and_reset_margins() -> None:
+    import itertools
+    import re
+
+    from bs4 import BeautifulSoup
+
+    from opencode_monitor.html_builder import _STYLESHEET
+
+    settings = _settings(Path("/tmp/opencode/test-headings"))
+    history = [
+        _history(
+            added=["a"],
+            changed=[{"key": "b", "field": "go_allowance", "old": "$60", "new": "$120"}],
+            removed=["c"],
+            names={"a": "Model A", "b": "Model B", "c": "Model C"},
+        )
+    ]
+    page = build_page(_snapshot(), history, settings)
+    soup = BeautifulSoup(page, "html.parser")
+    levels = [int(tag.name[1]) for tag in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"])]
+    assert levels and levels[0] == 1
+    for prev, curr in itertools.pairwise(levels):
+        assert curr <= prev + 1, f"heading level jumped from h{prev} to h{curr}"
+
+    reset_block = re.search(r"@layer reset\s*\{(.*?)\n\}", _STYLESHEET, flags=re.DOTALL)
+    assert reset_block is not None
+    margin_reset = re.search(r"([^{}]+)\{\s*margin:\s*0;\s*\}", reset_block.group(1))
+    assert margin_reset is not None
+    reset_tags = {part.strip() for part in margin_reset.group(1).split(",")}
+    for level in set(levels):
+        assert f"h{level}" in reset_tags, (
+            f"rendered <h{level}> is missing from @layer reset margin: 0"
+        )

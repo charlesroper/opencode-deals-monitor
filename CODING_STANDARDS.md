@@ -4,7 +4,7 @@ Judgement-call standards for code review (`/code-review`). Mechanical formatting
 
 ## Domain vocabulary
 
-- Match [GLOSSARY.md](./GLOSSARY.md) in issue titles, test names, prose, and new identifiers (**Go model**, **Not in Go**, **Disclosure**, **Go filter**); avoid drifted synonyms (`unavailable`, `unlisted`, `panel`, `curated`).
+- Match [GLOSSARY.md](./GLOSSARY.md) in issue titles, test names, prose, and new identifiers; avoid drifted synonyms (`unavailable`, `unlisted`, `panel`, `curated`).
 
 ## Status page (`src/opencode_monitor/html_builder.py`)
 
