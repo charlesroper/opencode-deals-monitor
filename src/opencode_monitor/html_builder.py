@@ -185,9 +185,9 @@ _STYLESHEET = """
     --color-tier3-accent: #8f2900;
     --color-tier4-accent: #9e4279;
     --color-tier5-accent: #0077b6;
-    --color-new-accent: #007a58;
+    --color-new-accent: #00664a;
     --color-changed-accent: #1d4ed8;
-    --color-up: #007a58;
+    --color-up: #00664a;
     --color-down: #8f2900;
     --font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo,
                  Consolas, "DejaVu Sans Mono", monospace;

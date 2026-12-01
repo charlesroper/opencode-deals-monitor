@@ -1476,11 +1476,21 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
             for fg in fg_names:
                 ratio = contrast(tokens[bg], tokens[fg])
                 assert ratio >= 4.5, f"{mode} {fg} on {bg} contrast {ratio:.2f} < 4.5"
-        dimmed = blend(tokens["color-text"], tokens["color-bg"], not_in_go_opacity)
-        dimmed_ratio = contrast(tokens["color-bg"], dimmed)
-        assert dimmed_ratio >= 4.5, (
-            f"{mode} Not in Go row contrast {dimmed_ratio:.2f} < 4.5"
-        )
+            dimmed_bg = blend(tokens[bg], tokens["color-bg"], not_in_go_opacity)
+            dimmed_text = blend(tokens["color-text"], tokens["color-bg"], not_in_go_opacity)
+            dimmed_ratio = contrast(dimmed_bg, dimmed_text)
+            assert dimmed_ratio >= 4.5, (
+                f"{mode} Not in Go text on {bg} contrast {dimmed_ratio:.2f} < 4.5"
+            )
+            for trend_token in ("color-up", "color-down"):
+                dimmed_trend = blend(
+                    tokens[trend_token], tokens["color-bg"], not_in_go_opacity
+                )
+                trend_ratio = contrast(dimmed_bg, dimmed_trend)
+                assert trend_ratio >= 3.0, (
+                    f"{mode} Not in Go {trend_token} on {bg} contrast "
+                    f"{trend_ratio:.2f} < 3.0"
+                )
 
 
 def test_inline_script_is_valid_javascript() -> None:

@@ -74,6 +74,18 @@ function trackPageErrors(page) {
   return errors;
 }
 
+async function assertClearsStickyBar(locator, msg) {
+  const rect = await locator.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const bar = document.querySelector('.tableControls').getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, barBottom: bar.bottom, vh: window.innerHeight };
+  });
+  assert.ok(
+    rect.top >= rect.barBottom - 1 && rect.bottom <= rect.vh,
+    `${msg} must clear sticky .tableControls, got ${JSON.stringify(rect)}`,
+  );
+}
+
 function assertNear(actual, expected, msg) {
   assert.ok(Math.abs(actual - expected) <= 5, `${msg}: expected ~${expected}, got ${actual}`);
 }
@@ -242,34 +254,31 @@ try {
     await page.goto(`${baseUrl}#${lastEntryId}`, { waitUntil: 'load' });
     await page.waitForTimeout(50);
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'auto');
-    const targetRect = await page.locator(`#${lastEntryId}`).evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      const bar = document.querySelector('.tableControls').getBoundingClientRect();
-      return { top: r.top, bottom: r.bottom, barBottom: bar.bottom, vh: window.innerHeight };
-    });
     const hashScrollY = await page.evaluate(() => window.scrollY);
     assert.ok(hashScrollY > savedY + 100, `URL fragment must jump past savedY (${savedY}), got ${hashScrollY}`);
-    assert.ok(targetRect.top >= targetRect.barBottom - 1 && targetRect.bottom <= targetRect.vh, `fragment target must clear sticky .tableControls, got ${JSON.stringify(targetRect)}`);
+    await assertClearsStickyBar(page.locator(`#${lastEntryId}`), 'fragment target');
 
     // Keyboard focus scrolling back up clears sticky .tableControls (WCAG 2.4.11)
-    const firstRowLink = allDisclosure.locator('tbody tr:nth-child(5) th a');
-    await firstRowLink.focus();
-    const focusedClearance = await firstRowLink.evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      const bar = document.querySelector('.tableControls').getBoundingClientRect();
-      return { top: r.top, barBottom: bar.bottom };
-    });
-    assert.ok(
-      focusedClearance.top >= focusedClearance.barBottom - 1,
-      `focused link must clear sticky .tableControls, got ${JSON.stringify(focusedClearance)}`,
-    );
+    const fifthRowLink = allDisclosure.locator('tbody tr:nth-child(5) th a');
+    await fifthRowLink.focus();
+    await assertClearsStickyBar(fifthRowLink, 'focused link');
 
-    // Scrollable table region keeps its focus ring inside .disclosure overflow:hidden
-    const tableScrollOffset = await allDisclosure.locator('.tableScroll').evaluate((el) => {
-      el.focus();
-      return getComputedStyle(el).outlineOffset;
+    // Scrollable table region shows visible inset focus ring on keyboard Tab
+    await allDisclosure.locator('summary').focus();
+    await page.keyboard.press('Tab');
+    const tableScrollFocus = await allDisclosure.locator('.tableScroll').evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        isFocused: document.activeElement === el,
+        outlineStyle: cs.outlineStyle,
+        outlineWidth: parseFloat(cs.outlineWidth),
+        outlineOffset: cs.outlineOffset,
+      };
     });
-    assert.equal(tableScrollOffset, '-2px', '.tableScroll focus outline must be inset inside .disclosure');
+    assert.equal(tableScrollFocus.isFocused, true, 'Tab from summary must focus .tableScroll');
+    assert.notEqual(tableScrollFocus.outlineStyle, 'none', '.tableScroll must have a visible focus outline');
+    assert.ok(tableScrollFocus.outlineWidth >= 2, `expected >= 2px outline, got ${tableScrollFocus.outlineWidth}`);
+    assert.equal(tableScrollFocus.outlineOffset, '-2px', '.tableScroll focus outline must be inset inside .disclosure');
 
     // Simulated bfcache pageshow (persisted: true) resyncs state from sessionStorage
     await page.evaluate(() => {
@@ -346,6 +355,19 @@ try {
           overflow.scrollWidth <= overflow.innerWidth,
           `${colorScheme} ${vp.width}x${vp.height} horizontal overflow: ${JSON.stringify(overflow)}`,
         );
+        if (colorScheme === 'light' && vp.width === 390) {
+          const secondEntryId = await page.locator('.changesLog-entry').nth(1).getAttribute('id');
+          await page.goto(`${baseUrl}#${secondEntryId}`, { waitUntil: 'load' });
+          await page.waitForTimeout(50);
+          await assertClearsStickyBar(page.locator(`#${secondEntryId}`), 'mobile 390px fragment target');
+
+          const mobileAll = disclosureFor(page, 'all-models-heading');
+          await mobileAll.locator('summary').click();
+          await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+          const mobileRowLink = mobileAll.locator('tbody tr:nth-child(5) th a');
+          await mobileRowLink.focus();
+          await assertClearsStickyBar(mobileRowLink, 'mobile 390px focused link');
+        }
         if (shotDir && (vp.width === 320 || vp.width === 1280)) {
           const firstDisclosure = page.locator('details.disclosure').first();
           if (!(await firstDisclosure.evaluate((d) => d.open))) {
