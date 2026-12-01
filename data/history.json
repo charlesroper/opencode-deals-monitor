@@ -320,5 +320,20 @@
       "step5": "Step 5",
       "step5preview": "Step 5 Preview"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-01:5a6041e475",
+    "timestamp": "2026-12-01T11:45:27Z",
+    "title": "1 model ended",
+    "added": [],
+    "changed": [],
+    "removed": [
+      "kimik27code"
+    ],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "kimik27code": "Kimi K2.7 Code"
+    }
   }
 ]
