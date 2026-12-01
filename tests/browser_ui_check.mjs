@@ -86,6 +86,27 @@ async function assertClearsStickyBar(locator, msg) {
   );
 }
 
+async function assertTableScrollFocusOnTab(page, disclosure) {
+  await disclosure.locator('summary').focus();
+  await page.keyboard.press('Tab');
+  const focus = await disclosure.locator('.tableScroll').evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return {
+      isFocused: document.activeElement === el,
+      outlineStyle: cs.outlineStyle,
+      outlineWidth: parseFloat(cs.outlineWidth),
+      outlineOffset: cs.outlineOffset,
+      outlineColor: cs.outlineColor,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+    };
+  });
+  assert.equal(focus.isFocused, true, 'Tab from summary must focus .tableScroll');
+  assert.notEqual(focus.outlineStyle, 'none', '.tableScroll must have a visible focus outline');
+  assert.ok(focus.outlineWidth >= 2, `expected >= 2px outline, got ${focus.outlineWidth}`);
+  assert.equal(focus.outlineOffset, '-2px', '.tableScroll focus outline must be inset inside .disclosure');
+  assert.notEqual(focus.outlineColor, focus.bodyBg, '.tableScroll focus outline must contrast with page background');
+}
+
 function assertNear(actual, expected, msg) {
   assert.ok(Math.abs(actual - expected) <= 5, `${msg}: expected ~${expected}, got ${actual}`);
 }
@@ -264,21 +285,7 @@ try {
     await assertClearsStickyBar(fifthRowLink, 'focused link');
 
     // Scrollable table region shows visible inset focus ring on keyboard Tab
-    await allDisclosure.locator('summary').focus();
-    await page.keyboard.press('Tab');
-    const tableScrollFocus = await allDisclosure.locator('.tableScroll').evaluate((el) => {
-      const cs = getComputedStyle(el);
-      return {
-        isFocused: document.activeElement === el,
-        outlineStyle: cs.outlineStyle,
-        outlineWidth: parseFloat(cs.outlineWidth),
-        outlineOffset: cs.outlineOffset,
-      };
-    });
-    assert.equal(tableScrollFocus.isFocused, true, 'Tab from summary must focus .tableScroll');
-    assert.notEqual(tableScrollFocus.outlineStyle, 'none', '.tableScroll must have a visible focus outline');
-    assert.ok(tableScrollFocus.outlineWidth >= 2, `expected >= 2px outline, got ${tableScrollFocus.outlineWidth}`);
-    assert.equal(tableScrollFocus.outlineOffset, '-2px', '.tableScroll focus outline must be inset inside .disclosure');
+    await assertTableScrollFocusOnTab(page, allDisclosure);
 
     // Simulated bfcache pageshow (persisted: true) resyncs state from sessionStorage
     await page.evaluate(() => {
@@ -367,6 +374,12 @@ try {
           const mobileRowLink = mobileAll.locator('tbody tr:nth-child(5) th a');
           await mobileRowLink.focus();
           await assertClearsStickyBar(mobileRowLink, 'mobile 390px focused link');
+        }
+        if (colorScheme === 'dark' && vp.width === 1280) {
+          const darkDisclosure = disclosureFor(page, 'all-models-heading');
+          await darkDisclosure.locator('summary').click();
+          await assertTableScrollFocusOnTab(page, darkDisclosure);
+          await darkDisclosure.locator('summary').click();
         }
         if (shotDir && (vp.width === 320 || vp.width === 1280)) {
           const firstDisclosure = page.locator('details.disclosure').first();

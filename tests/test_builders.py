@@ -1417,21 +1417,37 @@ def test_step_summary_written(
     assert "Models tracked:" in text
 
 
+def _rel_lum(hex_colour: str) -> float:
+    channels = []
+    for idx in (1, 3, 5):
+        c = int(hex_colour[idx : idx + 2], 16) / 255.0
+        channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def _contrast(c1: str, c2: str) -> float:
+    l1, l2 = _rel_lum(c1), _rel_lum(c2)
+    return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+
+def test_atom_markers_meet_contrast() -> None:
+    import re
+
+    from opencode_monitor.atom_builder import _atom_marker
+
+    for trend in ("up", "down"):
+        match = re.search(r"color:(#[0-9a-fA-F]{6})", _atom_marker(trend))
+        assert match is not None
+        colour = match.group(1)
+        for bg in ("#ffffff", "#141414"):
+            ratio = _contrast(bg, colour)
+            assert ratio >= 3.0, f"Atom {trend} marker {colour} on {bg} {ratio:.2f} < 3.0"
+
+
 def test_css_tokens_meet_wcag_aa_contrast() -> None:
     import re
 
     from opencode_monitor.html_builder import _STYLESHEET
-
-    def rel_lum(hex_colour: str) -> float:
-        channels = []
-        for idx in (1, 3, 5):
-            c = int(hex_colour[idx : idx + 2], 16) / 255.0
-            channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
-        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
-
-    def contrast(c1: str, c2: str) -> float:
-        l1, l2 = rel_lum(c1), rel_lum(c2)
-        return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
 
     dark_marker = "@media (prefers-color-scheme: dark)"
     light_css, dark_css = _STYLESHEET.split(dark_marker, 1)
@@ -1474,11 +1490,11 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
     for mode, tokens in (("light", light_tokens), ("dark", dark_tokens)):
         for bg in bg_names:
             for fg in fg_names:
-                ratio = contrast(tokens[bg], tokens[fg])
+                ratio = _contrast(tokens[bg], tokens[fg])
                 assert ratio >= 4.5, f"{mode} {fg} on {bg} contrast {ratio:.2f} < 4.5"
             dimmed_bg = blend(tokens[bg], tokens["color-bg"], not_in_go_opacity)
             dimmed_text = blend(tokens["color-text"], tokens["color-bg"], not_in_go_opacity)
-            dimmed_ratio = contrast(dimmed_bg, dimmed_text)
+            dimmed_ratio = _contrast(dimmed_bg, dimmed_text)
             assert dimmed_ratio >= 4.5, (
                 f"{mode} Not in Go text on {bg} contrast {dimmed_ratio:.2f} < 4.5"
             )
@@ -1486,7 +1502,7 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
                 dimmed_trend = blend(
                     tokens[trend_token], tokens["color-bg"], not_in_go_opacity
                 )
-                trend_ratio = contrast(dimmed_bg, dimmed_trend)
+                trend_ratio = _contrast(dimmed_bg, dimmed_trend)
                 assert trend_ratio >= 3.0, (
                     f"{mode} Not in Go {trend_token} on {bg} contrast "
                     f"{trend_ratio:.2f} < 3.0"
@@ -1566,6 +1582,26 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
     for cls in sorted(css_classes):
         assert grammar.match(cls), f"CSS class {cls!r} breaks MaintainableCSS grammar"
         assert not cls.startswith("is"), f"Unprefixed state class {cls!r} in CSS"
+
+    _, components_css = stripped.split("@layer components {", 1)
+    component_selectors = [
+        part.strip()
+        for block in re.findall(r"([^{};]+)\{", components_css)
+        if not block.lstrip().startswith("@")
+        for part in block.split(",")
+    ]
+    single_class_re = re.compile(r"^\.[a-z][a-zA-Z0-9-]*(?::+[\w-]+)*$")
+    sibling_re = re.compile(r"^(\.[a-z][a-zA-Z0-9-]*) \+ \1$")
+    allowed_zero_js = {
+        ".disclosure[open] > .disclosure-toggle::before",
+        "main:has(.goFilter-input:checked) .modelTable-row-isNotInGo",
+    }
+    for sel in component_selectors:
+        assert (
+            single_class_re.match(sel)
+            or sibling_re.match(sel)
+            or sel in allowed_zero_js
+        ), f"Selector {sel!r} in @layer components breaks MaintainableCSS single-class rule"
 
 
 def test_html_classes_follow_maintainable_css_and_glossary() -> None:
