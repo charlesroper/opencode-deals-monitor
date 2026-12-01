@@ -654,13 +654,37 @@ def test_allowance_sort_values_handle_edge_cases() -> None:
 
 
 def test_page_has_no_external_assets() -> None:
+    import re
+
+    from bs4 import BeautifulSoup
+
     settings = _settings(Path("/tmp/opencode/test-tmp5"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
-    assert "<script>" in page  # inline sorter only
-    assert "<script src" not in page
-    assert 'src="http' not in page  # no external assets
-    assert 'background-image: url("data:image/png;base64,' in page
-    assert "@import" not in page
+    soup = BeautifulSoup(page, "html.parser")
+
+    scripts = soup.select("script")
+    assert scripts and all(tag.get("src") is None for tag in scripts)
+
+    allowed_link_rels = {"canonical", "alternate", "icon"}
+    for link in soup.select("link"):
+        rels = set(link.get("rel") or [])
+        assert rels and rels <= allowed_link_rels, f"Disallowed <link rel={rels!r}>"
+        if "icon" in rels:
+            assert str(link.get("href", "")).startswith("data:")
+
+    asset_selector = (
+        "img[src], iframe[src], video[src], audio[src], source[src], embed[src], object[data]"
+    )
+    for el in soup.select(asset_selector):
+        ref = str(el.get("src") or el.get("data") or "")
+        assert ref.startswith("data:"), f"Non-embedded asset breaks self-contained rule: {ref}"
+
+    style_text = "\n".join(tag.string or "" for tag in soup.select("style"))
+    assert "@import" not in style_text
+    assert 'background-image: url("data:image/png;base64,' in style_text
+    for _, url in re.findall(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)", style_text):
+        assert url.startswith("data:"), f"External CSS url({url!r}) breaks self-contained rule"
+
     # External destinations exist only as user-facing links.
     assert 'href="https://search.brave.com/ask?q=' in page
 
@@ -693,13 +717,29 @@ def test_empty_states_render_copy() -> None:
 # --- CLI end-to-end ------------------------------------------------------
 
 
-def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    import struct
-
+def _configure_cli_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Settings:
     settings = _settings(tmp_path)
     monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
     monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
     monkeypatch.setenv("PUBLIC_BASE_URL", settings.public_base_url)
+    return settings
+
+
+def _public_paths(settings: Settings) -> tuple[Path, ...]:
+    return (
+        settings.html_path,
+        settings.feed_path,
+        settings.icon_path,
+        settings.deals_path,
+        settings.robots_path,
+        settings.sitemap_path,
+    )
+
+
+def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import struct
+
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     code = main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE])
     assert code == 0
     state = json.loads(settings.state_path.read_text(encoding="utf-8"))
@@ -736,42 +776,27 @@ def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyP
 
 
 def test_second_run_is_quiet(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    tracked_paths = (
-        settings.state_path,
-        settings.history_path,
-        settings.feed_path,
-        settings.html_path,
-        settings.deals_path,
-        settings.robots_path,
-        settings.sitemap_path,
-    )
-    before = {path: path.read_text(encoding="utf-8") for path in tracked_paths}
+    tracked_paths = (settings.state_path, settings.history_path, *_public_paths(settings))
+    before = {path: path.read_bytes() for path in tracked_paths}
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    after = {path: path.read_text(encoding="utf-8") for path in tracked_paths}
+    after = {path: path.read_bytes() for path in tracked_paths}
     assert before == after
 
 
 def test_dry_run_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--dry-run", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     assert not settings.state_path.exists()
-    assert not settings.feed_path.exists()
-    assert not settings.robots_path.exists()
-    assert not settings.sitemap_path.exists()
+    for path in _public_paths(settings):
+        assert not path.exists()
 
 
 def test_force_rebuilds_public_only(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     state_before = settings.state_path.read_text(encoding="utf-8")
     assert main(
@@ -785,20 +810,11 @@ def test_force_rebuilds_public_only(
 def test_render_only_rebuilds_public_from_saved_state(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     state_before = settings.state_path.read_text(encoding="utf-8")
     history_before = settings.history_path.read_text(encoding="utf-8")
-    public_paths = (
-        settings.html_path,
-        settings.feed_path,
-        settings.icon_path,
-        settings.deals_path,
-        settings.robots_path,
-        settings.sitemap_path,
-    )
+    public_paths = _public_paths(settings)
     for path in public_paths:
         path.unlink()
     settings.public_dir.rmdir()
@@ -813,9 +829,7 @@ def test_render_only_rebuilds_public_from_saved_state(
 def test_render_only_without_state_returns_error(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--render-only"]) == 1
     assert not settings.html_path.exists()
     assert not settings.feed_path.exists()
@@ -824,9 +838,7 @@ def test_render_only_without_state_returns_error(
 def test_missing_json_fixture_is_fatal(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     code = main(["--json-fixture", str(tmp_path / "nope.json")])
     assert code == 1
     assert not settings.state_path.exists()
@@ -835,9 +847,7 @@ def test_missing_json_fixture_is_fatal(
 def test_degraded_console_exits_two_and_carries_forward(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     # Healthy first run.
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     state_before = json.loads(settings.state_path.read_text(encoding="utf-8"))
@@ -864,9 +874,7 @@ def test_degraded_console_exits_two_and_carries_forward(
 def test_history_appends_and_caps(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     monkeypatch.setenv("HISTORY_LIMIT", "2")
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     history = json.loads(settings.history_path.read_text(encoding="utf-8"))
@@ -901,9 +909,7 @@ def test_history_appends_and_caps(
 def test_change_stamps_last_changed_and_trend(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     state = json.loads(settings.state_path.read_text(encoding="utf-8"))
     glm = state["models"]["glm53"]
@@ -933,9 +939,7 @@ def test_change_stamps_last_changed_and_trend(
 def test_link_check_records_verified_urls(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     monkeypatch.setattr(
         "opencode_monitor.cli.url_exists",
         lambda url, **_: url.endswith("/glm-5-3"),
@@ -965,9 +969,7 @@ def test_link_check_records_verified_urls(
 def test_no_link_check_flag_skips_verification(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
 
     def explode(url: str, **_: object) -> bool:
         raise AssertionError("link check should not run")
@@ -1352,9 +1354,7 @@ def test_section_spacing_is_consistent() -> None:
 def test_force_run_populates_links_without_history_entry(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(
         ["--no-link-check", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]
     ) == 0
@@ -1504,9 +1504,7 @@ def test_models_outside_the_go_sets_are_faded() -> None:
 def test_step_summary_written(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _settings(tmp_path)
-    monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
-    monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    _configure_cli_env(tmp_path, monkeypatch)
     summary = tmp_path / "summary.md"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0

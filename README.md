@@ -19,11 +19,12 @@ OpenCode Go console for monthly allowances and promotional badges.
 
 ## What gets published
 
-Each publishing run writes three files and deploys them to GitHub Pages:
+Each publishing run writes static files to `public/` and deploys them to GitHub Pages:
 
 - **`feed.xml`** is an Atom 1.0 feed for readers and RSS-to-email services.
 - **`index.html`** is a static status page, described below.
 - **`deals.json`** is a JSON snapshot for scripts and dashboards.
+- **`icon.png`**, **`robots.txt`**, and **`sitemap.xml`** provide the site icon and crawler metadata.
 
 Quiet days write nothing and exit `0`, so the live site stays untouched.
 
@@ -41,7 +42,7 @@ command. One run follows six steps:
 2. **Parse.** Read the JSON directly. Read the console table with BeautifulSoup; the table ships complete in the HTML.
 3. **Merge.** Join on a normalised key, keep models found in only one source, and carry forward allowances and badges when the console scrape degrades.
 4. **Diff.** Compare with the last snapshot. Sort the result into models that started, changed or ended, and stamp each change with its date and trend.
-5. **Publish.** Stop on a quiet day and write nothing. Otherwise write state and history, run the link check, then write the Atom feed, the status page and the JSON snapshot.
+5. **Publish.** Stop on a quiet day and write nothing. Otherwise write state and history, run the link check, then write the Atom feed, status page, JSON snapshot, site icon, and crawler metadata.
 6. **Deploy.** The workflow commits state changes, uploads the site and deploys it from a second job. GitHub sends a failure email.
 
 ## The status page
@@ -192,7 +193,7 @@ All settings have defaults and can be overridden with environment variables:
 | :--- | :--- | :--- |
 | `MODELS_API_URL` | `https://models.dev/api.json` | Structured models JSON endpoint |
 | `CONSOLE_GO_URL` | `https://opencode.ai/console/go` | OpenCode Go console page |
-| `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links and ids |
+| `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links, canonical/OG tags, robots.txt, and sitemap |
 | `FEED_TITLE` | `OpenCode Go Deals Monitor` | Page and feed title |
 | `HISTORY_LIMIT` | `30` | Entries kept in `data/history.json` and `feed.xml` |
 | `DATA_DIR` | `data` | Directory for `state.json` and `history.json` |
