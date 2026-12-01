@@ -187,8 +187,8 @@ _STYLESHEET = """
     --color-tier5-accent: #0077b6;
     --color-new-accent: #007a58;
     --color-changed-accent: #1d4ed8;
-    --color-up: #146c2e;
-    --color-down: #b91c1c;
+    --color-up: #007a58;
+    --color-down: #8f2900;
     --font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo,
                  Consolas, "DejaVu Sans Mono", monospace;
     --space-xs: 0.25rem;
@@ -221,13 +221,19 @@ _STYLESHEET = """
       --color-tier5-accent: #56b4e9;
       --color-new-accent: #009e73;
       --color-changed-accent: #3b73e0;
-      --color-up: #3fb950;
-      --color-down: #ff7b72;
+      --color-up: #00c28d;
+      --color-down: #ff7c14;
     }
   }
 }
 
 @layer base {
+  html { scroll-padding-top: 8rem; }
+
+  @media (max-width: 40rem) {
+    html { scroll-padding-top: 13rem; }
+  }
+
   body {
     font-family: var(--font-mono);
     font-size: 0.9375rem;
@@ -457,6 +463,8 @@ _STYLESHEET = """
     overflow-x: auto;
   }
 
+  .tableScroll:focus-visible { outline-offset: -2px; }
+
   .modelTable { width: 100%; }
 
   .modelTable-caption {
@@ -556,9 +564,9 @@ _STYLESHEET = """
     white-space: nowrap;
   }
 
+  /* Inherits row text colour so opacity: 0.72 on Not in Go rows stays >= 4.5:1. */
   .badges-item--muted {
     border-style: dashed;
-    color: var(--color-text-muted);
   }
 
   .trend {

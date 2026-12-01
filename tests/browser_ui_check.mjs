@@ -244,11 +244,32 @@ try {
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'auto');
     const targetRect = await page.locator(`#${lastEntryId}`).evaluate((el) => {
       const r = el.getBoundingClientRect();
-      return { top: r.top, bottom: r.bottom, vh: window.innerHeight };
+      const bar = document.querySelector('.tableControls').getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, barBottom: bar.bottom, vh: window.innerHeight };
     });
     const hashScrollY = await page.evaluate(() => window.scrollY);
     assert.ok(hashScrollY > savedY + 100, `URL fragment must jump past savedY (${savedY}), got ${hashScrollY}`);
-    assert.ok(targetRect.top >= 0 && targetRect.bottom <= targetRect.vh, `fragment target must be visible in viewport, got ${JSON.stringify(targetRect)}`);
+    assert.ok(targetRect.top >= targetRect.barBottom - 1 && targetRect.bottom <= targetRect.vh, `fragment target must clear sticky .tableControls, got ${JSON.stringify(targetRect)}`);
+
+    // Keyboard focus scrolling back up clears sticky .tableControls (WCAG 2.4.11)
+    const firstRowLink = allDisclosure.locator('tbody tr:nth-child(5) th a');
+    await firstRowLink.focus();
+    const focusedClearance = await firstRowLink.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const bar = document.querySelector('.tableControls').getBoundingClientRect();
+      return { top: r.top, barBottom: bar.bottom };
+    });
+    assert.ok(
+      focusedClearance.top >= focusedClearance.barBottom - 1,
+      `focused link must clear sticky .tableControls, got ${JSON.stringify(focusedClearance)}`,
+    );
+
+    // Scrollable table region keeps its focus ring inside .disclosure overflow:hidden
+    const tableScrollOffset = await allDisclosure.locator('.tableScroll').evaluate((el) => {
+      el.focus();
+      return getComputedStyle(el).outlineOffset;
+    });
+    assert.equal(tableScrollOffset, '-2px', '.tableScroll focus outline must be inset inside .disclosure');
 
     // Simulated bfcache pageshow (persisted: true) resyncs state from sessionStorage
     await page.evaluate(() => {

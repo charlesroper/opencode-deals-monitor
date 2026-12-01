@@ -154,12 +154,12 @@ def group_changes_by_model(
 
 
 def _atom_marker(trend: str | None) -> str:
-    # Mid-tone colours keep 3:1+ contrast on both light and dark reader themes;
-    # readers that strip inline styles fall back to monochrome glyphs.
+    # Okabe-Ito mid-tone colours keep 3:1+ contrast on both light and dark
+    # reader themes; readers that strip inline styles fall back to glyphs.
     if trend == "up":
-        return '<span style="color:#16a34a">▲</span> '
+        return '<span style="color:#009e73">▲</span> '
     if trend == "down":
-        return '<span style="color:#dc2626">▼</span> '
+        return '<span style="color:#d55e00">▼</span> '
     return ""
 
 

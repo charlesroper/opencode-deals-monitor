@@ -1024,7 +1024,7 @@ def test_atom_entry_links_match_changelog_anchors() -> None:
     assert link is not None
     assert link.get("href", "").endswith("/#chg-2026-11-23-abc123")
     content = entry.findtext(f"{ATOM}content") or ""
-    assert '<h4><span style="color:#dc2626">▼</span> GLM-5.3</h4>' in content
+    assert '<h4><span style="color:#d55e00">▼</span> GLM-5.3</h4>' in content
     assert "<li>Input price from $1.40/M to $2.75/M</li>" in content
 
     snapshot = _snapshot(glm53=_entry(key="glm53", id="glm-5.3", name="GLM-5.3"))
@@ -1065,8 +1065,8 @@ def test_feed_groups_changed_models_with_coloured_markers() -> None:
         "▼ Down Model",
         "Mixed Model",
     ]
-    assert headings[0].find("span", style="color:#16a34a") is not None
-    assert headings[1].find("span", style="color:#dc2626") is not None
+    assert headings[0].find("span", style="color:#009e73") is not None
+    assert headings[1].find("span", style="color:#d55e00") is not None
     assert headings[2].find("span") is None
     lists = [h.find_next_sibling("ul") for h in headings]
     assert [li.get_text() for li in lists[0].find_all("li")] == [
@@ -1077,8 +1077,8 @@ def test_feed_groups_changed_models_with_coloured_markers() -> None:
         "Input price from $1.00/M to $2.00/M",
     ]
     all_uls = soup.find_all("ul")
-    assert all_uls[0].find("span", style="color:#16a34a").get_text() == "▲"
-    assert all_uls[-1].find("span", style="color:#dc2626").get_text() == "▼"
+    assert all_uls[0].find("span", style="color:#009e73").get_text() == "▲"
+    assert all_uls[-1].find("span", style="color:#d55e00").get_text() == "▼"
 
 
 def test_trend_column_shows_direction() -> None:
@@ -1453,11 +1453,34 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
     ]
     fg_names = ["color-text", "color-text-muted", "color-up", "color-down"]
 
+    def blend(fg_hex: str, bg_hex: str, alpha: float) -> str:
+        parts = []
+        for idx in (1, 3, 5):
+            f = int(fg_hex[idx : idx + 2], 16)
+            b = int(bg_hex[idx : idx + 2], 16)
+            parts.append(round(f * alpha + b * (1 - alpha)))
+        return f"#{parts[0]:02x}{parts[1]:02x}{parts[2]:02x}"
+
+    not_in_go_match = re.search(
+        r"\.modelTable-row-isNotInGo\s*\{\s*opacity:\s*([0-9.]+)\s*;\s*\}",
+        _STYLESHEET,
+    )
+    assert not_in_go_match is not None
+    not_in_go_opacity = float(not_in_go_match.group(1))
+    muted_badge_match = re.search(r"\.badges-item--muted\s*\{([^}]*)\}", _STYLESHEET)
+    assert muted_badge_match is not None
+    assert "color-text-muted" not in muted_badge_match.group(1)
+
     for mode, tokens in (("light", light_tokens), ("dark", dark_tokens)):
         for bg in bg_names:
             for fg in fg_names:
                 ratio = contrast(tokens[bg], tokens[fg])
                 assert ratio >= 4.5, f"{mode} {fg} on {bg} contrast {ratio:.2f} < 4.5"
+        dimmed = blend(tokens["color-text"], tokens["color-bg"], not_in_go_opacity)
+        dimmed_ratio = contrast(tokens["color-bg"], dimmed)
+        assert dimmed_ratio >= 4.5, (
+            f"{mode} Not in Go row contrast {dimmed_ratio:.2f} < 4.5"
+        )
 
 
 def test_inline_script_is_valid_javascript() -> None:
