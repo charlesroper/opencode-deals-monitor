@@ -335,5 +335,97 @@
     "names": {
       "kimik27code": "Kimi K2.7 Code"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-01:276425198f",
+    "timestamp": "2026-12-01T22:24:02Z",
+    "title": "1 model started, 10 changes",
+    "added": [
+      "beamcontributor"
+    ],
+    "changed": [
+      {
+        "key": "beamfree",
+        "field": "go_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "beamfree",
+        "field": "go_plus_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "beamfree",
+        "field": "badges",
+        "old": [
+          "Limited regions",
+          "Limited time"
+        ],
+        "new": []
+      },
+      {
+        "key": "glm52",
+        "field": "go_allowance",
+        "old": "$60",
+        "new": null
+      },
+      {
+        "key": "glm52",
+        "field": "go_plus_allowance",
+        "old": "$180",
+        "new": null
+      },
+      {
+        "key": "hy4",
+        "field": "badges",
+        "old": [
+          "New"
+        ],
+        "new": []
+      },
+      {
+        "key": "kimik31pro",
+        "field": "go_allowance",
+        "old": "$15",
+        "new": "$60"
+      },
+      {
+        "key": "kimik31pro",
+        "field": "go_plus_allowance",
+        "old": "$60",
+        "new": "$120"
+      },
+      {
+        "key": "longcat25",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited regions"
+        ],
+        "new": []
+      },
+      {
+        "key": "qwen4max",
+        "field": "badges",
+        "old": [
+          "New"
+        ],
+        "new": []
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "beamcontributor": "Beam Contributor",
+      "beamfree": "Beam Free",
+      "glm52": "GLM-5.2",
+      "hy4": "Hy4",
+      "kimik31pro": "Kimi K3.1 Pro",
+      "longcat25": "LongCat-2.5",
+      "qwen4max": "Qwen4 Max"
+    }
   }
 ]
