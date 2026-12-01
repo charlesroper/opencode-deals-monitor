@@ -282,7 +282,10 @@ try {
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'auto');
     const hashScrollY = await page.evaluate(() => window.scrollY);
     assert.ok(hashScrollY > savedY + 100, `URL fragment must jump past savedY (${savedY}), got ${hashScrollY}`);
-    await assertClearsStickyBar(page.locator(`#${lastEntryId}`), 'fragment target');
+    await assertClearsStickyBar(
+      page.locator(`#${lastEntryId} .changesLog-entryTitle`),
+      'fragment target',
+    );
 
     // Keyboard focus scrolling back up clears sticky .tableControls (WCAG 2.4.11)
     const fifthRowLink = allDisclosure.locator('tbody tr:nth-child(5) th a');
@@ -373,7 +376,10 @@ try {
           const secondEntryId = await page.locator('.changesLog-entry').nth(1).getAttribute('id');
           await page.goto(`${baseUrl}#${secondEntryId}`, { waitUntil: 'load' });
           await page.waitForTimeout(50);
-          await assertClearsStickyBar(page.locator(`#${secondEntryId}`), 'mobile 390px fragment target');
+          await assertClearsStickyBar(
+            page.locator(`#${secondEntryId} .changesLog-entryTitle`),
+            'mobile 390px fragment target',
+          );
 
           const mobileAll = disclosureFor(page, 'all-models-heading');
           await mobileAll.locator('summary').click();
