@@ -453,11 +453,41 @@ def test_sort_values_are_machine_readable() -> None:
     assert cells[5]["data-value"] == "1.0"  # In $/M
     assert cells[6]["data-value"] == "2.0"  # Out $/M
     assert cells[7].get("data-value") is None  # ID: plain text
-    assert cells[8]["data-value"] == "opencode-go"  # providers
+    assert cells[8].get("data-value") is None  # providers: matches cell text
     assert cells[9]["data-value"] == "1000"  # context
     assert cells[10]["data-value"] == "100"  # output cap
-    assert cells[11]["data-value"] == "2026-11-01"  # first seen
-    assert cells[12]["data-value"] == "2026-11-01"  # last changed
+    assert cells[11].get("data-value") is None  # first seen: matches cell text
+    assert cells[12].get("data-value") is None  # last changed: matches cell text
+    # Single badge skips the flex wrapper span; missing text fields keep empty sort keys.
+    assert cells[4].select_one(".badges") is None
+    assert cells[4].select_one(".badges-item").get_text() == "New"
+
+    bare = build_page(
+        _snapshot(
+            bare=_entry(
+                key="bare",
+                id="bare",
+                name="Bare",
+                badges=["New", "Free"],
+                providers=[],
+                last_changed=None,
+                allowance_since=None,
+            )
+        ),
+        [],
+        settings,
+    )
+    bare_soup = BeautifulSoup(bare, "html.parser")
+    bare_cells = bare_soup.select_one(
+        '[aria-labelledby="all-models-heading"] .modelTable tbody tr'
+    ).find_all("td")
+    assert bare_cells[4].select_one(".badges") is not None
+    assert bare_cells[8]["data-value"] == ""
+    assert bare_cells[12]["data-value"] == ""
+    new_cells = bare_soup.select_one(
+        '[aria-labelledby="new-heading"] .modelTable tbody tr'
+    ).find_all("td")
+    assert new_cells[7]["data-value"] == ""
 
 
 def test_all_models_columns_match_deal_table_order() -> None:
@@ -1292,10 +1322,8 @@ def test_model_names_link_when_verified() -> None:
     link = soup.select_one('a[href="https://artificialanalysis.ai/models/linked"]')
     assert link is not None
     assert link.get_text() == "Linked"
-    icon = link.find_previous_sibling("span")
-    assert icon is not None
-    assert "linkIcon--aa" in icon.get("class", [])
-    assert icon.get("aria-hidden") == "true"
+    assert link.find_previous_sibling("span") is None
+    assert "modelTable-modelLink--aa" in link.get("class", [])
     assert "Brave Ask" in page
 
 
@@ -1318,9 +1346,8 @@ def test_uncovered_models_link_to_brave_ai() -> None:
         "broad community opinion. Cite sources."
     )
     assert href == "https://search.brave.com/ask?q=" + quote_plus(expected_prompt)
-    icon = link.find_previous_sibling("span")
-    assert icon is not None
-    assert "linkIcon--brave" in icon.get("class", [])
+    assert link.find_previous_sibling("span") is None
+    assert "modelTable-modelLink--brave" in link.get("class", [])
     assert link["target"] == "_blank"
     assert link["rel"] == ["noopener", "noreferrer"]
 
@@ -1418,6 +1445,19 @@ def test_links_column_order_and_presence() -> None:
         for link in cell.select("a"):
             assert link["target"] == "_blank"
             assert link["rel"] == ["noopener", "noreferrer"]
+            assert link.find("span") is None
+    full_classes = [link.get("class", []) for link in cells["Full Model"].select("a")]
+    assert [
+        cls
+        for link_classes in full_classes
+        for cls in link_classes
+        if cls.startswith("linksCell-link--")
+    ] == [
+        "linksCell-link--brave",
+        "linksCell-link--opencode",
+        "linksCell-link--aa",
+        "linksCell-link--epoch",
+    ]
     for heading in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th'):
         link = heading.find("a")
         assert link is not None
@@ -1448,11 +1488,12 @@ def test_model_name_prefers_opencode_page() -> None:
     soup = BeautifulSoup(page, "html.parser")
     page_link = soup.find("a", string="Page Model")
     assert page_link["href"] == "https://opencode.ai/data/maker/page-model"
-    icon = page_link.find_previous_sibling("span")
-    assert "linkIcon--opencode" in icon.get("class", [])
+    assert page_link.find_previous_sibling("span") is None
+    assert "modelTable-modelLink--opencode" in page_link.get("class", [])
     fallback_link = soup.find("a", string="Fallback")
     assert "artificialanalysis.ai" in fallback_link["href"]
-    assert "linkIcon--aa" in fallback_link.find_previous_sibling("span").get("class", [])
+    assert fallback_link.find_previous_sibling("span") is None
+    assert "modelTable-modelLink--aa" in fallback_link.get("class", [])
 
 
 def test_models_outside_the_go_sets_are_faded() -> None:
@@ -1775,3 +1816,47 @@ def test_page_headings_follow_outline_and_reset_margins() -> None:
         assert f"h{level}" in reset_tags, (
             f"rendered <h{level}> is missing from @layer reset margin: 0"
         )
+
+
+def test_disclosure_tables_and_recent_changes_stay_within_dom_and_containment_budget() -> None:
+    import re
+
+    from bs4 import BeautifulSoup
+
+    from opencode_monitor.html_builder import _STYLESHEET
+
+    assert _STYLESHEET.count("content-visibility:") == 2
+    for selector in (r"\.tableScroll", r"\.changesLog-entry"):
+        block = re.search(rf"{selector}\s*\{{([^}}]*)\}}", _STYLESHEET)
+        assert block is not None, f"Missing CSS block for {selector}"
+        assert "content-visibility: auto;" in block.group(1)
+        assert "contain-intrinsic-size:" in block.group(1)
+
+    settings = _settings(Path("/tmp/opencode/test-budget"))
+    snapshot = _snapshot(
+        standard=_entry(key="standard", id="standard", name="Standard", badges=["New"]),
+        full=_entry(
+            key="full",
+            id="full",
+            name="Full",
+            badges=["New", "Free"],
+            last_trend="up",
+            info_url="https://artificialanalysis.ai/models/full",
+            epoch_url="https://epoch.ai/models/full",
+            opencode_url="https://opencode.ai/data/maker/full",
+        ),
+    )
+    soup = BeautifulSoup(build_page(snapshot, [], settings), "html.parser")
+    assert soup.select("table .linkIcon") == []
+    by_name = {
+        th.get_text(): th.find_parent("tr")
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
+    }
+    assert len(by_name["Standard"].find_all(True)) <= 20
+    assert len(by_name["Full"].find_all(True)) <= 27
+    deal_by_name = {
+        th.get_text(): th.find_parent("tr")
+        for th in soup.select('[aria-labelledby="new-heading"] .modelTable tbody th')
+    }
+    assert len(deal_by_name["Standard"].find_all(True)) <= 14
+    assert len(deal_by_name["Full"].find_all(True)) <= 21

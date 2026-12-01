@@ -506,6 +506,8 @@ _STYLESHEET = """
   .disclosure-title { font-size: 1.0625rem; margin: 0; }
 
   .tableScroll {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 20rem;
     overflow-x: auto;
   }
 
@@ -534,6 +536,26 @@ _STYLESHEET = """
   .modelTable-cell--first {
     box-shadow: inset 4px 0 0 var(--row-accent, transparent);
   }
+
+  .modelTable-modelLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  .modelTable-modelLink::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: var(--space-xs);
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .modelTable-modelLink--aa::before { background-image: url("__FAVICON_AA__"); }
+  .modelTable-modelLink--brave::before { background-image: url("__FAVICON_BRAVE__"); }
+  .modelTable-modelLink--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
   .modelTable-sort {
     display: block;
@@ -603,6 +625,7 @@ _STYLESHEET = """
   }
 
   .badges-item {
+    display: inline-block;
     padding: 0.125rem var(--space-s);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
@@ -638,15 +661,8 @@ _STYLESHEET = """
     margin-right: 0;
   }
 
-  .linkIcon--aa { background-image: url("__FAVICON_AA__"); }
-
   .linkIcon--brave { background-image: url("__FAVICON_BRAVE__"); }
-
-  .linkIcon--epoch { background-image: url("__FAVICON_EPOCH__"); }
-
   .linkIcon--feed { background-image: url("__ICON_FEED__"); }
-
-  .linkIcon--opencode { background-image: url("__FAVICON_OPENCODE__"); }
 
   .linksCell {
     display: flex;
@@ -660,6 +676,21 @@ _STYLESHEET = """
     min-height: 24px;
     white-space: nowrap;
   }
+
+  .linksCell-link::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: var(--space-xs);
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .linksCell-link--aa::before { background-image: url("__FAVICON_AA__"); }
+  .linksCell-link--brave::before { background-image: url("__FAVICON_BRAVE__"); }
+  .linksCell-link--epoch::before { background-image: url("__FAVICON_EPOCH__"); }
+  .linksCell-link--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
   .visuallyHidden {
     position: absolute;
@@ -682,6 +713,8 @@ _STYLESHEET = """
   .changesLog-heading { margin-bottom: var(--space-m); }
 
   .changesLog-entry {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 10rem;
     margin-top: var(--space-m);
     padding-top: var(--space-m);
     border-top: 1px solid var(--color-border);
@@ -1177,8 +1210,9 @@ def _fmt_date(value: str | None) -> str:
     return f'<time datetime="{_esc(value)}">{_esc(value)}</time>'
 
 
-def _date_sort_value(value: str | None) -> str:
-    return value or ""
+def _empty_sort_value(value: Any) -> str | None:
+    """Emit empty data-value only when a text cell renders '—'."""
+    return None if value else ""
 
 
 def _badge_span(badge: str) -> str:
@@ -1189,6 +1223,8 @@ def _badge_span(badge: str) -> str:
 
 
 def _badge_list(badges: list[str]) -> str:
+    if len(badges) == 1:
+        return _badge_span(badges[0])
     spans = "".join(_badge_span(badge) for badge in badges)
     return f'<span class="badges">{spans}</span>'
 
@@ -1225,12 +1261,10 @@ def _model_heading_cell(entry: ModelEntry) -> str:
         icon_variant, href = "aa", entry["info_url"]
     else:
         icon_variant, href = "brave", brave_ai_url(entry["name"])
-    icon_tag = (
-        f'<span class="linkIcon linkIcon--{icon_variant}" aria-hidden="true"></span>'
-    )
     return (
-        f'<th class="modelTable-cell" scope="row">{icon_tag}<a href="{_esc(href)}" '
-        f'target="_blank" rel="noopener noreferrer">{name}</a></th>'
+        f'<th class="modelTable-cell" scope="row">'
+        f'<a class="modelTable-modelLink modelTable-modelLink--{icon_variant}" '
+        f'href="{_esc(href)}" target="_blank" rel="noopener noreferrer">{name}</a></th>'
     )
 
 
@@ -1258,11 +1292,9 @@ def _links_cell(entry: ModelEntry) -> str:
             ("epoch", entry["epoch_url"], "Epoch", f"Epoch AI page for {name}")
         )
     links = "".join(
-        f'<a class="linksCell-link" href="{_esc(href)}" '
+        f'<a class="linksCell-link linksCell-link--{variant}" href="{_esc(href)}" '
         f'target="_blank" rel="noopener noreferrer" '
-        f'aria-label="{_esc(aria)}">'
-        f'<span class="linkIcon linkIcon--{variant}" aria-hidden="true"></span>'
-        f'<span>{_esc(label)}</span></a>'
+        f'aria-label="{_esc(aria)}">{_esc(label)}</a>'
         for variant, href, label, aria in destinations
     )
     return f'<td class="modelTable-cell"><div class="linksCell">{links}</div></td>'
@@ -1324,7 +1356,7 @@ def _deal_row(entry: ModelEntry) -> str:
     in_value = _cost_sort_value(entry["input_cost_per_m"])
     out_value = _cost_sort_value(entry["output_cost_per_m"])
     since = _fmt_date(entry["allowance_since"])
-    since_value = _date_sort_value(entry["allowance_since"])
+    since_value = _empty_sort_value(entry["allowance_since"])
     row_classes = "modelTable-row" + _tier_class(entry)
     if not _is_go_model(entry):
         row_classes += " modelTable-row-isNotInGo"
@@ -1387,11 +1419,11 @@ def _model_row(
         f"{_td(in_cost, value=in_value)}"
         f"{_td(out_cost, value=out_value)}"
         f'{_td(_esc(entry["id"]))}'
-        f"{_td(_esc(providers), value=providers)}"
+        f'{_td(_esc(providers), value=_empty_sort_value(entry["providers"]))}'
         f"{_td(context, value=context_value)}"
         f"{_td(output, value=output_value)}"
-        f'{_td(_fmt_date(entry["first_seen"]), value=_date_sort_value(entry["first_seen"]))}'
-        f'{_td(_fmt_date(entry["last_changed"]), value=_date_sort_value(entry["last_changed"]))}'
+        f'{_td(_fmt_date(entry["first_seen"]), value=_empty_sort_value(entry["first_seen"]))}'
+        f'{_td(_fmt_date(entry["last_changed"]), value=_empty_sort_value(entry["last_changed"]))}'
         f"</tr>"
     )
 
