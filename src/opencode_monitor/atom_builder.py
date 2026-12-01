@@ -221,7 +221,7 @@ def _entry_content_html(entry: HistoryEntry) -> str:
 def build_feed(entries: list[HistoryEntry], settings: Settings) -> str:
     """Render up to the latest history entries as an Atom 1.0 document."""
     feed = ET.Element("feed", {"xmlns": ATOM_NS})
-    base = settings.public_base_url.rstrip("/")
+    base = settings.base_url
     ET.SubElement(feed, "id").text = base
     ET.SubElement(feed, "title").text = settings.feed_title
     ET.SubElement(feed, "icon").text = f"{base}/icon.png"

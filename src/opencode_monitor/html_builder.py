@@ -22,6 +22,7 @@ Design notes:
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import os
 import subprocess
@@ -43,6 +44,10 @@ from .models import HistoryEntry, ModelEntry, Snapshot, brave_ai_url
 RECENT_WINDOW_DAYS = 7
 
 _REPO_URL = "https://github.com/charlesroper/opencode-deals-monitor"
+_PAGE_DESCRIPTION = (
+    "Daily monitor of OpenCode Go model allowances, promotional badges, "
+    "free models, and pricing changes, with an Atom feed and JSON snapshot."
+)
 _GITHUB_ICON = (
     '<svg class="pageFooter-icon" viewBox="0 0 16 16" width="14" height="14" '
     'aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 '
@@ -978,6 +983,22 @@ window.addEventListener("pageshow", restoreState);
 """
 
 
+def _csp_hash(text: str) -> str:
+    digest = hashlib.sha256(text.encode("utf-8")).digest()
+    return f"'sha256-{base64.b64encode(digest).decode('ascii')}'"
+
+
+# Omit frame-ancestors because browsers ignore it inside <meta> CSP with a console warning.
+_CSP_CONTENT = (
+    "default-src 'none'; "
+    f"script-src {_csp_hash(_SCRIPT)}; "
+    f"style-src {_csp_hash(_STYLESHEET)}; "
+    "img-src 'self' data:; "
+    "base-uri 'none'; "
+    "form-action 'none'"
+)
+
+
 def _esc(value: Any) -> str:
     return html.escape(str(value), quote=True)
 
@@ -1630,13 +1651,28 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
         "No models are marked Limited time.",
     )
     all_models = _all_models_table(list(models.values()), today, baseline_date)
+    base = settings.base_url
+    canonical_url = f"{base}/"
+    icon_url = f"{base}/icon.png"
+    escaped_title = _esc(settings.feed_title)
+    escaped_desc = _esc(_PAGE_DESCRIPTION)
+    escaped_url = _esc(canonical_url)
 
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{_esc(settings.feed_title)}</title>
+<meta http-equiv="Content-Security-Policy" content="{_CSP_CONTENT}">
+<title>{escaped_title}</title>
+<meta name="description" content="{escaped_desc}">
+<link rel="canonical" href="{escaped_url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{escaped_title}">
+<meta property="og:description" content="{escaped_desc}">
+<meta property="og:url" content="{escaped_url}">
+<meta property="og:image" content="{_esc(icon_url)}">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="{_FAVICON_SITE}">
 <link rel="alternate" type="application/atom+xml" title="OpenCode Go Deals" href="feed.xml">
 <style>{_STYLESHEET}</style>

@@ -226,6 +226,84 @@ def test_site_favicon_is_embedded_svg() -> None:
     assert root.get("viewBox") == "0 0 64 64"
 
 
+def test_page_head_includes_seo_and_social_metadata() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = Settings.from_env(
+        {
+            "PUBLIC_BASE_URL": "https://owner.github.io/opencode-deals-monitor/",
+            "FEED_TITLE": "OpenCode & Go Deals",
+        }
+    )
+    page = build_page(_snapshot(alpha=_entry()), [], settings)
+    soup = BeautifulSoup(page, "html.parser")
+
+    expected_url = "https://owner.github.io/opencode-deals-monitor/"
+    expected_desc = (
+        "Daily monitor of OpenCode Go model allowances, promotional badges, "
+        "free models, and pricing changes, with an Atom feed and JSON snapshot."
+    )
+
+    canonical = soup.select_one('link[rel="canonical"]')
+    assert canonical is not None
+    assert canonical["href"] == expected_url
+
+    desc = soup.select_one('meta[name="description"]')
+    assert desc is not None
+    assert desc["content"] == expected_desc
+
+    og = {
+        tag["property"]: tag["content"]
+        for tag in soup.select("meta[property^='og:']")
+    }
+    assert og == {
+        "og:type": "website",
+        "og:title": "OpenCode & Go Deals",
+        "og:description": expected_desc,
+        "og:url": expected_url,
+        "og:image": f"{expected_url}icon.png",
+    }
+
+    twitter = soup.select_one('meta[name="twitter:card"]')
+    assert twitter is not None
+    assert twitter["content"] == "summary"
+
+
+def test_page_head_includes_hashed_csp() -> None:
+    import base64
+    import hashlib
+
+    from bs4 import BeautifulSoup
+
+    page = build_page(_snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-csp")))
+    soup = BeautifulSoup(page, "html.parser")
+    head = soup.head
+    assert head is not None
+
+    csp_meta = head.select_one('meta[http-equiv="Content-Security-Policy"]')
+    style_tag = head.select_one("style")
+    script_tag = soup.select_one("body script")
+    assert csp_meta is not None
+    assert style_tag is not None and style_tag.string is not None
+    assert script_tag is not None and script_tag.string is not None
+
+    head_tags = [tag for tag in head.contents if getattr(tag, "name", None)]
+    assert head_tags.index(csp_meta) < head_tags.index(style_tag)
+
+    def _sha256_b64(text: str) -> str:
+        return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
+
+    directives = [part.strip() for part in str(csp_meta["content"]).split(";") if part.strip()]
+    assert directives == [
+        "default-src 'none'",
+        f"script-src 'sha256-{_sha256_b64(script_tag.string)}'",
+        f"style-src 'sha256-{_sha256_b64(style_tag.string)}'",
+        "img-src 'self' data:",
+        "base-uri 'none'",
+        "form-action 'none'",
+    ]
+
+
 def test_tables_are_collapsible_and_closed() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp9"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
@@ -619,6 +697,7 @@ def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyP
     settings = _settings(tmp_path)
     monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
     monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
+    monkeypatch.setenv("PUBLIC_BASE_URL", settings.public_base_url)
     code = main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE])
     assert code == 0
     state = json.loads(settings.state_path.read_text(encoding="utf-8"))
@@ -626,6 +705,20 @@ def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert len(state["models"]) > 25
     assert settings.deals_path.exists()
     assert settings.icon_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert settings.robots_path.read_text(encoding="utf-8") == (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: https://owner.github.io/opencode-deals-monitor/sitemap.xml\n"
+    )
+    sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    sitemap = ET.fromstring(settings.sitemap_path.read_text(encoding="utf-8"))
+    assert sitemap.tag == f"{{{sitemap_ns}}}urlset"
+    urls = sitemap.findall(f"{{{sitemap_ns}}}url")
+    assert len(urls) == 1
+    assert urls[0].findtext(f"{{{sitemap_ns}}}loc") == (
+        "https://owner.github.io/opencode-deals-monitor/"
+    )
+    assert urls[0].findtext(f"{{{sitemap_ns}}}lastmod") == state["updated_at"]
     page = settings.html_path.read_text(encoding="utf-8")
     assert 'role="status"' not in page
     feed = ET.fromstring(settings.feed_path.read_text(encoding="utf-8"))
@@ -643,27 +736,18 @@ def test_second_run_is_quiet(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
     monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    before = {
-        path: path.read_text(encoding="utf-8")
-        for path in [
-            settings.state_path,
-            settings.history_path,
-            settings.feed_path,
-            settings.html_path,
-            settings.deals_path,
-        ]
-    }
+    tracked_paths = (
+        settings.state_path,
+        settings.history_path,
+        settings.feed_path,
+        settings.html_path,
+        settings.deals_path,
+        settings.robots_path,
+        settings.sitemap_path,
+    )
+    before = {path: path.read_text(encoding="utf-8") for path in tracked_paths}
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    after = {
-        path: path.read_text(encoding="utf-8")
-        for path in [
-            settings.state_path,
-            settings.history_path,
-            settings.feed_path,
-            settings.html_path,
-            settings.deals_path,
-        ]
-    }
+    after = {path: path.read_text(encoding="utf-8") for path in tracked_paths}
     assert before == after
 
 
@@ -674,6 +758,8 @@ def test_dry_run_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     assert main(["--dry-run", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     assert not settings.state_path.exists()
     assert not settings.feed_path.exists()
+    assert not settings.robots_path.exists()
+    assert not settings.sitemap_path.exists()
 
 
 def test_force_rebuilds_public_only(
@@ -701,14 +787,22 @@ def test_render_only_rebuilds_public_from_saved_state(
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     state_before = settings.state_path.read_text(encoding="utf-8")
     history_before = settings.history_path.read_text(encoding="utf-8")
-    for path in (settings.html_path, settings.feed_path, settings.icon_path, settings.deals_path):
+    public_paths = (
+        settings.html_path,
+        settings.feed_path,
+        settings.icon_path,
+        settings.deals_path,
+        settings.robots_path,
+        settings.sitemap_path,
+    )
+    for path in public_paths:
         path.unlink()
     settings.public_dir.rmdir()
 
     assert main(["--render-only"]) == 0
     assert settings.state_path.read_text(encoding="utf-8") == state_before
     assert settings.history_path.read_text(encoding="utf-8") == history_before
-    for path in (settings.html_path, settings.feed_path, settings.icon_path, settings.deals_path):
+    for path in public_paths:
         assert path.exists()
 
 

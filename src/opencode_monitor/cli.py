@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import sys
+import xml.etree.ElementTree as ET
 from dataclasses import asdict
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -224,6 +225,21 @@ def _refresh_model_links(snapshot: Snapshot, today: str) -> bool:
     return changed
 
 
+def _robots_txt(settings: Settings) -> str:
+    """Render robots.txt pointing crawlers to sitemap.xml."""
+    return f"User-agent: *\nAllow: /\nSitemap: {settings.base_url}/sitemap.xml\n"
+
+
+def _sitemap_xml(snapshot: Snapshot, settings: Settings) -> str:
+    """Render sitemap.xml listing the canonical status page URL."""
+    urlset = ET.Element("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"})
+    url = ET.SubElement(urlset, "url")
+    ET.SubElement(url, "loc").text = f"{settings.base_url}/"
+    ET.SubElement(url, "lastmod").text = snapshot["updated_at"]
+    ET.indent(urlset)
+    return ET.tostring(urlset, encoding="utf-8", xml_declaration=True).decode("utf-8")
+
+
 def _publish_outputs(
     snapshot: Snapshot, history: list[HistoryEntry], settings: Settings
 ) -> None:
@@ -232,6 +248,8 @@ def _publish_outputs(
     write_text_atomic(settings.html_path, build_page(snapshot, history, settings))
     settings.icon_path.write_bytes(SITE_ICON_PNG)
     write_json_atomic(settings.deals_path, snapshot)
+    write_text_atomic(settings.robots_path, _robots_txt(settings))
+    write_text_atomic(settings.sitemap_path, _sitemap_xml(snapshot, settings))
 
 
 def main(argv: list[str] | None = None) -> int:

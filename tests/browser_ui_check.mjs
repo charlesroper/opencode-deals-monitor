@@ -71,6 +71,9 @@ async function isNotInGoVisible(page) {
 function trackPageErrors(page) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') { errors.push(msg.text()); }
+  });
   return errors;
 }
 
@@ -119,6 +122,7 @@ try {
       javaScriptEnabled: false,
     });
     const page = await context.newPage();
+    const errors = trackPageErrors(page);
     await page.goto(baseUrl, { waitUntil: 'load' });
 
     assert.equal(
@@ -148,6 +152,7 @@ try {
     await page.goBack({ waitUntil: 'load' });
     assert.equal(await isNotInGoVisible(page), !(await filterInput.isChecked()));
 
+    assert.deepEqual(errors, [], 'JS-disabled baseline must have no page or console errors');
     await context.close();
   }
 
@@ -298,10 +303,12 @@ try {
 
     // Fresh tab starts clean
     const freshPage = await context.newPage();
+    const freshErrors = trackPageErrors(freshPage);
     await freshPage.goto(baseUrl, { waitUntil: 'load' });
     assert.equal(await freshPage.locator('.goFilter-input').isChecked(), true);
     assert.equal(await freshPage.locator('details.disclosure[open]').count(), 0);
     assert.equal(await freshPage.evaluate(() => window.scrollY), 0);
+    assert.deepEqual(freshErrors, []);
     await freshPage.close();
 
     assert.deepEqual(errors, []);

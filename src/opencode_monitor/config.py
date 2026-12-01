@@ -36,6 +36,10 @@ class Settings:
         )
 
     @property
+    def base_url(self) -> str:
+        return self.public_base_url.rstrip("/")
+
+    @property
     def state_path(self) -> Path:
         return self.data_dir / "state.json"
 
@@ -58,3 +62,11 @@ class Settings:
     @property
     def deals_path(self) -> Path:
         return self.public_dir / "deals.json"
+
+    @property
+    def robots_path(self) -> Path:
+        return self.public_dir / "robots.txt"
+
+    @property
+    def sitemap_path(self) -> Path:
+        return self.public_dir / "sitemap.xml"
