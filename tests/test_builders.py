@@ -694,6 +694,8 @@ def test_empty_states_render_copy() -> None:
 
 
 def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import struct
+
     settings = _settings(tmp_path)
     monkeypatch.setenv("DATA_DIR", str(settings.data_dir))
     monkeypatch.setenv("PUBLIC_DIR", str(settings.public_dir))
@@ -704,7 +706,9 @@ def test_first_run_writes_everything(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert state["console_html_degraded"] is False
     assert len(state["models"]) > 25
     assert settings.deals_path.exists()
-    assert settings.icon_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    icon_bytes = settings.icon_path.read_bytes()
+    assert icon_bytes.startswith(b"\x89PNG\r\n\x1a\n")
+    assert struct.unpack(">II", icon_bytes[16:24]) == (512, 512)
     assert settings.robots_path.read_text(encoding="utf-8") == (
         "User-agent: *\n"
         "Allow: /\n"
