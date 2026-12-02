@@ -444,7 +444,24 @@ try {
       'descending',
       'Legacy Go sort key must restore as Go monthly',
     );
+
+    const stablePage = await context.newPage();
+    const stableErrors = trackPageErrors(stablePage);
+    await stablePage.addInitScript(() => {
+      sessionStorage.setItem('opencode-deals-ui-state', JSON.stringify({
+        sorts: { 'all-models-heading': { col: 'estimated-requests', dir: 'ascending' } },
+      }));
+    });
+    await stablePage.goto(baseUrl, { waitUntil: 'load' });
+    const stableAllDisclosure = disclosureFor(stablePage, 'all-models-heading');
+    assert.equal(
+      await stableAllDisclosure.locator('thead th', { hasText: /^Est\. req\. \/ 5 hr$/ }).getAttribute('aria-sort'),
+      'ascending',
+      'Stable sort ID must restore independently of header wording',
+    );
     assert.deepEqual(errors, [], 'Legacy sort restoration must not log errors');
+    assert.deepEqual(stableErrors, [], 'Stable sort restoration must not log errors');
+    await stablePage.close();
     await context.close();
   }
 

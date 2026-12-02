@@ -440,10 +440,15 @@ def test_every_column_is_sortable() -> None:
     for table in tables:
         headers = table.thead.find_all("th")
         assert headers
+        sort_ids = []
         for th in headers:
             assert th.get("aria-sort") is not None
             assert th.get("data-sort-type") in {"text", "num"}
+            sort_id = th.get("data-sort-id")
+            assert isinstance(sort_id, str) and sort_id
+            sort_ids.append(sort_id)
             assert th.find("button") is None, "plain th ships without dead buttons for no-JS"
+        assert len(sort_ids) == len(set(sort_ids))
 
 
 def test_new_free_and_limited_time_tables() -> None:
@@ -703,7 +708,9 @@ def test_heat_tiers_are_granular() -> None:
         mid=_entry(key="mid", id="mid", name="Mid", go_allowance="$60"),
         low=_entry(key="low", id="low", name="Low", go_allowance="$20"),
         basic=_entry(key="basic", id="basic", name="Basic", go_allowance="$15"),
-        unlisted=_entry(key="unlisted", id="unlisted", name="Unlisted", go_allowance=None),
+        not_in_go=_entry(
+            key="not-in-go", id="not-in-go", name="Outside Go", go_allowance=None
+        ),
     )
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
@@ -717,7 +724,7 @@ def test_heat_tiers_are_granular() -> None:
     assert "modelTable-row--tier3" in by_name["Mid"].get("class", [])
     assert "modelTable-row--tier4" in by_name["Low"].get("class", [])
     assert "modelTable-row--tier5" in by_name["Basic"].get("class", [])
-    assert by_name["Unlisted"].get("class", []) == ["modelTable-row"]
+    assert by_name["Outside Go"].get("class", []) == ["modelTable-row"]
     assert "Top allowance" not in page  # the single hot flag is gone
 
 
@@ -1284,10 +1291,10 @@ def test_recent_changes_is_readable_anchored_and_newest_first() -> None:
     assert "Go allowance from $500 to $200" in text
     assert "Badges from New to none" in text
     assert "23 November 2026, 08:23 UTC" in text
-    # No raw field names or Python reprs anywhere in the changelog.
-    changelog = soup.select_one(".changesLog").get_text(" ", strip=True)
-    assert "go_allowance" not in changelog
-    assert "['" not in changelog
+    # No raw field names or Python reprs anywhere in Recent changes.
+    recent_changes_text = soup.select_one(".changesLog").get_text(" ", strip=True)
+    assert "go_allowance" not in recent_changes_text
+    assert "['" not in recent_changes_text
     # Each entry is linkable, and the permalink points at itself.
     permalink = newest.select_one(".changesLog-permalink")
     assert permalink["href"] == "#chg-2026-11-23-abc123"
@@ -1732,8 +1739,8 @@ def test_models_outside_the_go_sets_are_faded() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp32"))
     snapshot = _snapshot(
         listed=_entry(key="listed", id="listed", name="Listed"),
-        unlisted=_entry(
-            key="unlisted", id="unlisted", name="Unlisted",
+        not_in_go=_entry(
+            key="not-in-go", id="not-in-go", name="Outside Go",
             go_allowance=None, go_plus_allowance=None,
             go_estimated_requests_per_5h=None,
             go_plus_estimated_requests_per_5h=None, badges=[],
@@ -1757,9 +1764,9 @@ def test_models_outside_the_go_sets_are_faded() -> None:
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
-    assert "modelTable-row-isNotInGo" in by_name["Unlisted"].get("class", [])
-    assert "Not in Go" in by_name["Unlisted"].get_text()
-    muted = by_name["Unlisted"].select_one(".badges-item--muted")
+    assert "modelTable-row-isNotInGo" in by_name["Outside Go"].get("class", [])
+    assert "Not in Go" in by_name["Outside Go"].get_text()
+    muted = by_name["Outside Go"].select_one(".badges-item--muted")
     assert muted is not None and muted.get_text() == "Not in Go"
     assert "modelTable-row-isNotInGo" not in by_name["Listed"].get("class", [])
     assert "Not in Go" not in by_name["Listed"].get_text()
@@ -2150,16 +2157,34 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
         f"visible HTML copy uses drifted glossary term {drifted_copy.group(0)!r}"
     )
 
-    test_name_drift = re.compile(
-        "|".join(re.escape(term.replace(" ", "_")) for term in drifted_terms),
+    identifier_drift = re.compile(
+        "|".join(re.escape(term.replace(" ", "")) for term in drifted_terms),
         re.IGNORECASE,
     )
-    for test_file in sorted(Path(__file__).resolve().parent.glob("test_*.py")):
-        tree = ast.parse(test_file.read_text(encoding="utf-8"))
+    project_root = Path(__file__).resolve().parents[1]
+    source_files = [
+        *sorted((project_root / "src").rglob("*.py")),
+        *sorted((project_root / "tests").glob("test_*.py")),
+    ]
+    for source_file in source_files:
+        tree = ast.parse(source_file.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
-            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
-                assert not test_name_drift.search(node.name), (
-                    f"{test_file}:{node.lineno} {node.name} uses drifted glossary term"
+            identifiers: list[str] = []
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                identifiers.append(node.name)
+            elif isinstance(node, ast.Name):
+                identifiers.append(node.id)
+            elif isinstance(node, (ast.arg, ast.keyword)):
+                if node.arg:
+                    identifiers.append(node.arg)
+            elif isinstance(node, ast.Attribute):
+                identifiers.append(node.attr)
+            for identifier in identifiers:
+                normalized = re.sub(r"[^a-z0-9]", "", identifier.casefold())
+                drifted = identifier_drift.search(normalized)
+                assert drifted is None, (
+                    f"{source_file}:{node.lineno} identifier {identifier!r} "
+                    f"uses drifted glossary term {drifted.group(0)!r}"
                 )
 
 

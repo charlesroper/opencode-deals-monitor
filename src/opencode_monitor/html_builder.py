@@ -932,7 +932,7 @@ _STYLESHEET = (
 _SCRIPT = """
 "use strict";
 const STATE_KEY = "opencode-deals-ui-state";
-const SORT_ALIASES = { "Go": "Go monthly", "Go Plus": "Go Plus monthly" };
+const SORT_ALIASES = { "Go": "go-monthly", "Go Plus": "go-plus-monthly" };
 
 function readState() {
   try {
@@ -1031,7 +1031,10 @@ function collectState() {
       return sort === "ascending" || sort === "descending";
     });
     if (active) {
-      sorts[id] = { col: active.textContent.trim(), dir: active.getAttribute("aria-sort") };
+      sorts[id] = {
+        col: active.dataset.sortId || active.textContent.trim(),
+        dir: active.getAttribute("aria-sort"),
+      };
     }
   });
   return {
@@ -1094,7 +1097,7 @@ function restoreState() {
       if (!spec || (spec.dir !== "ascending" && spec.dir !== "descending")) { return; }
       const savedCol = SORT_ALIASES[spec.col] || spec.col;
       const th = headCells(table).find(function (cell) {
-        return cell.textContent.trim() === savedCol;
+        return cell.dataset.sortId === savedCol || cell.textContent.trim() === spec.col;
       });
       if (th && th.getAttribute("aria-sort") !== spec.dir) {
         sortTable(table, th, spec.dir);
@@ -1368,6 +1371,7 @@ def _badges(entry: ModelEntry) -> str:
 def _th(
     label: str,
     sort_type: str,
+    sort_id: str,
     *,
     default: str = "none",
     aria_label: str | None = None,
@@ -1375,7 +1379,8 @@ def _th(
     aria = f' aria-label="{_esc(aria_label)}"' if aria_label else ""
     return (
         f'<th class="modelTable-headCell" scope="col" aria-sort="{default}" '
-        f'data-sort-type="{sort_type}"{aria}>{_esc(label)}</th>'
+        f'data-sort-type="{sort_type}" data-sort-id="{_esc(sort_id)}"'
+        f"{aria}>{_esc(label)}</th>"
     )
 
 
@@ -1622,17 +1627,23 @@ def _deal_table(
 ) -> str:
     if not entries:
         return f'<p class="emptyState">{_esc(empty_text)}</p>'
+    request_header = _th(
+        "Est. req. / 5 hr",
+        "num",
+        "estimated-requests",
+        aria_label="Estimated requests / 5 hours",
+    )
     head = (
-        f'<tr>{_th("Trend", "text")}'
-        f"{_th('Model', 'text')}"
-        f"{_th('Links', 'text')}"
-        f"{_th('Est. req. / 5 hr', 'num', aria_label='Estimated requests / 5 hours')}"
-        f"{_th('Go monthly', 'num', default='descending')}"
-        f"{_th('Go Plus monthly', 'num')}"
-        f"{_th('Badges', 'text')}"
-        f"{_th('In $/M', 'num')}"
-        f"{_th('Out $/M', 'num')}"
-        f"{_th('Active since', 'text')}</tr>"
+        f'<tr>{_th("Trend", "text", "trend")}'
+        f"{_th('Model', 'text', 'model')}"
+        f"{_th('Links', 'text', 'links')}"
+        f"{request_header}"
+        f"{_th('Go monthly', 'num', 'go-monthly', default='descending')}"
+        f"{_th('Go Plus monthly', 'num', 'go-plus-monthly')}"
+        f"{_th('Badges', 'text', 'badges')}"
+        f"{_th('In $/M', 'num', 'input-cost')}"
+        f"{_th('Out $/M', 'num', 'output-cost')}"
+        f"{_th('Active since', 'text', 'active-since')}</tr>"
     )
     rows = "".join(_deal_row(entry) for entry in _order_by_allowance(entries))
     table = (
@@ -1656,22 +1667,28 @@ def _all_models_table(
     baseline_date: str | None,
     request_scale: RequestScale,
 ) -> str:
+    request_header = _th(
+        "Est. req. / 5 hr",
+        "num",
+        "estimated-requests",
+        aria_label="Estimated requests / 5 hours",
+    )
     head = (
-        f'<tr>{_th("Trend", "text")}'
-        f'{_th("Model", "text")}'
-        f'{_th("Links", "text")}'
-        f'{_th("Est. req. / 5 hr", "num", aria_label="Estimated requests / 5 hours")}'
-        f'{_th("Go monthly", "num", default="descending")}'
-        f'{_th("Go Plus monthly", "num")}'
-        f'{_th("Badges", "text")}'
-        f'{_th("In $/M", "num")}'
-        f'{_th("Out $/M", "num")}'
-        f'{_th("ID", "text")}'
-        f'{_th("Providers", "text")}'
-        f'{_th("Context", "num")}'
-        f'{_th("Output cap", "num")}'
-        f'{_th("First seen", "text")}'
-        f'{_th("Last changed", "text")}</tr>'
+        f'<tr>{_th("Trend", "text", "trend")}'
+        f'{_th("Model", "text", "model")}'
+        f'{_th("Links", "text", "links")}'
+        f"{request_header}"
+        f'{_th("Go monthly", "num", "go-monthly", default="descending")}'
+        f'{_th("Go Plus monthly", "num", "go-plus-monthly")}'
+        f'{_th("Badges", "text", "badges")}'
+        f'{_th("In $/M", "num", "input-cost")}'
+        f'{_th("Out $/M", "num", "output-cost")}'
+        f'{_th("ID", "text", "model-id")}'
+        f'{_th("Providers", "text", "providers")}'
+        f'{_th("Context", "num", "context")}'
+        f'{_th("Output cap", "num", "output-cap")}'
+        f'{_th("First seen", "text", "first-seen")}'
+        f'{_th("Last changed", "text", "last-changed")}</tr>'
     )
     ordered = _order_by_allowance(entries)
     rows = "".join(_model_row(entry, today, baseline_date) for entry in ordered)
