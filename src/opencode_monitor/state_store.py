@@ -16,10 +16,12 @@ def load_json(path: Path) -> Any | None:
         return json.load(fh)
 
 
-def _atomic_write(path: Path, write) -> None:
+def _atomic_write(path: Path, write, mode: str = "w") -> None:
+    """Write through a temp file, then replace, in text or binary ``mode``."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(path.name + ".tmp")
-    with tmp_path.open(encoding="utf-8", mode="w") as fh:
+    encoding = "utf-8" if mode == "w" else None
+    with tmp_path.open(mode=mode, encoding=encoding) as fh:
         write(fh)
         fh.flush()
         os.fsync(fh.fileno())
@@ -28,13 +30,7 @@ def _atomic_write(path: Path, write) -> None:
 
 def write_bytes_atomic(path: Path, payload: bytes) -> None:
     """Write bytes atomically."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_name(path.name + ".tmp")
-    with tmp_path.open(mode="wb") as fh:
-        fh.write(payload)
-        fh.flush()
-        os.fsync(fh.fileno())
-    os.replace(tmp_path, path)
+    _atomic_write(path, lambda fh: fh.write(payload), mode="wb")
 
 
 def write_json_atomic(path: Path, payload: Any) -> None:
