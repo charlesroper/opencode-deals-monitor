@@ -304,6 +304,12 @@ def test_vendored_font_faces_are_pinned_and_within_budget() -> None:
         assert path.stat().st_size <= 32 * 1024
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
 
+    licence = FONT_DIR / "OFL.txt"
+    assert (
+        hashlib.sha256(licence.read_bytes()).hexdigest()
+        == "b2aef7a8ad51392460dab003ae1ea352b7a46bf1ec732ca5fea723b69ce1d8aa"
+    )
+
 
 def test_site_favicon_is_embedded_svg() -> None:
     import base64
@@ -443,7 +449,8 @@ def test_row_colour_key_appears_above_tables() -> None:
         "Estimated requests": ["Go", "Go Plus"],
         "Trend": ["▲Better deal", "▼Worse deal"],
     }
-    assert ".rowKey-group--requests { grid-column: 1; grid-row: 2; }" in page
+    assert ".rowKey-group--allowance { grid-column: 1 / -1; grid-row: 2; }" in page
+    assert ".rowKey-group--requests { grid-column: 1; grid-row: 1; }" in page
     assert ".rowKey-group--trend { grid-column: 1; grid-row: 3; }" in page
     swatches = [
         cls
