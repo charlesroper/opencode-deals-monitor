@@ -1015,6 +1015,7 @@ function sortTable(table, th, direction) {
 const filterInput = document.querySelector(".goFilter-input");
 const disclosures = Array.from(document.querySelectorAll("details.disclosure"));
 const tables = Array.from(document.querySelectorAll("table"));
+const tableScrolls = Array.from(document.querySelectorAll(".tableScroll"));
 
 function collectState() {
   const openDisclosures = {};
@@ -1075,6 +1076,23 @@ tables.forEach(function (table) {
 
 let isRestoring = false;
 
+function restoreScroll(savedY) {
+  // Skipped tableScroll regions only expose their 320px placeholder height.
+  // Reveal them so scrollTo can reach a saved position near the page end.
+  tableScrolls.forEach(function (element) {
+    element.style.contentVisibility = "visible";
+  });
+  void document.documentElement.scrollHeight;
+  window.scrollTo(0, savedY);
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      tableScrolls.forEach(function (element) {
+        element.style.contentVisibility = "";
+      });
+    });
+  });
+}
+
 function restoreState() {
   const saved = readState();
   if (!saved) { return; }
@@ -1112,7 +1130,7 @@ function restoreState() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-    window.scrollTo(0, saved.scrollY);
+    restoreScroll(saved.scrollY);
   } else if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "auto";
   }

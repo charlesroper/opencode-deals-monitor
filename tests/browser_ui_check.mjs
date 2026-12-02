@@ -508,7 +508,40 @@ try {
     await context.close();
   }
 
-  // 5. Blocked or corrupt sessionStorage degrades silently
+  // 5. Deep scroll survives an external round trip and reload
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    const allDisclosure = disclosureFor(page, 'all-models-heading');
+    await allDisclosure.locator('summary').click();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(200);
+    const savedY = await page.evaluate(() => window.scrollY);
+    assert.ok(savedY > 3000, `Deep-scroll fixture must scroll past placeholder heights, got ${savedY}`);
+
+    await page.goto(crossOriginExternalUrl, { waitUntil: 'load' });
+    await page.goBack({ waitUntil: 'load' });
+    await page.waitForTimeout(100);
+    assertNear(
+      await page.evaluate(() => window.scrollY),
+      savedY,
+      'deep scrollY after external Back',
+    );
+
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(100);
+    assertNear(
+      await page.evaluate(() => window.scrollY),
+      savedY,
+      'deep scrollY after reload',
+    );
+    assert.deepEqual(errors, [], 'Deep-scroll restoration must not log errors');
+    await context.close();
+  }
+
+  // 6. Blocked or corrupt sessionStorage degrades silently
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
@@ -538,7 +571,7 @@ try {
     await context.close();
   }
 
-  // 6. Light & dark reflow check across required viewports (and optional --screenshots)
+  // 7. Light & dark reflow check across required viewports (and optional --screenshots)
   {
     const viewports = [
       { width: 320, height: 568 },
