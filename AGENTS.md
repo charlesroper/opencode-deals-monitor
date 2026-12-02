@@ -6,9 +6,9 @@ Enable the tracked hooks once per clone: `git config core.hooksPath .githooks` (
 Before pushing to `main`, run `git fetch && git pull --ff-only` (or `git rebase origin/main` if `.github/workflows/monitor.yml` committed `data/` updates directly to `main`).
 Pushing to `main` runs `ci.yml` only; run `gh workflow run monitor.yml -f force=true` to deploy status-page changes immediately.
 
-Local runs and flags: README "Run it yourself". To rebuild `public/` from
-saved `data/` files for local preview, run `uv run opencode-monitor --render-only`
-and serve `public/` on `127.0.0.1:8000` (run `pgrep -af http.server` first to reuse an active server).
+Local runs and flags: README "Run it yourself". For local preview, run
+`node scripts/preview.mjs`; it rebuilds `public/` from saved `data/` files and
+starts or reuses the server on `127.0.0.1:8000`.
 
 ## Where things live
 

@@ -62,7 +62,7 @@ a few lines of inline JavaScript for sorting and session state.
   while printed figures stay exact. Unlimited values fill the track and print
   `∞`; missing values print `—` without a track.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
-  column and each changelog item carry the same marker.
+  column and each Recent changes item carry the same marker.
 - **Links.** A Links column follows each model name: Brave Ask research
   first, then the OpenCode model page, Artificial Analysis and Epoch AI
   pages where they exist. Model names link to the OpenCode page when
@@ -80,7 +80,7 @@ a few lines of inline JavaScript for sorting and session state.
   never flagged New.
 - **Recent changes.** Lists every deal event, newest first. Each entry has a
   permalink and Brave Ask research links for its affected models. Atom entries
-  link straight to their changelog entry and include the same research links.
+  link straight to their Recent changes entry and include the same research links.
 
 ## Accessibility
 
@@ -97,7 +97,7 @@ JavaScript:
 - **Keyboard and targets.** A skip link jumps to the main content, all
   controls keep `:focus-visible` outlines, wide tables scroll inside
   keyboard-focusable regions (`tabindex="0"` and `role="region"`) and
-  interactive targets (sort buttons, model links, changelog permalinks, the
+  interactive targets (sort buttons, model links, Recent changes permalinks, the
   **Go filter** toggle and **Disclosure** headers) meet a 24x24px minimum.
 - **Semantics and no-JS baseline.** Landmarks, table captions, `<th scope>`,
   `aria-sort` attributes and `<time>` elements expose structure to assistive
@@ -187,6 +187,13 @@ workflow pushes a keepalive commit when `main` has been idle for 45 days.
    uv run pytest
    ```
 
+5. Preview the status page. This rebuilds `public/` and starts or reuses the
+   local server:
+
+   ```bash
+   node scripts/preview.mjs
+   ```
+
 Flags:
 
 - `--dry-run`: print the computed diff without writing files.
@@ -252,7 +259,7 @@ The standard library covers the rest:
 
 - **Atom feed:** `xml.etree.ElementTree`.
 - **JSON and atomic writes:** `json`, `os.replace` and `pathlib`.
-- **Changelog ids:** `hashlib`.
+- **Recent changes ids:** `hashlib`.
 - **HTML escaping:** `html`.
 - **Search prompts:** `urllib.parse`.
 - **CLI:** `argparse`.

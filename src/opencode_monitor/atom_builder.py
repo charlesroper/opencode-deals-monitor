@@ -1,4 +1,4 @@
-"""RFC 4287 Atom 1.0 feed generation, plus shared changelog formatting."""
+"""RFC 4287 Atom 1.0 feed generation, plus shared Recent changes formatting."""
 
 from __future__ import annotations
 

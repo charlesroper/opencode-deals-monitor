@@ -21,7 +21,7 @@ The stacked Go and Go Plus bars that compare one model's **Estimated requests**,
 _Avoid_: Usage meter, progress bar, requests-remaining chart
 
 **Shared request maximum**:
-The largest finite **Estimated requests** value across all models and both plans in the current snapshot. `∞` and unavailable values do not contribute.
+The largest finite **Estimated requests** value across all models and both plans in the current snapshot. `∞` and missing values do not contribute.
 _Avoid_: Chart maximum, page maximum
 
 **Disclosure**:

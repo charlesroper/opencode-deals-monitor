@@ -633,15 +633,15 @@ def test_all_models_columns_match_deal_table_order() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp14"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    deals_head = [
-        th.get_text()
-        for th in soup.select('[aria-labelledby="new-heading"] .modelTable thead th')
-    ]
-    models_head = [
-        th.get_text()
-        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable thead th')
-    ]
-    # The shared columns keep the same relative order in both tables.
+    deal_headers = soup.select(
+        '[aria-labelledby="new-heading"] .modelTable thead th'
+    )
+    model_headers = soup.select(
+        '[aria-labelledby="all-models-heading"] .modelTable thead th'
+    )
+    deals_head = [th.get_text() for th in deal_headers]
+    models_head = [th.get_text() for th in model_headers]
+    # The shared columns keep the same relative order and stable sort IDs.
     shared = [
         "Trend",
         "Model",
@@ -653,8 +653,21 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "In $/M",
         "Out $/M",
     ]
+    shared_ids = [
+        "trend",
+        "model",
+        "links",
+        "estimated-requests",
+        "go-monthly",
+        "go-plus-monthly",
+        "badges",
+        "input-cost",
+        "output-cost",
+    ]
     assert models_head[: len(shared)] == shared
     assert deals_head[: len(shared)] == shared
+    assert [th["data-sort-id"] for th in model_headers[: len(shared)]] == shared_ids
+    assert [th["data-sort-id"] for th in deal_headers[: len(shared)]] == shared_ids
 
 
 def test_all_models_default_sorted_by_go_descending() -> None:
@@ -1598,13 +1611,13 @@ def test_section_spacing_is_consistent() -> None:
     assert '<h2 class="changesLog-heading" id="changes-heading">' in page
     assert ".changesLog-heading { margin-bottom: var(--space-m); }" in page
     assert ".pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }" in page
-    # Changelog heading tokens are space-separated in DOM text, and the time
+    # Recent changes heading tokens are space-separated in DOM text, and the time
     # sits visually above the title via flex order without altering DOM order.
     assert "</span> <time class=\"changesLog-time\"" in page
     assert "</time> <a class=\"changesLog-permalink\"" in page
     assert "order: -1;" in page
     assert "flex: 0 0 100%;" in page
-    # Wrapped changelog lines align under the text: marker and text are
+    # Wrapped Recent changes lines align under the text: marker and text are
     # separate flex columns.
     assert ".changesLog-marker { flex: none; width: 1em;" in page
     assert ".changesLog-text { flex: 1 1 auto; min-width: 0; }" in page
@@ -1637,7 +1650,7 @@ def test_force_run_populates_links_without_history_entry(
     assert state_after["models"]["glm53"]["info_url"].endswith("/glm-5-3")
     assert state_after["models"]["glm53"]["epoch_url"].endswith("/glm-5-3")
     assert state_after["models"]["glm53"]["opencode_url"].endswith("/glm-5-3")
-    # A link-only metadata change must not add a changelog event.
+    # A link-only metadata change must not add a Recent changes event.
     assert settings.history_path.read_text(encoding="utf-8") == history_before
 
 
@@ -2093,7 +2106,9 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
 
 def test_html_classes_follow_maintainable_css_and_glossary() -> None:
     import ast
+    import io
     import re
+    import tokenize
 
     from bs4 import BeautifulSoup
 
@@ -2126,52 +2141,84 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
     soup = BeautifulSoup(page, "html.parser")
     classes = {cls for el in soup.find_all(class_=True) for cls in el.get("class", [])}
     grammar = re.compile(r"^[a-z][a-zA-Z0-9]*(?:-[a-z][a-zA-Z0-9]*)*(?:--[a-z][a-zA-Z0-9]*)?$")
-    drifted_terms = (
-        "unavailable",
-        "unlisted",
-        "panel",
-        "accordion",
-        "drawer",
-        "curated",
-        "changelog",
-        "history log",
-        "row filter",
+    project_root = Path(__file__).resolve().parents[1]
+    avoided_terms: list[str] = []
+    for line in (project_root / "GLOSSARY.md").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("_Avoid_:"):
+            continue
+        for raw_term in line.partition(":")[2].split(","):
+            term = raw_term.split(" (", 1)[0].strip().rstrip(".")
+            if term:
+                avoided_terms.append(term)
+    avoided_terms = list(dict.fromkeys(avoided_terms))
+    assert avoided_terms
+
+    def words(value: str) -> tuple[str, ...]:
+        separated = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", value)
+        return tuple(re.findall(r"[a-z0-9]+", separated.casefold()))
+
+    def identifier_drift(value: str) -> str | None:
+        value_words = words(value)
+        for start in range(len(value_words)):
+            for end in range(start + 1, len(value_words) + 1):
+                phrase = " ".join(value_words[start:end])
+                if phrase in avoided_phrases:
+                    return phrase
+        return None
+
+    avoided_phrases = {
+        " ".join(words(term)) for term in avoided_terms if words(term)
+    }
+    phrase_terms = sorted(avoided_terms, key=len, reverse=True)
+    prose_drift = re.compile(
+        r"\b(?:"
+        + "|".join(
+            r"\s+".join(re.escape(part) for part in term.split())
+            for term in phrase_terms
+        )
+        + r")\b",
+        re.IGNORECASE,
     )
-    class_drift = tuple(term.replace(" ", "") for term in drifted_terms)
     assert classes
     for cls in classes:
         assert grammar.match(cls), f"class {cls!r} breaks MaintainableCSS lowerCamelCase grammar"
-        lowered = cls.lower()
-        for term in class_drift:
-            assert term not in lowered, f"class {cls!r} uses drifted glossary term {term!r}"
+        drifted = identifier_drift(cls)
+        assert drifted is None, f"class {cls!r} uses drifted glossary term {drifted!r}"
 
     for tag in soup(["script", "style"]):
         tag.decompose()
     visible_text = soup.get_text(" ", strip=True)
-    copy_pattern = "|".join(
-        rf"{re.escape(term)}s?" if not term.endswith("s") else re.escape(term)
-        for term in drifted_terms
-    )
-    drifted_copy = re.search(rf"\b(?:{copy_pattern})\b", visible_text, re.IGNORECASE)
+    drifted_copy = prose_drift.search(visible_text)
     assert drifted_copy is None, (
         f"visible HTML copy uses drifted glossary term {drifted_copy.group(0)!r}"
     )
 
-    identifier_drift = re.compile(
-        "|".join(re.escape(term.replace(" ", "")) for term in drifted_terms),
-        re.IGNORECASE,
-    )
-    project_root = Path(__file__).resolve().parents[1]
     source_files = [
         *sorted((project_root / "src").rglob("*.py")),
         *sorted((project_root / "tests").glob("test_*.py")),
     ]
     for source_file in source_files:
-        tree = ast.parse(source_file.read_text(encoding="utf-8"))
+        text = source_file.read_text(encoding="utf-8")
+        tree = ast.parse(text)
         for node in ast.walk(tree):
             identifiers: list[str] = []
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 identifiers.append(node.name)
+                docstring = ast.get_docstring(node, clean=False)
+                if docstring:
+                    drifted = prose_drift.search(docstring)
+                    assert drifted is None, (
+                        f"{source_file}:{node.lineno} docstring uses drifted "
+                        f"glossary term {drifted.group(0)!r}"
+                    )
+            elif isinstance(node, ast.Module):
+                docstring = ast.get_docstring(node, clean=False)
+                if docstring:
+                    drifted = prose_drift.search(docstring)
+                    assert drifted is None, (
+                        f"{source_file}:1 docstring uses drifted "
+                        f"glossary term {drifted.group(0)!r}"
+                    )
             elif isinstance(node, ast.Name):
                 identifiers.append(node.id)
             elif isinstance(node, (ast.arg, ast.keyword)):
@@ -2180,12 +2227,34 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
             elif isinstance(node, ast.Attribute):
                 identifiers.append(node.attr)
             for identifier in identifiers:
-                normalized = re.sub(r"[^a-z0-9]", "", identifier.casefold())
-                drifted = identifier_drift.search(normalized)
+                drifted = identifier_drift(identifier)
                 assert drifted is None, (
                     f"{source_file}:{node.lineno} identifier {identifier!r} "
-                    f"uses drifted glossary term {drifted.group(0)!r}"
+                    f"uses drifted glossary term {drifted!r}"
                 )
+        for token in tokenize.generate_tokens(io.StringIO(text).readline):
+            if token.type != tokenize.COMMENT:
+                continue
+            drifted = prose_drift.search(token.string)
+            assert drifted is None, (
+                f"{source_file}:{token.start[0]} comment uses drifted "
+                f"glossary term {drifted.group(0)!r}"
+            )
+
+    markdown_files = [
+        project_root / "AGENTS.md",
+        project_root / "CODING_STANDARDS.md",
+        project_root / "README.md",
+        *sorted((project_root / "docs").rglob("*.md")),
+    ]
+    for markdown_file in markdown_files:
+        text = markdown_file.read_text(encoding="utf-8")
+        text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+        text = re.sub(r"`[^`\n]*`", "", text)
+        drifted = prose_drift.search(text)
+        assert drifted is None, (
+            f"{markdown_file} uses drifted glossary term {drifted.group(0)!r}"
+        )
 
 
 def test_page_headings_follow_outline_and_reset_margins() -> None:
