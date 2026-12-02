@@ -392,8 +392,8 @@ _STYLESHEET = """
 
   .rowKey-group--allowance { grid-column: 1; grid-row: 1; }
   .rowKey-group--recent { grid-column: 2; grid-row: 1; }
-  .rowKey-group--trend { grid-column: 1; grid-row: 2; }
-  .rowKey-group--requests { grid-column: 1; grid-row: 3; }
+  .rowKey-group--trend { grid-column: 1; grid-row: 3; }
+  .rowKey-group--requests { grid-column: 1; grid-row: 2; }
 
   .rowKey-heading {
     color: var(--color-text);
@@ -1732,6 +1732,14 @@ _ROW_CONTROLS = (
         "recent",
     )
     + _key_group(
+        "Estimated requests",
+        [
+            _swatch_item("requestGo", "Go"),
+            _swatch_item("requestGoPlus", "Go Plus"),
+        ],
+        "requests",
+    )
+    + _key_group(
         "Trend",
         [
             '<li class="rowKey-item">'
@@ -1740,14 +1748,6 @@ _ROW_CONTROLS = (
             '<span class="trend trend--down" aria-hidden="true">▼</span>Worse deal</li>',
         ],
         "trend",
-    )
-    + _key_group(
-        "Estimated requests",
-        [
-            _swatch_item("requestGo", "Go"),
-            _swatch_item("requestGoPlus", "Go Plus"),
-        ],
-        "requests",
     )
     + "</div>"
     + '<label class="goFilter">'

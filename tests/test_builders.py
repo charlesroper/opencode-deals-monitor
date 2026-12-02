@@ -384,9 +384,11 @@ def test_row_colour_key_appears_above_tables() -> None:
     assert groups == {
         "Go allowance": ["Unlimited", "$100+", "$50+", "$20+", "Under $20"],
         "Last 7 days": ["New", "Changed"],
-        "Trend": ["▲Better deal", "▼Worse deal"],
         "Estimated requests": ["Go", "Go Plus"],
+        "Trend": ["▲Better deal", "▼Worse deal"],
     }
+    assert ".rowKey-group--requests { grid-column: 1; grid-row: 2; }" in page
+    assert ".rowKey-group--trend { grid-column: 1; grid-row: 3; }" in page
     swatches = [
         cls
         for span in key.select(".rowKey-swatch")
