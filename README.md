@@ -58,8 +58,9 @@ a few lines of inline JavaScript for sorting and session state.
   estimate.
 - **Estimated requests.** A **Request bar pair** compares Go and Go Plus
   estimates in a five-hour window. Bars share one logarithmic scale across
-  the page, while the printed figures stay exact. Unlimited values fill the
-  track and print `∞`; unavailable values print `—` without a track.
+  the page, normalised from the smallest finite estimate to the largest,
+  while printed figures stay exact. Unlimited values fill the track and print
+  `∞`; unavailable values print `—` without a track.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
   column and each changelog item carry the same marker.
 - **Links.** A Links column follows each model name: Brave Ask research

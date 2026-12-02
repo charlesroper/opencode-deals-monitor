@@ -587,7 +587,7 @@ _STYLESHEET = """
     border-radius: var(--radius-pill);
   }
 
-  /* Request bar pairs: log() is Baseline; older browsers keep tracks and figures. */
+  /* Request bar pairs: log1p from the smallest finite estimate. */
   .requestBars-fill {
     display: block;
     height: 100%;
@@ -596,8 +596,8 @@ _STYLESHEET = """
     width: max(
       2px,
       calc(
-        log(max(var(--request-value), 1))
-        / log(max(var(--request-max), 2))
+        log(1 + var(--request-value) / var(--request-min))
+        / log(1 + var(--request-max) / var(--request-min))
         * 100%
       )
     );
@@ -1231,14 +1231,23 @@ def _request_number_text(value: float) -> str:
     return f"{value:g}"
 
 
-def _shared_request_max(entries: list[ModelEntry]) -> float:
+def _shared_request_scale(entries: list[ModelEntry]) -> tuple[float, float]:
+    """Smallest positive and largest finite estimates across all plans."""
     values = [
         number
         for entry in entries
         for field_name in ESTIMATED_REQUEST_FIELDS
         if (number := _request_number(entry.get(field_name))) is not None
     ]
-    return max(values, default=1)
+    positive = [number for number in values if number > 0]
+    return min(positive, default=1), max(values, default=1)
+
+
+def _request_scale_style(request_min: float, request_max: float) -> str:
+    return (
+        f'style="--request-min: {_request_number_text(request_min)}; '
+        f'--request-max: {_request_number_text(request_max)}"'
+    )
 
 
 def _order_by_allowance(entries: list[ModelEntry]) -> list[ModelEntry]:
@@ -1606,6 +1615,7 @@ def _deal_table(
     heading_id: str,
     caption: str,
     empty_text: str,
+    request_min: float,
     request_max: float,
 ) -> str:
     if not entries:
@@ -1625,7 +1635,7 @@ def _deal_table(
     rows = "".join(_deal_row(entry) for entry in _order_by_allowance(entries))
     table = (
         f'<table class="modelTable" '
-        f'style="--request-max: {_request_number_text(request_max)}">'
+        f"{_request_scale_style(request_min, request_max)}>"
         f'<caption class="modelTable-caption">{_esc(caption)} '
         f"{_REQUEST_CAPTION}</caption>"
         f"<thead>{head}</thead>"
@@ -1642,6 +1652,7 @@ def _all_models_table(
     entries: list[ModelEntry],
     today: str,
     baseline_date: str | None,
+    request_min: float,
     request_max: float,
 ) -> str:
     head = (
@@ -1667,7 +1678,7 @@ def _all_models_table(
         f'<div class="tableScroll" tabindex="0" role="region" '
         f'aria-labelledby="all-models-heading">'
         f'<table class="modelTable" '
-        f'style="--request-max: {_request_number_text(request_max)}">'
+        f"{_request_scale_style(request_min, request_max)}>"
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
@@ -1896,12 +1907,13 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
     updated_human = format_timestamp(updated)
     today = updated.split("T")[0]
     baseline_date = history[0]["timestamp"].split("T")[0] if history else None
-    request_max = _shared_request_max(list(models.values()))
+    request_min, request_max = _shared_request_scale(list(models.values()))
     news = _deal_table(
         new_entries,
         "new-heading",
         "Models marked New on the Go console.",
         "No models are marked New.",
+        request_min,
         request_max,
     )
     frees = _deal_table(
@@ -1909,6 +1921,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
         "free-heading",
         "Models with a free tier.",
         "No models have a free tier.",
+        request_min,
         request_max,
     )
     limiteds = _deal_table(
@@ -1916,10 +1929,11 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
         "limited-heading",
         "Models marked Limited time on the Go console.",
         "No models are marked Limited time.",
+        request_min,
         request_max,
     )
     all_models = _all_models_table(
-        list(models.values()), today, baseline_date, request_max
+        list(models.values()), today, baseline_date, request_min, request_max
     )
     base = settings.base_url
     canonical_url = f"{base}/"

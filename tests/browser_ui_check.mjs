@@ -173,18 +173,19 @@ try {
 
     const logScale = await allDisclosure.locator('.modelTable').evaluate((table) => {
       const max = Number.parseFloat(getComputedStyle(table).getPropertyValue('--request-max'));
+      const min = Number.parseFloat(getComputedStyle(table).getPropertyValue('--request-min'));
       const deviations = Array.from(
         table.querySelectorAll('.requestBars-fill:not(.requestBars-fill--unlimited)'),
       ).map((fill) => {
         const value = Number.parseFloat(fill.style.getPropertyValue('--request-value'));
         const track = fill.parentElement.clientWidth;
         const actual = fill.getBoundingClientRect().width / track;
-        const expected = Math.log(value) / Math.log(Math.max(max, 2));
+        const expected = Math.log(1 + value / min) / Math.log(1 + max / min);
         return Math.abs(actual - expected);
       });
-      return { max, count: deviations.length, worst: Math.max(...deviations) };
+      return { min, max, count: deviations.length, worst: Math.max(...deviations) };
     });
-    assert.ok(logScale.count > 0 && Number.isFinite(logScale.max), `Request bar scale metadata missing: ${JSON.stringify(logScale)}`);
+    assert.ok(logScale.count > 0 && Number.isFinite(logScale.min) && Number.isFinite(logScale.max), `Request bar scale metadata missing: ${JSON.stringify(logScale)}`);
     assert.ok(logScale.worst < 0.01, `Request bar widths must follow CSS log() scaling: ${JSON.stringify(logScale)}`);
 
     await allDisclosure.locator('summary').click();

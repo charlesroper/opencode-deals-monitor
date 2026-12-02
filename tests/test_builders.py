@@ -579,7 +579,7 @@ def test_estimated_requests_request_bar_pair_markup() -> None:
         caption = table.caption.get_text()
         assert "Bars for Estimated requests share one logarithmic scale; " in caption
         assert "printed figures are exact." in caption
-        assert table.get("style") == "--request-max: 12000"
+        assert table.get("style") == "--request-min: 200; --request-max: 12000"
 
     rows = {
         th.get_text(): th.find_parent("tr")
