@@ -573,7 +573,7 @@ def test_estimated_requests_request_bar_pair_markup() -> None:
     assert tables
     for table in tables:
         headers = [th.get_text() for th in table.thead.find_all("th")]
-        assert headers.count("Estimated requests / 5 hr") == 1
+        assert headers.count("Est. req. / 5 hr") == 1
         assert "Go monthly" in headers
         assert "Go Plus monthly" in headers
         caption = table.caption.get_text()
@@ -585,8 +585,12 @@ def test_estimated_requests_request_bar_pair_markup() -> None:
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="all-models-heading"] tbody th')
     }
+    request_header = next(
+        th for th in tables[-1].thead.find_all("th") if th.get_text() == "Est. req. / 5 hr"
+    )
+    assert request_header["aria-label"] == "Estimated requests / 5 hours"
     request_index = [th.get_text() for th in tables[-1].thead.find_all("th")].index(
-        "Estimated requests / 5 hr"
+        "Est. req. / 5 hr"
     )
     top_cell = rows["Top"].find_all(["td", "th"])[request_index]
     assert top_cell["data-value"] == "9800"
@@ -635,7 +639,7 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "Trend",
         "Model",
         "Links",
-        "Estimated requests / 5 hr",
+        "Est. req. / 5 hr",
         "Go monthly",
         "Go Plus monthly",
         "Badges",

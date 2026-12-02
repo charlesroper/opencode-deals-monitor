@@ -301,9 +301,9 @@ try {
     assert.equal(descGo.last, '—', `Go monthly descending must end with empty allowance, got ${JSON.stringify(descGo)}`);
 
     // The paired column sorts by its raw Go estimate, not the rendered text.
-    await modelsTable.locator('thead button', { hasText: 'Estimated requests / 5 hr' }).click();
+    await modelsTable.locator('thead button', { hasText: 'Est. req. / 5 hr' }).click();
     assert.equal(
-      await modelsTable.locator('thead th', { hasText: 'Estimated requests / 5 hr' }).getAttribute('aria-sort'),
+      await modelsTable.locator('thead th', { hasText: 'Est. req. / 5 hr' }).getAttribute('aria-sort'),
       'ascending',
     );
     const requestSort = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
@@ -393,7 +393,7 @@ try {
     // Paired-column ties compare the raw Go Plus estimate in the same direction
     const tieResult = await modelsTable.evaluate((table) => {
       const headers = Array.from(table.tHead.rows[0].cells);
-      const index = headers.findIndex((cell) => cell.textContent.trim() === 'Estimated requests / 5 hr');
+      const index = headers.findIndex((cell) => cell.textContent.trim() === 'Est. req. / 5 hr');
       const rows = Array.from(table.tBodies[0].rows);
       const first = rows[0];
       const second = rows[1];
@@ -447,7 +447,50 @@ try {
     await context.close();
   }
 
-  // 4. Blocked or corrupt sessionStorage degrades silently
+  // 4. Request bar tracks stay identical across every row and Disclosure
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    await page.evaluate(() => {
+      document.querySelectorAll('details.disclosure').forEach((details) => {
+        details.open = true;
+      });
+    });
+    for (const viewport of [{ width: 320, height: 568 }, { width: 1280, height: 800 }]) {
+      await page.setViewportSize(viewport);
+      await page.evaluate(() => new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      }));
+      const metrics = await page.evaluate(() => {
+        const widths = Array.from(
+          document.querySelectorAll('.requestBars-track'),
+          (track) => track.getBoundingClientRect().width,
+        );
+        const th = document.querySelector('[aria-label="Estimated requests / 5 hours"]');
+        return {
+          count: widths.length,
+          min: widths.length ? Math.min(...widths) : 0,
+          max: widths.length ? Math.max(...widths) : 0,
+          header: th ? th.textContent.trim() : '',
+          headerLabel: th ? th.getAttribute('aria-label') : '',
+          buttonLabel: th?.querySelector('button')?.getAttribute('aria-label') ?? '',
+          tables: document.querySelectorAll('table').length,
+        };
+      });
+      assert.ok(metrics.count > 0 && metrics.tables > 1, `Request bar tracks missing: ${JSON.stringify(metrics)}`);
+      assert.ok(metrics.max - metrics.min < 0.5, `Request bar tracks vary in width: ${JSON.stringify(metrics)}`);
+      assert.ok(Math.abs(metrics.max - 112) < 0.5, `Request bar tracks must be 7rem: ${JSON.stringify(metrics)}`);
+      assert.equal(metrics.header, 'Est. req. / 5 hr');
+      assert.equal(metrics.headerLabel, 'Estimated requests / 5 hours');
+      assert.equal(metrics.buttonLabel, 'Estimated requests / 5 hours');
+    }
+    assert.deepEqual(errors, [], 'Request bar track checks must not log errors');
+    await context.close();
+  }
+
+  // 5. Blocked or corrupt sessionStorage degrades silently
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
@@ -477,7 +520,7 @@ try {
     await context.close();
   }
 
-  // 5. Light & dark reflow check across required viewports (and optional --screenshots)
+  // 6. Light & dark reflow check across required viewports (and optional --screenshots)
   {
     const viewports = [
       { width: 320, height: 568 },

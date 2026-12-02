@@ -257,6 +257,7 @@ _STYLESHEET = """
     --space-l: 1.25rem;
     --space-xl: 1.5rem;
     --radius-s: 4px;
+    --request-track-width: 7rem;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -565,15 +566,15 @@ _STYLESHEET = """
   }
 
   .requestBars {
-    display: grid;
+    display: inline-grid;
     gap: var(--space-xs);
-    min-width: 8rem;
   }
 
   .requestBars-plan {
     display: grid;
-    grid-template-columns: minmax(4rem, 1fr) max-content;
+    grid-template-columns: var(--request-track-width) minmax(7ch, max-content);
     align-items: center;
+    justify-content: start;
     gap: var(--space-s);
   }
 
@@ -1055,6 +1056,8 @@ tables.forEach(function (table) {
       button.type = "button";
       button.className = "modelTable-sort";
       button.textContent = th.textContent;
+      const fullLabel = th.getAttribute("aria-label");
+      if (fullLabel) { button.setAttribute("aria-label", fullLabel); }
       th.replaceChildren(button);
       th.classList.add("modelTable-headCell-isSortable");
     }
@@ -1350,10 +1353,17 @@ def _badges(entry: ModelEntry) -> str:
     return _badge_list(badges)
 
 
-def _th(label: str, sort_type: str, *, default: str = "none") -> str:
+def _th(
+    label: str,
+    sort_type: str,
+    *,
+    default: str = "none",
+    aria_label: str | None = None,
+) -> str:
+    aria = f' aria-label="{_esc(aria_label)}"' if aria_label else ""
     return (
         f'<th class="modelTable-headCell" scope="col" aria-sort="{default}" '
-        f'data-sort-type="{sort_type}">{_esc(label)}</th>'
+        f'data-sort-type="{sort_type}"{aria}>{_esc(label)}</th>'
     )
 
 
@@ -1604,7 +1614,7 @@ def _deal_table(
         f'<tr>{_th("Trend", "text")}'
         f"{_th('Model', 'text')}"
         f"{_th('Links', 'text')}"
-        f"{_th('Estimated requests / 5 hr', 'num')}"
+        f"{_th('Est. req. / 5 hr', 'num', aria_label='Estimated requests / 5 hours')}"
         f"{_th('Go monthly', 'num', default='descending')}"
         f"{_th('Go Plus monthly', 'num')}"
         f"{_th('Badges', 'text')}"
@@ -1638,7 +1648,7 @@ def _all_models_table(
         f'<tr>{_th("Trend", "text")}'
         f'{_th("Model", "text")}'
         f'{_th("Links", "text")}'
-        f'{_th("Estimated requests / 5 hr", "num")}'
+        f'{_th("Est. req. / 5 hr", "num", aria_label="Estimated requests / 5 hours")}'
         f'{_th("Go monthly", "num", default="descending")}'
         f'{_th("Go Plus monthly", "num")}'
         f'{_th("Badges", "text")}'
