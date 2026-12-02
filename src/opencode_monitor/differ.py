@@ -9,7 +9,7 @@ from .models import (
     Change,
     DiffResult,
     Snapshot,
-    allowance_value,
+    numeric_plan_value,
 )
 
 # Only these fields trigger a "changed" event. Cosmetic reordering of badges
@@ -23,7 +23,7 @@ TRACKED_FIELDS = (
     "is_free",
     "badges",
 )
-_ALLOWANCE_FIELDS = {
+_NUMERIC_PLAN_FIELDS = {
     "go_allowance",
     "go_plus_allowance",
     *ESTIMATED_REQUEST_FIELDS,
@@ -32,9 +32,9 @@ _ALLOWANCE_FIELDS = {
 
 def change_direction(field: str, old: Any, new: Any) -> int:
     """+1 when a change favours the reader, -1 when it goes against, 0 neutral."""
-    if field in _ALLOWANCE_FIELDS:
-        old_value = allowance_value(old)
-        new_value = allowance_value(new)
+    if field in _NUMERIC_PLAN_FIELDS:
+        old_value = numeric_plan_value(old)
+        new_value = numeric_plan_value(new)
         return 1 if new_value > old_value else -1 if new_value < old_value else 0
     if field in {"input_cost_per_m", "output_cost_per_m"}:
         if old is None or new is None:

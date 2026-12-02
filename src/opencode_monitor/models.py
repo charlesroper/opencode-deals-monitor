@@ -24,8 +24,8 @@ def normalise_key(value: str) -> str:
     return stripped
 
 
-def allowance_value(value: str | None) -> float:
-    """Numeric sort/significance value for an allowance: ``∞`` is infinite."""
+def numeric_plan_value(value: str | None) -> float:
+    """Numeric value for a monthly allowance or request estimate; ``∞`` is infinite."""
     if value is None:
         return float("-inf")
     if "∞" in value:

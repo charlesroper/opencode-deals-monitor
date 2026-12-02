@@ -817,12 +817,12 @@ def test_baseline_inventory_is_not_flagged_new() -> None:
     assert flagged == ["Launchday", "Postlaunch"]
 
 
-def test_allowance_sort_values_handle_edge_cases() -> None:
-    from opencode_monitor.html_builder import _allowance_sort_value
+def test_plan_sort_values_handle_edge_cases() -> None:
+    from opencode_monitor.html_builder import _plan_sort_value
 
-    assert _allowance_sort_value("$1,000") == "1000"
-    assert _allowance_sort_value("$∞") == "Infinity"
-    assert _allowance_sort_value(None) == "-Infinity"
+    assert _plan_sort_value("$1,000") == "1000"
+    assert _plan_sort_value("$∞") == "Infinity"
+    assert _plan_sort_value(None) == "-Infinity"
 
 
 def test_page_has_no_external_assets() -> None:
@@ -980,6 +980,35 @@ def test_estimated_requests_seed_without_change_entry(
     assert settings.history_path.read_text(encoding="utf-8") == history_before
     deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
     assert deals["models"]["glm53"]["go_estimated_requests_per_5h"] == "6,600"
+
+
+def test_estimated_request_seed_after_degraded_scrape_has_no_change_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+
+    history_before = settings.history_path.read_text(encoding="utf-8")
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    last_changed = state["models"]["glm53"]["last_changed"]
+    for entry in state["models"].values():
+        entry.pop("go_estimated_requests_per_5h")
+        entry.pop("go_plus_estimated_requests_per_5h")
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+
+    degraded_html = tmp_path / "degraded-console.html"
+    degraded_html.write_text("<html><body></body></html>", encoding="utf-8")
+    assert main(
+        ["--json-fixture", JSON_FIXTURE, "--html-fixture", str(degraded_html)]
+    ) == 2
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+
+    recovered = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    glm = recovered["models"]["glm53"]
+    assert glm["go_estimated_requests_per_5h"] == "6,600"
+    assert glm["go_plus_estimated_requests_per_5h"] == "13,200"
+    assert glm["last_changed"] == last_changed
+    assert settings.history_path.read_text(encoding="utf-8") == history_before
 
 
 def test_dry_run_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

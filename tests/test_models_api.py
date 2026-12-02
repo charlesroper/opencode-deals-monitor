@@ -124,13 +124,13 @@ def test_artificial_analysis_slug() -> None:
     )
 
 
-def test_allowance_value() -> None:
-    from opencode_monitor.models import allowance_value
+def test_numeric_plan_value() -> None:
+    from opencode_monitor.models import numeric_plan_value
 
-    assert allowance_value("$1,000") == 1000
-    assert allowance_value(None) == float("-inf")
-    assert allowance_value("$∞") == float("inf")
-    assert allowance_value("$15") < allowance_value("$60") < allowance_value("$∞")
+    assert numeric_plan_value("$1,000") == 1000
+    assert numeric_plan_value(None) == float("-inf")
+    assert numeric_plan_value("$∞") == float("inf")
+    assert numeric_plan_value("$15") < numeric_plan_value("$60") < numeric_plan_value("$∞")
 
 
 def test_opencode_model_url() -> None:

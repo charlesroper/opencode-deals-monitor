@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from .models import (
+    ESTIMATED_REQUEST_FIELDS,
     ApiModel,
     ConsoleModel,
     ModelEntry,
@@ -56,12 +57,11 @@ def _carry_forward(entry: ModelEntry, previous_entry: ModelEntry | None) -> None
         return
     entry["go_allowance"] = previous_entry["go_allowance"]
     entry["go_plus_allowance"] = previous_entry["go_plus_allowance"]
-    entry["go_estimated_requests_per_5h"] = previous_entry.get(
-        "go_estimated_requests_per_5h"
-    )
-    entry["go_plus_estimated_requests_per_5h"] = previous_entry.get(
-        "go_plus_estimated_requests_per_5h"
-    )
+    for field_name in ESTIMATED_REQUEST_FIELDS:
+        if field_name in previous_entry:
+            entry[field_name] = previous_entry[field_name]
+        else:
+            entry.pop(field_name, None)
     entry["badges"] = previous_entry["badges"]
     entry["allowance_since"] = previous_entry["allowance_since"]
     # is_free stays models.dev-derived: masking a real free-tier change on a

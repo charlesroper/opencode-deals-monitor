@@ -17,9 +17,9 @@ from bs4 import BeautifulSoup
 
 from .models import ConsoleModel, normalise_key
 
-_ALLOWANCE_RE = re.compile(r"Go:\s*([^;]+);\s*Go Plus:\s*(.+)$")
+_PLAN_VALUE_RE = re.compile(r"Go:\s*([^;]+);\s*Go Plus:\s*(.+)$")
 _NOTE_SEPARATOR = "·"
-_UNAVAILABLE = {"—", "-", "n/a"}
+_MISSING_REQUEST_MARKERS = {"—", "-", "n/a"}
 
 
 def _clean(text: str | None) -> str | None:
@@ -43,14 +43,14 @@ def _parse_plan_values(cell) -> tuple[str | None, str | None]:
         return _clean(go.get_text()), _clean(go_plus.get_text())
     sr_only = cell.find("span", class_="sr-only")
     if sr_only is not None:
-        match = _ALLOWANCE_RE.search(" ".join(sr_only.get_text().split()))
+        match = _PLAN_VALUE_RE.search(" ".join(sr_only.get_text().split()))
         if match:
             return _clean(match.group(1)), _clean(match.group(2))
     return None, None
 
 
 def _clean_request(value: str | None) -> str | None:
-    if value is None or value.casefold() in _UNAVAILABLE:
+    if value is None or value.casefold() in _MISSING_REQUEST_MARKERS:
         return None
     return value
 

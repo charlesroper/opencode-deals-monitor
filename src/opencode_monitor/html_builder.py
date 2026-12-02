@@ -44,8 +44,8 @@ from .models import (
     HistoryEntry,
     ModelEntry,
     Snapshot,
-    allowance_value,
     brave_ai_url,
+    numeric_plan_value,
 )
 
 # Days a model stays flagged New, or a change stays flagged Recently changed.
@@ -1202,7 +1202,7 @@ def _int_sort_value(value: int | None) -> str:
     return "-Infinity" if value is None else str(value)
 
 
-def _allowance_sort_value(value: str | None) -> str:
+def _plan_sort_value(value: str | None) -> str:
     if value is None:
         return "-Infinity"
     if "∞" in value:
@@ -1212,8 +1212,10 @@ def _allowance_sort_value(value: str | None) -> str:
 
 
 def _allowance_float(value: str | None) -> float:
-    return float(_allowance_sort_value(value))
+    return float(_plan_sort_value(value))
 
+
+RequestScale = tuple[float, float]
 
 _REQUEST_CAPTION = (
     "Bars for Estimated requests share one logarithmic scale; "
@@ -1223,7 +1225,7 @@ _REQUEST_CAPTION = (
 
 def _request_number(value: str | None) -> float | None:
     """Finite numeric Estimated requests value, excluding ``∞`` and missing."""
-    number = allowance_value(value)
+    number = numeric_plan_value(value)
     return number if isfinite(number) and number >= 0 else None
 
 
@@ -1231,7 +1233,7 @@ def _request_number_text(value: float) -> str:
     return f"{value:g}"
 
 
-def _shared_request_scale(entries: list[ModelEntry]) -> tuple[float, float]:
+def _shared_request_scale(entries: list[ModelEntry]) -> RequestScale:
     """Smallest positive and largest finite estimates across all plans."""
     values = [
         number
@@ -1243,7 +1245,8 @@ def _shared_request_scale(entries: list[ModelEntry]) -> tuple[float, float]:
     return min(positive, default=1), max(values, default=1)
 
 
-def _request_scale_style(request_min: float, request_max: float) -> str:
+def _request_scale_style(scale: RequestScale) -> str:
+    request_min, request_max = scale
     return (
         f'style="--request-min: {_request_number_text(request_min)}; '
         f'--request-max: {_request_number_text(request_max)}"'
@@ -1519,8 +1522,8 @@ def _request_bars_cell(entry: ModelEntry) -> str:
     ) + "</div>"
     return _td(
         content,
-        value=_allowance_sort_value(entry.get("go_estimated_requests_per_5h")),
-        tie_value=_allowance_sort_value(entry.get("go_plus_estimated_requests_per_5h")),
+        value=_plan_sort_value(entry.get("go_estimated_requests_per_5h")),
+        tie_value=_plan_sort_value(entry.get("go_plus_estimated_requests_per_5h")),
         extra_class=" modelTable-cell--requests",
     )
 
@@ -1528,8 +1531,8 @@ def _request_bars_cell(entry: ModelEntry) -> str:
 def _deal_row(entry: ModelEntry) -> str:
     go = _esc(entry["go_allowance"] or "—")
     go_plus = _esc(entry["go_plus_allowance"] or "—")
-    go_value = _allowance_sort_value(entry["go_allowance"])
-    go_plus_value = _allowance_sort_value(entry["go_plus_allowance"])
+    go_value = _plan_sort_value(entry["go_allowance"])
+    go_plus_value = _plan_sort_value(entry["go_plus_allowance"])
     badges = " ".join(entry["badges"])
     in_cost = _fmt_cost(entry["input_cost_per_m"])
     out_cost = _fmt_cost(entry["output_cost_per_m"])
@@ -1564,8 +1567,8 @@ def _model_row(
     providers = ", ".join(entry["providers"]) or "—"
     go = _esc(entry["go_allowance"] or "—")
     go_plus = _esc(entry["go_plus_allowance"] or "—")
-    go_value = _allowance_sort_value(entry["go_allowance"])
-    go_plus_value = _allowance_sort_value(entry["go_plus_allowance"])
+    go_value = _plan_sort_value(entry["go_allowance"])
+    go_plus_value = _plan_sort_value(entry["go_plus_allowance"])
     context = _fmt_int(entry["context_limit"])
     output = _fmt_int(entry["output_limit"])
     context_value = _int_sort_value(entry["context_limit"])
@@ -1615,8 +1618,7 @@ def _deal_table(
     heading_id: str,
     caption: str,
     empty_text: str,
-    request_min: float,
-    request_max: float,
+    request_scale: RequestScale,
 ) -> str:
     if not entries:
         return f'<p class="emptyState">{_esc(empty_text)}</p>'
@@ -1635,7 +1637,7 @@ def _deal_table(
     rows = "".join(_deal_row(entry) for entry in _order_by_allowance(entries))
     table = (
         f'<table class="modelTable" '
-        f"{_request_scale_style(request_min, request_max)}>"
+        f"{_request_scale_style(request_scale)}>"
         f'<caption class="modelTable-caption">{_esc(caption)} '
         f"{_REQUEST_CAPTION}</caption>"
         f"<thead>{head}</thead>"
@@ -1652,8 +1654,7 @@ def _all_models_table(
     entries: list[ModelEntry],
     today: str,
     baseline_date: str | None,
-    request_min: float,
-    request_max: float,
+    request_scale: RequestScale,
 ) -> str:
     head = (
         f'<tr>{_th("Trend", "text")}'
@@ -1678,7 +1679,7 @@ def _all_models_table(
         f'<div class="tableScroll" tabindex="0" role="region" '
         f'aria-labelledby="all-models-heading">'
         f'<table class="modelTable" '
-        f"{_request_scale_style(request_min, request_max)}>"
+        f"{_request_scale_style(request_scale)}>"
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
@@ -1907,33 +1908,30 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
     updated_human = format_timestamp(updated)
     today = updated.split("T")[0]
     baseline_date = history[0]["timestamp"].split("T")[0] if history else None
-    request_min, request_max = _shared_request_scale(list(models.values()))
+    request_scale = _shared_request_scale(list(models.values()))
     news = _deal_table(
         new_entries,
         "new-heading",
         "Models marked New on the Go console.",
         "No models are marked New.",
-        request_min,
-        request_max,
+        request_scale,
     )
     frees = _deal_table(
         free_entries,
         "free-heading",
         "Models with a free tier.",
         "No models have a free tier.",
-        request_min,
-        request_max,
+        request_scale,
     )
     limiteds = _deal_table(
         limited_entries,
         "limited-heading",
         "Models marked Limited time on the Go console.",
         "No models are marked Limited time.",
-        request_min,
-        request_max,
+        request_scale,
     )
     all_models = _all_models_table(
-        list(models.values()), today, baseline_date, request_min, request_max
+        list(models.values()), today, baseline_date, request_scale
     )
     base = settings.base_url
     canonical_url = f"{base}/"
