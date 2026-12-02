@@ -5,6 +5,7 @@ Before finishing a code change, `uv run ruff check . && uv run ty check && uv ru
 Enable the tracked hooks once per clone: `git config core.hooksPath .githooks` (`pre-commit` runs `ruff` and `ty`; `pre-push` runs `pytest` and `browser_ui_check.mjs`).
 Before pushing to `main`, run `git fetch && git pull --ff-only` (or `git rebase origin/main` if `.github/workflows/monitor.yml` committed `data/` updates directly to `main`).
 Pushing to `main` runs `ci.yml` only; run `gh workflow run monitor.yml -f force=true` to deploy status-page changes immediately.
+For monitor-state rebase conflicts, reseeding, and deployment verification, read `docs/agents/deploy.md`.
 
 Local runs and flags: README "Run it yourself". For local preview, run
 `node scripts/preview.mjs`; it rebuilds `public/` from saved `data/` files and
