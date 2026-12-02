@@ -206,6 +206,27 @@ def test_saved_history_titles_have_valid_pluralisation() -> None:
         assert not re.search(r"\b\d+ model (?:started|ended)s\b", title), title
 
 
+def test_saved_state_has_all_tracked_fields() -> None:
+    from opencode_monitor.differ import TRACKED_FIELDS
+
+    state_path = Path(__file__).resolve().parents[1] / "data" / "state.json"
+    if not state_path.exists():
+        pytest.skip("data/state.json not present")
+    snapshot = json.loads(state_path.read_text(encoding="utf-8"))
+    assert snapshot["updated_at"]
+    assert isinstance(snapshot["console_html_degraded"], bool)
+    models = snapshot["models"]
+    assert models
+
+    missing = [
+        (key, field_name)
+        for key, entry in models.items()
+        for field_name in TRACKED_FIELDS
+        if field_name not in entry
+    ]
+    assert missing == []
+
+
 def test_feed_content_escapes_model_names() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp3"))
     evil = _history(added=["<script>&boom"])
