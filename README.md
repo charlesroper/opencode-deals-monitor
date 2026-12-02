@@ -194,6 +194,15 @@ workflow pushes a keepalive commit when `main` has been idle for 45 days.
    node scripts/preview.mjs
    ```
 
+6. Check Lighthouse scores. The script builds a compressed local copy and
+   fails unless desktop Accessibility, Best practices, and SEO all score
+   `100`. Performance is reported separately because host CPU speed affects
+   it; add `--strict` to require Performance `100` as well:
+
+   ```bash
+   node scripts/lighthouse_check.mjs
+   ```
+
 Flags:
 
 - `--dry-run`: print the computed diff without writing files.

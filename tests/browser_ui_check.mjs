@@ -250,6 +250,29 @@ try {
     assert.ok(filterRect && filterRect.height >= 24, `goFilter label must be >= 24px tall, got ${JSON.stringify(filterRect)}`);
     const toggleRect = await firstDisclosure.locator('summary').boundingBox();
     assert.ok(toggleRect && toggleRect.height >= 24, `disclosure summary must be >= 24px tall, got ${JSON.stringify(toggleRect)}`);
+    const footerRhythm = await page.evaluate(() => {
+      const rect = (el) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: r.height };
+      };
+      const scoresEl = document.querySelector('.pageFooter-scores');
+      const scores = rect(scoresEl);
+      const circle = rect(document.querySelector('.pageFooter-score'));
+      const source = rect(document.querySelector('.pageFooter-sourceLink'));
+      return {
+        scores,
+        lineHeight: parseFloat(getComputedStyle(scoresEl).lineHeight),
+        circle,
+        source,
+        circleCenter: circle.top + circle.height / 2,
+        scoresCenter: scores.top + scores.height / 2,
+        sourceCenter: source.top + source.height / 2,
+      };
+    });
+    assert.ok(Math.abs(footerRhythm.scores.height - footerRhythm.lineHeight) <= 0.5, `Footer score row must stay one text line high, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.circleCenter - footerRhythm.scoresCenter) <= 1, `Footer score circles must centre on the score row, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.sourceCenter - footerRhythm.scoresCenter) <= 1, `Footer source link must sit inline with the score row, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(footerRhythm.source.left > footerRhythm.circle.right, `Footer source link must sit right of the score circles, got ${JSON.stringify(footerRhythm)}`);
     await firstDisclosure.locator('summary').click();
 
     // Verify sorting works across all four tables

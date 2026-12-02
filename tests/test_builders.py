@@ -13,7 +13,12 @@ import pytest
 from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id, format_diff_title
 from opencode_monitor.cli import main
 from opencode_monitor.config import Settings
-from opencode_monitor.html_builder import FONT_DIR, FONT_FILES, build_page
+from opencode_monitor.html_builder import (
+    _PAGESPEED_URL,
+    FONT_DIR,
+    FONT_FILES,
+    build_page,
+)
 from opencode_monitor.models import HistoryEntry, ModelEntry, Snapshot
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -404,6 +409,7 @@ def test_page_head_includes_hashed_csp() -> None:
         "style-src-attr 'unsafe-inline'",
         "img-src 'self' data:",
         "font-src 'self'",
+        "connect-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",
     ]
@@ -1683,7 +1689,10 @@ def test_section_spacing_is_consistent() -> None:
     page = build_page(_snapshot(), [_history()], settings)
     assert ".page-main { margin-top: var(--space-l); }" in page
     assert ".page-main > * + * { margin-top: var(--space-xl); }" in page
-    assert ".pageHeader-meta + .pageHeader-meta { margin-top: var(--space-s); }" in page
+    assert (
+        ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.75rem; }" in page
+    )
+    assert ".pageHeader-meta--subscribe { margin-top: var(--space-s); }" in page
     assert '<h2 class="changesLog-heading" id="changes-heading">' in page
     assert ".changesLog-heading { margin-bottom: var(--space-m); }" in page
     assert ".pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }" in page
@@ -1983,6 +1992,11 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
                 f"{mode} request track border on {bg} contrast "
                 f"{track_border_ratio:.2f} < 3.0"
             )
+        score_ring_ratio = _contrast(tokens["color-score-ring"], tokens["color-new-bg"])
+        assert score_ring_ratio >= 3.0, (
+            f"{mode} score ring on score fill contrast "
+            f"{score_ring_ratio:.2f} < 3.0"
+        )
         tier_colours = {
             value
             for name, value in tokens.items()
@@ -2016,7 +2030,9 @@ def test_inline_script_is_valid_javascript() -> None:
     assert result.returncode == 0, result.stderr
 
 
-def test_footer_shows_calver_hash_and_github_link(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     import re
     from importlib.metadata import version
 
@@ -2025,7 +2041,9 @@ def test_footer_shows_calver_hash_and_github_link(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setenv("GITHUB_SHA", "abcdef1234567890")
     page = build_page(_snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-footer")))
     soup = BeautifulSoup(page, "html.parser")
+    header = soup.find("header")
     footer = soup.find("footer")
+    assert header is not None
     assert footer is not None
     repo_link = footer.find("a", href="https://github.com/charlesroper/opencode-deals-monitor")
     assert repo_link is not None
@@ -2036,7 +2054,49 @@ def test_footer_shows_calver_hash_and_github_link(monkeypatch: pytest.MonkeyPatc
     assert svg.get("aria-hidden") == "true"
     pkg_ver = version("opencode-deals-monitor")
     assert re.match(r"^\d{4}\.\d{1,2}\.\d{1,2}", pkg_ver), f"expected CalVer, got {pkg_ver}"
-    assert f"{pkg_ver}+abcdef1" in footer.get_text()
+    header_meta = header.find_all("p", class_="pageHeader-meta")
+    assert len(header_meta) == 3
+    assert "Last updated" in header_meta[0].get_text()
+    assert "pageHeader-meta--version" in header_meta[1].get("class", [])
+    assert f"Version {pkg_ver}+abcdef1" in header_meta[1].get_text(" ", strip=True)
+    assert "pageHeader-meta--subscribe" in header_meta[2].get("class", [])
+    assert "Subscribe:" in header_meta[2].get_text()
+    assert f"{pkg_ver}+abcdef1" not in footer.get_text()
+
+    scores_link = footer.find("a", href=_PAGESPEED_URL)
+    assert scores_link is not None
+    assert scores_link["target"] == "_blank"
+    assert scores_link["rel"] == ["noopener", "noreferrer"]
+    assert scores_link.get_text(strip=True) == "PageSpeed Insights"
+    assert scores_link["aria-label"] == (
+        "PageSpeed Insights mobile report: Performance 100, Accessibility 100, "
+        "Best practices 100, SEO 100"
+    )
+    scores_line = footer.select_one(".pageFooter-scores")
+    assert scores_line is not None
+    score_label = scores_line.select_one(".pageFooter-scoresLabel")
+    assert score_label is not None
+    assert score_label.get_text(strip=True) == "PageSpeed Insights:"
+    scores = scores_line.select(".pageFooter-score")
+    assert [score.get_text(strip=True) for score in scores] == ["100"] * 4
+    assert all(score.get("aria-hidden") == "true" for score in scores)
+    assert [child.name for child in scores_line.find_all(recursive=False)] == [
+        "span",
+        "span",
+        "span",
+        "span",
+        "span",
+        "a",
+    ]
+    source_link = scores_line.select_one(".pageFooter-sourceLink")
+    assert source_link is not None
+    assert source_link.get("href") == repo_link.get("href")
+    assert len(scores_line.find_all("a")) == 2
+    assert [p.get("class") for p in footer.find_all("p", recursive=False)] == [
+        ["pageFooter-text"],
+        ["pageFooter-text"],
+        ["pageFooter-scores"],
+    ]
 
 
 def test_stylesheet_follows_maintainable_css_rules() -> None:

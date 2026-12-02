@@ -54,6 +54,20 @@ from .models import (
 RECENT_WINDOW_DAYS = 7
 
 _REPO_URL = "https://github.com/charlesroper/opencode-deals-monitor"
+# Mobile PageSpeed Insights snapshot: 100 in all four categories.
+_PAGESPEED_URL = (
+    "https://pagespeed.web.dev/analysis/"
+    "https-charlesroper-github-io-opencode-deals-monitor/"
+    "q1wgj69it2if7s2tb3q8ul?form_factor=mobile"
+)
+_PAGESPEED_CATEGORIES = ("Performance", "Accessibility", "Best practices", "SEO")
+_PAGESPEED_SCORES = "".join(
+    '<span class="pageFooter-score" aria-hidden="true">100</span>'
+    for _ in _PAGESPEED_CATEGORIES
+)
+_PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
+    f"{category} 100" for category in _PAGESPEED_CATEGORIES
+)
 _PAGE_DESCRIPTION = (
     "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
     "promotional badges, free models, and pricing changes, with an Atom feed "
@@ -274,6 +288,7 @@ _STYLESHEET = """
     --color-changed-accent: #1d4ed8;
     --color-up: #00664a;
     --color-down: #8f2900;
+    --color-score-ring: #009e4f;
     --color-request-go: #005f8f;
     --color-request-go-plus: #8a5a00;
     --color-request-track: #e4e4e4;
@@ -315,6 +330,7 @@ _STYLESHEET = """
       --color-changed-accent: #3b73e0;
       --color-up: #00c28d;
       --color-down: #ff7c14;
+      --color-score-ring: #0cce6b;
       --color-request-go: #7cc7ef;
       --color-request-go-plus: #ffb000;
       --color-request-track: #3a3a3a;
@@ -386,7 +402,8 @@ __FONT_FACE_CSS__
 
   .pageHeader-title { margin-top: var(--space-s); }
   .pageHeader-meta { color: var(--color-text-muted); font-size: 0.875rem; }
-  .pageHeader-meta + .pageHeader-meta { margin-top: var(--space-s); }
+  .pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.75rem; }
+  .pageHeader-meta--subscribe { margin-top: var(--space-s); }
 
   .statusBanner {
     padding: var(--space-m);
@@ -935,15 +952,6 @@ __FONT_FACE_CSS__
 
   .pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }
 
-  .pageFooter-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-s);
-    margin-top: var(--space-s);
-    font-size: 0.75rem;
-  }
-
   .pageFooter-link {
     display: inline-flex;
     align-items: center;
@@ -951,6 +959,52 @@ __FONT_FACE_CSS__
   }
 
   .pageFooter-icon { flex: none; }
+
+  .pageFooter-scores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-xs);
+    row-gap: var(--space-m);
+    margin-top: var(--space-l);
+    font-size: 0.75rem;
+  }
+
+  /* Overhang the 18px text row without changing its height. */
+  .pageFooter-scoresLabel,
+  .pageFooter-sourceLink {
+    margin-block: calc((1.5em - 1.5rem) / 2);
+  }
+
+  .pageFooter-scoresLabel {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .pageFooter-scoresLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+  }
+
+  .pageFooter-sourceLink {
+    min-height: 1.5rem;
+    margin-left: var(--space-s);
+  }
+
+  .pageFooter-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-block: calc((1.5em - 1.75rem) / 2);
+    border: 2px solid var(--color-score-ring);
+    border-radius: 50%;
+    background: var(--color-new-bg);
+    color: var(--color-up);
+    font-weight: 700;
+  }
 
 }
 """
@@ -1203,7 +1257,8 @@ def _csp_hash(text: str) -> str:
 
 # Omit frame-ancestors because browsers ignore it inside <meta> CSP with a console warning.
 # style-src-attr permits inline custom properties used to size Request bar pairs;
-# style elements and scripts stay hash-locked.
+# style elements and scripts stay hash-locked. connect-src 'self' lets Lighthouse
+# fetch robots.txt from the page context; scripts cannot send data off-origin.
 _CSP_CONTENT = (
     "default-src 'none'; "
     f"script-src {_csp_hash(_SCRIPT)}; "
@@ -1211,6 +1266,7 @@ _CSP_CONTENT = (
     "style-src-attr 'unsafe-inline'; "
     "img-src 'self' data:; "
     "font-src 'self'; "
+    "connect-src 'self'; "
     "base-uri 'none'; "
     "form-action 'none'"
 )
@@ -2037,7 +2093,10 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <h1 class="pageHeader-title">{_esc(settings.feed_title)}</h1>
 <p class="pageHeader-meta">Last updated
 <time datetime="{_esc(updated)}">{_esc(updated_human)}</time></p>
-<p class="pageHeader-meta">Subscribe: <span class="linkIcon linkIcon--feed"
+<p class="pageHeader-meta pageHeader-meta--version">Version
+<span>{_esc(_source_version())}</span></p>
+<p class="pageHeader-meta pageHeader-meta--subscribe">Subscribe:
+<span class="linkIcon linkIcon--feed"
 aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 </header>
 <main id="main-content" class="page-main">
@@ -2059,10 +2118,13 @@ aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 Analysis or a Brave Ask search where no page exists. The Links
 column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. External links open in a new tab.</p>
-<p class="pageFooter-meta"><a class="pageFooter-link" href="{_REPO_URL}"
-target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a>
-<span aria-hidden="true">&middot;</span>
-<span>{_esc(_source_version())}</span></p>
+<p class="pageFooter-scores">
+<span class="pageFooter-scoresLabel"><a class="pageFooter-scoresLink"
+href="{_PAGESPEED_URL}" target="_blank" rel="noopener noreferrer"
+aria-label="{_PAGESPEED_LABEL}">PageSpeed Insights</a><span aria-hidden="true">:</span></span>
+{_PAGESPEED_SCORES}
+<a class="pageFooter-link pageFooter-sourceLink" href="{_REPO_URL}"
+target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a></p>
 </footer>
 </div>
 <script>{_SCRIPT}</script>
