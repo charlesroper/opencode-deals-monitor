@@ -422,10 +422,10 @@ __FONT_FACE_CSS__
     gap: var(--space-xs);
   }
 
-  .rowKey-group--allowance { grid-column: 1; grid-row: 1; }
+  .rowKey-group--allowance { grid-column: 1 / -1; grid-row: 2; }
   .rowKey-group--recent { grid-column: 2; grid-row: 1; }
   .rowKey-group--trend { grid-column: 1; grid-row: 3; }
-  .rowKey-group--requests { grid-column: 1; grid-row: 2; }
+  .rowKey-group--requests { grid-column: 1; grid-row: 1; }
 
   .rowKey-heading {
     color: var(--color-text);
