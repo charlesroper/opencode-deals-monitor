@@ -48,7 +48,7 @@ command. One run follows six steps:
 
 ## The status page
 
-The page loads no external assets, works with JavaScript disabled and uses
+The page loads no third-party assets, works with JavaScript disabled and uses
 a few lines of inline JavaScript for sorting and session state.
 
 - **Disclosures.** New, Free models, Limited time and All tracked models start collapsed.
