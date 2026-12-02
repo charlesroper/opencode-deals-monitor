@@ -567,15 +567,17 @@ _STYLESHEET = """
 
   .requestBars {
     display: inline-grid;
-    gap: var(--space-xs);
+    gap: var(--space-s);
   }
 
+  /* Match the 24px link rows so stacked plans line up with wrapped links. */
   .requestBars-plan {
     display: grid;
     grid-template-columns: var(--request-track-width) minmax(7ch, max-content);
     align-items: center;
     justify-content: start;
     gap: var(--space-s);
+    min-height: 24px;
   }
 
   .requestBars-track {

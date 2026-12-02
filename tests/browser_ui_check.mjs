@@ -487,6 +487,28 @@ try {
           (track) => track.getBoundingClientRect().width,
         );
         const th = document.querySelector('[aria-label="Estimated requests / 5 hours"]');
+        const center = (element) => {
+          const rect = element.getBoundingClientRect();
+          return (rect.top + rect.bottom) / 2;
+        };
+        const misaligned = [];
+        for (const row of document.querySelectorAll('.modelTable tbody tr')) {
+          const links = Array.from(row.querySelectorAll('.linksCell-link'), center);
+          const plans = Array.from(row.querySelectorAll('.requestBars-plan'), center);
+          if (!links.length || !plans.length) continue;
+          const firstLineOff = Math.abs(links[0] - plans[0]) > 1;
+          const stackedLinks = links.length > 1 && Math.abs(links[1] - links[0]) > 1;
+          const secondLineOff = stackedLinks
+            && plans.length > 1
+            && Math.abs(links[1] - plans[1]) > 1;
+          if (firstLineOff || secondLineOff) {
+            misaligned.push({
+              name: row.querySelector('.modelTable-modelLink')?.textContent ?? '',
+              links: links.map((value) => +value.toFixed(2)),
+              plans: plans.map((value) => +value.toFixed(2)),
+            });
+          }
+        }
         return {
           count: widths.length,
           min: widths.length ? Math.min(...widths) : 0,
@@ -495,6 +517,8 @@ try {
           headerLabel: th ? th.getAttribute('aria-label') : '',
           buttonLabel: th?.querySelector('button')?.getAttribute('aria-label') ?? '',
           tables: document.querySelectorAll('table').length,
+          misalignedCount: misaligned.length,
+          misaligned: misaligned.slice(0, 3),
         };
       });
       assert.ok(metrics.count > 0 && metrics.tables > 1, `Request bar tracks missing: ${JSON.stringify(metrics)}`);
@@ -503,6 +527,11 @@ try {
       assert.equal(metrics.header, 'Est. req. / 5 hr');
       assert.equal(metrics.headerLabel, 'Estimated requests / 5 hours');
       assert.equal(metrics.buttonLabel, 'Estimated requests / 5 hours');
+      assert.equal(
+        metrics.misalignedCount,
+        0,
+        `Wrapped links must line up with request bars: ${JSON.stringify(metrics.misaligned)}`,
+      );
     }
     assert.deepEqual(errors, [], 'Request bar track checks must not log errors');
     await context.close();
