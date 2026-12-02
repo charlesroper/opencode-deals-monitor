@@ -17,7 +17,7 @@ from .config import Settings
 from .console_html import parse_console_html
 from .differ import diff_snapshots, has_missing_tracked_fields, trend_for_changes
 from .fetcher import FetchError, fetch_text, make_client, url_exists
-from .html_builder import SITE_ICON_PNG, build_page
+from .html_builder import FONT_DIR, FONT_FILES, SITE_ICON_PNG, build_page
 from .merger import merge_snapshot
 from .models import (
     ApiModel,
@@ -32,7 +32,7 @@ from .models import (
     opencode_model_url,
 )
 from .models_api import parse_models_api
-from .state_store import load_json, write_json_atomic, write_text_atomic
+from .state_store import load_json, write_bytes_atomic, write_json_atomic, write_text_atomic
 
 # Models without a verified info link are rechecked this often.
 INFO_RECHECK_DAYS = 30
@@ -247,6 +247,8 @@ def _publish_outputs(
     write_text_atomic(settings.feed_path, build_feed(history, settings))
     write_text_atomic(settings.html_path, build_page(snapshot, history, settings))
     settings.icon_path.write_bytes(SITE_ICON_PNG)
+    for name in FONT_FILES:
+        write_bytes_atomic(settings.fonts_dir / name, (FONT_DIR / name).read_bytes())
     write_json_atomic(settings.deals_path, snapshot)
     write_text_atomic(settings.robots_path, _robots_txt(settings))
     write_text_atomic(settings.sitemap_path, _sitemap_xml(snapshot, settings))

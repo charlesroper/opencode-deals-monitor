@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
@@ -12,7 +13,7 @@ import pytest
 from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id, format_diff_title
 from opencode_monitor.cli import main
 from opencode_monitor.config import Settings
-from opencode_monitor.html_builder import build_page
+from opencode_monitor.html_builder import FONT_DIR, FONT_FILES, build_page
 from opencode_monitor.models import HistoryEntry, ModelEntry, Snapshot
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -271,6 +272,42 @@ def test_page_structure_and_accessibility() -> None:
     assert "all: unset" not in page
 
 
+def test_self_hosted_font_faces_and_metric_matched_fallback() -> None:
+    page = build_page(
+        _snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-fonts"))
+    )
+    assert page.count("@font-face") == 3
+    assert 'font-family: "Iosevka Charon Mono Subset"' in page
+    assert "font-display: swap" in page
+    assert (
+        'src: url("fonts/IosevkaCharonMono-Regular-subset.woff2") format("woff2")'
+        in page
+    )
+    assert "size-adjust: 83.3333%" in page
+    assert (
+        '<link rel="preload" href="fonts/IosevkaCharonMono-Regular-subset.woff2"'
+        ' as="font" type="font/woff2" crossorigin>'
+    ) in page
+    assert "font-src 'self'" in page
+    # The page deploys under a repository subpath, so font URLs must be relative.
+    assert 'url("/fonts/' not in page
+
+
+def test_vendored_font_faces_are_pinned_and_within_budget() -> None:
+    digests = {
+        "IosevkaCharonMono-Regular-subset.woff2": (
+            "976c67b94bd914e8094c93a52cad5a4c072d0adf110ea3784bec215662730e35"
+        ),
+        "IosevkaCharonMono-Bold-subset.woff2": (
+            "b0b209873ff2f9060f28c9c148aee7f20efc603de218cef9e45b42e7a83217f0"
+        ),
+    }
+    for name, digest in digests.items():
+        path = FONT_DIR / name
+        assert path.stat().st_size <= 32 * 1024
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+
+
 def test_site_favicon_is_embedded_svg() -> None:
     import base64
 
@@ -363,6 +400,7 @@ def test_page_head_includes_hashed_csp() -> None:
         f"style-src 'sha256-{_sha256_b64(style_tag.string)}'",
         "style-src-attr 'unsafe-inline'",
         "img-src 'self' data:",
+        "font-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",
     ]
@@ -866,7 +904,7 @@ def test_plan_sort_values_handle_edge_cases() -> None:
     assert _plan_sort_value(None) == "-Infinity"
 
 
-def test_page_has_no_external_assets() -> None:
+def test_page_has_no_third_party_assets() -> None:
     import re
 
     from bs4 import BeautifulSoup
@@ -878,12 +916,14 @@ def test_page_has_no_external_assets() -> None:
     scripts = soup.select("script")
     assert scripts and all(tag.get("src") is None for tag in scripts)
 
-    allowed_link_rels = {"canonical", "alternate", "icon"}
+    allowed_link_rels = {"canonical", "alternate", "icon", "preload"}
     for link in soup.select("link"):
         rels = set(link.get("rel") or [])
         assert rels and rels <= allowed_link_rels, f"Disallowed <link rel={rels!r}>"
         if "icon" in rels:
             assert str(link.get("href", "")).startswith("data:")
+        if "preload" in rels:
+            assert str(link.get("href", "")).startswith("fonts/")
 
     asset_selector = (
         "img[src], iframe[src], video[src], audio[src], source[src], embed[src], object[data]"
@@ -896,7 +936,9 @@ def test_page_has_no_external_assets() -> None:
     assert "@import" not in style_text
     assert 'background-image: url("data:image/png;base64,' in style_text
     for _, url in re.findall(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)", style_text):
-        assert url.startswith("data:"), f"External CSS url({url!r}) breaks self-contained rule"
+        assert url.startswith(("data:", "fonts/")), (
+            f"Non-self-hosted CSS url({url!r}) breaks third-party rule"
+        )
 
     # External destinations exist only as user-facing links.
     assert 'href="https://search.brave.com/ask?q=' in page
@@ -946,6 +988,7 @@ def _public_paths(settings: Settings) -> tuple[Path, ...]:
         settings.deals_path,
         settings.robots_path,
         settings.sitemap_path,
+        *(settings.fonts_dir / name for name in FONT_FILES),
     )
 
 
@@ -1060,6 +1103,15 @@ def test_dry_run_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
         assert not path.exists()
 
 
+def test_publish_writes_font_assets(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    for name in FONT_FILES:
+        assert (settings.fonts_dir / name).read_bytes() == (FONT_DIR / name).read_bytes()
+
+
 def test_force_rebuilds_public_only(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1084,6 +1136,7 @@ def test_render_only_rebuilds_public_from_saved_state(
     public_paths = _public_paths(settings)
     for path in public_paths:
         path.unlink()
+    settings.fonts_dir.rmdir()
     settings.public_dir.rmdir()
 
     assert main(["--render-only"]) == 0

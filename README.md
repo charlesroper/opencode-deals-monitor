@@ -285,5 +285,10 @@ The code is released under the MIT licence. The destination icons for
 OpenCode, Brave, Artificial Analysis and Epoch AI remain the trademarks
 of their owners. They appear only as link markers.
 
+The status page ships a two-face subset of Iosevka Charon Mono from
+`src/opencode_monitor/fonts/` (published to `/fonts/` with `OFL.txt`). It is
+Copyright 2015-2025 The Iosevka Project Authors and licensed under the SIL Open
+Font License 1.1; see `src/opencode_monitor/fonts/OFL.txt`.
+
 The bundled `maintainable-css` skill in `.agents/skills/` keeps its own
 CC BY-NC-SA 4.0 licence and sits outside the MIT grant.

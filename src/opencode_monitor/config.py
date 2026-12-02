@@ -60,6 +60,10 @@ class Settings:
         return self.public_dir / "icon.png"
 
     @property
+    def fonts_dir(self) -> Path:
+        return self.public_dir / "fonts"
+
+    @property
     def deals_path(self) -> Path:
         return self.public_dir / "deals.json"
 

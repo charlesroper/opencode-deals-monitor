@@ -26,6 +26,17 @@ def _atomic_write(path: Path, write) -> None:
     os.replace(tmp_path, path)
 
 
+def write_bytes_atomic(path: Path, payload: bytes) -> None:
+    """Write bytes atomically."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(path.name + ".tmp")
+    with tmp_path.open(mode="wb") as fh:
+        fh.write(payload)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp_path, path)
+
+
 def write_json_atomic(path: Path, payload: Any) -> None:
     """Pretty-print JSON with a trailing newline, written atomically."""
 

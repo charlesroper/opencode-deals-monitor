@@ -2,8 +2,9 @@
 
 Design notes:
 - Single file: inline ``<style>`` and one inline vanilla-JS table sorter.
-  No external requests, web fonts, scripts, or frameworks.
-- Monospace design: the system mono stack is the page font.
+  No third-party requests; the only asset is a self-hosted WOFF2 subset under
+  ``fonts/``, preloaded and paired with a metric-matched system fallback.
+- Monospace design: Iosevka Charon Mono with a system mono fallback.
 - MaintainableCSS: semantic lowerCamelCase module classes
   (``.module-component``), flat single-class selectors, ``@media`` co-located
   with the owning module.
@@ -30,6 +31,7 @@ from datetime import date
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
 from math import isfinite
+from pathlib import Path
 from typing import Any
 
 from .atom_builder import (
@@ -209,6 +211,39 @@ _ICON_FEED = (
 )
 
 
+FONT_DIR = Path(__file__).with_name("fonts")
+_FONT_FACES = (
+    ("IosevkaCharonMono-Regular-subset.woff2", 400),
+    ("IosevkaCharonMono-Bold-subset.woff2", 700),
+)
+FONT_FILES = (*(name for name, _ in _FONT_FACES), "OFL.txt")
+
+# Iosevka advances 0.5em; the named system monos advance ~0.6em, so the
+# fallback is scaled to match and the swap causes only minor hinting shifts.
+_FONT_FACE_CSS = "".join(
+    f"""  @font-face {{
+    font-family: "Iosevka Charon Mono Subset";
+    font-style: normal;
+    font-weight: {weight};
+    font-display: swap;
+    src: url("fonts/{name}") format("woff2");
+    unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC;
+  }}
+"""
+    for name, weight in _FONT_FACES
+) + """  @font-face {
+    font-family: "Iosevka Fallback";
+    src: local("DejaVu Sans Mono"), local("Liberation Mono"), local("Menlo"),
+         local("Cascadia Mono"), local("SFMono-Regular");
+    size-adjust: 83.3333%;
+  }
+"""
+
+_FONT_PRELOADS = "\n".join(
+    f'<link rel="preload" href="fonts/{name}" as="font" type="font/woff2" crossorigin>'
+    for name, _ in _FONT_FACES
+)
+
 _STYLESHEET = """
 @layer reset, tokens, base, layout, components;
 
@@ -249,7 +284,8 @@ _STYLESHEET = """
     --color-request-track: #e4e4e4;
     --color-request-track-border: #767676;
     --radius-pill: 999px;
-    --font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo,
+    --font-mono: "Iosevka Charon Mono Subset", "Iosevka Fallback",
+                 ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo,
                  Consolas, "DejaVu Sans Mono", monospace;
     --space-xs: 0.25rem;
     --space-s: 0.5rem;
@@ -293,6 +329,7 @@ _STYLESHEET = """
 }
 
 @layer base {
+__FONT_FACE_CSS__
   html { scroll-padding-top: 8rem; }
 
   @media (max-width: 40rem) {
@@ -929,6 +966,7 @@ _STYLESHEET = (
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
+    .replace("__FONT_FACE_CSS__", _FONT_FACE_CSS)
 )
 
 _SCRIPT = """
@@ -1177,6 +1215,7 @@ _CSP_CONTENT = (
     f"style-src {_csp_hash(_STYLESHEET)}; "
     "style-src-attr 'unsafe-inline'; "
     "img-src 'self' data:; "
+    "font-src 'self'; "
     "base-uri 'none'; "
     "form-action 'none'"
 )
@@ -1993,6 +2032,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <meta property="og:image" content="{_esc(icon_url)}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="{_FAVICON_SITE}">
+{_FONT_PRELOADS}
 <link rel="alternate" type="application/atom+xml" title="OpenCode Go Deals" href="feed.xml">
 <style>{_STYLESHEET}</style>
 </head>
