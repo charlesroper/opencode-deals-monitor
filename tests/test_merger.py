@@ -27,13 +27,20 @@ def _api(key: str, *, is_free: bool = False) -> ApiModel:
 
 
 def _console(
-    key: str, go: str = "$60", go_plus: str = "$120", badges: tuple[str, ...] = ()
+    key: str,
+    go: str = "$60",
+    go_plus: str = "$120",
+    go_requests: str = "600",
+    go_plus_requests: str = "1,200",
+    badges: tuple[str, ...] = (),
 ) -> ConsoleModel:
     return ConsoleModel(
         key=key,
         name=key.upper(),
         go_allowance=go,
         go_plus_allowance=go_plus,
+        go_estimated_requests_per_5h=go_requests,
+        go_plus_estimated_requests_per_5h=go_plus_requests,
         badges=badges,
         is_free=False,
     )
@@ -54,6 +61,8 @@ def test_join_by_normalised_key() -> None:
     entry = snapshot["models"]["glm53"]
     assert entry["go_allowance"] == "$500"
     assert entry["go_plus_allowance"] == "$1,000"
+    assert entry["go_estimated_requests_per_5h"] == "600"
+    assert entry["go_plus_estimated_requests_per_5h"] == "1,200"
     assert entry["first_seen"] == TODAY
     assert entry["allowance_since"] == TODAY
 
@@ -132,6 +141,8 @@ def test_degraded_scrape_carries_fields_forward() -> None:
                 "output_cost_per_m": 2.0,
                 "go_allowance": "$60",
                 "go_plus_allowance": "$120",
+                "go_estimated_requests_per_5h": "700",
+                "go_plus_estimated_requests_per_5h": "1,400",
                 "badges": ["Promo"],
                 "is_free": False,
                 "first_seen": "2026-11-01",
@@ -155,6 +166,8 @@ def test_degraded_scrape_carries_fields_forward() -> None:
     assert snapshot["console_html_verified_at"] == "2026-11-22T08:23:00Z"
     assert entry["go_allowance"] == "$60"
     assert entry["go_plus_allowance"] == "$120"
+    assert entry["go_estimated_requests_per_5h"] == "700"
+    assert entry["go_plus_estimated_requests_per_5h"] == "1,400"
     assert entry["badges"] == ["Promo"]
     assert entry["allowance_since"] == "2026-11-02"
 
@@ -275,6 +288,8 @@ def test_is_free_or_from_console() -> None:
     console = _console("alpha")
     console = ConsoleModel(
         key="alpha", name="ALPHA", go_allowance="$60", go_plus_allowance="$120",
+        go_estimated_requests_per_5h="600",
+        go_plus_estimated_requests_per_5h="1,200",
         badges=(), is_free=True,
     )
     snapshot = merge_snapshot({"alpha": _api("alpha")}, {"alpha": console}, None, now=NOW)

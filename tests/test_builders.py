@@ -51,6 +51,8 @@ def _entry(**overrides) -> ModelEntry:
         output_cost_per_m=2.0,
         go_allowance="$60",
         go_plus_allowance="$120",
+        go_estimated_requests_per_5h="600",
+        go_plus_estimated_requests_per_5h="1,200",
         badges=["New"],
         is_free=False,
         first_seen="2026-11-01",
@@ -118,6 +120,45 @@ def test_feed_is_valid_atom() -> None:
     assert content is not None
     assert content.get("type") == "html"
     assert "Starting" in (content.text or "")
+
+
+def test_estimated_request_change_is_readable_in_feed_and_page() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-request-change"))
+    history = [
+        _history(
+            title="1 model changed",
+            added=[],
+            changed=[
+                {
+                    "key": "alpha",
+                    "field": "go_estimated_requests_per_5h",
+                    "old": "600",
+                    "new": "900",
+                },
+                {
+                    "key": "alpha",
+                    "field": "go_plus_estimated_requests_per_5h",
+                    "old": "1,200",
+                    "new": "1,000",
+                },
+            ],
+            names={"alpha": "Alpha"},
+        )
+    ]
+    root = ET.fromstring(build_feed(history, settings))
+    content = root.find(f"{ATOM}entry/{ATOM}content")
+    assert content is not None
+    assert "Go estimated requests / 5 hr from 600 to 900" in (content.text or "")
+    assert "Go Plus estimated requests / 5 hr from 1,200 to 1,000" in (
+        content.text or ""
+    )
+
+    soup = BeautifulSoup(build_page(_snapshot(alpha=_entry()), history, settings), "html.parser")
+    text = soup.select_one(".changesLog").get_text(" ", strip=True)
+    assert "Go estimated requests / 5 hr from 600 to 900" in text
+    assert "Go Plus estimated requests / 5 hr from 1,200 to 1,000" in text
 
 
 def test_feed_limits_entries_to_history_limit() -> None:
@@ -240,8 +281,9 @@ def test_page_head_includes_seo_and_social_metadata() -> None:
 
     expected_url = "https://owner.github.io/opencode-deals-monitor/"
     expected_desc = (
-        "Daily monitor of OpenCode Go model allowances, promotional badges, "
-        "free models, and pricing changes, with an Atom feed and JSON snapshot."
+        "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
+        "promotional badges, free models, and pricing changes, with an Atom feed "
+        "and JSON snapshot."
     )
 
     canonical = soup.select_one('link[rel="canonical"]')
@@ -298,6 +340,7 @@ def test_page_head_includes_hashed_csp() -> None:
         "default-src 'none'",
         f"script-src 'sha256-{_sha256_b64(script_tag.string)}'",
         f"style-src 'sha256-{_sha256_b64(style_tag.string)}'",
+        "style-src-attr 'unsafe-inline'",
         "img-src 'self' data:",
         "base-uri 'none'",
         "form-action 'none'",
@@ -342,6 +385,7 @@ def test_row_colour_key_appears_above_tables() -> None:
         "Go allowance": ["Unlimited", "$100+", "$50+", "$20+", "Under $20"],
         "Last 7 days": ["New", "Changed"],
         "Trend": ["▲Better deal", "▼Worse deal"],
+        "Estimated requests": ["Go", "Go Plus"],
     }
     swatches = [
         cls
@@ -357,6 +401,8 @@ def test_row_colour_key_appears_above_tables() -> None:
         "rowKey-swatch--tier5",
         "rowKey-swatch--new",
         "rowKey-swatch--changed",
+        "rowKey-swatch--requestGo",
+        "rowKey-swatch--requestGoPlus",
     ]
     filter_label = controls.select_one("label.goFilter")
     assert filter_label is not None
@@ -450,20 +496,21 @@ def test_sort_values_are_machine_readable() -> None:
     # Column order matches the deal tables, then the models-only columns.
     assert cells[0]["data-value"] == ""  # trend: no recorded change
     assert cells[1].select_one(".linksCell") is not None  # links: no sort value
-    assert cells[2]["data-value"] == "60"  # Go: $60
-    assert cells[3]["data-value"] == "120"  # Go Plus: $120
-    assert cells[4]["data-value"] == "New"  # badges sort as text
-    assert cells[5]["data-value"] == "1.0"  # In $/M
-    assert cells[6]["data-value"] == "2.0"  # Out $/M
-    assert cells[7].get("data-value") is None  # ID: plain text
-    assert cells[8].get("data-value") is None  # providers: matches cell text
-    assert cells[9]["data-value"] == "1000"  # context
-    assert cells[10]["data-value"] == "100"  # output cap
-    assert cells[11].get("data-value") is None  # first seen: matches cell text
-    assert cells[12].get("data-value") is None  # last changed: matches cell text
+    assert cells[2]["data-value"] == "600"  # Estimated requests: Go estimate
+    assert cells[3]["data-value"] == "60"  # Go monthly: $60
+    assert cells[4]["data-value"] == "120"  # Go Plus monthly: $120
+    assert cells[5]["data-value"] == "New"  # badges sort as text
+    assert cells[6]["data-value"] == "1.0"  # In $/M
+    assert cells[7]["data-value"] == "2.0"  # Out $/M
+    assert cells[8].get("data-value") is None  # ID: plain text
+    assert cells[9].get("data-value") is None  # providers: matches cell text
+    assert cells[10]["data-value"] == "1000"  # context
+    assert cells[11]["data-value"] == "100"  # output cap
+    assert cells[12].get("data-value") is None  # first seen: matches cell text
+    assert cells[13].get("data-value") is None  # last changed: matches cell text
     # Single badge skips the flex wrapper span; missing text fields keep empty sort keys.
-    assert cells[4].select_one(".badges") is None
-    assert cells[4].select_one(".badges-item").get_text() == "New"
+    assert cells[5].select_one(".badges") is None
+    assert cells[5].select_one(".badges-item").get_text() == "New"
 
     bare = build_page(
         _snapshot(
@@ -484,13 +531,89 @@ def test_sort_values_are_machine_readable() -> None:
     bare_cells = bare_soup.select_one(
         '[aria-labelledby="all-models-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert bare_cells[4].select_one(".badges") is not None
-    assert bare_cells[8]["data-value"] == ""
-    assert bare_cells[12]["data-value"] == ""
+    assert bare_cells[5].select_one(".badges") is not None
+    assert bare_cells[9]["data-value"] == ""
+    assert bare_cells[13]["data-value"] == ""
     new_cells = bare_soup.select_one(
         '[aria-labelledby="new-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert new_cells[7]["data-value"] == ""
+    assert new_cells[8]["data-value"] == ""
+
+
+def test_estimated_requests_request_bar_pair_markup() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-request-bars"))
+    snapshot = _snapshot(
+        top=_entry(
+            key="top",
+            id="top",
+            name="Top",
+            go_estimated_requests_per_5h="9,800",
+            go_plus_estimated_requests_per_5h="12,000",
+        ),
+        unlimited=_entry(
+            key="unlimited",
+            id="unlimited",
+            name="Unlimited",
+            go_estimated_requests_per_5h="∞",
+            go_plus_estimated_requests_per_5h="200",
+        ),
+        zero=_entry(
+            key="zero",
+            id="zero",
+            name="Zero",
+            go_estimated_requests_per_5h="0",
+            go_plus_estimated_requests_per_5h=None,
+        ),
+    )
+    page = build_page(snapshot, [], settings)
+    soup = BeautifulSoup(page, "html.parser")
+    tables = soup.find_all("table")
+    assert tables
+    for table in tables:
+        headers = [th.get_text() for th in table.thead.find_all("th")]
+        assert headers.count("Estimated requests / 5 hr") == 1
+        assert "Go monthly" in headers
+        assert "Go Plus monthly" in headers
+        caption = table.caption.get_text()
+        assert "Bars for Estimated requests share one logarithmic scale; " in caption
+        assert "printed figures are exact." in caption
+        assert table.get("style") == "--request-max: 12000"
+
+    rows = {
+        th.get_text(): th.find_parent("tr")
+        for th in soup.select('[aria-labelledby="all-models-heading"] tbody th')
+    }
+    request_index = [th.get_text() for th in tables[-1].thead.find_all("th")].index(
+        "Estimated requests / 5 hr"
+    )
+    top_cell = rows["Top"].find_all(["td", "th"])[request_index]
+    assert top_cell["data-value"] == "9800"
+    assert top_cell["data-tie-value"] == "12000"
+    plans = top_cell.select(".requestBars-plan")
+    assert len(plans) == 2
+    assert plans[0].select_one(".requestBars-track")["aria-hidden"] == "true"
+    assert plans[0].select_one(".requestBars-fill").get("style") == "--request-value: 9800"
+    assert plans[1].select_one(".requestBars-fill").get("style") == "--request-value: 12000"
+    assert plans[0].select_one(".requestBars-value").get_text(" ", strip=True) == "Go: 9,800"
+    assert plans[1].select_one(".requestBars-value").get_text(" ", strip=True) == "Go Plus: 12,000"
+
+    unlimited_plans = rows["Unlimited"].find_all(["td", "th"])[request_index].select(
+        ".requestBars-plan"
+    )
+    assert "requestBars-fill--unlimited" in unlimited_plans[0].select_one(
+        ".requestBars-fill"
+    ).get("class", [])
+    assert unlimited_plans[0].select_one(".requestBars-fill").get("style") is None
+
+    zero_plans = rows["Zero"].find_all(["td", "th"])[request_index].select(
+        ".requestBars-plan"
+    )
+    assert zero_plans[0].select_one(".requestBars-fill") is None
+    assert zero_plans[0].select_one(".requestBars-track") is not None
+    assert zero_plans[1].select_one(".requestBars-track") is None
+    assert zero_plans[1].select_one(".requestBars-value").get_text(" ", strip=True) == "Go Plus: —"
 
 
 def test_all_models_columns_match_deal_table_order() -> None:
@@ -508,7 +631,17 @@ def test_all_models_columns_match_deal_table_order() -> None:
         for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable thead th')
     ]
     # The shared columns keep the same relative order in both tables.
-    shared = ["Trend", "Model", "Links", "Go", "Go Plus", "Badges", "In $/M", "Out $/M"]
+    shared = [
+        "Trend",
+        "Model",
+        "Links",
+        "Estimated requests / 5 hr",
+        "Go monthly",
+        "Go Plus monthly",
+        "Badges",
+        "In $/M",
+        "Out $/M",
+    ]
     assert models_head[: len(shared)] == shared
     assert deals_head[: len(shared)] == shared
 
@@ -546,7 +679,7 @@ def test_go_column_defaults_to_descending_sort() -> None:
     for table in soup.find_all("table"):
         headers = table.thead.find_all("th")
         for th in headers:
-            expected = "descending" if th.get_text() == "Go" else "none"
+            expected = "descending" if th.get_text() == "Go monthly" else "none"
             assert th.get("aria-sort") == expected
 
 
@@ -818,6 +951,31 @@ def test_second_run_is_quiet(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     assert before == after
 
 
+def test_estimated_requests_seed_without_change_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+
+    history_before = settings.history_path.read_text(encoding="utf-8")
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    last_changed = state["models"]["glm53"]["last_changed"]
+    for entry in state["models"].values():
+        entry.pop("go_estimated_requests_per_5h")
+        entry.pop("go_plus_estimated_requests_per_5h")
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    seeded = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    glm = seeded["models"]["glm53"]
+    assert glm["go_estimated_requests_per_5h"] == "6,600"
+    assert glm["go_plus_estimated_requests_per_5h"] == "13,200"
+    assert glm["last_changed"] == last_changed
+    assert settings.history_path.read_text(encoding="utf-8") == history_before
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    assert deals["models"]["glm53"]["go_estimated_requests_per_5h"] == "6,600"
+
+
 def test_dry_run_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--dry-run", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
@@ -967,6 +1125,40 @@ def test_change_stamps_last_changed_and_trend(
     assert glm["last_changed"] == today  # stamped by the diff pass
     assert glm["last_trend"] == "down"  # a price rise goes against the reader
     assert glm["first_seen"] <= glm["last_changed"]
+
+
+def test_estimated_request_change_is_published_without_resetting_active_since(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    active_since = state["models"]["glm53"]["allowance_since"]
+
+    changed_html = Path(HTML_FIXTURE).read_text(encoding="utf-8").replace(
+        ">6,600<", ">7,600<", 1
+    )
+    changed_fixture = tmp_path / "changed-console.html"
+    changed_fixture.write_text(changed_html, encoding="utf-8")
+    assert main(
+        ["--json-fixture", JSON_FIXTURE, "--html-fixture", str(changed_fixture)]
+    ) == 0
+
+    updated = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    glm = updated["models"]["glm53"]
+    assert glm["go_estimated_requests_per_5h"] == "7,600"
+    assert glm["last_trend"] == "up"
+    assert glm["last_changed"] == datetime.now(UTC).strftime("%Y-%m-%d")
+    assert glm["allowance_since"] == active_since
+    history = json.loads(settings.history_path.read_text(encoding="utf-8"))
+    assert history[-1]["changed"] == [
+        {
+            "key": "glm53",
+            "field": "go_estimated_requests_per_5h",
+            "old": "6,600",
+            "new": "7,600",
+        }
+    ]
 
 
 def test_link_check_records_verified_urls(
@@ -1507,15 +1699,21 @@ def test_models_outside_the_go_sets_are_faded() -> None:
         listed=_entry(key="listed", id="listed", name="Listed"),
         unlisted=_entry(
             key="unlisted", id="unlisted", name="Unlisted",
-            go_allowance=None, go_plus_allowance=None, badges=[],
+            go_allowance=None, go_plus_allowance=None,
+            go_estimated_requests_per_5h=None,
+            go_plus_estimated_requests_per_5h=None, badges=[],
         ),
         badged=_entry(
             key="badged", id="badged", name="Badged",
-            go_allowance=None, go_plus_allowance=None, badges=["New"],
+            go_allowance=None, go_plus_allowance=None,
+            go_estimated_requests_per_5h=None,
+            go_plus_estimated_requests_per_5h=None, badges=["New"],
         ),
         freeonly=_entry(
             key="freeonly", id="freeonly", name="Free Only", is_free=True,
-            go_allowance=None, go_plus_allowance=None, badges=[],
+            go_allowance=None, go_plus_allowance=None,
+            go_estimated_requests_per_5h=None,
+            go_plus_estimated_requests_per_5h=None, badges=[],
         ),
     )
     page = build_page(snapshot, [], settings)
@@ -1647,6 +1845,27 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
                     f"{mode} Not in Go {trend_token} on {bg} contrast "
                     f"{trend_ratio:.2f} < 3.0"
                 )
+            track_border_ratio = _contrast(
+                tokens[bg], tokens["color-request-track-border"]
+            )
+            assert track_border_ratio >= 3.0, (
+                f"{mode} request track border on {bg} contrast "
+                f"{track_border_ratio:.2f} < 3.0"
+            )
+        tier_colours = {
+            value
+            for name, value in tokens.items()
+            if name.startswith("color-tier") and name.endswith("-accent")
+        }
+        for fill_token in ("color-request-go", "color-request-go-plus"):
+            fill_ratio = _contrast(tokens[fill_token], tokens["color-request-track"])
+            assert fill_ratio >= 3.0, (
+                f"{mode} {fill_token} on request track contrast "
+                f"{fill_ratio:.2f} < 3.0"
+            )
+            assert tokens[fill_token] not in tier_colours, (
+                f"{mode} {fill_token} must not reuse a heat-tier colour"
+            )
 
 
 def test_inline_script_is_valid_javascript() -> None:
@@ -1777,6 +1996,8 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
     full_snapshot = _snapshot(
         unlimited=_entry(
             key="u", id="u", name="Unlimited", go_allowance="$∞",
+            go_estimated_requests_per_5h="∞",
+            go_plus_estimated_requests_per_5h="∞",
             last_trend="up", first_seen="2026-11-23", last_changed="2026-11-23",
             badges=["New", "Free", "Limited time"], opencode_url="https://opencode.ai/data/u",
             info_url="https://artificialanalysis.ai/models/u",
@@ -1792,7 +2013,9 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
         basic=_entry(key="b", id="b", name="Basic", go_allowance="$10", badges=[]),
         outside=_entry(
             key="o", id="o", name="Outside",
-            go_allowance=None, go_plus_allowance=None, badges=[],
+            go_allowance=None, go_plus_allowance=None,
+            go_estimated_requests_per_5h=None,
+            go_plus_estimated_requests_per_5h=None, badges=[],
         ),
     )
     full_snapshot["console_html_degraded"] = True
@@ -1841,7 +2064,9 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
         ),
         outside=_entry(
             key="outside", id="outside", name="Outside Go",
-            go_allowance=None, go_plus_allowance=None, badges=[],
+            go_allowance=None, go_plus_allowance=None,
+            go_estimated_requests_per_5h=None,
+            go_plus_estimated_requests_per_5h=None, badges=[],
         ),
     )
     snapshot["console_html_degraded"] = True
@@ -1971,11 +2196,11 @@ def test_disclosure_tables_stay_within_dom_and_containment_budget() -> None:
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
-    assert len(by_name["Standard"].find_all(True)) <= 20
-    assert len(by_name["Full"].find_all(True)) <= 27
+    assert len(by_name["Standard"].find_all(True)) <= 32
+    assert len(by_name["Full"].find_all(True)) <= 39
     deal_by_name = {
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="new-heading"] .modelTable tbody th')
     }
-    assert len(deal_by_name["Standard"].find_all(True)) <= 14
-    assert len(deal_by_name["Full"].find_all(True)) <= 21
+    assert len(deal_by_name["Standard"].find_all(True)) <= 26
+    assert len(deal_by_name["Full"].find_all(True)) <= 33

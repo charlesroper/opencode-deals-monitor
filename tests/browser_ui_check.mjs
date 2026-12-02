@@ -148,6 +148,45 @@ try {
     assert.equal(await allDisclosure.evaluate((d) => d.open), false);
     await allDisclosure.locator('summary').click();
     assert.equal(await allDisclosure.evaluate((d) => d.open), true);
+
+    const requestFill = allDisclosure
+      .locator('.requestBars-fill:not(.requestBars-fill--unlimited)')
+      .first();
+    const requestMetrics = await requestFill.evaluate((el) => {
+      const fill = el.getBoundingClientRect();
+      const track = el.parentElement.getBoundingClientRect();
+      return {
+        fillWidth: fill.width,
+        fillHeight: fill.height,
+        trackWidth: track.width,
+        trackRadius: getComputedStyle(el.parentElement).borderRadius,
+        trackHidden: el.parentElement.getAttribute('aria-hidden'),
+        valueSource: el.getAttribute('style'),
+      };
+    });
+    assert.ok(requestMetrics.fillWidth >= 2, `Request bar fill must be visible, got ${JSON.stringify(requestMetrics)}`);
+    assert.ok(requestMetrics.fillWidth <= requestMetrics.trackWidth, `Request bar fill must stay inside track, got ${JSON.stringify(requestMetrics)}`);
+    assert.ok(requestMetrics.fillHeight > 0, `Request bar fill must have height, got ${JSON.stringify(requestMetrics)}`);
+    assert.notEqual(requestMetrics.trackRadius, '0px', 'Request bar track must be rounded');
+    assert.equal(requestMetrics.trackHidden, 'true', 'Request bar track must stay decorative');
+    assert.match(requestMetrics.valueSource || '', /--request-value: \d+/, 'Request bar must use a raw CSS value');
+
+    const logScale = await allDisclosure.locator('.modelTable').evaluate((table) => {
+      const max = Number.parseFloat(getComputedStyle(table).getPropertyValue('--request-max'));
+      const deviations = Array.from(
+        table.querySelectorAll('.requestBars-fill:not(.requestBars-fill--unlimited)'),
+      ).map((fill) => {
+        const value = Number.parseFloat(fill.style.getPropertyValue('--request-value'));
+        const track = fill.parentElement.clientWidth;
+        const actual = fill.getBoundingClientRect().width / track;
+        const expected = Math.log(value) / Math.log(Math.max(max, 2));
+        return Math.abs(actual - expected);
+      });
+      return { max, count: deviations.length, worst: Math.max(...deviations) };
+    });
+    assert.ok(logScale.count > 0 && Number.isFinite(logScale.max), `Request bar scale metadata missing: ${JSON.stringify(logScale)}`);
+    assert.ok(logScale.worst < 0.01, `Request bar widths must follow CSS log() scaling: ${JSON.stringify(logScale)}`);
+
     await allDisclosure.locator('summary').click();
     assert.equal(await allDisclosure.evaluate((d) => d.open), false);
 
@@ -193,8 +232,8 @@ try {
     });
     assert.equal(focusMetrics.cls, 'modelTable-sort', `Tab from disclosure must reach sort button, got ${JSON.stringify(focusMetrics)}`);
     assert.ok(focusMetrics.outlineStyle === 'solid' && focusMetrics.outlineWidth >= 2, `Sort button must keep :focus-visible outline, got ${JSON.stringify(focusMetrics)}`);
-    const goRect = await firstDisclosure.locator('thead button', { hasText: /^Go$/ }).boundingBox();
-    assert.ok(goRect && goRect.width >= 24 && goRect.height >= 24, `Go sort button must be >= 24x24, got ${JSON.stringify(goRect)}`);
+    const goRect = await firstDisclosure.locator('thead button', { hasText: /^Go monthly$/ }).boundingBox();
+    assert.ok(goRect && goRect.width >= 24 && goRect.height >= 24, `Go monthly sort button must be >= 24x24, got ${JSON.stringify(goRect)}`);
     const linkRect = await firstDisclosure.locator('.linksCell-link').first().boundingBox();
     assert.ok(linkRect && linkRect.height >= 24, `linksCell-link must be >= 24px tall, got ${JSON.stringify(linkRect)}`);
     const permalinkRect = await page.locator('.changesLog-permalink').first().boundingBox();
@@ -248,18 +287,32 @@ try {
     });
     assert.deepEqual(widthParity.head, widthParity.last, 'All tracked models header and last row column widths must match');
 
-    // Numeric Go column sort keeps Infinity above paid allowances (not -Infinity)
-    await modelsTable.locator('thead button', { hasText: /^Go$/ }).click();
-    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go$/ }).getAttribute('aria-sort'), 'ascending');
-    const ascGo = await columnEnds(modelsTable, 'Go');
-    assert.equal(ascGo.first, '—', `Go ascending must start with empty allowance, got ${JSON.stringify(ascGo)}`);
-    assert.equal(ascGo.last, '∞', `Go ascending must end with Infinity allowance, got ${JSON.stringify(ascGo)}`);
+    // Numeric Go monthly column sort keeps Infinity above paid allowances (not -Infinity)
+    await modelsTable.locator('thead button', { hasText: /^Go monthly$/ }).click();
+    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'), 'ascending');
+    const ascGo = await columnEnds(modelsTable, 'Go monthly');
+    assert.equal(ascGo.first, '—', `Go monthly ascending must start with empty allowance, got ${JSON.stringify(ascGo)}`);
+    assert.equal(ascGo.last, '∞', `Go monthly ascending must end with Infinity allowance, got ${JSON.stringify(ascGo)}`);
 
-    await modelsTable.locator('thead button', { hasText: /^Go$/ }).click();
-    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go$/ }).getAttribute('aria-sort'), 'descending');
-    const descGo = await columnEnds(modelsTable, 'Go');
-    assert.equal(descGo.first, '∞', `Go descending must start with Infinity allowance, got ${JSON.stringify(descGo)}`);
-    assert.equal(descGo.last, '—', `Go descending must end with empty allowance, got ${JSON.stringify(descGo)}`);
+    await modelsTable.locator('thead button', { hasText: /^Go monthly$/ }).click();
+    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'), 'descending');
+    const descGo = await columnEnds(modelsTable, 'Go monthly');
+    assert.equal(descGo.first, '∞', `Go monthly descending must start with Infinity allowance, got ${JSON.stringify(descGo)}`);
+    assert.equal(descGo.last, '—', `Go monthly descending must end with empty allowance, got ${JSON.stringify(descGo)}`);
+
+    // The paired column sorts by its raw Go estimate, not the rendered text.
+    await modelsTable.locator('thead button', { hasText: 'Estimated requests / 5 hr' }).click();
+    assert.equal(
+      await modelsTable.locator('thead th', { hasText: 'Estimated requests / 5 hr' }).getAttribute('aria-sort'),
+      'ascending',
+    );
+    const requestSort = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
+      (cells) => cells.map((cell) => Number.parseFloat(cell.dataset.value)),
+    );
+    assert.ok(
+      requestSort.every((value, index) => index === 0 || requestSort[index - 1] <= value),
+      `Estimated requests ascending sort must use raw data-values, got ${JSON.stringify(requestSort)}`,
+    );
 
     // Click Model twice (none -> ascending -> descending) then verify saved descending sort & rows
     await modelsTable.locator('thead button', { hasText: 'Model' }).click();
@@ -337,6 +390,28 @@ try {
     assert.equal(await filterInput.isChecked(), true, 'pageshow persisted resyncs Go filter');
     assert.equal(await allDisclosure.evaluate((d) => d.open), true, 'pageshow persisted resyncs Disclosures');
 
+    // Paired-column ties compare the raw Go Plus estimate in the same direction
+    const tieResult = await modelsTable.evaluate((table) => {
+      const headers = Array.from(table.tHead.rows[0].cells);
+      const index = headers.findIndex((cell) => cell.textContent.trim() === 'Estimated requests / 5 hr');
+      const rows = Array.from(table.tBodies[0].rows);
+      const first = rows[0];
+      const second = rows[1];
+      const firstName = first.querySelector('th').textContent.trim();
+      const secondName = second.querySelector('th').textContent.trim();
+      first.cells[index].dataset.value = '999999999';
+      first.cells[index].dataset.tieValue = '20';
+      second.cells[index].dataset.value = '999999999';
+      second.cells[index].dataset.tieValue = '10';
+      sortTable(table, headers[index], 'ascending');
+      const names = Array.from(table.tBodies[0].rows, (row) => row.querySelector('th').textContent.trim());
+      return { first: names.indexOf(secondName), second: names.indexOf(firstName) };
+    });
+    assert.ok(
+      tieResult.first < tieResult.second,
+      `Estimated requests must tie-break on Go Plus, got ${JSON.stringify(tieResult)}`,
+    );
+
     // Fresh tab starts clean
     const freshPage = await context.newPage();
     const freshErrors = trackPageErrors(freshPage);
@@ -351,7 +426,28 @@ try {
     await context.close();
   }
 
-  // 3. Blocked or corrupt sessionStorage degrades silently
+  // 3. Saved sort headers from before the monthly-column rename still restore
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.addInitScript(() => {
+      sessionStorage.setItem('opencode-deals-ui-state', JSON.stringify({
+        sorts: { 'all-models-heading': { col: 'Go', dir: 'descending' } },
+      }));
+    });
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    const allDisclosure = disclosureFor(page, 'all-models-heading');
+    assert.equal(
+      await allDisclosure.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'),
+      'descending',
+      'Legacy Go sort key must restore as Go monthly',
+    );
+    assert.deepEqual(errors, [], 'Legacy sort restoration must not log errors');
+    await context.close();
+  }
+
+  // 4. Blocked or corrupt sessionStorage degrades silently
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
@@ -381,7 +477,7 @@ try {
     await context.close();
   }
 
-  // 4. Light & dark reflow check across required viewports (and optional --screenshots)
+  // 5. Light & dark reflow check across required viewports (and optional --screenshots)
   {
     const viewports = [
       { width: 320, height: 568 },

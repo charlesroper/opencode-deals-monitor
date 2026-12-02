@@ -7,6 +7,11 @@ from dataclasses import dataclass, field
 from typing import Any, TypedDict
 from urllib.parse import quote_plus
 
+ESTIMATED_REQUEST_FIELDS = (
+    "go_estimated_requests_per_5h",
+    "go_plus_estimated_requests_per_5h",
+)
+
 
 def normalise_key(value: str) -> str:
     """Normalise a model name or ID for joining sources.
@@ -99,6 +104,8 @@ class ConsoleModel:
     name: str
     go_allowance: str | None
     go_plus_allowance: str | None
+    go_estimated_requests_per_5h: str | None
+    go_plus_estimated_requests_per_5h: str | None
     badges: tuple[str, ...]
     is_free: bool
 
@@ -117,6 +124,8 @@ class ModelEntry(TypedDict):
     output_cost_per_m: float | None
     go_allowance: str | None
     go_plus_allowance: str | None
+    go_estimated_requests_per_5h: str | None
+    go_plus_estimated_requests_per_5h: str | None
     badges: list[str]
     is_free: bool
     first_seen: str

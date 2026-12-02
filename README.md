@@ -15,7 +15,8 @@ changed. It runs on GitHub Actions in a public repository, needs no secrets,
 and costs nothing to run.
 
 Two live sources feed it: models.dev for model data and prices, and the
-OpenCode Go console for monthly allowances and promotional badges.
+OpenCode Go console for monthly allowances, Estimated requests, and promotional
+badges.
 
 ## What gets published
 
@@ -51,19 +52,26 @@ The page loads no external assets, works with JavaScript disabled and uses
 a few lines of inline JavaScript for sorting and session state.
 
 - **Disclosures.** New, Free models, Limited time and All tracked models start collapsed.
-- **Sorting.** Every table opens sorted by Go allowance, largest first. Click
-  any column to re-sort; ties fall back to Go order.
+- **Sorting.** Every table opens sorted by Go monthly allowance, largest first.
+  Click any column to re-sort; ties fall back to Go order. The paired
+  **Estimated requests** column sorts by its Go estimate, then its Go Plus
+  estimate.
+- **Estimated requests.** A **Request bar pair** compares Go and Go Plus
+  estimates in a five-hour window. Bars share one logarithmic scale across
+  the page, while the printed figures stay exact. Unlimited values fill the
+  track and print `∞`; unavailable values print `—` without a track.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
   column and each changelog item carry the same marker.
 - **Links.** A Links column follows each model name: Brave Ask research
   first, then the OpenCode model page, Artificial Analysis and Epoch AI
   pages where they exist. Model names link to the OpenCode page when
   there is one. External model links open in a new tab.
-- **Heat tiers.** Rows are tinted in five tiers by Go allowance using the
-  colourblind-safe Okabe-Ito palette: unlimited, $100 and up, $50 and up,
+- **Heat tiers.** Rows are tinted in five tiers by Go monthly allowance using
+  the colourblind-safe Okabe-Ito palette: unlimited, $100 and up, $50 and up,
   $20 and up, then lower paid tiers.
-- **Models not in Go.** Rows for models with no Go or Go Plus allowance and no
-  badge are faded and marked **Not in Go**. They come from the OpenCode price
+- **Models not in Go.** Rows for models with no Go or Go Plus allowance,
+  Estimated requests, or badge are faded and marked **Not in Go**. They come
+  from the OpenCode price
   list rather than the Go console, and the **Go filter**
   (`Show models not in Go`) leaves them hidden until checked.
 - **New and Recently changed.** Models that arrived after monitoring began,
@@ -82,7 +90,9 @@ JavaScript:
   `prefers-color-scheme` themes use the colourblind-safe Okabe-Ito palette.
   Text tokens are tested to meet at least 4.5:1 contrast on every
   background, and every colour tint or symbol (`▲`, `▼`, **Not in Go**) is
-  paired with visible or screen-reader text rather than colour alone.
+  paired with visible or screen-reader text rather than colour alone. Request
+  bar tracks are decorative, colour-coded pairs have a visible plan key, and
+  each bar carries its exact figure and hidden plan label in semantic markup.
 - **Keyboard and targets.** A skip link jumps to the main content, all
   controls keep `:focus-visible` outlines, wide tables scroll inside
   keyboard-focusable regions (`tabindex="0"` and `role="region"`) and
@@ -100,8 +110,9 @@ JavaScript:
 
 - **`models.dev/api.json`**: model IDs, context and output limits, per-token
   prices, and free tiers under the `opencode-go` and `opencode` providers.
-- **`opencode.ai/console/go`**: monthly Go and Go Plus allowances, plus
-  badges such as `New` or `Limited time`.
+- **`opencode.ai/console/go`**: monthly Go and Go Plus allowances, Estimated
+  requests for the next five hours, plus badges such as `New` or
+  `Limited time`.
 
 Entries join on a normalised key: the name or ID is lowercased, with
 punctuation and spaces removed. `GLM-5.3-Flash` and `glm-5.3-flash` both become
@@ -113,17 +124,22 @@ The console page is server-rendered, so the parser reads the static DOM:
 - Names: `span[data-layer="model-name"]`.
 - Allowances: `td[data-allowance-type="usage"]`, reading its `data-plan`
   spans.
+- Estimated requests: `td[data-allowance-type="requests"]`, reading the same
+  `data-plan` spans.
 - Badges: `span.console-go-models-new` and `span.console-go-models-note`.
 
 The table ships complete in the HTML, so no hydration payload is parsed.
+`deals.json` stores each estimate in `go_estimated_requests_per_5h` and
+`go_plus_estimated_requests_per_5h`; values keep the console format.
 
 Fault tolerance differs by source:
 
 - If `models.dev` fails after two retries, the run stops with exit `1` and
   writes nothing.
 - If the console scrape fails, parses zero models or drops by more than
-  half, the run carries forward the previous allowances and badges. It shows
-  a stale-data notice, publishes what it has and exits `2`.
+  half, the run carries forward the previous allowances, Estimated requests,
+  and badges. It shows a stale-data notice, publishes what it has and exits
+  `2`.
 
 ## Exit codes
 

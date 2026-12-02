@@ -1,16 +1,28 @@
 # OpenCode Go Deals Monitor
 
-Tracks OpenCode Go model allowances, promotional badges, and pricing changes from `models.dev` and the OpenCode Go console, and publishes a static status page, Atom feed, and JSON snapshot.
+Tracks OpenCode Go model allowances, Estimated requests, promotional badges, and pricing changes from `models.dev` and the OpenCode Go console, and publishes a static status page, Atom feed, and JSON snapshot.
 
 ## Language
 
 **Go model**:
-A tracked model listed on the OpenCode Go console with a Go allowance, Go Plus allowance, or promotional badge.
+A tracked model listed on the OpenCode Go console with a Go allowance, Go Plus allowance, **Estimated requests**, or promotional badge.
 _Avoid_: Curated model, listed model, available model
 
 **Not in Go**:
-A tracked model present in `models.dev` that is not a **Go model** (no Go allowance, Go Plus allowance, or promotional badge on the Go console).
+A tracked model present in `models.dev` that is not a **Go model** (no Go allowance, Go Plus allowance, **Estimated requests**, or promotional badge on the Go console).
 _Avoid_: Unlisted model, unavailable model, uncurated model
+
+**Estimated requests**:
+The estimated number of requests included with Go or Go Plus for a **Go model** in a five-hour window, rather than observed usage or requests remaining.
+_Avoid_: Request count, five-hour usage, requests remaining
+
+**Request bar pair**:
+The stacked Go and Go Plus bars that compare one model's **Estimated requests**, displayed alongside their exact figures.
+_Avoid_: Usage meter, progress bar, requests-remaining chart
+
+**Shared request maximum**:
+The largest finite **Estimated requests** value across all models and both plans in the current snapshot. `∞` and unavailable values do not contribute.
+_Avoid_: Chart maximum, page maximum
 
 **Disclosure**:
 A collapsible section on the status page that holds one model table (`New`, `Free models`, `Limited time`, or `All tracked models`).

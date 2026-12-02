@@ -27,6 +27,16 @@ def test_glm_53_allowances() -> None:
     assert glm.is_free is False
 
 
+def test_estimated_requests_parsed() -> None:
+    models = parse_console_html(HTML)
+    glm = models[normalise_key("glm-5.3")]
+    assert glm.go_estimated_requests_per_5h == "6,600"
+    assert glm.go_plus_estimated_requests_per_5h == "13,200"
+    beam = models[normalise_key("beam-free")]
+    assert beam.go_estimated_requests_per_5h == "∞"
+    assert beam.go_plus_estimated_requests_per_5h == "∞"
+
+
 def test_badges_captured() -> None:
     models = parse_console_html(HTML)
     new_models = [m for m in models.values() if "New" in m.badges]
@@ -74,6 +84,12 @@ def test_minimal_row_parses() -> None:
         </div>
         <span class="sr-only">Go: $10; Go Plus: $20</span>
       </td>
+      <td data-allowance-type="requests">
+        <div aria-hidden="true">
+          <span data-plan="go">—</span>
+          <span data-plan="go-plus">N/A</span>
+        </div>
+      </td>
     </tr>
     </tbody></table>
     """
@@ -82,5 +98,7 @@ def test_minimal_row_parses() -> None:
     assert model.name == "Test Model"
     assert model.go_allowance == "$10"
     assert model.go_plus_allowance == "$20"
+    assert model.go_estimated_requests_per_5h is None
+    assert model.go_plus_estimated_requests_per_5h is None
     assert model.badges == ("New",)
     assert model.is_free is False

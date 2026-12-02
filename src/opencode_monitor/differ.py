@@ -4,23 +4,35 @@ from __future__ import annotations
 
 from typing import Any
 
-from .models import Change, DiffResult, Snapshot, allowance_value
+from .models import (
+    ESTIMATED_REQUEST_FIELDS,
+    Change,
+    DiffResult,
+    Snapshot,
+    allowance_value,
+)
 
 # Only these fields trigger a "changed" event. Cosmetic reordering of badges
 # never triggers a false diff.
 TRACKED_FIELDS = (
     "go_allowance",
     "go_plus_allowance",
+    *ESTIMATED_REQUEST_FIELDS,
     "input_cost_per_m",
     "output_cost_per_m",
     "is_free",
     "badges",
 )
+_ALLOWANCE_FIELDS = {
+    "go_allowance",
+    "go_plus_allowance",
+    *ESTIMATED_REQUEST_FIELDS,
+}
 
 
 def change_direction(field: str, old: Any, new: Any) -> int:
     """+1 when a change favours the reader, -1 when it goes against, 0 neutral."""
-    if field in {"go_allowance", "go_plus_allowance"}:
+    if field in _ALLOWANCE_FIELDS:
         old_value = allowance_value(old)
         new_value = allowance_value(new)
         return 1 if new_value > old_value else -1 if new_value < old_value else 0
@@ -57,6 +69,15 @@ def _equivalent(old: object, new: object) -> bool:
     return old == new
 
 
+def has_missing_tracked_fields(snapshot: Snapshot) -> bool:
+    """True when a saved snapshot predates one or more tracked fields."""
+    return any(
+        field_name not in entry
+        for entry in snapshot["models"].values()
+        for field_name in TRACKED_FIELDS
+    )
+
+
 def diff_snapshots(previous: Snapshot, current: Snapshot) -> DiffResult:
     """Compare the tracked fields of two snapshots."""
     old_models = previous["models"]
@@ -70,6 +91,8 @@ def diff_snapshots(previous: Snapshot, current: Snapshot) -> DiffResult:
         old_entry = old_models[key]
         new_entry = new_models[key]
         for field_name in TRACKED_FIELDS:
+            if field_name not in old_entry:
+                continue
             old_value = old_entry[field_name]
             new_value = new_entry[field_name]
             if not _equivalent(old_value, new_value):

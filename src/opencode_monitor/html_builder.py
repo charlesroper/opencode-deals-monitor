@@ -29,6 +29,7 @@ import subprocess
 from datetime import date
 from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
+from math import isfinite
 from typing import Any
 
 from .atom_builder import (
@@ -38,15 +39,23 @@ from .atom_builder import (
     group_changes_by_model,
 )
 from .config import Settings
-from .models import HistoryEntry, ModelEntry, Snapshot, brave_ai_url
+from .models import (
+    ESTIMATED_REQUEST_FIELDS,
+    HistoryEntry,
+    ModelEntry,
+    Snapshot,
+    allowance_value,
+    brave_ai_url,
+)
 
 # Days a model stays flagged New, or a change stays flagged Recently changed.
 RECENT_WINDOW_DAYS = 7
 
 _REPO_URL = "https://github.com/charlesroper/opencode-deals-monitor"
 _PAGE_DESCRIPTION = (
-    "Daily monitor of OpenCode Go model allowances, promotional badges, "
-    "free models, and pricing changes, with an Atom feed and JSON snapshot."
+    "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
+    "promotional badges, free models, and pricing changes, with an Atom feed "
+    "and JSON snapshot."
 )
 _GITHUB_ICON = (
     '<svg class="pageFooter-icon" viewBox="0 0 16 16" width="14" height="14" '
@@ -235,6 +244,11 @@ _STYLESHEET = """
     --color-changed-accent: #1d4ed8;
     --color-up: #00664a;
     --color-down: #8f2900;
+    --color-request-go: #005f8f;
+    --color-request-go-plus: #8a5a00;
+    --color-request-track: #e4e4e4;
+    --color-request-track-border: #767676;
+    --radius-pill: 999px;
     --font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo,
                  Consolas, "DejaVu Sans Mono", monospace;
     --space-xs: 0.25rem;
@@ -269,6 +283,10 @@ _STYLESHEET = """
       --color-changed-accent: #3b73e0;
       --color-up: #00c28d;
       --color-down: #ff7c14;
+      --color-request-go: #7cc7ef;
+      --color-request-go-plus: #ffb000;
+      --color-request-track: #3a3a3a;
+      --color-request-track-border: #8a8a8a;
     }
   }
 }
@@ -374,6 +392,7 @@ _STYLESHEET = """
   .rowKey-group--allowance { grid-column: 1; grid-row: 1; }
   .rowKey-group--recent { grid-column: 2; grid-row: 1; }
   .rowKey-group--trend { grid-column: 1; grid-row: 2; }
+  .rowKey-group--requests { grid-column: 1; grid-row: 3; }
 
   .rowKey-heading {
     color: var(--color-text);
@@ -435,10 +454,18 @@ _STYLESHEET = """
     background: var(--color-changed-bg);
     box-shadow: inset 5px 0 0 var(--color-changed-accent);
   }
+  .rowKey-swatch--requestGo {
+    background: var(--color-request-go);
+    border-radius: var(--radius-pill);
+  }
+  .rowKey-swatch--requestGoPlus {
+    background: var(--color-request-go-plus);
+    border-radius: var(--radius-pill);
+  }
 
   .goFilter {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 3;
     align-self: end;
     justify-self: start;
     display: inline-flex;
@@ -535,6 +562,54 @@ _STYLESHEET = """
 
   .modelTable-cell--first {
     box-shadow: inset 4px 0 0 var(--row-accent, transparent);
+  }
+
+  .requestBars {
+    display: grid;
+    gap: var(--space-xs);
+    min-width: 8rem;
+  }
+
+  .requestBars-plan {
+    display: grid;
+    grid-template-columns: minmax(4rem, 1fr) max-content;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .requestBars-track {
+    display: block;
+    height: 0.625rem;
+    overflow: hidden;
+    background: var(--color-request-track);
+    border: 1px solid var(--color-request-track-border);
+    border-radius: var(--radius-pill);
+  }
+
+  /* Request bar pairs: log() is Baseline; older browsers keep tracks and figures. */
+  .requestBars-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    width: max(
+      2px,
+      calc(
+        log(max(var(--request-value), 1))
+        / log(max(var(--request-max), 2))
+        * 100%
+      )
+    );
+  }
+
+  .requestBars-fill--go { background: var(--color-request-go); }
+  .requestBars-fill--goPlus { background: var(--color-request-go-plus); }
+
+  .requestBars-fill--unlimited { width: 100%; }
+
+  .requestBars-value {
+    grid-column: 2;
+    text-align: right;
   }
 
   .modelTable-modelLink {
@@ -856,6 +931,7 @@ _STYLESHEET = (
 _SCRIPT = """
 "use strict";
 const STATE_KEY = "opencode-deals-ui-state";
+const SORT_ALIASES = { "Go": "Go monthly", "Go Plus": "Go Plus monthly" };
 
 function readState() {
   try {
@@ -901,7 +977,7 @@ function sortTable(table, th, direction) {
   const index = headers.indexOf(th);
   if (index < 0) { return; }
   const goIndex = headers.findIndex(function (cell) {
-    return cell.textContent.trim() === "Go";
+    return cell.textContent.trim() === "Go monthly";
   });
   headers.forEach(function (other) {
     other.setAttribute("aria-sort", "none");
@@ -911,16 +987,21 @@ function sortTable(table, th, direction) {
   const dir = direction === "ascending" ? 1 : -1;
   // Precompute sort keys once per row to avoid DOM reads inside the comparator.
   const keyed = Array.from(body.rows, function (row) {
+    const tieRaw = row.cells[index].dataset.tieValue;
     return {
       row: row,
       primary: sortValue(row.cells[index], type),
+      tie: tieRaw === undefined ? null : Number.parseFloat(tieRaw),
       go: goIndex >= 0 ? sortValue(row.cells[goIndex], "num") : 0,
     };
   });
   keyed.sort(function (a, b) {
     if (a.primary < b.primary) { return -dir; }
     if (a.primary > b.primary) { return dir; }
-    // Every column falls back to the Go column: ties order by the
+    if (a.tie !== null && b.tie !== null && a.tie !== b.tie) {
+      return a.tie < b.tie ? -dir : dir;
+    }
+    // Other columns fall back to the Go monthly column: ties order by the
     // most generous allowance first.
     if (goIndex < 0) { return 0; }
     return a.go < b.go ? 1 : a.go > b.go ? -1 : 0;
@@ -1008,8 +1089,9 @@ function restoreState() {
       const id = disclosureIdFor(table);
       const spec = id ? saved.sorts[id] : null;
       if (!spec || (spec.dir !== "ascending" && spec.dir !== "descending")) { return; }
+      const savedCol = SORT_ALIASES[spec.col] || spec.col;
       const th = headCells(table).find(function (cell) {
-        return cell.textContent.trim() === spec.col;
+        return cell.textContent.trim() === savedCol;
       });
       if (th && th.getAttribute("aria-sort") !== spec.dir) {
         sortTable(table, th, spec.dir);
@@ -1061,10 +1143,13 @@ def _csp_hash(text: str) -> str:
 
 
 # Omit frame-ancestors because browsers ignore it inside <meta> CSP with a console warning.
+# style-src-attr permits inline custom properties used to size Request bar pairs;
+# style elements and scripts stay hash-locked.
 _CSP_CONTENT = (
     "default-src 'none'; "
     f"script-src {_csp_hash(_SCRIPT)}; "
     f"style-src {_csp_hash(_STYLESHEET)}; "
+    "style-src-attr 'unsafe-inline'; "
     "img-src 'self' data:; "
     "base-uri 'none'; "
     "form-action 'none'"
@@ -1125,6 +1210,32 @@ def _allowance_sort_value(value: str | None) -> str:
 
 def _allowance_float(value: str | None) -> float:
     return float(_allowance_sort_value(value))
+
+
+_REQUEST_CAPTION = (
+    "Bars for Estimated requests share one logarithmic scale; "
+    "printed figures are exact."
+)
+
+
+def _request_number(value: str | None) -> float | None:
+    """Finite numeric Estimated requests value, excluding ``∞`` and missing."""
+    number = allowance_value(value)
+    return number if isfinite(number) and number >= 0 else None
+
+
+def _request_number_text(value: float) -> str:
+    return f"{value:g}"
+
+
+def _shared_request_max(entries: list[ModelEntry]) -> float:
+    values = [
+        number
+        for entry in entries
+        for field_name in ESTIMATED_REQUEST_FIELDS
+        if (number := _request_number(entry.get(field_name))) is not None
+    ]
+    return max(values, default=1)
 
 
 def _order_by_allowance(entries: list[ModelEntry]) -> list[ModelEntry]:
@@ -1246,9 +1357,16 @@ def _th(label: str, sort_type: str, *, default: str = "none") -> str:
     )
 
 
-def _td(content: str, *, value: str | None = None, extra_class: str = "") -> str:
+def _td(
+    content: str,
+    *,
+    value: str | None = None,
+    tie_value: str | None = None,
+    extra_class: str = "",
+) -> str:
     data = f' data-value="{_esc(value)}"' if value is not None else ""
-    return f'<td class="modelTable-cell{extra_class}"{data}>{content}</td>'
+    tie = f' data-tie-value="{_esc(tie_value)}"' if tie_value is not None else ""
+    return f'<td class="modelTable-cell{extra_class}"{data}{tie}>{content}</td>'
 
 
 def _model_heading_cell(entry: ModelEntry) -> str:
@@ -1335,11 +1453,56 @@ def _has_badge(entry: ModelEntry, badge: str) -> bool:
 
 
 def _is_go_model(entry: ModelEntry) -> bool:
-    """True when the Go console lists the model with an allowance or a badge."""
+    """True when the Go console lists the model with an allowance, estimate, or badge."""
     return bool(
         entry["badges"]
         or entry["go_allowance"] is not None
         or entry["go_plus_allowance"] is not None
+        or entry.get("go_estimated_requests_per_5h") is not None
+        or entry.get("go_plus_estimated_requests_per_5h") is not None
+    )
+
+
+def _request_bar(label: str, modifier: str, value: str | None) -> str:
+    text = _esc(value or "—")
+    value_span = (
+        '<span class="requestBars-value">'
+        f'<span class="visuallyHidden">{_esc(label)}: </span>{text}</span>'
+    )
+    if value is None:
+        return f'<div class="requestBars-plan">{value_span}</div>'
+    fill = ""
+    if "∞" in value:
+        fill = (
+            f'<span class="requestBars-fill requestBars-fill--{modifier} '
+            'requestBars-fill--unlimited"></span>'
+        )
+    else:
+        number = _request_number(value)
+        if number:
+            fill = (
+                f'<span class="requestBars-fill requestBars-fill--{modifier}" '
+                f'style="--request-value: {_request_number_text(number)}"></span>'
+            )
+    track = (
+        f'<span class="requestBars-track" aria-hidden="true">{fill}</span>'
+    )
+    return f'<div class="requestBars-plan">{track}{value_span}</div>'
+
+
+def _request_bars_cell(entry: ModelEntry) -> str:
+    plans = (
+        ("Go", "go", entry.get("go_estimated_requests_per_5h")),
+        ("Go Plus", "goPlus", entry.get("go_plus_estimated_requests_per_5h")),
+    )
+    content = '<div class="requestBars">' + "".join(
+        _request_bar(label, modifier, value) for label, modifier, value in plans
+    ) + "</div>"
+    return _td(
+        content,
+        value=_allowance_sort_value(entry.get("go_estimated_requests_per_5h")),
+        tie_value=_allowance_sort_value(entry.get("go_plus_estimated_requests_per_5h")),
+        extra_class=" modelTable-cell--requests",
     )
 
 
@@ -1363,6 +1526,7 @@ def _deal_row(entry: ModelEntry) -> str:
         f"{_trend_cell(entry)}"
         f"{_model_heading_cell(entry)}"
         f"{_links_cell(entry)}"
+        f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
         f"{_td(go_plus, value=go_plus_value)}"
         f"{_td(_badges(entry), value=badges)}"
@@ -1411,6 +1575,7 @@ def _model_row(
         f"{_trend_cell(entry)}"
         f"{_model_heading_cell(entry)}"
         f"{_links_cell(entry)}"
+        f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
         f"{_td(go_plus, value=go_plus_value)}"
         f"{_td(badge_block, value=' '.join(entry['badges']))}"
@@ -1431,6 +1596,7 @@ def _deal_table(
     heading_id: str,
     caption: str,
     empty_text: str,
+    request_max: float,
 ) -> str:
     if not entries:
         return f'<p class="emptyState">{_esc(empty_text)}</p>'
@@ -1438,8 +1604,9 @@ def _deal_table(
         f'<tr>{_th("Trend", "text")}'
         f"{_th('Model', 'text')}"
         f"{_th('Links', 'text')}"
-        f"{_th('Go', 'num', default='descending')}"
-        f"{_th('Go Plus', 'num')}"
+        f"{_th('Estimated requests / 5 hr', 'num')}"
+        f"{_th('Go monthly', 'num', default='descending')}"
+        f"{_th('Go Plus monthly', 'num')}"
         f"{_th('Badges', 'text')}"
         f"{_th('In $/M', 'num')}"
         f"{_th('Out $/M', 'num')}"
@@ -1447,8 +1614,10 @@ def _deal_table(
     )
     rows = "".join(_deal_row(entry) for entry in _order_by_allowance(entries))
     table = (
-        f'<table class="modelTable">'
-        f'<caption class="modelTable-caption">{_esc(caption)}</caption>'
+        f'<table class="modelTable" '
+        f'style="--request-max: {_request_number_text(request_max)}">'
+        f'<caption class="modelTable-caption">{_esc(caption)} '
+        f"{_REQUEST_CAPTION}</caption>"
         f"<thead>{head}</thead>"
         f"<tbody>{rows}</tbody>"
         f"</table>"
@@ -1460,14 +1629,18 @@ def _deal_table(
 
 
 def _all_models_table(
-    entries: list[ModelEntry], today: str, baseline_date: str | None
+    entries: list[ModelEntry],
+    today: str,
+    baseline_date: str | None,
+    request_max: float,
 ) -> str:
     head = (
         f'<tr>{_th("Trend", "text")}'
         f'{_th("Model", "text")}'
         f'{_th("Links", "text")}'
-        f'{_th("Go", "num", default="descending")}'
-        f'{_th("Go Plus", "num")}'
+        f'{_th("Estimated requests / 5 hr", "num")}'
+        f'{_th("Go monthly", "num", default="descending")}'
+        f'{_th("Go Plus monthly", "num")}'
         f'{_th("Badges", "text")}'
         f'{_th("In $/M", "num")}'
         f'{_th("Out $/M", "num")}'
@@ -1483,11 +1656,12 @@ def _all_models_table(
     return (
         f'<div class="tableScroll" tabindex="0" role="region" '
         f'aria-labelledby="all-models-heading">'
-        f'<table class="modelTable">'
+        f'<table class="modelTable" '
+        f'style="--request-max: {_request_number_text(request_max)}">'
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
-        f"Sorted by Go allowance, with ties broken in Go order. "
-        f"Models not in Go are untinted.</caption>"
+        f"Sorted by Go monthly allowance, with ties broken in Go order. "
+        f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
         f"<thead>{head}</thead>"
         f"<tbody>{rows}</tbody>"
         f"</table></div>"
@@ -1546,6 +1720,14 @@ _ROW_CONTROLS = (
         ],
         "trend",
     )
+    + _key_group(
+        "Estimated requests",
+        [
+            _swatch_item("requestGo", "Go"),
+            _swatch_item("requestGoPlus", "Go Plus"),
+        ],
+        "requests",
+    )
     + "</div>"
     + '<label class="goFilter">'
     + '<input class="goFilter-input" type="checkbox">'
@@ -1573,8 +1755,9 @@ def _banner(snapshot: Snapshot) -> str:
     when = _fmt_date((verified or "").split("T")[0]) if verified else "an earlier check"
     return (
         f'<div class="statusBanner" role="status">'
-        f"<p>Go and Go Plus allowances could not be refreshed. "
-        f"Showing figures from the last successful check on {when}.</p></div>"
+        f"<p>Go and Go Plus allowances and Estimated requests could not be "
+        f"refreshed. Showing figures from the last successful check on "
+        f"{when}.</p></div>"
     )
 
 
@@ -1667,9 +1850,9 @@ def _changes_log(
             )
         if entry["degraded"]:
             details.append(
-                '<p class="changesLog-note">Go and Go Plus allowances could not '
-                "be refreshed in this run. The figures were carried forward from "
-                "the last successful check.</p>"
+                '<p class="changesLog-note">Go and Go Plus allowances and '
+                "Estimated requests could not be refreshed in this run. The "
+                "figures were carried forward from the last successful check.</p>"
             )
         if not details:
             continue
@@ -1703,25 +1886,31 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
     updated_human = format_timestamp(updated)
     today = updated.split("T")[0]
     baseline_date = history[0]["timestamp"].split("T")[0] if history else None
+    request_max = _shared_request_max(list(models.values()))
     news = _deal_table(
         new_entries,
         "new-heading",
         "Models marked New on the Go console.",
         "No models are marked New.",
+        request_max,
     )
     frees = _deal_table(
         free_entries,
         "free-heading",
         "Models with a free tier.",
         "No models have a free tier.",
+        request_max,
     )
     limiteds = _deal_table(
         limited_entries,
         "limited-heading",
         "Models marked Limited time on the Go console.",
         "No models are marked Limited time.",
+        request_max,
     )
-    all_models = _all_models_table(list(models.values()), today, baseline_date)
+    all_models = _all_models_table(
+        list(models.values()), today, baseline_date, request_max
+    )
     base = settings.base_url
     canonical_url = f"{base}/"
     icon_url = f"{base}/icon.png"

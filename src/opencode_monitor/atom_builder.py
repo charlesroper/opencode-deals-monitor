@@ -20,6 +20,8 @@ ET.register_namespace("", ATOM_NS)
 FIELD_LABELS = {
     "go_allowance": "Go allowance",
     "go_plus_allowance": "Go Plus allowance",
+    "go_estimated_requests_per_5h": "Go estimated requests / 5 hr",
+    "go_plus_estimated_requests_per_5h": "Go Plus estimated requests / 5 hr",
     "input_cost_per_m": "Input price",
     "output_cost_per_m": "Output price",
     "is_free": "Free tier",
@@ -212,7 +214,8 @@ def _entry_content_html(entry: HistoryEntry) -> str:
         lines.append(f"<p>Brave Ask: {research_links}</p>")
     if entry["degraded"]:
         lines.append(
-            "<p>Go and Go Plus allowances could not be refreshed in this run. "
+            "<p>Go and Go Plus allowances and Estimated requests could not be "
+            "refreshed in this run. "
             "The figures were carried forward from the last successful check.</p>"
         )
     return "\n".join(lines) or "<p>No changes.</p>"

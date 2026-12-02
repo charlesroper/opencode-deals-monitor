@@ -2,8 +2,9 @@
 
 The console page is server-rendered: each model is a ``<tr data-model="...">``
 row with the display name in ``[data-layer="model-name"]``, Go / Go Plus
-dollar allowances in the ``td[data-allowance-type="usage"]`` cell (mirrored
-accessibly in its ``span.sr-only`` text), and promotional badges in
+dollar allowances in the ``td[data-allowance-type="usage"]`` cell, Estimated
+requests in the ``td[data-allowance-type="requests"]`` cell (both mirrored
+accessibly in ``span.sr-only`` text), and promotional badges in
 ``.console-go-models-new`` and ``.console-go-models-note`` spans. No
 hydration payload parsing is required. See README.md, "Data sources".
 """
@@ -18,6 +19,7 @@ from .models import ConsoleModel, normalise_key
 
 _ALLOWANCE_RE = re.compile(r"Go:\s*([^;]+);\s*Go Plus:\s*(.+)$")
 _NOTE_SEPARATOR = "·"
+_UNAVAILABLE = {"—", "-", "n/a"}
 
 
 def _clean(text: str | None) -> str | None:
@@ -27,24 +29,30 @@ def _clean(text: str | None) -> str | None:
     return cleaned or None
 
 
-def _parse_allowances(usage_cell) -> tuple[str | None, str | None]:
-    """Read Go / Go Plus allowances from the usage cell.
+def _parse_plan_values(cell) -> tuple[str | None, str | None]:
+    """Read Go / Go Plus values from a plan-value cell.
 
     The layered ``data-plan`` spans carry the display formatting (commas),
     while the ``sr-only`` mirror is the accessible plain-text form.
     """
-    if usage_cell is None:
+    if cell is None:
         return None, None
-    go = usage_cell.find("span", {"data-plan": "go"})
-    go_plus = usage_cell.find("span", {"data-plan": "go-plus"})
+    go = cell.find("span", {"data-plan": "go"})
+    go_plus = cell.find("span", {"data-plan": "go-plus"})
     if go is not None and go_plus is not None:
         return _clean(go.get_text()), _clean(go_plus.get_text())
-    sr_only = usage_cell.find("span", class_="sr-only")
+    sr_only = cell.find("span", class_="sr-only")
     if sr_only is not None:
         match = _ALLOWANCE_RE.search(" ".join(sr_only.get_text().split()))
         if match:
             return _clean(match.group(1)), _clean(match.group(2))
     return None, None
+
+
+def _clean_request(value: str | None) -> str | None:
+    if value is None or value.casefold() in _UNAVAILABLE:
+        return None
+    return value
 
 
 def _parse_badges(row) -> tuple[str, ...]:
@@ -76,7 +84,11 @@ def parse_console_html(html_text: str) -> dict[str, ConsoleModel]:
         name_source = name_span or row.th
         name = _clean(name_source.get_text()) if name_source else row_id
         usage_cell = row.find("td", attrs={"data-allowance-type": "usage"})
-        go_allowance, go_plus_allowance = _parse_allowances(usage_cell)
+        go_allowance, go_plus_allowance = _parse_plan_values(usage_cell)
+        requests_cell = row.find("td", attrs={"data-allowance-type": "requests"})
+        go_requests, go_plus_requests = _parse_plan_values(requests_cell)
+        go_requests = _clean_request(go_requests)
+        go_plus_requests = _clean_request(go_plus_requests)
         badges = _parse_badges(row)
         infinite = go_allowance in {"∞", "$∞"} and go_plus_allowance in {"∞", "$∞"}
         models[key] = ConsoleModel(
@@ -84,6 +96,8 @@ def parse_console_html(html_text: str) -> dict[str, ConsoleModel]:
             name=name or row_id,
             go_allowance=go_allowance,
             go_plus_allowance=go_plus_allowance,
+            go_estimated_requests_per_5h=go_requests,
+            go_plus_estimated_requests_per_5h=go_plus_requests,
             badges=badges,
             is_free=key.endswith("free") or infinite,
         )

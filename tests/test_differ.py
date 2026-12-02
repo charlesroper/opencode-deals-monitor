@@ -19,6 +19,8 @@ def _entry(**overrides) -> dict:
         "output_cost_per_m": 2.0,
         "go_allowance": "$60",
         "go_plus_allowance": "$120",
+        "go_estimated_requests_per_5h": "600",
+        "go_plus_estimated_requests_per_5h": "1,200",
         "badges": [],
         "is_free": False,
         "first_seen": "2026-11-01",
@@ -75,6 +77,26 @@ def test_allowance_change_recorded_with_old_and_new() -> None:
     assert change.new == "$90"
 
 
+def test_estimated_request_changes_tracked() -> None:
+    previous = _snapshot({"alpha": _entry()})
+    current = _snapshot(
+        {
+            "alpha": _entry(
+                go_estimated_requests_per_5h="900",
+                go_plus_estimated_requests_per_5h="1,000",
+            )
+        }
+    )
+    diff = diff_snapshots(previous, current)
+    changes = {change.field: change for change in diff.changed}
+    assert set(changes) == {
+        "go_estimated_requests_per_5h",
+        "go_plus_estimated_requests_per_5h",
+    }
+    assert changes["go_estimated_requests_per_5h"].old == "600"
+    assert changes["go_estimated_requests_per_5h"].new == "900"
+
+
 def test_cost_isfree_and_badge_changes_tracked() -> None:
     previous = _snapshot({"alpha": _entry()})
     current = _snapshot(
@@ -115,6 +137,8 @@ def test_change_direction_marks_better_and_worse() -> None:
     assert change_direction("go_allowance", None, "$60") == 1
     assert change_direction("go_allowance", "$60", None) == -1
     assert change_direction("go_plus_allowance", "$∞", "$500") == -1
+    assert change_direction("go_estimated_requests_per_5h", "600", "900") == 1
+    assert change_direction("go_plus_estimated_requests_per_5h", "1,200", "900") == -1
     # Prices: cheaper is better.
     assert change_direction("input_cost_per_m", 2.0, 1.0) == 1
     assert change_direction("output_cost_per_m", 1.0, 2.0) == -1

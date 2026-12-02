@@ -15,7 +15,7 @@ from typing import Any
 from .atom_builder import build_feed, entry_id, format_diff_title
 from .config import Settings
 from .console_html import parse_console_html
-from .differ import diff_snapshots, trend_for_changes
+from .differ import diff_snapshots, has_missing_tracked_fields, trend_for_changes
 from .fetcher import FetchError, fetch_text, make_client, url_exists
 from .html_builder import SITE_ICON_PNG, build_page
 from .merger import merge_snapshot
@@ -335,12 +335,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     if snapshot["console_html_degraded"]:
         print(
-            "warning: console scrape degraded; Go / Go Plus allowances carried "
-            f"forward from {snapshot['console_html_verified_at']}",
+            "warning: console scrape degraded; Go / Go Plus allowances and "
+            "Estimated requests carried forward from "
+            f"{snapshot['console_html_verified_at']}",
             file=sys.stderr,
         )
 
     diff = DiffResult() if first_run else diff_snapshots(previous, snapshot)
+    tracked_field_gap = previous is not None and has_missing_tracked_fields(previous)
 
     # A tracked-field change stamps the model's last_changed date and trend.
     today = now.strftime("%Y-%m-%d")
@@ -369,6 +371,7 @@ def main(argv: list[str] | None = None) -> int:
     quiet = (
         not first_run
         and diff.is_empty()
+        and not tracked_field_gap
         and not snapshot["console_html_degraded"]
         and not degraded_flip
     )
@@ -389,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     write_state = (
         first_run
         or not diff.is_empty()
+        or tracked_field_gap
         or snapshot["console_html_degraded"]
         or degraded_flip
     )

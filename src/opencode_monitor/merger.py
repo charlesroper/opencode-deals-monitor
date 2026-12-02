@@ -41,6 +41,10 @@ def is_console_degraded(
 def _console_fields(entry: ModelEntry, console: ConsoleModel, today: str) -> None:
     entry["go_allowance"] = console.go_allowance
     entry["go_plus_allowance"] = console.go_plus_allowance
+    entry["go_estimated_requests_per_5h"] = console.go_estimated_requests_per_5h
+    entry["go_plus_estimated_requests_per_5h"] = (
+        console.go_plus_estimated_requests_per_5h
+    )
     entry["badges"] = list(console.badges)
     entry["allowance_since"] = today
     entry["is_free"] = entry["is_free"] or console.is_free
@@ -52,6 +56,12 @@ def _carry_forward(entry: ModelEntry, previous_entry: ModelEntry | None) -> None
         return
     entry["go_allowance"] = previous_entry["go_allowance"]
     entry["go_plus_allowance"] = previous_entry["go_plus_allowance"]
+    entry["go_estimated_requests_per_5h"] = previous_entry.get(
+        "go_estimated_requests_per_5h"
+    )
+    entry["go_plus_estimated_requests_per_5h"] = previous_entry.get(
+        "go_plus_estimated_requests_per_5h"
+    )
     entry["badges"] = previous_entry["badges"]
     entry["allowance_since"] = previous_entry["allowance_since"]
     # is_free stays models.dev-derived: masking a real free-tier change on a
@@ -107,6 +117,8 @@ def merge_snapshot(
             output_cost_per_m=api.output_cost_per_m,
             go_allowance=None,
             go_plus_allowance=None,
+            go_estimated_requests_per_5h=None,
+            go_plus_estimated_requests_per_5h=None,
             badges=[],
             is_free=api.is_free,
             first_seen=previous_entry["first_seen"] if previous_entry else today,
@@ -151,6 +163,10 @@ def merge_snapshot(
             output_cost_per_m=None,
             go_allowance=console.go_allowance,
             go_plus_allowance=console.go_plus_allowance,
+            go_estimated_requests_per_5h=console.go_estimated_requests_per_5h,
+            go_plus_estimated_requests_per_5h=(
+                console.go_plus_estimated_requests_per_5h
+            ),
             badges=list(console.badges),
             is_free=console.is_free,
             first_seen=previous_entry["first_seen"] if previous_entry else today,
