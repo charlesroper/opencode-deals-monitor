@@ -427,5 +427,31 @@
       "longcat25": "LongCat-2.5",
       "qwen4max": "Qwen4 Max"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-02:c5c289d382",
+    "timestamp": "2026-12-02T05:53:42Z",
+    "title": "2 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "gemini4argon",
+        "field": "go_allowance",
+        "old": "$30",
+        "new": "$15"
+      },
+      {
+        "key": "gemini4argon",
+        "field": "go_plus_allowance",
+        "old": "$120",
+        "new": "$60"
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "gemini4argon": "Gemini 4 Argon"
+    }
   }
 ]

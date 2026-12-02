@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01T22:24:02Z",
-  "console_html_verified_at": "2026-12-01T22:24:02Z",
+  "updated_at": "2026-12-02T05:53:42Z",
+  "console_html_verified_at": "2026-12-02T05:53:42Z",
   "console_html_degraded": false,
   "models": {
     "beamcontributor": {
@@ -1106,13 +1106,13 @@
       "output_limit": 65536,
       "input_cost_per_m": 4,
       "output_cost_per_m": 20,
-      "go_allowance": "$30",
-      "go_plus_allowance": "$120",
+      "go_allowance": "$15",
+      "go_plus_allowance": "$60",
       "badges": [],
       "is_free": false,
       "first_seen": "2026-11-22",
-      "allowance_since": "2026-11-22",
-      "last_changed": "2026-11-29",
+      "allowance_since": "2026-12-02",
+      "last_changed": "2026-12-02",
       "last_trend": "down",
       "info_url": "https://artificialanalysis.ai/models/gemini-4-argon",
       "info_checked": "2026-11-22",
@@ -1237,7 +1237,7 @@
       "providers": [
         "opencode"
       ],
-      "context_limit": 204800,
+      "context_limit": 202752,
       "output_limit": 131072,
       "input_cost_per_m": 0.6,
       "output_cost_per_m": 2.2,
@@ -1264,7 +1264,7 @@
       "providers": [
         "opencode"
       ],
-      "context_limit": 204800,
+      "context_limit": 202752,
       "output_limit": 131072,
       "input_cost_per_m": 0.6,
       "output_cost_per_m": 2.2,
@@ -1291,7 +1291,7 @@
       "providers": [
         "opencode"
       ],
-      "context_limit": 204800,
+      "context_limit": 202752,
       "output_limit": 131072,
       "input_cost_per_m": 0,
       "output_cost_per_m": 0,
@@ -1318,7 +1318,7 @@
       "providers": [
         "opencode"
       ],
-      "context_limit": 204800,
+      "context_limit": 202752,
       "output_limit": 131072,
       "input_cost_per_m": 1,
       "output_cost_per_m": 3.2,
@@ -1483,7 +1483,7 @@
       "providers": [
         "opencode"
       ],
-      "context_limit": 204800,
+      "context_limit": 202752,
       "output_limit": 131072,
       "input_cost_per_m": 0,
       "output_cost_per_m": 0,
