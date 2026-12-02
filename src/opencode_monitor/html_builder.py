@@ -3,7 +3,7 @@
 Design notes:
 - Single file: inline ``<style>`` and one inline vanilla-JS table sorter.
   No third-party requests; the only asset is a self-hosted WOFF2 subset under
-  ``fonts/``, preloaded and paired with a metric-matched system fallback.
+  ``fonts/``, paired with a metric-matched system fallback.
 - Monospace design: Iosevka Charon Mono with a system mono fallback.
 - MaintainableCSS: semantic lowerCamelCase module classes
   (``.module-component``), flat single-class selectors, ``@media`` co-located
@@ -238,11 +238,6 @@ _FONT_FACE_CSS = "".join(
     size-adjust: 83.3333%;
   }
 """
-
-_FONT_PRELOADS = "\n".join(
-    f'<link rel="preload" href="fonts/{name}" as="font" type="font/woff2" crossorigin>'
-    for name, _ in _FONT_FACES
-)
 
 _STYLESHEET = """
 @layer reset, tokens, base, layout, components;
@@ -2032,7 +2027,6 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <meta property="og:image" content="{_esc(icon_url)}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="{_FAVICON_SITE}">
-{_FONT_PRELOADS}
 <link rel="alternate" type="application/atom+xml" title="OpenCode Go Deals" href="feed.xml">
 <style>{_STYLESHEET}</style>
 </head>

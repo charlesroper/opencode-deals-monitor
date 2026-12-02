@@ -284,10 +284,7 @@ def test_self_hosted_font_faces_and_metric_matched_fallback() -> None:
         in page
     )
     assert "size-adjust: 83.3333%" in page
-    assert (
-        '<link rel="preload" href="fonts/IosevkaCharonMono-Regular-subset.woff2"'
-        ' as="font" type="font/woff2" crossorigin>'
-    ) in page
+    assert 'rel="preload"' not in page
     assert "font-src 'self'" in page
     # The page deploys under a repository subpath, so font URLs must be relative.
     assert 'url("/fonts/' not in page
@@ -916,14 +913,12 @@ def test_page_has_no_third_party_assets() -> None:
     scripts = soup.select("script")
     assert scripts and all(tag.get("src") is None for tag in scripts)
 
-    allowed_link_rels = {"canonical", "alternate", "icon", "preload"}
+    allowed_link_rels = {"canonical", "alternate", "icon"}
     for link in soup.select("link"):
         rels = set(link.get("rel") or [])
         assert rels and rels <= allowed_link_rels, f"Disallowed <link rel={rels!r}>"
         if "icon" in rels:
             assert str(link.get("href", "")).startswith("data:")
-        if "preload" in rels:
-            assert str(link.get("href", "")).startswith("fonts/")
 
     asset_selector = (
         "img[src], iframe[src], video[src], audio[src], source[src], embed[src], object[data]"
