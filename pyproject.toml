@@ -1,6 +1,6 @@
 [project]
 name = "opencode-deals-monitor"
-version = "2026.11.30"
+version = "2026.12.2"
 description = "Daily monitor of OpenCode Go model deals, published to GitHub Pages"
 readme = "README.md"
 requires-python = ">=3.14"
