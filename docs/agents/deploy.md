@@ -18,7 +18,7 @@ Use this procedure when `origin/main` has monitor-state commits or the status pa
 
 3. If `data/state.json` conflicts, keep the upstream snapshot. During a rebase, `--ours` selects the branch being rebased onto:
 
-   CAUTION: Save local edits before you continue. This discards local changes to `data/state.json`.
+   WARNING: Save local edits before you continue. This discards local changes to `data/state.json`.
 
    1. Select the upstream snapshot:
 

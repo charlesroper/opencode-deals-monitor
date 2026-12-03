@@ -82,6 +82,11 @@ def format_timestamp(timestamp: str) -> str:
     return f"{stamp.day} {stamp.strftime('%B %Y')}, {stamp.strftime('%H:%M')} UTC"
 
 
+def degraded_refresh_sentence() -> str:
+    """Sentence shared when a check cannot refresh allowances and Estimated requests."""
+    return "Could not refresh Go and Go Plus allowances, or Estimated requests."
+
+
 def _escape(value: Any) -> str:
     return html.escape(_plain(value), quote=True)
 
@@ -214,7 +219,7 @@ def _entry_content_html(entry: HistoryEntry) -> str:
         lines.append(f"<p>Brave Ask: {research_links}</p>")
     if entry["degraded"]:
         lines.append(
-            "<p>Could not refresh Go and Go Plus allowances, or Estimated requests. "
+            f"<p>{degraded_refresh_sentence()} "
             "The figures were carried forward from the last successful check.</p>"
         )
     return "\n".join(lines) or "<p>No changes.</p>"
