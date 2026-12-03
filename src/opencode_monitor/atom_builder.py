@@ -214,8 +214,7 @@ def _entry_content_html(entry: HistoryEntry) -> str:
         lines.append(f"<p>Brave Ask: {research_links}</p>")
     if entry["degraded"]:
         lines.append(
-            "<p>Go and Go Plus allowances and Estimated requests could not be "
-            "refreshed in this run. "
+            "<p>Could not refresh Go and Go Plus allowances, or Estimated requests. "
             "The figures were carried forward from the last successful check.</p>"
         )
     return "\n".join(lines) or "<p>No changes.</p>"
