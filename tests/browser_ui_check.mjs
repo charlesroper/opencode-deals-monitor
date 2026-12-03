@@ -221,8 +221,23 @@ try {
     const btnCount = await page.locator('thead th button[type="button"]').count();
     assert.ok(thCount > 0 && thCount === btnCount, 'JS enabled: every thead th should get a sort button');
 
+    const headerIcon = await page.locator('.pageHeader-icon').boundingBox();
+    const headerTitle = await page.locator('.pageHeader-title').boundingBox();
+    assert.ok(headerIcon && headerTitle && headerIcon.x + headerIcon.width <= headerTitle.x, `Page icon must sit left of the title, got icon=${JSON.stringify(headerIcon)}, title=${JSON.stringify(headerTitle)}`);
+    assert.ok(Math.abs((headerIcon.y + headerIcon.height / 2) - (headerTitle.y + headerTitle.height / 2)) <= 1, `Page icon must centre on the title, got icon=${JSON.stringify(headerIcon)}, title=${JSON.stringify(headerTitle)}`);
+
     // Focus outline (via keyboard Tab) and WCAG 2.2 AA tap target sizes (>= 24x24px)
     const firstDisclosure = disclosureFor(page, 'all-models-heading');
+    const disclosureGaps = await page.evaluate(() => {
+      const boxes = Array.from(document.querySelectorAll('details.disclosure')).map(
+        (el) => el.getBoundingClientRect(),
+      );
+      return boxes.slice(1).map((box, i) => box.top - boxes[i].bottom);
+    });
+    assert.ok(
+      disclosureGaps.every((gap) => gap <= 13),
+      `Disclosure gaps must be about half of 24px, got ${JSON.stringify(disclosureGaps)}`,
+    );
     await firstDisclosure.locator('summary').click();
     await page.keyboard.press('Tab'); // .tableScroll
     await page.keyboard.press('Tab'); // first sort button (Trend)

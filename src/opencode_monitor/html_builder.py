@@ -400,7 +400,15 @@ __FONT_FACE_CSS__
 
   .skipLink:focus { left: var(--space-l); }
 
-  .pageHeader-title { margin-top: var(--space-s); }
+  .pageHeader-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-top: var(--space-s);
+  }
+
+  .pageHeader-icon { flex: none; }
+
   .pageHeader-meta { color: var(--color-text-muted); font-size: 0.875rem; }
   .pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.75rem; }
   .pageHeader-meta--subscribe { margin-top: var(--space-s); }
@@ -543,6 +551,8 @@ __FONT_FACE_CSS__
     border-radius: var(--radius-s);
     overflow: hidden;
   }
+
+  .disclosure + .disclosure { margin-top: var(--space-m); }
 
   .disclosure-toggle {
     display: flex;
@@ -2090,7 +2100,10 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <a class="skipLink" href="#main-content">Skip to main content</a>
 <div class="page">
 <header class="pageHeader">
+<div class="pageHeader-heading">
+<img class="pageHeader-icon" src="{_FAVICON_SITE}" alt="" width="40" height="40">
 <h1 class="pageHeader-title">{_esc(settings.feed_title)}</h1>
+</div>
 <p class="pageHeader-meta">Last updated
 <time datetime="{_esc(updated)}">{_esc(updated_human)}</time></p>
 <p class="pageHeader-meta pageHeader-meta--version">Version

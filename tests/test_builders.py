@@ -1689,6 +1689,7 @@ def test_section_spacing_is_consistent() -> None:
     page = build_page(_snapshot(), [_history()], settings)
     assert ".page-main { margin-top: var(--space-l); }" in page
     assert ".page-main > * + * { margin-top: var(--space-xl); }" in page
+    assert ".disclosure + .disclosure { margin-top: var(--space-m); }" in page
     assert (
         ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.75rem; }" in page
     )
@@ -2045,6 +2046,15 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     footer = soup.find("footer")
     assert header is not None
     assert footer is not None
+    heading = header.select_one(".pageHeader-heading")
+    assert heading is not None
+    assert [child.name for child in heading.find_all(recursive=False)] == ["img", "h1"]
+    icon = heading.find("img", class_="pageHeader-icon")
+    assert icon is not None
+    assert icon["alt"] == ""
+    assert icon["src"].startswith("data:image/svg+xml;base64,")
+    assert icon["width"] == "40"
+    assert icon["height"] == "40"
     repo_link = footer.find("a", href="https://github.com/charlesroper/opencode-deals-monitor")
     assert repo_link is not None
     assert repo_link["target"] == "_blank"
