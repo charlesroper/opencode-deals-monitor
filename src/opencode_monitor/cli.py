@@ -293,7 +293,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.render_only:
         saved = _to_snapshot(load_json(settings.state_path))
         if saved is None:
-            print(f"error: no saved state at {settings.state_path}", file=sys.stderr)
+            print(
+                f"error: no saved state at {settings.state_path}; "
+                "run without --render-only to fetch data",
+                file=sys.stderr,
+            )
             return 1
         history: list[HistoryEntry] = load_json(settings.history_path) or []
         _publish_outputs(saved, history, settings)
@@ -309,7 +313,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: models.dev fetch or parse failed: {exc}", file=sys.stderr)
         return 1
     if not api_models:
-        print("error: models.dev payload contained no tracked models", file=sys.stderr)
+        print(
+            "error: models.dev payload contained no tracked models; "
+            "check the models.dev response",
+            file=sys.stderr,
+        )
         return 1
 
     # 2. Console HTML is degradable: a failure here means carried-forward

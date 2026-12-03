@@ -167,6 +167,16 @@ def test_estimated_request_change_is_readable_in_feed_and_page() -> None:
     assert "Go Plus estimated requests / 5 hr from 1,200 to 1,000" in text
 
 
+def test_degraded_feed_note_names_refresh_failure() -> None:
+    settings = _settings(Path("/tmp/opencode/test-feed-degraded"))
+    root = ET.fromstring(build_feed([_history(degraded=True)], settings))
+    content = root.find(f"{ATOM}entry/{ATOM}content")
+    assert content is not None
+    assert "Could not refresh Go and Go Plus allowances, or Estimated requests." in (
+        content.text or ""
+    )
+
+
 def test_feed_limits_entries_to_history_limit() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp2"))
     settings = Settings(
@@ -664,7 +674,7 @@ def test_estimated_requests_request_bar_pair_markup() -> None:
     request_header = next(
         th for th in tables[-1].thead.find_all("th") if th.get_text() == "Est. req. / 5 hr"
     )
-    assert request_header["aria-label"] == "Estimated requests / 5 hours"
+    assert request_header["aria-label"] == "Estimated requests per five hours"
     request_index = [th.get_text() for th in tables[-1].thead.find_all("th")].index(
         "Est. req. / 5 hr"
     )
@@ -958,8 +968,23 @@ def test_degraded_page_shows_status_banner() -> None:
     snapshot["console_html_verified_at"] = "2026-11-20T08:23:00Z"
     page = build_page(snapshot, [], _settings(Path("/tmp/opencode/test-tmp6")))
     assert 'role="status"' in page
-    assert "could not be refreshed" in page
+    assert "Could not refresh Go and Go Plus allowances, or Estimated requests." in page
     assert 'datetime="2026-11-20"' in page
+
+
+def test_degraded_change_entry_note_names_refresh_failure() -> None:
+    from bs4 import BeautifulSoup
+
+    page = build_page(
+        _snapshot(alpha=_entry()),
+        [_history(degraded=True)],
+        _settings(Path("/tmp/opencode/test-tmp6b")),
+    )
+    note = BeautifulSoup(page, "html.parser").select_one(".changesLog-note")
+    assert note is not None
+    assert "Could not refresh Go and Go Plus allowances, or Estimated requests." in (
+        note.get_text()
+    )
 
 
 def test_page_escapes_html() -> None:
@@ -1155,12 +1180,15 @@ def test_render_only_rebuilds_public_from_saved_state(
 
 
 def test_render_only_without_state_returns_error(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capsys
 ) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--render-only"]) == 1
     assert not settings.html_path.exists()
     assert not settings.feed_path.exists()
+    assert f"no saved state at {settings.state_path}; run without --render-only" in (
+        capsys.readouterr().err
+    )
 
 
 def test_missing_json_fixture_is_fatal(
@@ -1170,6 +1198,18 @@ def test_missing_json_fixture_is_fatal(
     code = main(["--json-fixture", str(tmp_path / "nope.json")])
     assert code == 1
     assert not settings.state_path.exists()
+
+
+def test_empty_models_payload_error_points_to_models_dev_response(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capsys
+) -> None:
+    _configure_cli_env(tmp_path, monkeypatch)
+    payload = tmp_path / "empty.json"
+    payload.write_text("{}", encoding="utf-8")
+    assert main(["--json-fixture", str(payload)]) == 1
+    assert "models.dev payload contained no tracked models; check the models.dev response" in (
+        capsys.readouterr().err
+    )
 
 
 def test_degraded_console_exits_two_and_carries_forward(

@@ -1751,7 +1751,7 @@ def _deal_table(
         "Est. req. / 5 hr",
         "num",
         "estimated-requests",
-        aria_label="Estimated requests / 5 hours",
+        aria_label="Estimated requests per five hours",
     )
     head = (
         f'<tr>{_th("Trend", "text", "trend")}'
@@ -1791,7 +1791,7 @@ def _all_models_table(
         "Est. req. / 5 hr",
         "num",
         "estimated-requests",
-        aria_label="Estimated requests / 5 hours",
+        aria_label="Estimated requests per five hours",
     )
     head = (
         f'<tr>{_th("Trend", "text", "trend")}'
@@ -1914,8 +1914,8 @@ def _banner(snapshot: Snapshot) -> str:
     when = _fmt_date((verified or "").split("T")[0]) if verified else "an earlier check"
     return (
         f'<div class="statusBanner" role="status">'
-        f"<p>Go and Go Plus allowances and Estimated requests could not be "
-        f"refreshed. Showing figures from the last successful check on "
+        f"<p>Could not refresh Go and Go Plus allowances, or Estimated requests. "
+        f"Showing figures from the last successful check on "
         f"{when}.</p></div>"
     )
 
@@ -2009,9 +2009,9 @@ def _changes_log(
             )
         if entry["degraded"]:
             details.append(
-                '<p class="changesLog-note">Go and Go Plus allowances and '
-                "Estimated requests could not be refreshed in this run. The "
-                "figures were carried forward from the last successful check.</p>"
+                '<p class="changesLog-note">Could not refresh Go and Go Plus '
+                "allowances, or Estimated requests. The figures were carried "
+                "forward from the last successful check.</p>"
             )
         if not details:
             continue

@@ -524,7 +524,7 @@ try {
           document.querySelectorAll('.requestBars-track'),
           (track) => track.getBoundingClientRect().width,
         );
-        const th = document.querySelector('[aria-label="Estimated requests / 5 hours"]');
+        const th = document.querySelector('[aria-label="Estimated requests per five hours"]');
         const center = (element) => {
           const rect = element.getBoundingClientRect();
           return (rect.top + rect.bottom) / 2;
@@ -563,8 +563,8 @@ try {
       assert.ok(metrics.max - metrics.min < 0.5, `Request bar tracks vary in width: ${JSON.stringify(metrics)}`);
       assert.ok(Math.abs(metrics.max - 112) < 0.5, `Request bar tracks must be 7rem: ${JSON.stringify(metrics)}`);
       assert.equal(metrics.header, 'Est. req. / 5 hr');
-      assert.equal(metrics.headerLabel, 'Estimated requests / 5 hours');
-      assert.equal(metrics.buttonLabel, 'Estimated requests / 5 hours');
+      assert.equal(metrics.headerLabel, 'Estimated requests per five hours');
+      assert.equal(metrics.buttonLabel, 'Estimated requests per five hours');
       assert.equal(
         metrics.misalignedCount,
         0,
