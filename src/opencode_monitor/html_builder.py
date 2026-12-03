@@ -257,6 +257,36 @@ _FONT_FACE_CSS = "".join(
   }
 """
 
+_DARK_COLOR_TOKENS = """\
+      --color-bg: #141414;
+      --color-surface: #1e1e1e;
+      --color-text: #f2f2f2;
+      --color-text-muted: #b8b8b8;
+      --color-border: #6e6e6e;
+      --color-notice-bg: #2b2617;
+      --color-tier1-bg: #33311a;
+      --color-tier2-bg: #312711;
+      --color-tier3-bg: #2f1e11;
+      --color-tier4-bg: #2e2229;
+      --color-tier5-bg: #1d2a32;
+      --color-new-bg: #112721;
+      --color-changed-bg: #192131;
+      --color-tier1-accent: #f0e442;
+      --color-tier2-accent: #e69f00;
+      --color-tier3-accent: #d55e00;
+      --color-tier4-accent: #cc79a7;
+      --color-tier5-accent: #56b4e9;
+      --color-new-accent: #009e73;
+      --color-changed-accent: #3b73e0;
+      --color-up: #00c28d;
+      --color-down: #ff7c14;
+      --color-score-ring: #0cce6b;
+      --color-request-go: #7cc7ef;
+      --color-request-go-plus: #ffb000;
+      --color-request-track: #3a3a3a;
+      --color-request-track-border: #8a8a8a;
+"""
+
 _STYLESHEET = """
 @layer reset, tokens, base, layout, components;
 
@@ -268,8 +298,10 @@ _STYLESHEET = """
 }
 
 @layer tokens {
-  :root {
-    color-scheme: light dark;
+  :root { color-scheme: light dark; }
+
+  :root,
+  :root[data-theme="light"] {
     --color-bg: #ffffff;
     --color-surface: #f7f7f7;
     --color-text: #1a1a1a;
@@ -306,41 +338,21 @@ _STYLESHEET = """
     --space-m: 0.75rem;
     --space-l: 1.25rem;
     --space-xl: 1.5rem;
+    --space-2xl: 2rem;
     --radius-s: 4px;
     --request-track-width: 7rem;
   }
 
+  :root[data-theme="light"] { color-scheme: light; }
+
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-bg: #141414;
-      --color-surface: #1e1e1e;
-      --color-text: #f2f2f2;
-      --color-text-muted: #b8b8b8;
-      --color-border: #6e6e6e;
-      --color-notice-bg: #2b2617;
-      --color-tier1-bg: #33311a;
-      --color-tier2-bg: #312711;
-      --color-tier3-bg: #2f1e11;
-      --color-tier4-bg: #2e2229;
-      --color-tier5-bg: #1d2a32;
-      --color-new-bg: #112721;
-      --color-changed-bg: #192131;
-      --color-tier1-accent: #f0e442;
-      --color-tier2-accent: #e69f00;
-      --color-tier3-accent: #d55e00;
-      --color-tier4-accent: #cc79a7;
-      --color-tier5-accent: #56b4e9;
-      --color-new-accent: #009e73;
-      --color-changed-accent: #3b73e0;
-      --color-up: #00c28d;
-      --color-down: #ff7c14;
-      --color-score-ring: #0cce6b;
-      --color-request-go: #7cc7ef;
-      --color-request-go-plus: #ffb000;
-      --color-request-track: #3a3a3a;
-      --color-request-track-border: #8a8a8a;
-    }
+__DARK_COLOR_TOKENS__    }
   }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+__DARK_COLOR_TOKENS__  }
 }
 
 @layer base {
@@ -404,6 +416,28 @@ __FONT_FACE_CSS__
 
   .skipLink:focus { left: var(--space-l); }
 
+  .themeToggle {
+    position: fixed;
+    top: var(--space-m);
+    right: var(--space-m);
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .themeToggle:hover { background: var(--color-bg); }
+
+  .pageHeader { padding-right: 3rem; }
+
   .pageHeader-heading {
     display: flex;
     align-items: center;
@@ -440,7 +474,11 @@ __FONT_FACE_CSS__
   }
 
   @media (max-width: 40rem) {
-    .tableControls { gap: var(--space-s) var(--space-m); font-size: 0.75rem; }
+    .tableControls {
+      gap: var(--space-s) var(--space-m);
+      padding-right: 3rem;
+      font-size: 0.75rem;
+    }
   }
 
   .rowKey { display: contents; }
@@ -553,7 +591,7 @@ __FONT_FACE_CSS__
   .disclosure {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
-    overflow: hidden;
+    overflow: clip;
   }
 
   .disclosure + .disclosure { margin-top: var(--space-m); }
@@ -599,7 +637,8 @@ __FONT_FACE_CSS__
   .tableScroll {
     content-visibility: auto;
     contain-intrinsic-size: auto 20rem;
-    overflow-x: auto;
+    max-height: 75dvh;
+    overflow: auto;
   }
 
   .tableScroll:focus-visible { outline-offset: -2px; }
@@ -622,10 +661,40 @@ __FONT_FACE_CSS__
     white-space: nowrap;
   }
 
+  .modelTable-headCell {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--color-surface);
+    box-shadow: inset 0 -1px 0 var(--color-border);
+  }
+
   .modelTable-headCell-isSortable { padding: 0; }
 
+  .modelTable-headCell--first {
+    left: 0;
+    z-index: 3;
+    box-shadow:
+      inset 0 -1px 0 var(--color-border),
+      inset -1px 0 0 var(--color-border);
+  }
+
   .modelTable-cell--first {
-    box-shadow: inset 4px 0 0 var(--row-accent, transparent);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--row-bg, var(--color-bg));
+    box-shadow:
+      inset 4px 0 0 var(--row-accent, transparent),
+      inset -1px 0 0 var(--color-border);
+  }
+
+  @media (max-width: 40rem) {
+    .modelTable-headCell--first,
+    .modelTable-cell--first {
+      max-width: 10rem;
+      white-space: normal;
+    }
   }
 
   .requestBars {
@@ -723,22 +792,27 @@ __FONT_FACE_CSS__
 
   .modelTable-row--tier1 {
     background: var(--color-tier1-bg);
+    --row-bg: var(--color-tier1-bg);
     --row-accent: var(--color-tier1-accent);
   }
   .modelTable-row--tier2 {
     background: var(--color-tier2-bg);
+    --row-bg: var(--color-tier2-bg);
     --row-accent: var(--color-tier2-accent);
   }
   .modelTable-row--tier3 {
     background: var(--color-tier3-bg);
+    --row-bg: var(--color-tier3-bg);
     --row-accent: var(--color-tier3-accent);
   }
   .modelTable-row--tier4 {
     background: var(--color-tier4-bg);
+    --row-bg: var(--color-tier4-bg);
     --row-accent: var(--color-tier4-accent);
   }
   .modelTable-row--tier5 {
     background: var(--color-tier5-bg);
+    --row-bg: var(--color-tier5-bg);
     --row-accent: var(--color-tier5-accent);
   }
 
@@ -751,10 +825,12 @@ __FONT_FACE_CSS__
   /* Recency states override tier tints when both apply. */
   .modelTable-row-isNew {
     background: var(--color-new-bg);
+    --row-bg: var(--color-new-bg);
     --row-accent: var(--color-new-accent);
   }
   .modelTable-row-isChanged {
     background: var(--color-changed-bg);
+    --row-bg: var(--color-changed-bg);
     --row-accent: var(--color-changed-accent);
   }
 
@@ -851,7 +927,10 @@ __FONT_FACE_CSS__
     color: var(--color-text-muted);
   }
 
-  .changesLog-heading { margin-bottom: var(--space-m); }
+  .changesLog {
+    padding: var(--space-m);
+    border-top: 1px solid var(--color-border);
+  }
 
   .changesLog-entry {
     margin-top: var(--space-m);
@@ -980,7 +1059,7 @@ __FONT_FACE_CSS__
     align-items: center;
     column-gap: var(--space-xs);
     row-gap: var(--space-m);
-    margin-top: var(--space-l);
+    margin-top: var(--space-2xl);
     font-size: 0.75rem;
   }
 
@@ -1024,7 +1103,8 @@ __FONT_FACE_CSS__
 """
 
 _STYLESHEET = (
-    _STYLESHEET.replace("__FAVICON_AA__", _FAVICON_AA)
+    _STYLESHEET.replace("__DARK_COLOR_TOKENS__", _DARK_COLOR_TOKENS)
+    .replace("__FAVICON_AA__", _FAVICON_AA)
     .replace("__FAVICON_BRAVE__", _FAVICON_BRAVE)
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__ICON_FEED__", _ICON_FEED)
@@ -1032,10 +1112,67 @@ _STYLESHEET = (
     .replace("__FONT_FACE_CSS__", _FONT_FACE_CSS)
 )
 
+_THEME_KEY = "opencode-deals-theme"
+_HEAD_SCRIPT = (
+    "try{const t=window.localStorage.getItem("
+    f'"{_THEME_KEY}"'
+    ');if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(_){}'
+)
+
 _SCRIPT = """
 "use strict";
 const STATE_KEY = "opencode-deals-ui-state";
+const THEME_KEY = "opencode-deals-theme";
 const SORT_ALIASES = { "Go": "go-monthly", "Go Plus": "go-plus-monthly" };
+const SUN_ICON =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
+  'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<circle cx="12" cy="12" r="4"/>' +
+  '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41' +
+  'M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const MOON_ICON =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
+  'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+function systemTheme() {
+  return darkQuery && darkQuery.matches ? "dark" : "light";
+}
+
+function currentTheme() {
+  const override = document.documentElement.dataset.theme;
+  return override === "light" || override === "dark" ? override : systemTheme();
+}
+
+const themeButton = document.createElement("button");
+themeButton.type = "button";
+themeButton.className = "themeToggle";
+
+function syncThemeButton() {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  const label = next === "light" ? "Switch to light mode" : "Switch to dark mode";
+  themeButton.setAttribute("aria-label", label);
+  themeButton.title = label;
+  themeButton.innerHTML = next === "light" ? SUN_ICON : MOON_ICON;
+}
+
+themeButton.addEventListener("click", function () {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  if (next === systemTheme()) {
+    delete document.documentElement.dataset.theme;
+    try { window.localStorage.removeItem(THEME_KEY); } catch (_) {}
+  } else {
+    document.documentElement.dataset.theme = next;
+    try { window.localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  }
+  syncThemeButton();
+});
+if (darkQuery && darkQuery.addEventListener) {
+  darkQuery.addEventListener("change", syncThemeButton);
+}
+syncThemeButton();
+document.body.insertBefore(themeButton, document.querySelector(".page"));
 
 function readState() {
   try {
@@ -1196,9 +1333,25 @@ function restoreScroll(savedY) {
   });
 }
 
+function openDisclosureForHash() {
+  const hash = window.location.hash;
+  if (!hash || hash.length < 2) { return; }
+  let id = hash.slice(1);
+  try { id = decodeURIComponent(id); } catch (_) {}
+  const target = document.getElementById(id);
+  const disclosure = target ? target.closest("details.disclosure") : null;
+  if (disclosure && !disclosure.open) {
+    disclosure.open = true;
+    target.scrollIntoView();
+  }
+}
+
 function restoreState() {
   const saved = readState();
-  if (!saved) { return; }
+  if (!saved) {
+    openDisclosureForHash();
+    return;
+  }
   isRestoring = true;
   if (filterInput && typeof saved.showNotInGo === "boolean") {
     filterInput.checked = saved.showNotInGo;
@@ -1237,10 +1390,16 @@ function restoreState() {
   } else if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "auto";
   }
+  openDisclosureForHash();
   setTimeout(function () { isRestoring = false; }, 0);
 }
 
 restoreState();
+
+window.addEventListener("hashchange", function () {
+  openDisclosureForHash();
+  saveState();
+});
 
 if (filterInput) {
   filterInput.addEventListener("change", saveState);
@@ -1275,7 +1434,7 @@ def _csp_hash(text: str) -> str:
 # fetch robots.txt from the page context; scripts cannot send data off-origin.
 _CSP_CONTENT = (
     "default-src 'none'; "
-    f"script-src {_csp_hash(_SCRIPT)}; "
+    f"script-src {_csp_hash(_HEAD_SCRIPT)} {_csp_hash(_SCRIPT)}; "
     f"style-src {_csp_hash(_STYLESHEET)}; "
     "style-src-attr 'unsafe-inline'; "
     "img-src 'self' data:; "
@@ -1499,10 +1658,11 @@ def _th(
     *,
     default: str = "none",
     aria_label: str | None = None,
+    extra_class: str = "",
 ) -> str:
     aria = f' aria-label="{_esc(aria_label)}"' if aria_label else ""
     return (
-        f'<th class="modelTable-headCell" scope="col" aria-sort="{default}" '
+        f'<th class="modelTable-headCell{extra_class}" scope="col" aria-sort="{default}" '
         f'data-sort-type="{sort_type}" data-sort-id="{_esc(sort_id)}"'
         f"{aria}>{_esc(label)}</th>"
     )
@@ -1529,7 +1689,7 @@ def _model_heading_cell(entry: ModelEntry) -> str:
     else:
         icon_variant, href = "brave", brave_ai_url(entry["name"])
     return (
-        f'<th class="modelTable-cell" scope="row">'
+        f'<th class="modelTable-cell modelTable-cell--first" scope="row">'
         f'<a class="modelTable-modelLink modelTable-modelLink--{icon_variant}" '
         f'href="{_esc(href)}" target="_blank" rel="noopener noreferrer">{name}</a></th>'
     )
@@ -1581,7 +1741,7 @@ def _trend_cell(entry: ModelEntry) -> str:
         )
     else:
         content = "—"
-    return _td(content, value=trend or "", extra_class=" modelTable-cell--first")
+    return _td(content, value=trend or "")
 
 
 def _change_marker(direction: int) -> str:
@@ -1674,8 +1834,8 @@ def _deal_row(entry: ModelEntry) -> str:
         row_classes += " modelTable-row-isNotInGo"
     return (
         f'<tr class="{row_classes}">'
-        f"{_trend_cell(entry)}"
         f"{_model_heading_cell(entry)}"
+        f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
@@ -1723,8 +1883,8 @@ def _model_row(
     badge_block = _badge_list(badges) if badges else "—"
     return (
         f'<tr class="{row_classes}">'
-        f"{_trend_cell(entry)}"
         f"{_model_heading_cell(entry)}"
+        f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
@@ -1742,6 +1902,26 @@ def _model_row(
     )
 
 
+def _shared_head_cells() -> str:
+    request_header = _th(
+        "Est. req. / 5 hr",
+        "num",
+        "estimated-requests",
+        aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
+    )
+    return (
+        f'{_th("Model", "text", "model", extra_class=" modelTable-headCell--first")}'
+        f'{_th("Trend", "text", "trend")}'
+        f'{_th("Links", "text", "links")}'
+        f"{request_header}"
+        f'{_th("Go monthly", "num", "go-monthly", default="descending")}'
+        f'{_th("Go Plus monthly", "num", "go-plus-monthly")}'
+        f'{_th("Badges", "text", "badges")}'
+        f'{_th("In $/M", "num", "input-cost")}'
+        f'{_th("Out $/M", "num", "output-cost")}'
+    )
+
+
 def _deal_table(
     entries: list[ModelEntry],
     heading_id: str,
@@ -1751,22 +1931,8 @@ def _deal_table(
 ) -> str:
     if not entries:
         return f'<p class="emptyState">{_esc(empty_text)}</p>'
-    request_header = _th(
-        "Est. req. / 5 hr",
-        "num",
-        "estimated-requests",
-        aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
-    )
     head = (
-        f'<tr>{_th("Trend", "text", "trend")}'
-        f"{_th('Model', 'text', 'model')}"
-        f"{_th('Links', 'text', 'links')}"
-        f"{request_header}"
-        f"{_th('Go monthly', 'num', 'go-monthly', default='descending')}"
-        f"{_th('Go Plus monthly', 'num', 'go-plus-monthly')}"
-        f"{_th('Badges', 'text', 'badges')}"
-        f"{_th('In $/M', 'num', 'input-cost')}"
-        f"{_th('Out $/M', 'num', 'output-cost')}"
+        f"<tr>{_shared_head_cells()}"
         f"{_th('Active since', 'text', 'active-since')}</tr>"
     )
     rows = "".join(_deal_row(entry) for entry in _order_by_allowance(entries))
@@ -1791,22 +1957,8 @@ def _all_models_table(
     baseline_date: str | None,
     request_scale: RequestScale,
 ) -> str:
-    request_header = _th(
-        "Est. req. / 5 hr",
-        "num",
-        "estimated-requests",
-        aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
-    )
     head = (
-        f'<tr>{_th("Trend", "text", "trend")}'
-        f'{_th("Model", "text", "model")}'
-        f'{_th("Links", "text", "links")}'
-        f"{request_header}"
-        f'{_th("Go monthly", "num", "go-monthly", default="descending")}'
-        f'{_th("Go Plus monthly", "num", "go-plus-monthly")}'
-        f'{_th("Badges", "text", "badges")}'
-        f'{_th("In $/M", "num", "input-cost")}'
-        f'{_th("Out $/M", "num", "output-cost")}'
+        f"<tr>{_shared_head_cells()}"
         f'{_th("ID", "text", "model-id")}'
         f'{_th("Providers", "text", "providers")}'
         f'{_th("Context", "num", "context")}'
@@ -2086,6 +2238,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{_CSP_CONTENT}">
+<script>{_HEAD_SCRIPT}</script>
 <title>{escaped_title}</title>
 <meta name="description" content="{escaped_desc}">
 <link rel="canonical" href="{escaped_url}">
@@ -2122,10 +2275,7 @@ aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 {_disclosure("free-heading", "Free models", frees)}
 {_disclosure("limited-heading", "Limited time", limiteds)}
 {_disclosure("all-models-heading", "All tracked models", all_models)}
-<section aria-labelledby="changes-heading">
-<h2 class="changesLog-heading" id="changes-heading">Recent changes</h2>
-{_changes_log(history, models)}
-</section>
+{_disclosure("changes-heading", "Recent changes", _changes_log(history, models))}
 </main>
 <footer class="pageFooter">
 <p class="pageFooter-text">Data: <a href="deals.json">deals.json</a>

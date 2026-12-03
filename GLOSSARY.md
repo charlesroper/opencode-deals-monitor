@@ -25,7 +25,7 @@ The largest finite **Estimated requests** value across all models and both plans
 _Avoid_: Chart maximum, page maximum
 
 **Disclosure**:
-A collapsible section on the status page that holds one model table (`New`, `Free models`, `Limited time` or `All tracked models`).
+A collapsible section on the status page that holds a model table (`New`, `Free models`, `Limited time` or `All tracked models`) or **Recent changes**.
 _Avoid_: Panel, accordion, drawer
 
 **Go filter**:

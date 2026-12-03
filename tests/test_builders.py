@@ -273,7 +273,7 @@ def test_page_structure_and_accessibility() -> None:
     assert 'role="status"' not in page  # not degraded
     assert '<caption class="modelTable-caption">' in page
     assert 'scope="col" aria-sort="none"' in page
-    assert '<th class="modelTable-cell" scope="row">' in page
+    assert '<th class="modelTable-cell modelTable-cell--first" scope="row">' in page
     assert ">Alpha</a></th>" in page
     assert '<time datetime="2026-11-23T08:23:00Z">' in page
     assert 'tabindex="0" role="region"' in page
@@ -399,14 +399,16 @@ def test_page_head_includes_hashed_csp() -> None:
     assert head is not None
 
     csp_meta = head.select_one('meta[http-equiv="Content-Security-Policy"]')
+    head_script = head.select_one("script")
     style_tag = head.select_one("style")
     script_tag = soup.select_one("body script")
     assert csp_meta is not None
+    assert head_script is not None and head_script.string is not None
     assert style_tag is not None and style_tag.string is not None
     assert script_tag is not None and script_tag.string is not None
 
     head_tags = [tag for tag in head.contents if getattr(tag, "name", None)]
-    assert head_tags.index(csp_meta) < head_tags.index(style_tag)
+    assert head_tags.index(csp_meta) < head_tags.index(head_script) < head_tags.index(style_tag)
 
     def _sha256_b64(text: str) -> str:
         return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
@@ -414,7 +416,10 @@ def test_page_head_includes_hashed_csp() -> None:
     directives = [part.strip() for part in str(csp_meta["content"]).split(";") if part.strip()]
     assert directives == [
         "default-src 'none'",
-        f"script-src 'sha256-{_sha256_b64(script_tag.string)}'",
+        (
+            f"script-src 'sha256-{_sha256_b64(head_script.string)}' "
+            f"'sha256-{_sha256_b64(script_tag.string)}'"
+        ),
         f"style-src 'sha256-{_sha256_b64(style_tag.string)}'",
         "style-src-attr 'unsafe-inline'",
         "img-src 'self' data:",
@@ -428,16 +433,20 @@ def test_page_head_includes_hashed_csp() -> None:
 def test_tables_are_collapsible_and_closed() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp9"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
-    assert page.count("<details") == 4  # new, free, limited time, all models
-    assert page.count("<summary") == 4
+    assert page.count("<details") == 5  # new, free, limited time, all models, recent changes
+    assert page.count("<summary") == 5
     assert "<details open" not in page  # collapsed by default
     assert '<details class="disclosure">' in page
     assert '<summary class="disclosure-toggle">' in page
-    assert "overflow: hidden;" in page
+    assert "overflow: clip;" in page
+    assert "max-height: 75dvh;" in page
+    assert "overflow: auto;" in page
+    assert "modelTable-headCell--first" in page
     assert '<h2 class="disclosure-title" id="new-heading">New</h2>' in page
     assert '<h2 class="disclosure-title" id="free-heading">Free models</h2>' in page
     assert '<h2 class="disclosure-title" id="limited-heading">Limited time</h2>' in page
     assert '<h2 class="disclosure-title" id="all-models-heading">All tracked models</h2>' in page
+    assert '<h2 class="disclosure-title" id="changes-heading">Recent changes</h2>' in page
 
 
 def test_row_colour_key_appears_above_tables() -> None:
@@ -722,8 +731,8 @@ def test_all_models_columns_match_deal_table_order() -> None:
     models_head = [th.get_text() for th in model_headers]
     # The shared columns keep the same relative order and stable sort IDs.
     shared = [
-        "Trend",
         "Model",
+        "Trend",
         "Links",
         "Est. req. / 5 hr",
         "Go monthly",
@@ -733,8 +742,8 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "Out $/M",
     ]
     shared_ids = [
-        "trend",
         "model",
+        "trend",
         "links",
         "estimated-requests",
         "go-monthly",
@@ -1605,9 +1614,9 @@ def test_trend_column_shows_direction() -> None:
     assert "▼" in down_cell.get_text()
     assert down_cell.find("span", class_="trend--down") is not None
     assert by_name["Flat"].find("td").get_text() == "—"
-    # First column in every table.
+    # Model is first (sticky) and Trend is second in every table.
     for table in soup.find_all("table"):
-        assert table.thead.find("th").get_text() == "Trend"
+        assert [th.get_text() for th in table.thead.find_all("th")[:2]] == ["Model", "Trend"]
     assert "--color-up" in page and "--color-down" in page
     assert "trend--down" in page
 
@@ -1734,9 +1743,16 @@ def test_section_spacing_is_consistent() -> None:
         ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.75rem; }" in page
     )
     assert ".pageHeader-meta--subscribe { margin-top: var(--space-s); }" in page
-    assert '<h2 class="changesLog-heading" id="changes-heading">' in page
-    assert ".changesLog-heading { margin-bottom: var(--space-m); }" in page
+    assert '<h2 class="disclosure-title" id="changes-heading">Recent changes</h2>' in page
+    assert (
+        ".changesLog {\n"
+        "    padding: var(--space-m);\n"
+        "    border-top: 1px solid var(--color-border);\n"
+        "  }"
+    ) in page
     assert ".pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }" in page
+    assert "--space-2xl: 2rem;" in page
+    assert "margin-top: var(--space-2xl);" in page
     # Recent changes heading tokens are space-separated in DOM text, and the time
     # sits visually above the title via flex order without altering DOM order.
     assert "</span> <time class=\"changesLog-time\"" in page
@@ -2059,16 +2075,32 @@ def test_inline_script_is_valid_javascript() -> None:
     import subprocess
     import tempfile
 
-    from opencode_monitor.html_builder import _SCRIPT
+    from opencode_monitor.html_builder import _HEAD_SCRIPT, _SCRIPT
 
     node = shutil.which("node")
     if node is None:
         pytest.skip("node not installed")
-    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as tmp:
-        tmp.write(_SCRIPT)
-        tmp.flush()
-        result = subprocess.run([node, "--check", tmp.name], capture_output=True, text=True)
-    assert result.returncode == 0, result.stderr
+    for source in (_HEAD_SCRIPT, _SCRIPT):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as tmp:
+            tmp.write(source)
+            tmp.flush()
+            result = subprocess.run([node, "--check", tmp.name], capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+
+
+def test_theme_toggle_is_progressive_enhancement() -> None:
+    from bs4 import BeautifulSoup
+
+    page = build_page(_snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-theme")))
+    soup = BeautifulSoup(page, "html.parser")
+    assert soup.select_one(".themeToggle") is None
+    assert ':root[data-theme="light"]' in page
+    assert ':root[data-theme="dark"]' in page
+    assert "color-scheme: light;" in page
+    assert "color-scheme: dark;" in page
+    assert ".themeToggle {" in page
+    assert "localStorage" in page
+    assert "opencode-deals-theme" in page
 
 
 def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(

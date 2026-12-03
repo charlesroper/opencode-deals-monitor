@@ -141,9 +141,21 @@ try {
       0,
       'JS disabled: table headers must not render dead <button> elements',
     );
+    assert.equal(
+      await page.locator('.themeToggle').count(),
+      0,
+      'JS disabled: theme toggle must not render without JS',
+    );
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'auto');
 
-    // Disclosures open and close natively
+    // Disclosures open and close natively (including Recent changes)
+    const changesNoJs = disclosureFor(page, 'changes-heading');
+    assert.equal(await changesNoJs.evaluate((d) => d.open), false);
+    await changesNoJs.locator('summary').click();
+    assert.equal(await changesNoJs.evaluate((d) => d.open), true);
+    await changesNoJs.locator('summary').click();
+    assert.equal(await changesNoJs.evaluate((d) => d.open), false);
+
     const allDisclosure = disclosureFor(page, 'all-models-heading');
     assert.equal(await allDisclosure.evaluate((d) => d.open), false);
     await allDisclosure.locator('summary').click();
@@ -240,7 +252,7 @@ try {
     );
     await firstDisclosure.locator('summary').click();
     await page.keyboard.press('Tab'); // .tableScroll
-    await page.keyboard.press('Tab'); // first sort button (Trend)
+    await page.keyboard.press('Tab'); // first sort button (Model)
     const focusMetrics = await page.evaluate(() => {
       const el = document.activeElement;
       const s = getComputedStyle(el);
@@ -252,6 +264,10 @@ try {
     assert.ok(goRect && goRect.width >= 24 && goRect.height >= 24, `Go monthly sort button must be >= 24x24, got ${JSON.stringify(goRect)}`);
     const linkRect = await firstDisclosure.locator('.linksCell-link').first().boundingBox();
     assert.ok(linkRect && linkRect.height >= 24, `linksCell-link must be >= 24px tall, got ${JSON.stringify(linkRect)}`);
+
+    const changesDisclosure = disclosureFor(page, 'changes-heading');
+    assert.equal(await changesDisclosure.evaluate((d) => d.open), false, 'Recent changes Disclosure starts closed');
+    await changesDisclosure.locator('summary').click();
     const permalinkRect = await page.locator('.changesLog-permalink').first().boundingBox();
     assert.ok(permalinkRect && permalinkRect.width >= 24 && permalinkRect.height >= 24, `changesLog-permalink must be >= 24x24, got ${JSON.stringify(permalinkRect)}`);
     const timeRect = await page.locator('.changesLog-time').first().boundingBox();
@@ -261,6 +277,7 @@ try {
     const modelItemsRect = await page.locator('.changesLog-modelItems').first().boundingBox();
     assert.ok(modelRect && modelItemsRect && modelRect.y + modelRect.height <= modelItemsRect.y + 1, `changesLog-modelItems must sit below changesLog-model: model=${JSON.stringify(modelRect)}, items=${JSON.stringify(modelItemsRect)}`);
     assert.ok(modelItemsRect.x > modelRect.x, `changesLog-modelItems must indent under changesLog-model: model=${JSON.stringify(modelRect)}, items=${JSON.stringify(modelItemsRect)}`);
+    await changesDisclosure.locator('summary').click();
     const filterRect = await page.locator('.goFilter').boundingBox();
     assert.ok(filterRect && filterRect.height >= 24, `goFilter label must be >= 24px tall, got ${JSON.stringify(filterRect)}`);
     const toggleRect = await firstDisclosure.locator('summary').boundingBox();
@@ -398,18 +415,36 @@ try {
     );
     assertNear(await page.evaluate(() => window.scrollY), savedY, 'scrollY after reload');
 
-    // URL fragment (#chg-...) overrides saved scroll position and keeps scrollRestoration auto
+    // URL fragment (#chg-...) auto-opens Recent changes Disclosure, overrides saved scroll position, and keeps scrollRestoration auto
     const lastEntryId = await page.locator('.changesLog-entry').last().getAttribute('id');
     assert.ok(lastEntryId && lastEntryId.startsWith('chg-'));
     await page.goto(crossOriginExternalUrl, { waitUntil: 'load' });
     await page.goto(`${baseUrl}#${lastEntryId}`, { waitUntil: 'load' });
     await page.waitForTimeout(50);
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'auto');
+    assert.equal(
+      await disclosureFor(page, 'changes-heading').evaluate((d) => d.open),
+      true,
+      'URL fragment #chg-... must auto-open Recent changes Disclosure',
+    );
     const hashScrollY = await page.evaluate(() => window.scrollY);
     assert.ok(hashScrollY > savedY + 100, `URL fragment must jump past savedY (${savedY}), got ${hashScrollY}`);
     await assertClearsStickyBar(
       page.locator(`#${lastEntryId} .changesLog-entryTitle`),
       'fragment target',
+    );
+
+    // Clicking a permalink while Recent changes is closed re-opens it via hashchange
+    const firstEntryId = await page.locator('.changesLog-entry').first().getAttribute('id');
+    assert.ok(firstEntryId && firstEntryId !== lastEntryId);
+    await disclosureFor(page, 'changes-heading').locator('summary').click();
+    assert.equal(await disclosureFor(page, 'changes-heading').evaluate((d) => d.open), false);
+    await page.evaluate((id) => { window.location.hash = id; }, firstEntryId);
+    await page.waitForTimeout(50);
+    assert.equal(
+      await disclosureFor(page, 'changes-heading').evaluate((d) => d.open),
+      true,
+      'hashchange to #chg-... must auto-open Recent changes Disclosure',
     );
 
     // Keyboard focus scrolling back up clears sticky .tableControls (WCAG 2.4.11)
@@ -581,8 +616,9 @@ try {
     const page = await context.newPage();
     const errors = trackPageErrors(page);
     await page.goto(baseUrl, { waitUntil: 'load' });
-    const allDisclosure = disclosureFor(page, 'all-models-heading');
-    await allDisclosure.locator('summary').click();
+    for (const summary of await page.locator('details.disclosure > summary').all()) {
+      await summary.click();
+    }
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(200);
     const savedY = await page.evaluate(() => window.scrollY);
@@ -629,12 +665,128 @@ try {
       Object.defineProperty(window, 'sessionStorage', {
         get() { throw new DOMException('Blocked', 'SecurityError'); },
       });
+      Object.defineProperty(window, 'localStorage', {
+        get() { throw new DOMException('Blocked', 'SecurityError'); },
+      });
     });
     await page2.goto(baseUrl, { waitUntil: 'load' });
     await page2.locator('details.disclosure > summary').first().click();
     await page2.locator('.goFilter-input').check();
-    assert.deepEqual(errors2, [], 'blocked sessionStorage must not throw');
+    await page2.locator('.themeToggle').click();
+    assert.deepEqual(errors2, [], 'blocked sessionStorage and localStorage must not throw');
 
+    await context.close();
+  }
+
+  // 6b. Verou two-state theme toggle (OS fallback -> override -> reload -> clear back to OS)
+  for (const osScheme of ['light', 'dark']) {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      colorScheme: osScheme,
+    });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+
+    const lightBg = 'rgb(255, 255, 255)';
+    const darkBg = 'rgb(20, 20, 20)';
+    const osBg = osScheme === 'dark' ? darkBg : lightBg;
+    const altScheme = osScheme === 'dark' ? 'light' : 'dark';
+    const altBg = altScheme === 'dark' ? darkBg : lightBg;
+
+    const btn = page.locator('.themeToggle');
+    const btnBox = await btn.boundingBox();
+    assert.ok(btnBox && btnBox.width >= 36 && btnBox.height >= 36, `Theme toggle must be >= 36x36, got ${JSON.stringify(btnBox)}`);
+    assert.equal(await btn.getAttribute('aria-label'), `Switch to ${altScheme} mode`);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), null);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), osBg);
+
+    await btn.click();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), altScheme);
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), altScheme);
+    assert.equal(await btn.getAttribute('aria-label'), `Switch to ${osScheme} mode`);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), altBg);
+
+    await page.reload({ waitUntil: 'load' });
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), altScheme);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), altBg);
+
+    await btn.click();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), null);
+    assert.equal(await btn.getAttribute('aria-label'), `Switch to ${altScheme} mode`);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), osBg);
+
+    assert.deepEqual(errors, [], `${osScheme} OS theme toggle check must not log errors`);
+    await context.close();
+  }
+
+  // 6c. Sticky table heads and sticky Model column during vertical and horizontal scroll
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    const allDisclosure = disclosureFor(page, 'all-models-heading');
+    await allDisclosure.locator('summary').click();
+
+    const stickyMetrics = await allDisclosure.locator('.tableScroll').evaluate((scrollBox) => {
+      scrollBox.scrollTop = 250;
+      scrollBox.scrollLeft = 400;
+      const box = scrollBox.getBoundingClientRect();
+      const headModel = scrollBox.querySelector('thead th.modelTable-headCell--first').getBoundingClientRect();
+      const headGo = Array.from(scrollBox.querySelectorAll('thead th'))
+        .find((th) => th.textContent.trim() === 'Go monthly')
+        .getBoundingClientRect();
+      const bodyModel = scrollBox.querySelector('tbody th.modelTable-cell--first').getBoundingClientRect();
+      const bodyTrend = scrollBox.querySelector('tbody td').getBoundingClientRect();
+      return {
+        scrollHeight: scrollBox.scrollHeight,
+        clientHeight: scrollBox.clientHeight,
+        scrollWidth: scrollBox.scrollWidth,
+        clientWidth: scrollBox.clientWidth,
+        boxTop: box.top,
+        boxLeft: box.left,
+        headModelTop: headModel.top,
+        headModelLeft: headModel.left,
+        headGoTop: headGo.top,
+        bodyModelLeft: bodyModel.left,
+        bodyModelRight: bodyModel.right,
+        bodyTrendLeft: bodyTrend.left,
+      };
+    });
+    assert.ok(stickyMetrics.scrollHeight > stickyMetrics.clientHeight, `All tracked models must scroll vertically: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(stickyMetrics.scrollWidth > stickyMetrics.clientWidth, `All tracked models must scroll horizontally: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(Math.abs(stickyMetrics.headModelTop - stickyMetrics.boxTop) <= 1, `Model thead must stick to top: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(Math.abs(stickyMetrics.headGoTop - stickyMetrics.boxTop) <= 1, `Go monthly thead must stick to top: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(Math.abs(stickyMetrics.headModelLeft - stickyMetrics.boxLeft) <= 1, `Model thead must stick to left: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(Math.abs(stickyMetrics.bodyModelLeft - stickyMetrics.boxLeft) <= 1, `Model tbody column must stick to left: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(stickyMetrics.bodyTrendLeft < stickyMetrics.bodyModelRight && stickyMetrics.bodyTrendLeft < stickyMetrics.boxLeft, `Trend column must scroll left behind sticky Model column: ${JSON.stringify(stickyMetrics)}`);
+
+    await page.setViewportSize({ width: 320, height: 568 });
+    const mobileModelCol = await allDisclosure.locator('tbody th.modelTable-cell--first').first().evaluate((th) => {
+      const r = th.getBoundingClientRect();
+      const link = th.querySelector('.modelTable-modelLink');
+      return { width: r.width, whiteSpace: getComputedStyle(th).whiteSpace, linkHeight: link.getBoundingClientRect().height };
+    });
+    assert.ok(mobileModelCol.width <= 165, `Mobile sticky Model column must cap at <= 10rem (~160px), got ${JSON.stringify(mobileModelCol)}`);
+    assert.equal(mobileModelCol.whiteSpace, 'normal', 'Mobile sticky Model column must wrap long names');
+
+    await page.locator('#changes-heading').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    const toggleOverlap = await page.evaluate(() => {
+      const btn = document.querySelector('.themeToggle').getBoundingClientRect();
+      const overlaps = (rect) => !(
+        rect.right <= btn.left || rect.left >= btn.right
+        || rect.bottom <= btn.top || rect.top >= btn.bottom
+      );
+      return Array.from(document.querySelectorAll('.rowKey-item, .goFilter'))
+        .filter((el) => overlaps(el.getBoundingClientRect()))
+        .map((el) => el.textContent.trim());
+    });
+    assert.deepEqual(toggleOverlap, [], `Theme toggle must not overlap sticky tableControls on 320px: ${JSON.stringify(toggleOverlap)}`);
+
+    assert.deepEqual(errors, [], 'Sticky table check must not log errors');
     await context.close();
   }
 
@@ -694,6 +846,10 @@ try {
           console.log(`SCREENSHOT: ${topShot}`);
           await firstDisclosure.locator('summary').click();
 
+          const changesDisclosure = disclosureFor(page, 'changes-heading');
+          if (!(await changesDisclosure.evaluate((d) => d.open))) {
+            await changesDisclosure.locator('summary').click();
+          }
           await page.locator('#changes-heading').evaluate((el) => el.scrollIntoView({ block: 'start' }));
           const changesShot = path.join(shotDir, `${colorScheme}-${vp.width}-changes.png`);
           await page.screenshot({ path: changesShot, fullPage: false });
