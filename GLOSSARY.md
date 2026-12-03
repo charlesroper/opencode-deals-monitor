@@ -1,15 +1,15 @@
 # OpenCode Go Deals Monitor
 
-Tracks OpenCode Go model allowances, Estimated requests, promotional badges, and pricing changes from `models.dev` and the OpenCode Go console, and publishes a static status page, Atom feed, and JSON snapshot.
+Tracks OpenCode Go model allowances, Estimated requests, promotional badges and pricing changes from `models.dev` and the OpenCode Go console, and publishes a static status page, Atom feed and JSON snapshot.
 
 ## Language
 
 **Go model**:
-A tracked model listed on the OpenCode Go console with a Go allowance, Go Plus allowance, **Estimated requests**, or promotional badge.
+A tracked model listed on the OpenCode Go console with a Go allowance, Go Plus allowance, **Estimated requests** or promotional badge.
 _Avoid_: Curated model, listed model, available model
 
 **Not in Go**:
-A tracked model present in `models.dev` that is not a **Go model** (no Go allowance, Go Plus allowance, **Estimated requests**, or promotional badge on the Go console).
+A tracked model present in `models.dev` that is not a **Go model** (no Go allowance, Go Plus allowance, **Estimated requests** or promotional badge on the Go console).
 _Avoid_: Unlisted model, unavailable model, uncurated model
 
 **Estimated requests**:
@@ -25,7 +25,7 @@ The largest finite **Estimated requests** value across all models and both plans
 _Avoid_: Chart maximum, page maximum
 
 **Disclosure**:
-A collapsible section on the status page that holds one model table (`New`, `Free models`, `Limited time`, or `All tracked models`).
+A collapsible section on the status page that holds one model table (`New`, `Free models`, `Limited time` or `All tracked models`).
 _Avoid_: Panel, accordion, drawer
 
 **Go filter**:
@@ -45,7 +45,7 @@ The reverse-chronological log of **Change entries** published on the status page
 _Avoid_: Changelog, history log
 
 **Change entry**:
-A timestamped record of **Model started** events, **Model ended** events, and tracked-field updates between two snapshots, published in **Recent changes** and the Atom feed.
+A timestamped record of **Model started** events, **Model ended** events and tracked-field updates between two snapshots, published in **Recent changes** and the Atom feed.
 _Avoid_: Changelog entry, diff entry, history item
 
 **Go order**:

@@ -8,7 +8,7 @@ built with the sibling `font-subsetting` repo:
 uv run font-subset build iosevka-charon-mono
 ```
 
-The 203-codepoint subset covers printable ASCII, Latin-1, and the symbols the
+The 203-codepoint subset covers printable ASCII, Latin-1 and the symbols the
 status page uses (middle dot, em dash, ellipsis, infinity, up/down triangles).
 
 | File | Bytes | SHA-256 |

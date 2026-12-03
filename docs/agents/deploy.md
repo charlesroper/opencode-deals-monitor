@@ -44,7 +44,7 @@ Use this procedure when `origin/main` has monitor-state commits or the status pa
    uv run opencode-monitor --no-link-check
    ```
 
-5. Verify the regenerated snapshot. Every model must contain every tracked field. `data/history.json` must not gain false **Change entries**, and **Last changed** values must not change during seeding.
+5. Verify the regenerated snapshot. Every model must contain every tracked field. `data/history.json` must not gain false **Change entries** and **Last changed** values must not change during seeding.
 
 6. Commit the generated snapshot separately when it changed:
 
