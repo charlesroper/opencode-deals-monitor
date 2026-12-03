@@ -18,11 +18,25 @@ Use this procedure when `origin/main` has monitor-state commits or the status pa
 
 3. If `data/state.json` conflicts, keep the upstream snapshot. During a rebase, `--ours` selects the branch being rebased onto:
 
-   ```bash
-   git checkout --ours data/state.json
-   git add data/state.json
-   git rebase --continue
-   ```
+   CAUTION: Save local edits before you continue. This discards local changes to `data/state.json`.
+
+   1. Select the upstream snapshot:
+
+      ```bash
+      git checkout --ours data/state.json
+      ```
+
+   2. Stage the snapshot:
+
+      ```bash
+      git add data/state.json
+      ```
+
+   3. Continue the rebase:
+
+      ```bash
+      git rebase --continue
+      ```
 
 4. Reseed generated fields from the live sources:
 

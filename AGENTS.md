@@ -19,6 +19,7 @@ starts or reuses the server on `127.0.0.1:8000`.
 - `src/opencode_monitor/html_builder.py` — status page (`index.html`) `<head>` metadata/CSP, HTML, CSS, JS, and **Recent changes** rendering. For HTML/CSS/JS changes or review, read `CODING_STANDARDS.md` and `.agents/skills/maintainable-css/SKILL.md`.
 - `tests/test_builders.py` — page, feed, contrast, MaintainableCSS, and **Recent changes** tests. Search `src/` and `tests/*.py` so minified files in `tests/fixtures/` do not flood grep output.
 - `tests/browser_ui_check.mjs` — headless Chromium suite (JS-off baseline, sorting, `sessionStorage`, tap targets, and light/dark reflow across `320`–`1280px`). Run `node tests/browser_ui_check.mjs` (or `--screenshots <dir>` for visual inspection) after HTML/CSS/JS changes (requires `~/.config/agent/browsers.json`).
+- `src/opencode_monitor/fonts/README.md` — vendored font subset files, hashes and update procedure. Read before changing the type stack on the status page.
 
 ## Agent skills
 
