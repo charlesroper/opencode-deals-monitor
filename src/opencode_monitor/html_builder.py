@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Any
 
 from .atom_builder import (
+    degraded_refresh_sentence,
     entry_anchor,
     format_change_text,
     format_timestamp,
@@ -52,6 +53,9 @@ from .models import (
 
 # Days a model stays flagged New, or a change stays flagged Recently changed.
 RECENT_WINDOW_DAYS = 7
+
+# Shared by both model tables so screen readers get one Estimated requests label.
+_ESTIMATED_REQUESTS_ARIA_LABEL = "Estimated requests per five hours"
 
 _REPO_URL = "https://github.com/charlesroper/opencode-deals-monitor"
 # Mobile PageSpeed Insights snapshot: 100 in all four categories.
@@ -1751,7 +1755,7 @@ def _deal_table(
         "Est. req. / 5 hr",
         "num",
         "estimated-requests",
-        aria_label="Estimated requests per five hours",
+        aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
     )
     head = (
         f'<tr>{_th("Trend", "text", "trend")}'
@@ -1791,7 +1795,7 @@ def _all_models_table(
         "Est. req. / 5 hr",
         "num",
         "estimated-requests",
-        aria_label="Estimated requests per five hours",
+        aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
     )
     head = (
         f'<tr>{_th("Trend", "text", "trend")}'
@@ -1914,7 +1918,7 @@ def _banner(snapshot: Snapshot) -> str:
     when = _fmt_date((verified or "").split("T")[0]) if verified else "an earlier check"
     return (
         f'<div class="statusBanner" role="status">'
-        f"<p>Could not refresh Go and Go Plus allowances, or Estimated requests. "
+        f"<p>{degraded_refresh_sentence()} "
         f"Showing figures from the last successful check on "
         f"{when}.</p></div>"
     )
@@ -2009,9 +2013,8 @@ def _changes_log(
             )
         if entry["degraded"]:
             details.append(
-                '<p class="changesLog-note">Could not refresh Go and Go Plus '
-                "allowances, or Estimated requests. The figures were carried "
-                "forward from the last successful check.</p>"
+                f'<p class="changesLog-note">{degraded_refresh_sentence()} '
+                "The figures were carried forward from the last successful check.</p>"
             )
         if not details:
             continue
