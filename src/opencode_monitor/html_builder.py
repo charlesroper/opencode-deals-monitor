@@ -341,6 +341,7 @@ _STYLESHEET = """
     --space-2xl: 2rem;
     --radius-s: 4px;
     --request-track-width: 7rem;
+    --theme-toggle-clearance: 3rem;
   }
 
   :root[data-theme="light"] { color-scheme: light; }
@@ -436,7 +437,7 @@ __FONT_FACE_CSS__
 
   .themeToggle:hover { background: var(--color-bg); }
 
-  .pageHeader { padding-right: 3rem; }
+  .pageHeader { padding-right: var(--theme-toggle-clearance); }
 
   .pageHeader-heading {
     display: flex;
@@ -476,7 +477,7 @@ __FONT_FACE_CSS__
   @media (max-width: 40rem) {
     .tableControls {
       gap: var(--space-s) var(--space-m);
-      padding-right: 3rem;
+      padding-right: var(--theme-toggle-clearance);
       font-size: 0.75rem;
     }
   }
@@ -639,6 +640,12 @@ __FONT_FACE_CSS__
     contain-intrinsic-size: auto 20rem;
     max-height: 75dvh;
     overflow: auto;
+    scroll-padding-top: 3rem;
+    scroll-padding-left: 16rem;
+  }
+
+  @media (max-width: 40rem) {
+    .tableScroll { scroll-padding-left: 10.5rem; }
   }
 
   .tableScroll:focus-visible { outline-offset: -2px; }
@@ -790,28 +797,25 @@ __FONT_FACE_CSS__
     outline-offset: -2px;
   }
 
+  .modelTable-row { background: var(--row-bg, transparent); }
+
   .modelTable-row--tier1 {
-    background: var(--color-tier1-bg);
     --row-bg: var(--color-tier1-bg);
     --row-accent: var(--color-tier1-accent);
   }
   .modelTable-row--tier2 {
-    background: var(--color-tier2-bg);
     --row-bg: var(--color-tier2-bg);
     --row-accent: var(--color-tier2-accent);
   }
   .modelTable-row--tier3 {
-    background: var(--color-tier3-bg);
     --row-bg: var(--color-tier3-bg);
     --row-accent: var(--color-tier3-accent);
   }
   .modelTable-row--tier4 {
-    background: var(--color-tier4-bg);
     --row-bg: var(--color-tier4-bg);
     --row-accent: var(--color-tier4-accent);
   }
   .modelTable-row--tier5 {
-    background: var(--color-tier5-bg);
     --row-bg: var(--color-tier5-bg);
     --row-accent: var(--color-tier5-accent);
   }
@@ -824,12 +828,10 @@ __FONT_FACE_CSS__
 
   /* Recency states override tier tints when both apply. */
   .modelTable-row-isNew {
-    background: var(--color-new-bg);
     --row-bg: var(--color-new-bg);
     --row-accent: var(--color-new-accent);
   }
   .modelTable-row-isChanged {
-    background: var(--color-changed-bg);
     --row-bg: var(--color-changed-bg);
     --row-accent: var(--color-changed-accent);
   }
@@ -1122,7 +1124,7 @@ _HEAD_SCRIPT = (
 _SCRIPT = """
 "use strict";
 const STATE_KEY = "opencode-deals-ui-state";
-const THEME_KEY = "opencode-deals-theme";
+const THEME_KEY = "__THEME_KEY__";
 const SORT_ALIASES = { "Go": "go-monthly", "Go Plus": "go-plus-monthly" };
 const SUN_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
@@ -1145,12 +1147,16 @@ function currentTheme() {
   return override === "light" || override === "dark" ? override : systemTheme();
 }
 
+function oppositeTheme() {
+  return currentTheme() === "dark" ? "light" : "dark";
+}
+
 const themeButton = document.createElement("button");
 themeButton.type = "button";
 themeButton.className = "themeToggle";
 
 function syncThemeButton() {
-  const next = currentTheme() === "dark" ? "light" : "dark";
+  const next = oppositeTheme();
   const label = next === "light" ? "Switch to light mode" : "Switch to dark mode";
   themeButton.setAttribute("aria-label", label);
   themeButton.title = label;
@@ -1158,7 +1164,7 @@ function syncThemeButton() {
 }
 
 themeButton.addEventListener("click", function () {
-  const next = currentTheme() === "dark" ? "light" : "dark";
+  const next = oppositeTheme();
   if (next === systemTheme()) {
     delete document.documentElement.dataset.theme;
     try { window.localStorage.removeItem(THEME_KEY); } catch (_) {}
@@ -1172,7 +1178,8 @@ if (darkQuery && darkQuery.addEventListener) {
   darkQuery.addEventListener("change", syncThemeButton);
 }
 syncThemeButton();
-document.body.insertBefore(themeButton, document.querySelector(".page"));
+const pageHeader = document.querySelector(".pageHeader");
+if (pageHeader) { pageHeader.appendChild(themeButton); }
 
 function readState() {
   try {
@@ -1333,23 +1340,23 @@ function restoreScroll(savedY) {
   });
 }
 
-function openDisclosureForHash() {
+function openDisclosureForHash(forceScroll) {
   const hash = window.location.hash;
   if (!hash || hash.length < 2) { return; }
   let id = hash.slice(1);
   try { id = decodeURIComponent(id); } catch (_) {}
   const target = document.getElementById(id);
   const disclosure = target ? target.closest("details.disclosure") : null;
-  if (disclosure && !disclosure.open) {
-    disclosure.open = true;
-    target.scrollIntoView();
-  }
+  if (!disclosure) { return; }
+  const wasClosed = !disclosure.open;
+  if (wasClosed) { disclosure.open = true; }
+  if (wasClosed || forceScroll) { target.scrollIntoView(); }
 }
 
 function restoreState() {
   const saved = readState();
   if (!saved) {
-    openDisclosureForHash();
+    openDisclosureForHash(true);
     return;
   }
   isRestoring = true;
@@ -1390,14 +1397,14 @@ function restoreState() {
   } else if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "auto";
   }
-  openDisclosureForHash();
+  openDisclosureForHash(true);
   setTimeout(function () { isRestoring = false; }, 0);
 }
 
 restoreState();
 
 window.addEventListener("hashchange", function () {
-  openDisclosureForHash();
+  openDisclosureForHash(false);
   saveState();
 });
 
@@ -1421,6 +1428,9 @@ window.addEventListener("pagehide", saveState);
 // cannot overwrite checkbox or scroll state after synchronous script execution.
 window.addEventListener("pageshow", restoreState);
 """
+
+
+_SCRIPT = _SCRIPT.replace("__THEME_KEY__", _THEME_KEY)
 
 
 def _csp_hash(text: str) -> str:
@@ -1658,11 +1668,12 @@ def _th(
     *,
     default: str = "none",
     aria_label: str | None = None,
-    extra_class: str = "",
+    extra_classes: tuple[str, ...] = (),
 ) -> str:
+    classes = " ".join(("modelTable-headCell", *extra_classes))
     aria = f' aria-label="{_esc(aria_label)}"' if aria_label else ""
     return (
-        f'<th class="modelTable-headCell{extra_class}" scope="col" aria-sort="{default}" '
+        f'<th class="{classes}" scope="col" aria-sort="{default}" '
         f'data-sort-type="{sort_type}" data-sort-id="{_esc(sort_id)}"'
         f"{aria}>{_esc(label)}</th>"
     )
@@ -1673,11 +1684,12 @@ def _td(
     *,
     value: str | None = None,
     tie_value: str | None = None,
-    extra_class: str = "",
+    extra_classes: tuple[str, ...] = (),
 ) -> str:
+    classes = " ".join(("modelTable-cell", *extra_classes))
     data = f' data-value="{_esc(value)}"' if value is not None else ""
     tie = f' data-tie-value="{_esc(tie_value)}"' if tie_value is not None else ""
-    return f'<td class="modelTable-cell{extra_class}"{data}{tie}>{content}</td>'
+    return f'<td class="{classes}"{data}{tie}>{content}</td>'
 
 
 def _model_heading_cell(entry: ModelEntry) -> str:
@@ -1813,7 +1825,7 @@ def _request_bars_cell(entry: ModelEntry) -> str:
         content,
         value=_plan_sort_value(entry.get("go_estimated_requests_per_5h")),
         tie_value=_plan_sort_value(entry.get("go_plus_estimated_requests_per_5h")),
-        extra_class=" modelTable-cell--requests",
+        extra_classes=("modelTable-cell--requests",),
     )
 
 
@@ -1910,7 +1922,7 @@ def _shared_head_cells() -> str:
         aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
     )
     return (
-        f'{_th("Model", "text", "model", extra_class=" modelTable-headCell--first")}'
+        f'{_th("Model", "text", "model", extra_classes=("modelTable-headCell--first",))}'
         f'{_th("Trend", "text", "trend")}'
         f'{_th("Links", "text", "links")}'
         f"{request_header}"

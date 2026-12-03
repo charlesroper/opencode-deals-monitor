@@ -447,6 +447,15 @@ try {
       'hashchange to #chg-... must auto-open Recent changes Disclosure',
     );
 
+    // Navigating to #chg-... when Recent changes was already saved open still scrolls into view
+    await page.goto(crossOriginExternalUrl, { waitUntil: 'load' });
+    await page.goto(`${baseUrl}#${lastEntryId}`, { waitUntil: 'load' });
+    await page.waitForTimeout(50);
+    await assertClearsStickyBar(
+      page.locator(`#${lastEntryId} .changesLog-entryTitle`),
+      'fragment target when Disclosure was already saved open',
+    );
+
     // Keyboard focus scrolling back up clears sticky .tableControls (WCAG 2.4.11)
     const fifthRowLink = allDisclosure.locator('tbody tr:nth-child(5) th a');
     await fifthRowLink.focus();
@@ -695,6 +704,11 @@ try {
     const altBg = altScheme === 'dark' ? darkBg : lightBg;
 
     const btn = page.locator('.themeToggle');
+    assert.equal(
+      await btn.evaluate((el) => el.closest('header.pageHeader') !== null),
+      true,
+      'Theme toggle must sit inside the header landmark',
+    );
     const btnBox = await btn.boundingBox();
     assert.ok(btnBox && btnBox.width >= 36 && btnBox.height >= 36, `Theme toggle must be >= 36x36, got ${JSON.stringify(btnBox)}`);
     assert.equal(await btn.getAttribute('aria-label'), `Switch to ${altScheme} mode`);
@@ -763,6 +777,18 @@ try {
     assert.ok(Math.abs(stickyMetrics.headModelLeft - stickyMetrics.boxLeft) <= 1, `Model thead must stick to left: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(Math.abs(stickyMetrics.bodyModelLeft - stickyMetrics.boxLeft) <= 1, `Model tbody column must stick to left: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(stickyMetrics.bodyTrendLeft < stickyMetrics.bodyModelRight && stickyMetrics.bodyTrendLeft < stickyMetrics.boxLeft, `Trend column must scroll left behind sticky Model column: ${JSON.stringify(stickyMetrics)}`);
+
+    // Keyboard focus inside scrolled tableScroll clears sticky thead and sticky Model column
+    const buriedLink = allDisclosure.locator('tbody tr:nth-child(2) td .linksCell-link').first();
+    await buriedLink.focus();
+    const focusClearance = await buriedLink.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const head = el.closest('table').tHead.getBoundingClientRect();
+      const stickyCol = el.closest('tr').querySelector('th.modelTable-cell--first').getBoundingClientRect();
+      return { linkTop: r.top, headBottom: head.bottom, linkLeft: r.left, stickyRight: stickyCol.right };
+    });
+    assert.ok(focusClearance.linkTop >= focusClearance.headBottom - 1, `Focused cell link must clear sticky thead: ${JSON.stringify(focusClearance)}`);
+    assert.ok(focusClearance.linkLeft >= focusClearance.stickyRight - 1, `Focused cell link must clear sticky Model column: ${JSON.stringify(focusClearance)}`);
 
     await page.setViewportSize({ width: 320, height: 568 });
     const mobileModelCol = await allDisclosure.locator('tbody th.modelTable-cell--first').first().evaluate((th) => {
