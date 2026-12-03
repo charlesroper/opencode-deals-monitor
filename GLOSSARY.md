@@ -47,3 +47,19 @@ _Avoid_: Changelog, history log
 **Change entry**:
 A timestamped record of **Model started** events, **Model ended** events, and tracked-field updates between two snapshots, published in **Recent changes** and the Atom feed.
 _Avoid_: Changelog entry, diff entry, history item
+
+**Go order**:
+The default order of table rows, from the highest Go allowance down, with ties broken by model name. Sorting a column falls back to this order when two rows tie.
+_Avoid_: Console order, alphabetical order
+
+**Heat tiers**:
+The five row tints that group **Go model** rows by Go allowance: unlimited, $100 and above, $50 and above, $20 and above, and lower paid allowances. Rows with no Go allowance are untinted.
+_Avoid_: Row colours, allowance bands
+
+**Recently changed**:
+A flag on a tracked model in the `All tracked models` **Disclosure** when its **Last changed** date is within seven days and later than its **Model started** date.
+_Avoid_: Recently updated, changed flag
+
+**Last changed**:
+The date of a tracked model's most recent **Change entry**, or its **Model started** date when no tracked field has changed.
+_Avoid_: Updated date, modified date
