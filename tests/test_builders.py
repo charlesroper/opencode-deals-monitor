@@ -278,6 +278,8 @@ def test_page_structure_and_accessibility() -> None:
     assert '<time datetime="2026-11-23T08:23:00Z">' in page
     assert 'tabindex="0" role="region"' in page
     assert "Last updated" in page
+    assert "OpenCode&nbsp;Go Deals Monitor" in page
+    assert "OpenCode&nbsp;Go console" in page
     # MaintainableCSS layers and tokens, monospace design.
     assert "@layer reset, tokens, base, layout, components;" in page
     assert "--color-text-muted" in page

@@ -2194,6 +2194,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
     canonical_url = f"{base}/"
     icon_url = f"{base}/icon.png"
     escaped_title = _esc(settings.feed_title)
+    heading_title = escaped_title.replace("OpenCode Go", "OpenCode&nbsp;Go")
     escaped_desc = _esc(_PAGE_DESCRIPTION)
     escaped_url = _esc(canonical_url)
 
@@ -2223,7 +2224,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <header class="pageHeader">
 <div class="pageHeader-heading">
 <img class="pageHeader-icon" src="{_FAVICON_SITE}" alt="" width="40" height="40">
-<h1 class="pageHeader-title">{_esc(settings.feed_title)}</h1>
+<h1 class="pageHeader-title">{heading_title}</h1>
 </div>
 <p class="pageHeader-meta">Last updated
 <time datetime="{_esc(updated)}">{_esc(updated_human)}</time></p>
@@ -2244,7 +2245,7 @@ aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 </main>
 <footer class="pageFooter">
 <p class="pageFooter-text">Data: <a href="deals.json">deals.json</a>
-&middot; sources: models.dev and the OpenCode Go console.</p>
+&middot; sources: models.dev and the OpenCode&nbsp;Go console.</p>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
 Analysis or a Brave Ask search where no page exists. The Links
 column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
