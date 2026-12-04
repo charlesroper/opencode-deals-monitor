@@ -333,7 +333,7 @@ __FONT_FACE_CSS__
     color: var(--color-text);
   }
 
-  h1 { font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: 1.5rem; line-height: 1.18; text-wrap: balance; }
   h2 { font-size: 1.25rem; line-height: 1.3; }
   h3 { font-size: 1rem; line-height: 1.4; }
   h4 { font-size: 0.9375rem; line-height: 1.4; }
