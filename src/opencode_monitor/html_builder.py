@@ -11,9 +11,10 @@ Design notes:
 - Cascade layers: ``reset, tokens, base, layout, components``.
 - Collapsible tables: every table ships inside a closed ``<details>``
   Disclosure; opening needs no JavaScript.
-- Sortable tables: column headers ship as plain ``<th>`` with ``aria-sort`` and
-  ``data-sort-type``; the inline script injects ``<button>`` controls when JS runs
-  and sorts rows by ``data-value``.
+- Sortable tables: column headers ship as plain ``<th>`` (with ``data-sort-type``,
+  ``data-sort-id``, optional ``data-sort-default``, and ``aria-sort`` only on
+  the active column); the inline script injects ``<button>`` controls when JS
+  runs and sorts rows by ``data-value``.
 - WCAG 2.2 AA: skip link, landmarks, table captions, ``th scope``, scrollable
   regions with ``role="region"``, ``<time>`` stamps, visible ``:focus-visible``
   outlines, >= 24x24px interactive targets, text labels for badges (never colour
@@ -734,7 +735,10 @@ __FONT_FACE_CSS__
   .modelTable-modelLink--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
   .modelTable-sort {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
     width: 100%;
     min-height: 24px;
     padding: var(--space-s) var(--space-m);
@@ -754,6 +758,22 @@ __FONT_FACE_CSS__
 
   .modelTable-sort:focus-visible {
     outline-offset: -2px;
+  }
+
+  .modelTable-sort-isAsc,
+  .modelTable-sort-isDesc {
+    box-shadow: inset 0 -2px 0 var(--color-text);
+  }
+
+  .modelTable-sort-icon {
+    flex: none;
+    width: 0.75em;
+    height: 1em;
+    color: var(--color-text-muted);
+  }
+
+  .modelTable-sort-icon-isActive {
+    color: var(--color-text);
   }
 
   .modelTable-row { background: var(--row-bg, transparent); }
@@ -1167,6 +1187,46 @@ function disclosureIdFor(el) {
   return title ? title.id : "";
 }
 
+const SORT_SVG_NS = "http://www.w3.org/2000/svg";
+const SORT_ICON_PATHS = {
+  none:
+    '<path fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'stroke-linecap="round" stroke-linejoin="round" d="M3 6l3-3 3 3M3 10l3 3 3-3"/>',
+  ascending: '<path fill="currentColor" d="M6 4L10.5 11.5H1.5Z"/>',
+  descending: '<path fill="currentColor" d="M6 12L10.5 4.5H1.5Z"/>',
+};
+
+const sortStatus = document.createElement("div");
+sortStatus.className = "visuallyHidden";
+sortStatus.setAttribute("role", "status");
+sortStatus.setAttribute("aria-live", "polite");
+sortStatus.setAttribute("aria-atomic", "true");
+const mainRegion = document.querySelector("main");
+if (mainRegion) { mainRegion.appendChild(sortStatus); }
+
+function announceSort(th, direction) {
+  const button = th.querySelector("button");
+  const label = (button && button.getAttribute("aria-label")) || th.textContent.trim();
+  sortStatus.textContent = "Sorted by " + label + ", " + direction + ".";
+}
+
+function syncHeaderState(th) {
+  const button = th.querySelector("button");
+  if (!button) { return; }
+  const sort = th.getAttribute("aria-sort");
+  const isAsc = sort === "ascending";
+  const isDesc = sort === "descending";
+  button.classList.toggle("modelTable-sort-isAsc", isAsc);
+  button.classList.toggle("modelTable-sort-isDesc", isDesc);
+  const icon = button.querySelector(".modelTable-sort-icon");
+  if (icon) {
+    icon.classList.toggle("modelTable-sort-icon-isActive", isAsc || isDesc);
+    icon.innerHTML = isAsc
+      ? SORT_ICON_PATHS.ascending
+      : isDesc ? SORT_ICON_PATHS.descending : SORT_ICON_PATHS.none;
+  }
+}
+
 function headCells(table) {
   return table.tHead ? Array.from(table.tHead.rows[0].cells) : [];
 }
@@ -1181,9 +1241,11 @@ function sortTable(table, th, direction) {
     return cell.textContent.trim() === "Go monthly";
   });
   headers.forEach(function (other) {
-    other.setAttribute("aria-sort", "none");
+    other.removeAttribute("aria-sort");
+    syncHeaderState(other);
   });
   th.setAttribute("aria-sort", direction);
+  syncHeaderState(th);
   const type = th.dataset.sortType || "text";
   const dir = direction === "ascending" ? 1 : -1;
   // Precompute sort keys once per row to avoid DOM reads inside the comparator.
@@ -1254,6 +1316,7 @@ tables.forEach(function (table) {
   const headers = headCells(table);
   if (!table.tBodies[0] || !headers.length) { return; }
   headers.forEach(function (th) {
+    if (!th.dataset.sortId) { return; }
     let button = th.querySelector("button");
     if (!button) {
       button = document.createElement("button");
@@ -1261,14 +1324,31 @@ tables.forEach(function (table) {
       button.className = "modelTable-sort";
       button.textContent = th.textContent;
       const fullLabel = th.getAttribute("aria-label");
-      if (fullLabel) { button.setAttribute("aria-label", fullLabel); }
+      if (fullLabel) {
+        button.setAttribute("aria-label", fullLabel);
+        th.removeAttribute("aria-label");
+      }
+      const icon = document.createElementNS(SORT_SVG_NS, "svg");
+      icon.classList.add("modelTable-sort-icon");
+      icon.setAttribute("viewBox", "0 0 12 16");
+      icon.setAttribute("width", "12");
+      icon.setAttribute("height", "16");
+      icon.setAttribute("aria-hidden", "true");
+      icon.setAttribute("focusable", "false");
+      button.appendChild(icon);
       th.replaceChildren(button);
       th.classList.add("modelTable-headCell-isSortable");
+      syncHeaderState(th);
     }
     button.addEventListener("click", function () {
-      const direction = th.getAttribute("aria-sort") === "ascending"
-        ? "descending" : "ascending";
+      const current = th.getAttribute("aria-sort");
+      const direction = current === "ascending"
+        ? "descending"
+        : current === "descending"
+          ? "ascending"
+          : (th.dataset.sortDefault || "ascending");
       sortTable(table, th, direction);
+      announceSort(th, direction);
       saveState();
     });
   });
@@ -1616,20 +1696,26 @@ def _badges(entry: ModelEntry) -> str:
 
 def _th(
     label: str,
-    sort_type: str,
-    sort_id: str,
+    sort_type: str | None = None,
+    sort_id: str | None = None,
     *,
-    default: str = "none",
+    default: str | None = None,
+    first_dir: str | None = None,
     aria_label: str | None = None,
     extra_class: str | None = None,
 ) -> str:
     classes = f"modelTable-headCell {extra_class}" if extra_class else "modelTable-headCell"
-    aria = f' aria-label="{_esc(aria_label)}"' if aria_label else ""
-    return (
-        f'<th class="{classes}" scope="col" aria-sort="{default}" '
-        f'data-sort-type="{sort_type}" data-sort-id="{_esc(sort_id)}"'
-        f"{aria}>{_esc(label)}</th>"
-    )
+    attrs = [f'class="{classes}"', 'scope="col"']
+    if default in {"ascending", "descending"}:
+        attrs.append(f'aria-sort="{default}"')
+    if sort_id is not None:
+        attrs.append(f'data-sort-type="{sort_type or "text"}"')
+        attrs.append(f'data-sort-id="{_esc(sort_id)}"')
+    if first_dir in {"ascending", "descending"}:
+        attrs.append(f'data-sort-default="{first_dir}"')
+    if aria_label:
+        attrs.append(f'aria-label="{_esc(aria_label)}"')
+    return f'<th {" ".join(attrs)}>{_esc(label)}</th>'
 
 
 def _td(
@@ -1872,15 +1958,16 @@ def _shared_head_cells() -> str:
         "Est. req. / 5 hr",
         "num",
         "estimated-requests",
+        first_dir="descending",
         aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
     )
     return (
         f'{_th("Model", "text", "model", extra_class="modelTable-headCell--first")}'
-        f'{_th("Trend", "text", "trend")}'
-        f'{_th("Links", "text", "links")}'
+        f'{_th("Trend", "text", "trend", first_dir="descending")}'
+        f'{_th("Links")}'
         f"{request_header}"
-        f'{_th("Go monthly", "num", "go-monthly", default="descending")}'
-        f'{_th("Go Plus monthly", "num", "go-plus-monthly")}'
+        f'{_th("Go monthly", "num", "go-monthly", default="descending", first_dir="descending")}'
+        f'{_th("Go Plus monthly", "num", "go-plus-monthly", first_dir="descending")}'
         f'{_th("Badges", "text", "badges")}'
         f'{_th("In $/M", "num", "input-cost")}'
         f'{_th("Out $/M", "num", "output-cost")}'
@@ -1898,7 +1985,7 @@ def _deal_table(
         return f'<p class="emptyState">{_esc(empty_text)}</p>'
     head = (
         f"<tr>{_shared_head_cells()}"
-        f"{_th('Active since', 'text', 'active-since')}</tr>"
+        f"{_th('Active since', 'text', 'active-since', first_dir='descending')}</tr>"
     )
     rows = "".join(_deal_row(entry) for entry in _order_by_allowance(entries))
     table = (
@@ -1926,10 +2013,10 @@ def _all_models_table(
         f"<tr>{_shared_head_cells()}"
         f'{_th("ID", "text", "model-id")}'
         f'{_th("Providers", "text", "providers")}'
-        f'{_th("Context", "num", "context")}'
-        f'{_th("Output cap", "num", "output-cap")}'
-        f'{_th("First seen", "text", "first-seen")}'
-        f'{_th("Last changed", "text", "last-changed")}</tr>'
+        f'{_th("Context", "num", "context", first_dir="descending")}'
+        f'{_th("Output cap", "num", "output-cap", first_dir="descending")}'
+        f'{_th("First seen", "text", "first-seen", first_dir="descending")}'
+        f'{_th("Last changed", "text", "last-changed", first_dir="descending")}</tr>'
     )
     ordered = _order_by_allowance(entries)
     rows = "".join(_model_row(entry, today, baseline_date) for entry in ordered)

@@ -232,10 +232,43 @@ try {
     await page.goto(baseUrl, { waitUntil: 'load' });
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'auto');
 
-    // Enhanced <button type="button"> in every th
-    const thCount = await page.locator('thead th').count();
-    const btnCount = await page.locator('thead th button[type="button"]').count();
-    assert.ok(thCount > 0 && thCount === btnCount, 'JS enabled: every thead th should get a sort button');
+    // Enhanced <button type="button"> + inline SVG icon in every sortable th (Links stays plain)
+    const headerStats = await page.locator('thead th').evaluateAll((ths) => ({
+      total: ths.length,
+      sortable: ths.filter((th) => Boolean(th.dataset.sortId)).length,
+      buttons: ths.filter((th) => th.querySelector('button[type="button"].modelTable-sort')).length,
+      icons: ths.filter((th) => th.querySelector('button svg.modelTable-sort-icon[aria-hidden="true"]')).length,
+      linksPlain: ths
+        .filter((th) => th.textContent.trim() === 'Links')
+        .every((th) => !th.querySelector('button') && !th.hasAttribute('aria-sort') && !th.classList.contains('modelTable-headCell-isSortable')),
+      estReqThHasAriaLabel: ths
+        .some((th) => th.dataset.sortId === 'estimated-requests' && th.hasAttribute('aria-label')),
+      estReqBtnAriaLabel: ths
+        .find((th) => th.dataset.sortId === 'estimated-requests')
+        ?.querySelector('button')
+        ?.getAttribute('aria-label'),
+      inactiveHaveAriaSort: ths
+        .filter((th) => th.dataset.sortId && th.dataset.sortId !== 'go-monthly')
+        .some((th) => th.hasAttribute('aria-sort')),
+      goInitialDesc: ths
+        .filter((th) => th.dataset.sortId === 'go-monthly')
+        .every((th) => th.getAttribute('aria-sort') === 'descending'
+          && th.querySelector('button')?.classList.contains('modelTable-sort-isDesc')
+          && th.querySelector('svg')?.classList.contains('modelTable-sort-icon-isActive')),
+    }));
+    assert.ok(headerStats.sortable > 0 && headerStats.sortable < headerStats.total, `Expected sortable and non-sortable headers, got ${JSON.stringify(headerStats)}`);
+    assert.equal(headerStats.buttons, headerStats.sortable, 'Every sortable th must get a sort button');
+    assert.equal(headerStats.icons, headerStats.sortable, 'Every sort button must get an inline SVG indicator');
+    assert.equal(headerStats.linksPlain, true, 'Links header must stay a plain non-sortable th');
+    assert.equal(headerStats.estReqThHasAriaLabel, false, 'JS enhancement must move aria-label off th onto button');
+    assert.equal(headerStats.estReqBtnAriaLabel, 'Estimated requests per five hours');
+    assert.equal(headerStats.inactiveHaveAriaSort, false, 'Inactive headers must omit aria-sort');
+    assert.equal(headerStats.goInitialDesc, true, 'Go monthly must start descending with active state classes');
+    assert.equal(
+      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      '',
+      'Sort live region must stay empty on initial page load',
+    );
 
     const headerIcon = await page.locator('.pageHeader-icon').boundingBox();
     const headerTitle = await page.locator('.pageHeader-title').boundingBox();
@@ -347,24 +380,49 @@ try {
     });
     assert.deepEqual(widthParity.head, widthParity.last, 'All tracked models header and last row column widths must match');
 
-    // Numeric Go monthly column sort keeps Infinity above paid allowances (not -Infinity)
-    await modelsTable.locator('thead button', { hasText: /^Go monthly$/ }).click();
-    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'), 'ascending');
-    const ascGo = await columnEnds(modelsTable, 'Go monthly');
-    assert.equal(ascGo.first, '—', `Go monthly ascending must start with empty allowance, got ${JSON.stringify(ascGo)}`);
-    assert.equal(ascGo.last, '∞', `Go monthly ascending must end with Infinity allowance, got ${JSON.stringify(ascGo)}`);
-
+    // Numeric Go monthly column (unsorted after Model sort) sorts descending first, then ascending
     await modelsTable.locator('thead button', { hasText: /^Go monthly$/ }).click();
     assert.equal(await modelsTable.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'), 'descending');
     const descGo = await columnEnds(modelsTable, 'Go monthly');
     assert.equal(descGo.first, '∞', `Go monthly descending must start with Infinity allowance, got ${JSON.stringify(descGo)}`);
     assert.equal(descGo.last, '—', `Go monthly descending must end with empty allowance, got ${JSON.stringify(descGo)}`);
 
-    // The paired column sorts by its raw Go estimate, not the rendered text.
+    await modelsTable.locator('thead button', { hasText: /^Go monthly$/ }).click();
+    assert.equal(await modelsTable.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'), 'ascending');
+    const ascGo = await columnEnds(modelsTable, 'Go monthly');
+    assert.equal(ascGo.first, '—', `Go monthly ascending must start with empty allowance, got ${JSON.stringify(ascGo)}`);
+    assert.equal(ascGo.last, '∞', `Go monthly ascending must end with Infinity allowance, got ${JSON.stringify(ascGo)}`);
+
+    // Paired column sorts descending first on raw Go estimate, then toggles ascending.
+    await modelsTable.locator('thead button', { hasText: 'Est. req. / 5 hr' }).click();
+    assert.equal(
+      await modelsTable.locator('thead th', { hasText: 'Est. req. / 5 hr' }).getAttribute('aria-sort'),
+      'descending',
+    );
+    assert.equal(
+      await modelsTable.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'),
+      null,
+      'Sorting another column must remove aria-sort from previous header',
+    );
+    assert.equal(
+      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      'Sorted by Estimated requests per five hours, descending.',
+    );
+    const requestSortDesc = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
+      (cells) => cells.map((cell) => Number.parseFloat(cell.dataset.value)),
+    );
+    assert.ok(
+      requestSortDesc.every((value, index) => index === 0 || requestSortDesc[index - 1] >= value),
+      `Estimated requests descending sort must use raw data-values, got ${JSON.stringify(requestSortDesc)}`,
+    );
     await modelsTable.locator('thead button', { hasText: 'Est. req. / 5 hr' }).click();
     assert.equal(
       await modelsTable.locator('thead th', { hasText: 'Est. req. / 5 hr' }).getAttribute('aria-sort'),
       'ascending',
+    );
+    assert.equal(
+      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      'Sorted by Estimated requests per five hours, ascending.',
     );
     const requestSort = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
       (cells) => cells.map((cell) => Number.parseFloat(cell.dataset.value)),
@@ -374,10 +432,23 @@ try {
       `Estimated requests ascending sort must use raw data-values, got ${JSON.stringify(requestSort)}`,
     );
 
-    // Click Model twice (none -> ascending -> descending) then verify saved descending sort & rows
+    // Click Model twice (unsorted -> ascending -> descending) then verify saved descending sort & rows
     await modelsTable.locator('thead button', { hasText: 'Model' }).click();
+    assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'ascending');
+    assert.equal(
+      await modelsTable.locator('thead button', { hasText: 'Model' }).evaluate((el) => el.classList.contains('modelTable-sort-isAsc')),
+      true,
+    );
     await modelsTable.locator('thead button', { hasText: 'Model' }).click();
     assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'descending');
+    assert.equal(
+      await modelsTable.locator('thead button', { hasText: 'Model' }).evaluate((el) => el.classList.contains('modelTable-sort-isDesc') && !el.classList.contains('modelTable-sort-isAsc')),
+      true,
+    );
+    assert.equal(
+      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      'Sorted by Model, descending.',
+    );
     const sortedFirstRows = await modelsTable.locator('tbody th a').evaluateAll((els) => els.slice(0, 5).map((e) => e.textContent));
 
     await page.evaluate(() => window.scrollTo(0, 900));
@@ -398,6 +469,7 @@ try {
     assert.equal(await limitedDisclosure.evaluate((d) => d.open), false);
     assert.equal(await allDisclosure.evaluate((d) => d.open), true, 'All tracked models Disclosure stays open after Back');
     assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'descending', 'Sort state restored after Back');
+    assert.equal(await page.locator('main [role="status"][aria-live="polite"]').textContent(), '', 'Sort restoration after Back must not trigger live announcement');
     assert.deepEqual(
       await modelsTable.locator('tbody th a').evaluateAll((els) => els.slice(0, 5).map((e) => e.textContent)),
       sortedFirstRows,
@@ -412,6 +484,7 @@ try {
     assert.equal(await freeDisclosure.evaluate((d) => d.open), true, 'Free models Disclosure persists across reload');
     assert.equal(await allDisclosure.evaluate((d) => d.open), true, 'All tracked models Disclosure persists across reload');
     assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'descending', 'Sort state persists across reload');
+    assert.equal(await page.locator('main [role="status"][aria-live="polite"]').textContent(), '', 'Sort restoration across reload must not trigger live announcement');
     assert.deepEqual(
       await modelsTable.locator('tbody th a').evaluateAll((els) => els.slice(0, 5).map((e) => e.textContent)),
       sortedFirstRows,
@@ -572,7 +645,7 @@ try {
           document.querySelectorAll('.requestBars-track'),
           (track) => track.getBoundingClientRect().width,
         );
-        const th = document.querySelector('[aria-label="Estimated requests per five hours"]');
+        const th = document.querySelector('th[data-sort-id="estimated-requests"]');
         const center = (element) => {
           const rect = element.getBoundingClientRect();
           return (rect.top + rect.bottom) / 2;
@@ -611,7 +684,7 @@ try {
       assert.ok(metrics.max - metrics.min < 0.5, `Request bar tracks vary in width: ${JSON.stringify(metrics)}`);
       assert.ok(Math.abs(metrics.max - 112) < 0.5, `Request bar tracks must be 7rem: ${JSON.stringify(metrics)}`);
       assert.equal(metrics.header, 'Est. req. / 5 hr');
-      assert.equal(metrics.headerLabel, 'Estimated requests per five hours');
+      assert.equal(metrics.headerLabel, null);
       assert.equal(metrics.buttonLabel, 'Estimated requests per five hours');
       assert.equal(
         metrics.misalignedCount,

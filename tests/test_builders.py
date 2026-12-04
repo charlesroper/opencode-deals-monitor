@@ -272,7 +272,9 @@ def test_page_structure_and_accessibility() -> None:
     assert '<main id="main-content" class="page-main">' in page
     assert 'role="status"' not in page  # not degraded
     assert '<caption class="modelTable-caption">' in page
-    assert 'scope="col" aria-sort="none"' in page
+    assert 'aria-sort="none"' not in page
+    assert 'scope="col" aria-sort="descending"' in page
+    assert '<th class="modelTable-headCell" scope="col">Links</th>' in page
     assert '<th class="modelTable-cell modelTable-cell--first" scope="row">' in page
     assert ">Alpha</a></th>" in page
     assert '<time datetime="2026-11-23T08:23:00Z">' in page
@@ -522,7 +524,7 @@ def test_row_colour_key_appears_above_tables() -> None:
     assert children.index("div") < children.index("details")
 
 
-def test_every_column_is_sortable() -> None:
+def test_sortable_columns_and_non_sortable_links() -> None:
     from bs4 import BeautifulSoup
 
     settings = _settings(Path("/tmp/opencode/test-tmp10"))
@@ -530,17 +532,34 @@ def test_every_column_is_sortable() -> None:
     soup = BeautifulSoup(page, "html.parser")
     tables = soup.find_all("table")
     assert tables, "page should render tables"
+    descending_first = {
+        "trend",
+        "estimated-requests",
+        "go-monthly",
+        "go-plus-monthly",
+        "active-since",
+        "context",
+        "output-cap",
+        "first-seen",
+        "last-changed",
+    }
     for table in tables:
         headers = table.thead.find_all("th")
         assert headers
         sort_ids = []
         for th in headers:
-            assert th.get("aria-sort") is not None
+            assert th.find("button") is None, "plain th ships without dead buttons for no-JS"
+            if th.get_text() == "Links":
+                assert th.get("data-sort-id") is None
+                assert th.get("data-sort-type") is None
+                assert th.get("aria-sort") is None
+                continue
             assert th.get("data-sort-type") in {"text", "num"}
             sort_id = th.get("data-sort-id")
             assert isinstance(sort_id, str) and sort_id
             sort_ids.append(sort_id)
-            assert th.find("button") is None, "plain th ships without dead buttons for no-JS"
+            expected_default = "descending" if sort_id in descending_first else None
+            assert th.get("data-sort-default") == expected_default
         assert len(sort_ids) == len(set(sort_ids))
 
 
@@ -749,7 +768,7 @@ def test_all_models_columns_match_deal_table_order() -> None:
     shared_ids = [
         "model",
         "trend",
-        "links",
+        None,
         "estimated-requests",
         "go-monthly",
         "go-plus-monthly",
@@ -759,8 +778,8 @@ def test_all_models_columns_match_deal_table_order() -> None:
     ]
     assert models_head[: len(shared)] == shared
     assert deals_head[: len(shared)] == shared
-    assert [th["data-sort-id"] for th in model_headers[: len(shared)]] == shared_ids
-    assert [th["data-sort-id"] for th in deal_headers[: len(shared)]] == shared_ids
+    assert [th.get("data-sort-id") for th in model_headers[: len(shared)]] == shared_ids
+    assert [th.get("data-sort-id") for th in deal_headers[: len(shared)]] == shared_ids
 
 
 def test_all_models_default_sorted_by_go_descending() -> None:
@@ -796,7 +815,7 @@ def test_go_column_defaults_to_descending_sort() -> None:
     for table in soup.find_all("table"):
         headers = table.thead.find_all("th")
         for th in headers:
-            expected = "descending" if th.get_text() == "Go monthly" else "none"
+            expected = "descending" if th.get_text() == "Go monthly" else None
             assert th.get("aria-sort") == expected
 
 
