@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T01:44:21Z",
-  "console_html_verified_at": "2026-12-04T01:44:21Z",
+  "updated_at": "2026-12-04T23:29:08Z",
+  "console_html_verified_at": "2026-12-04T23:29:08Z",
   "console_html_degraded": false,
   "models": {
     "beamcontributor": {
@@ -4886,6 +4886,35 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/stepfun/step-5-preview",
       "opencode_checked": "2026-11-22"
+    },
+    "subqsavant14free": {
+      "key": "subqsavant14free",
+      "id": "subq-savant-1.4-free",
+      "name": "SubQ Savant 1.4 Free",
+      "canonical_model_id": "subquadratic/subq-savant-1.4",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 4194304,
+      "output_limit": 4194304,
+      "input_cost_per_m": 0,
+      "output_cost_per_m": 0,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": true,
+      "first_seen": "2026-12-04",
+      "allowance_since": null,
+      "last_changed": "2026-12-04",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-04",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-04",
+      "opencode_url": "https://opencode.ai/data/subquadratic/subq-savant-1-4",
+      "opencode_checked": "2026-12-04"
     },
     "tidepoolalphafree": {
       "key": "tidepoolalphafree",

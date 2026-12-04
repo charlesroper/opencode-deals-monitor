@@ -470,5 +470,20 @@
       "glm54": "GLM-5.4",
       "minimaxm4": "MiniMax M4"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-04:814fcd20c6",
+    "timestamp": "2026-12-04T23:29:08Z",
+    "title": "1 model started",
+    "added": [
+      "subqsavant14free"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "subqsavant14free": "SubQ Savant 1.4 Free"
+    }
   }
 ]
