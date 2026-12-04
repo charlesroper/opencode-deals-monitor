@@ -705,9 +705,9 @@ try {
 
     const btn = page.locator('.themeToggle');
     assert.equal(
-      await btn.evaluate((el) => el.closest('header.pageHeader') !== null),
+      await btn.evaluate((el) => document.querySelector('header.pageHeader')?.firstElementChild === el),
       true,
-      'Theme toggle must sit inside the header landmark',
+      'Theme toggle must sit first inside the header landmark',
     );
     const btnBox = await btn.boundingBox();
     assert.ok(btnBox && btnBox.width >= 36 && btnBox.height >= 36, `Theme toggle must be >= 36x36, got ${JSON.stringify(btnBox)}`);
@@ -805,18 +805,21 @@ try {
     assert.ok(mobileModelCol.width <= 165, `Mobile sticky Model column must cap at <= 10rem (~160px), got ${JSON.stringify(mobileModelCol)}`);
     assert.equal(mobileModelCol.whiteSpace, 'normal', 'Mobile sticky Model column must wrap long names');
 
-    await page.locator('.tableControls').evaluate((el) => el.scrollIntoView({ block: 'start' }));
-    const toggleOverlap = await page.evaluate(() => {
-      const btn = document.querySelector('.themeToggle').getBoundingClientRect();
-      const overlaps = (rect) => !(
-        rect.right <= btn.left || rect.left >= btn.right
-        || rect.bottom <= btn.top || rect.top >= btn.bottom
-      );
-      return Array.from(document.querySelectorAll('.rowKey-item, .goFilter'))
-        .filter((el) => overlaps(el.getBoundingClientRect()))
-        .map((el) => el.textContent.trim());
-    });
-    assert.deepEqual(toggleOverlap, [], `Theme toggle must not overlap tableControls on 320px: ${JSON.stringify(toggleOverlap)}`);
+    for (const width of [768, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.locator('.tableControls').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+      const toggleOverlap = await page.evaluate(() => {
+        const btn = document.querySelector('.themeToggle').getBoundingClientRect();
+        const overlaps = (rect) => !(
+          rect.right <= btn.left || rect.left >= btn.right
+          || rect.bottom <= btn.top || rect.top >= btn.bottom
+        );
+        return Array.from(document.querySelectorAll('.rowKey-item, .goFilter'))
+          .filter((el) => overlaps(el.getBoundingClientRect()))
+          .map((el) => el.textContent.trim());
+      });
+      assert.deepEqual(toggleOverlap, [], `Theme toggle must not overlap tableControls at ${width}px: ${JSON.stringify(toggleOverlap)}`);
+    }
 
     assert.deepEqual(errors, [], 'Sticky table check must not log errors');
     await context.close();

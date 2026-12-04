@@ -469,7 +469,7 @@ __FONT_FACE_CSS__
     justify-content: start;
     align-items: start;
     gap: var(--space-s) var(--space-xl);
-    padding: var(--space-s) 0;
+    padding: var(--space-s) var(--theme-toggle-clearance) var(--space-s) 0;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
     font-size: 0.8125rem;
@@ -478,7 +478,6 @@ __FONT_FACE_CSS__
   @media (max-width: 40rem) {
     .tableControls {
       gap: var(--space-s) var(--space-m);
-      padding-right: var(--theme-toggle-clearance);
       font-size: 0.75rem;
     }
   }
@@ -670,13 +669,12 @@ __FONT_FACE_CSS__
   }
 
   .modelTable-headCell {
+    --table-head-shadow: 0 -2px 0 var(--color-bg), inset 0 -1px 0 var(--color-border);
     position: sticky;
     top: 0;
     z-index: 2;
     background: var(--color-surface);
-    box-shadow:
-      0 -2px 0 var(--color-bg),
-      inset 0 -1px 0 var(--color-border);
+    box-shadow: var(--table-head-shadow);
   }
 
   .modelTable-headCell-isSortable { padding: 0; }
@@ -684,10 +682,7 @@ __FONT_FACE_CSS__
   .modelTable-headCell--first {
     left: 0;
     z-index: 3;
-    box-shadow:
-      0 -2px 0 var(--color-bg),
-      inset 0 -1px 0 var(--color-border),
-      inset -1px 0 0 var(--color-border);
+    box-shadow: var(--table-head-shadow), inset -1px 0 0 var(--color-border);
   }
 
   .modelTable-cell--first {
@@ -942,11 +937,7 @@ __FONT_FACE_CSS__
     margin-top: var(--space-m);
     padding-top: var(--space-m);
     border-top: 1px solid var(--color-border);
-    scroll-margin-top: 11rem;
-  }
-
-  @media (max-width: 40rem) {
-    .changesLog-entry { scroll-margin-top: 14rem; }
+    scroll-margin-top: var(--space-m);
   }
 
   .changesLog-entry:first-child {
@@ -1163,7 +1154,6 @@ function syncThemeButton() {
   const next = oppositeTheme();
   const label = next === "light" ? "Switch to light mode" : "Switch to dark mode";
   themeButton.setAttribute("aria-label", label);
-  themeButton.title = label;
   themeButton.innerHTML = next === "light" ? SUN_ICON : MOON_ICON;
 }
 
@@ -1183,7 +1173,7 @@ if (darkQuery && darkQuery.addEventListener) {
 }
 syncThemeButton();
 const pageHeader = document.querySelector(".pageHeader");
-if (pageHeader) { pageHeader.appendChild(themeButton); }
+if (pageHeader) { pageHeader.prepend(themeButton); }
 
 function readState() {
   try {
@@ -1672,9 +1662,9 @@ def _th(
     *,
     default: str = "none",
     aria_label: str | None = None,
-    extra_classes: tuple[str, ...] = (),
+    extra_class: str | None = None,
 ) -> str:
-    classes = " ".join(("modelTable-headCell", *extra_classes))
+    classes = f"modelTable-headCell {extra_class}" if extra_class else "modelTable-headCell"
     aria = f' aria-label="{_esc(aria_label)}"' if aria_label else ""
     return (
         f'<th class="{classes}" scope="col" aria-sort="{default}" '
@@ -1688,9 +1678,9 @@ def _td(
     *,
     value: str | None = None,
     tie_value: str | None = None,
-    extra_classes: tuple[str, ...] = (),
+    extra_class: str | None = None,
 ) -> str:
-    classes = " ".join(("modelTable-cell", *extra_classes))
+    classes = f"modelTable-cell {extra_class}" if extra_class else "modelTable-cell"
     data = f' data-value="{_esc(value)}"' if value is not None else ""
     tie = f' data-tie-value="{_esc(tie_value)}"' if tie_value is not None else ""
     return f'<td class="{classes}"{data}{tie}>{content}</td>'
@@ -1829,7 +1819,7 @@ def _request_bars_cell(entry: ModelEntry) -> str:
         content,
         value=_plan_sort_value(entry.get("go_estimated_requests_per_5h")),
         tie_value=_plan_sort_value(entry.get("go_plus_estimated_requests_per_5h")),
-        extra_classes=("modelTable-cell--requests",),
+        extra_class="modelTable-cell--requests",
     )
 
 
@@ -1926,7 +1916,7 @@ def _shared_head_cells() -> str:
         aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
     )
     return (
-        f'{_th("Model", "text", "model", extra_classes=("modelTable-headCell--first",))}'
+        f'{_th("Model", "text", "model", extra_class="modelTable-headCell--first")}'
         f'{_th("Trend", "text", "trend")}'
         f'{_th("Links", "text", "links")}'
         f"{request_header}"
