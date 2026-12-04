@@ -453,5 +453,22 @@
     "names": {
       "gemini4argon": "Gemini 4 Argon"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-04:e509ec9c70",
+    "timestamp": "2026-12-04T01:44:21Z",
+    "title": "2 models started",
+    "added": [
+      "glm54",
+      "minimaxm4"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "glm54": "GLM-5.4",
+      "minimaxm4": "MiniMax M4"
+    }
   }
 ]

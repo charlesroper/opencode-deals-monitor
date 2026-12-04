@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T06:51:20Z",
-  "console_html_verified_at": "2026-12-02T06:51:20Z",
+  "updated_at": "2026-12-04T01:44:21Z",
+  "console_html_verified_at": "2026-12-04T01:44:21Z",
   "console_html_degraded": false,
   "models": {
     "beamcontributor": {
@@ -1582,6 +1582,37 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3-flash",
       "opencode_checked": "2026-11-22"
+    },
+    "glm54": {
+      "key": "glm54",
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "canonical_model_id": "zhipuai/glm-5.4",
+      "providers": [
+        "opencode-go"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 131072,
+      "input_cost_per_m": 1.4,
+      "output_cost_per_m": 4.4,
+      "go_allowance": "$15",
+      "go_plus_allowance": "$60",
+      "go_estimated_requests_per_5h": "198",
+      "go_plus_estimated_requests_per_5h": "792",
+      "badges": [
+        "New"
+      ],
+      "is_free": false,
+      "first_seen": "2026-12-04",
+      "allowance_since": "2026-12-04",
+      "last_changed": "2026-12-04",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-04",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-04",
+      "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-4",
+      "opencode_checked": "2026-12-04"
     },
     "glm5free": {
       "key": "glm5free",
@@ -3838,7 +3869,7 @@
         "opencode-go"
       ],
       "context_limit": 1000000,
-      "output_limit": 512000,
+      "output_limit": 524288,
       "input_cost_per_m": 0.15,
       "output_cost_per_m": 0.6,
       "go_allowance": "$20",
@@ -3868,7 +3899,7 @@
         "opencode"
       ],
       "context_limit": 1000000,
-      "output_limit": 512000,
+      "output_limit": 524288,
       "input_cost_per_m": 0,
       "output_cost_per_m": 0,
       "go_allowance": null,
@@ -3916,6 +3947,37 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3",
       "opencode_checked": "2026-11-22"
+    },
+    "minimaxm4": {
+      "key": "minimaxm4",
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "canonical_model_id": "minimax/MiniMax-M4",
+      "providers": [
+        "opencode-go"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 262144,
+      "input_cost_per_m": 0.8,
+      "output_cost_per_m": 3.1,
+      "go_allowance": "$15",
+      "go_plus_allowance": "$60",
+      "go_estimated_requests_per_5h": "790",
+      "go_plus_estimated_requests_per_5h": "3,160",
+      "badges": [
+        "New"
+      ],
+      "is_free": false,
+      "first_seen": "2026-12-04",
+      "allowance_since": "2026-12-04",
+      "last_changed": "2026-12-04",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-04",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-04",
+      "opencode_url": "https://opencode.ai/data/minimax/minimax-m4",
+      "opencode_checked": "2026-12-04"
     },
     "mistrallarge4": {
       "key": "mistrallarge4",
