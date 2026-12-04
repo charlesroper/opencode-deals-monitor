@@ -129,6 +129,11 @@ function assertNear(actual, expected, msg) {
   assert.ok(Math.abs(actual - expected) <= 5, `${msg}: expected ~${expected}, got ${actual}`);
 }
 
+async function sortAnnouncement(page) {
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+  return page.locator('main [role="status"][aria-live="polite"]').textContent();
+}
+
 try {
   // 1. JS-disabled baseline
   {
@@ -265,7 +270,7 @@ try {
     assert.equal(headerStats.inactiveHaveAriaSort, false, 'Inactive headers must omit aria-sort');
     assert.equal(headerStats.goInitialDesc, true, 'Go monthly must start descending with active state classes');
     assert.equal(
-      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      await sortAnnouncement(page),
       '',
       'Sort live region must stay empty on initial page load',
     );
@@ -355,6 +360,11 @@ try {
         'ascending',
         `${headingId}: Model column should sort ascending`,
       );
+      assert.equal(
+        await sortAnnouncement(page),
+        'Sorted by Model, ascending.',
+        `${headingId}: live region must announce each table sort even when text matches previous table`,
+      );
       await disclosure.locator('summary').click();
     }
 
@@ -405,7 +415,7 @@ try {
       'Sorting another column must remove aria-sort from previous header',
     );
     assert.equal(
-      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      await sortAnnouncement(page),
       'Sorted by Estimated requests per five hours, descending.',
     );
     const requestSortDesc = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
@@ -421,7 +431,7 @@ try {
       'ascending',
     );
     assert.equal(
-      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      await sortAnnouncement(page),
       'Sorted by Estimated requests per five hours, ascending.',
     );
     const requestSort = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
@@ -446,7 +456,7 @@ try {
       true,
     );
     assert.equal(
-      await page.locator('main [role="status"][aria-live="polite"]').textContent(),
+      await sortAnnouncement(page),
       'Sorted by Model, descending.',
     );
     const sortedFirstRows = await modelsTable.locator('tbody th a').evaluateAll((els) => els.slice(0, 5).map((e) => e.textContent));
@@ -469,7 +479,7 @@ try {
     assert.equal(await limitedDisclosure.evaluate((d) => d.open), false);
     assert.equal(await allDisclosure.evaluate((d) => d.open), true, 'All tracked models Disclosure stays open after Back');
     assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'descending', 'Sort state restored after Back');
-    assert.equal(await page.locator('main [role="status"][aria-live="polite"]').textContent(), '', 'Sort restoration after Back must not trigger live announcement');
+    assert.equal(await sortAnnouncement(page), '', 'Sort restoration after Back must not trigger live announcement');
     assert.deepEqual(
       await modelsTable.locator('tbody th a').evaluateAll((els) => els.slice(0, 5).map((e) => e.textContent)),
       sortedFirstRows,
@@ -484,7 +494,7 @@ try {
     assert.equal(await freeDisclosure.evaluate((d) => d.open), true, 'Free models Disclosure persists across reload');
     assert.equal(await allDisclosure.evaluate((d) => d.open), true, 'All tracked models Disclosure persists across reload');
     assert.equal(await modelsTable.locator('thead th', { hasText: 'Model' }).getAttribute('aria-sort'), 'descending', 'Sort state persists across reload');
-    assert.equal(await page.locator('main [role="status"][aria-live="polite"]').textContent(), '', 'Sort restoration across reload must not trigger live announcement');
+    assert.equal(await sortAnnouncement(page), '', 'Sort restoration across reload must not trigger live announcement');
     assert.deepEqual(
       await modelsTable.locator('tbody th a').evaluateAll((els) => els.slice(0, 5).map((e) => e.textContent)),
       sortedFirstRows,
@@ -618,8 +628,29 @@ try {
       'ascending',
       'Stable sort ID must restore independently of header wording',
     );
+    const legacyLinksPage = await context.newPage();
+    const legacyLinksErrors = trackPageErrors(legacyLinksPage);
+    await legacyLinksPage.addInitScript(() => {
+      sessionStorage.setItem('opencode-deals-ui-state', JSON.stringify({
+        sorts: { 'all-models-heading': { col: 'Links', dir: 'ascending' } },
+      }));
+    });
+    await legacyLinksPage.goto(baseUrl, { waitUntil: 'load' });
+    const legacyLinksDisclosure = disclosureFor(legacyLinksPage, 'all-models-heading');
+    assert.equal(
+      await legacyLinksDisclosure.locator('thead th', { hasText: /^Links$/ }).getAttribute('aria-sort'),
+      null,
+      'Legacy Links sort state must not apply aria-sort to non-sortable Links header',
+    );
+    assert.equal(
+      await legacyLinksDisclosure.locator('thead th', { hasText: /^Go monthly$/ }).getAttribute('aria-sort'),
+      'descending',
+      'Legacy Links sort state must leave default Go monthly sort intact',
+    );
     assert.deepEqual(errors, [], 'Legacy sort restoration must not log errors');
     assert.deepEqual(stableErrors, [], 'Stable sort restoration must not log errors');
+    assert.deepEqual(legacyLinksErrors, [], 'Legacy Links sort ignore must not log errors');
+    await legacyLinksPage.close();
     await stablePage.close();
     await context.close();
   }

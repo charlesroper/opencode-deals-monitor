@@ -1204,10 +1204,26 @@ sortStatus.setAttribute("aria-atomic", "true");
 const mainRegion = document.querySelector("main");
 if (mainRegion) { mainRegion.appendChild(sortStatus); }
 
+let announceFrame = 0;
+
 function announceSort(th, direction) {
   const button = th.querySelector("button");
   const label = (button && button.getAttribute("aria-label")) || th.textContent.trim();
-  sortStatus.textContent = "Sorted by " + label + ", " + direction + ".";
+  const message = "Sorted by " + label + ", " + direction + ".";
+  if (announceFrame) {
+    cancelAnimationFrame(announceFrame);
+    announceFrame = 0;
+  }
+  if (sortStatus.textContent === message) {
+    // Clear and re-set next frame so identical announcements across tables still fire.
+    sortStatus.textContent = "";
+    announceFrame = requestAnimationFrame(function () {
+      announceFrame = 0;
+      sortStatus.textContent = message;
+    });
+  } else {
+    sortStatus.textContent = message;
+  }
 }
 
 function syncHeaderState(th) {
@@ -1411,7 +1427,9 @@ function restoreState() {
       if (!spec || (spec.dir !== "ascending" && spec.dir !== "descending")) { return; }
       const savedCol = SORT_ALIASES[spec.col] || spec.col;
       const th = headCells(table).find(function (cell) {
-        return cell.dataset.sortId === savedCol || cell.textContent.trim() === spec.col;
+        return Boolean(cell.dataset.sortId) && (
+          cell.dataset.sortId === savedCol || cell.textContent.trim() === spec.col
+        );
       });
       if (th && th.getAttribute("aria-sort") !== spec.dir) {
         sortTable(table, th, spec.dir);
@@ -1699,15 +1717,15 @@ def _th(
     sort_type: str | None = None,
     sort_id: str | None = None,
     *,
-    default: str | None = None,
+    initial_sort: str | None = None,
     first_dir: str | None = None,
     aria_label: str | None = None,
     extra_class: str | None = None,
 ) -> str:
     classes = f"modelTable-headCell {extra_class}" if extra_class else "modelTable-headCell"
     attrs = [f'class="{classes}"', 'scope="col"']
-    if default in {"ascending", "descending"}:
-        attrs.append(f'aria-sort="{default}"')
+    if initial_sort in {"ascending", "descending"}:
+        attrs.append(f'aria-sort="{initial_sort}"')
     if sort_id is not None:
         attrs.append(f'data-sort-type="{sort_type or "text"}"')
         attrs.append(f'data-sort-id="{_esc(sort_id)}"')
@@ -1961,12 +1979,19 @@ def _shared_head_cells() -> str:
         first_dir="descending",
         aria_label=_ESTIMATED_REQUESTS_ARIA_LABEL,
     )
+    go_header = _th(
+        "Go monthly",
+        "num",
+        "go-monthly",
+        initial_sort="descending",
+        first_dir="descending",
+    )
     return (
         f'{_th("Model", "text", "model", extra_class="modelTable-headCell--first")}'
         f'{_th("Trend", "text", "trend", first_dir="descending")}'
         f'{_th("Links")}'
         f"{request_header}"
-        f'{_th("Go monthly", "num", "go-monthly", default="descending", first_dir="descending")}'
+        f"{go_header}"
         f'{_th("Go Plus monthly", "num", "go-plus-monthly", first_dir="descending")}'
         f'{_th("Badges", "text", "badges")}'
         f'{_th("In $/M", "num", "input-cost")}'
