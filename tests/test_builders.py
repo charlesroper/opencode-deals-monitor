@@ -440,8 +440,8 @@ def test_tables_are_collapsible_and_closed() -> None:
     assert '<summary class="disclosure-toggle">' in page
     assert "overflow: clip;" in page
     assert "border-collapse: separate;" in page
-    assert "overflow-x: auto;" in page
-    assert "modelTable-head" in page
+    assert "max-height: 75dvh;" in page
+    assert "overflow: auto;" in page
     assert "modelTable-headCell--first" in page
     assert '<h2 class="disclosure-title" id="new-heading">New</h2>' in page
     assert '<h2 class="disclosure-title" id="free-heading">Free models</h2>' in page

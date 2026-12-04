@@ -750,15 +750,9 @@ try {
       'sticky',
       '.tableControls must remain sticky at top',
     );
-    await page.evaluate(() => {
-      const ts = document.querySelector('[aria-labelledby="all-models-heading"]');
-      const bar = document.querySelector('.tableControls').getBoundingClientRect();
-      window.scrollTo(0, window.scrollY + ts.getBoundingClientRect().top - bar.bottom + 300);
-      ts.scrollLeft = 400;
-    });
-    await page.waitForTimeout(50);
     const stickyMetrics = await allDisclosure.locator('.tableScroll').evaluate((scrollBox) => {
-      const bar = document.querySelector('.tableControls').getBoundingClientRect();
+      scrollBox.scrollTop = 250;
+      scrollBox.scrollLeft = 400;
       const box = scrollBox.getBoundingClientRect();
       const headModel = scrollBox.querySelector('thead th.modelTable-headCell--first').getBoundingClientRect();
       const headGo = Array.from(scrollBox.querySelectorAll('thead th'))
@@ -767,9 +761,11 @@ try {
       const bodyModel = scrollBox.querySelector('tbody th.modelTable-cell--first').getBoundingClientRect();
       const bodyTrend = scrollBox.querySelector('tbody td').getBoundingClientRect();
       return {
+        scrollHeight: scrollBox.scrollHeight,
+        clientHeight: scrollBox.clientHeight,
         scrollWidth: scrollBox.scrollWidth,
         clientWidth: scrollBox.clientWidth,
-        barBottom: bar.bottom,
+        boxTop: box.top,
         boxLeft: box.left,
         headModelTop: headModel.top,
         headModelLeft: headModel.left,
@@ -779,9 +775,10 @@ try {
         bodyTrendLeft: bodyTrend.left,
       };
     });
+    assert.ok(stickyMetrics.scrollHeight > stickyMetrics.clientHeight, `All tracked models must scroll vertically: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(stickyMetrics.scrollWidth > stickyMetrics.clientWidth, `All tracked models must scroll horizontally: ${JSON.stringify(stickyMetrics)}`);
-    assert.ok(Math.abs(stickyMetrics.headModelTop - stickyMetrics.barBottom) <= 1.5, `Model thead must stick flush below tableControls: ${JSON.stringify(stickyMetrics)}`);
-    assert.ok(Math.abs(stickyMetrics.headGoTop - stickyMetrics.barBottom) <= 1.5, `Go monthly thead must stick flush below tableControls: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(Math.abs(stickyMetrics.headModelTop - stickyMetrics.boxTop) <= 1, `Model thead must stick inside tableScroll top: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(Math.abs(stickyMetrics.headGoTop - stickyMetrics.boxTop) <= 1, `Go monthly thead must stick inside tableScroll top: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(Math.abs(stickyMetrics.headModelLeft - stickyMetrics.boxLeft) <= 1, `Model thead must stick to left: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(Math.abs(stickyMetrics.bodyModelLeft - stickyMetrics.boxLeft) <= 1, `Model tbody column must stick to left: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(stickyMetrics.bodyTrendLeft < stickyMetrics.bodyModelRight && stickyMetrics.bodyTrendLeft < stickyMetrics.boxLeft, `Trend column must scroll left behind sticky Model column: ${JSON.stringify(stickyMetrics)}`);

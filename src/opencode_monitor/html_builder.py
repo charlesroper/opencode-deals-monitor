@@ -639,7 +639,9 @@ __FONT_FACE_CSS__
   .tableScroll {
     content-visibility: auto;
     contain-intrinsic-size: auto 20rem;
-    overflow-x: auto;
+    max-height: 75dvh;
+    overflow: auto;
+    scroll-padding-top: 3rem;
     scroll-padding-left: 16rem;
   }
 
@@ -667,12 +669,10 @@ __FONT_FACE_CSS__
     white-space: nowrap;
   }
 
-  .modelTable-head {
-    position: relative;
-    z-index: 5;
-  }
-
   .modelTable-headCell {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     background: var(--color-surface);
     box-shadow:
       0 -2px 0 var(--color-bg),
@@ -682,7 +682,6 @@ __FONT_FACE_CSS__
   .modelTable-headCell-isSortable { padding: 0; }
 
   .modelTable-headCell--first {
-    position: sticky;
     left: 0;
     z-index: 3;
     box-shadow:
@@ -1264,40 +1263,10 @@ function sortTable(table, th, direction) {
   body.appendChild(frag);
 }
 
-const tableControls = document.querySelector(".tableControls");
 const filterInput = document.querySelector(".goFilter-input");
 const disclosures = Array.from(document.querySelectorAll("details.disclosure"));
 const tables = Array.from(document.querySelectorAll("table"));
 const tableScrolls = Array.from(document.querySelectorAll(".tableScroll"));
-let stickyFrame = 0;
-
-function updateStickyHeads() {
-  stickyFrame = 0;
-  if (!tableControls) { return; }
-  const controlsBottom = tableControls.getBoundingClientRect().bottom;
-  tables.forEach(function (table) {
-    const thead = table.tHead;
-    const tbody = table.tBodies[0];
-    if (!thead || !tbody) { return; }
-    const disclosure = table.closest("details.disclosure");
-    const headHeight = thead.offsetHeight;
-    if ((disclosure && !disclosure.open) || !headHeight) {
-      if (thead.style.transform) { thead.style.transform = ""; }
-      return;
-    }
-    const bodyRect = tbody.getBoundingClientRect();
-    const naturalTop = bodyRect.top - headHeight;
-    const raw = controlsBottom - naturalTop;
-    const offset = raw > 0 ? Math.min(raw, Math.max(0, bodyRect.height)) : 0;
-    thead.style.transform = offset > 0 ? "translateY(" + offset.toFixed(2) + "px)" : "";
-  });
-}
-
-function scheduleStickyHeads() {
-  if (!stickyFrame) {
-    stickyFrame = requestAnimationFrame(updateStickyHeads);
-  }
-}
 
 function collectState() {
   const openDisclosures = {};
@@ -1371,7 +1340,6 @@ function restoreScroll(savedY) {
       tableScrolls.forEach(function (element) {
         element.style.contentVisibility = "";
       });
-      updateStickyHeads();
     });
   });
 }
@@ -1434,40 +1402,31 @@ function restoreState() {
     window.history.scrollRestoration = "auto";
   }
   openDisclosureForHash(true);
-  updateStickyHeads();
   setTimeout(function () { isRestoring = false; }, 0);
 }
 
 restoreState();
-updateStickyHeads();
 
 window.addEventListener("hashchange", function () {
   openDisclosureForHash(false);
-  updateStickyHeads();
   saveState();
 });
 
 if (filterInput) {
-  filterInput.addEventListener("change", function () {
-    updateStickyHeads();
-    saveState();
-  });
+  filterInput.addEventListener("change", saveState);
 }
 disclosures.forEach(function (disclosure) {
   disclosure.addEventListener("toggle", function () {
-    updateStickyHeads();
     if (!isRestoring) { saveState(); }
   });
 });
 
 let scrollTimer = 0;
 window.addEventListener("scroll", function () {
-  scheduleStickyHeads();
   if (isRestoring) { return; }
   clearTimeout(scrollTimer);
   scrollTimer = setTimeout(saveState, 100);
 }, { passive: true });
-window.addEventListener("resize", scheduleStickyHeads, { passive: true });
 window.addEventListener("pagehide", saveState);
 // Re-apply saved UI state on every pageshow so non-bfcache back navigations
 // cannot overwrite checkbox or scroll state after synchronous script execution.
@@ -1998,7 +1957,7 @@ def _deal_table(
         f"{_request_scale_style(request_scale)}>"
         f'<caption class="modelTable-caption">{_esc(caption)} '
         f"{_REQUEST_CAPTION}</caption>"
-        f'<thead class="modelTable-head">{head}</thead>'
+        f"<thead>{head}</thead>"
         f"<tbody>{rows}</tbody>"
         f"</table>"
     )
@@ -2034,7 +1993,7 @@ def _all_models_table(
         f"All tracked models from models.dev and the Go console. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
         f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
-        f'<thead class="modelTable-head">{head}</thead>'
+        f"<thead>{head}</thead>"
         f"<tbody>{rows}</tbody>"
         f"</table></div>"
     )
