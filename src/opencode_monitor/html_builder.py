@@ -294,7 +294,7 @@ _STYLESHEET = """
   *, *::before, *::after { box-sizing: border-box; }
   body, h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
   ul, ol { padding: 0; list-style: none; }
-  table { border-collapse: collapse; }
+  table { border-collapse: separate; border-spacing: 0; }
 }
 
 @layer tokens {
@@ -358,7 +358,11 @@ __DARK_COLOR_TOKENS__  }
 
 @layer base {
 __FONT_FACE_CSS__
-  html { scroll-padding-top: var(--space-l); }
+  html { scroll-padding-top: 14rem; }
+
+  @media (max-width: 40rem) {
+    html { scroll-padding-top: 17rem; }
+  }
 
   body {
     font-family: var(--font-mono);
@@ -457,12 +461,16 @@ __FONT_FACE_CSS__
   }
 
   .tableControls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: grid;
     grid-template-columns: auto auto;
     justify-content: start;
     align-items: start;
     gap: var(--space-s) var(--space-xl);
     padding: var(--space-s) 0;
+    background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
     font-size: 0.8125rem;
   }
@@ -631,9 +639,7 @@ __FONT_FACE_CSS__
   .tableScroll {
     content-visibility: auto;
     contain-intrinsic-size: auto 20rem;
-    max-height: 75dvh;
-    overflow: auto;
-    scroll-padding-top: 3rem;
+    overflow-x: auto;
     scroll-padding-left: 16rem;
   }
 
@@ -661,20 +667,26 @@ __FONT_FACE_CSS__
     white-space: nowrap;
   }
 
+  .modelTable-head {
+    position: relative;
+    z-index: 5;
+  }
+
   .modelTable-headCell {
-    position: sticky;
-    top: 0;
-    z-index: 2;
     background: var(--color-surface);
-    box-shadow: inset 0 -1px 0 var(--color-border);
+    box-shadow:
+      0 -2px 0 var(--color-bg),
+      inset 0 -1px 0 var(--color-border);
   }
 
   .modelTable-headCell-isSortable { padding: 0; }
 
   .modelTable-headCell--first {
+    position: sticky;
     left: 0;
     z-index: 3;
     box-shadow:
+      0 -2px 0 var(--color-bg),
       inset 0 -1px 0 var(--color-border),
       inset -1px 0 0 var(--color-border);
   }
@@ -931,7 +943,11 @@ __FONT_FACE_CSS__
     margin-top: var(--space-m);
     padding-top: var(--space-m);
     border-top: 1px solid var(--color-border);
-    scroll-margin-top: var(--space-l);
+    scroll-margin-top: 11rem;
+  }
+
+  @media (max-width: 40rem) {
+    .changesLog-entry { scroll-margin-top: 14rem; }
   }
 
   .changesLog-entry:first-child {
@@ -1248,10 +1264,40 @@ function sortTable(table, th, direction) {
   body.appendChild(frag);
 }
 
+const tableControls = document.querySelector(".tableControls");
 const filterInput = document.querySelector(".goFilter-input");
 const disclosures = Array.from(document.querySelectorAll("details.disclosure"));
 const tables = Array.from(document.querySelectorAll("table"));
 const tableScrolls = Array.from(document.querySelectorAll(".tableScroll"));
+let stickyFrame = 0;
+
+function updateStickyHeads() {
+  stickyFrame = 0;
+  if (!tableControls) { return; }
+  const controlsBottom = tableControls.getBoundingClientRect().bottom;
+  tables.forEach(function (table) {
+    const thead = table.tHead;
+    const tbody = table.tBodies[0];
+    if (!thead || !tbody) { return; }
+    const disclosure = table.closest("details.disclosure");
+    const headHeight = thead.offsetHeight;
+    if ((disclosure && !disclosure.open) || !headHeight) {
+      if (thead.style.transform) { thead.style.transform = ""; }
+      return;
+    }
+    const bodyRect = tbody.getBoundingClientRect();
+    const naturalTop = bodyRect.top - headHeight;
+    const raw = controlsBottom - naturalTop;
+    const offset = raw > 0 ? Math.min(raw, Math.max(0, bodyRect.height)) : 0;
+    thead.style.transform = offset > 0 ? "translateY(" + offset.toFixed(2) + "px)" : "";
+  });
+}
+
+function scheduleStickyHeads() {
+  if (!stickyFrame) {
+    stickyFrame = requestAnimationFrame(updateStickyHeads);
+  }
+}
 
 function collectState() {
   const openDisclosures = {};
@@ -1325,6 +1371,7 @@ function restoreScroll(savedY) {
       tableScrolls.forEach(function (element) {
         element.style.contentVisibility = "";
       });
+      updateStickyHeads();
     });
   });
 }
@@ -1387,31 +1434,40 @@ function restoreState() {
     window.history.scrollRestoration = "auto";
   }
   openDisclosureForHash(true);
+  updateStickyHeads();
   setTimeout(function () { isRestoring = false; }, 0);
 }
 
 restoreState();
+updateStickyHeads();
 
 window.addEventListener("hashchange", function () {
   openDisclosureForHash(false);
+  updateStickyHeads();
   saveState();
 });
 
 if (filterInput) {
-  filterInput.addEventListener("change", saveState);
+  filterInput.addEventListener("change", function () {
+    updateStickyHeads();
+    saveState();
+  });
 }
 disclosures.forEach(function (disclosure) {
   disclosure.addEventListener("toggle", function () {
+    updateStickyHeads();
     if (!isRestoring) { saveState(); }
   });
 });
 
 let scrollTimer = 0;
 window.addEventListener("scroll", function () {
+  scheduleStickyHeads();
   if (isRestoring) { return; }
   clearTimeout(scrollTimer);
   scrollTimer = setTimeout(saveState, 100);
 }, { passive: true });
+window.addEventListener("resize", scheduleStickyHeads, { passive: true });
 window.addEventListener("pagehide", saveState);
 // Re-apply saved UI state on every pageshow so non-bfcache back navigations
 // cannot overwrite checkbox or scroll state after synchronous script execution.
@@ -1942,7 +1998,7 @@ def _deal_table(
         f"{_request_scale_style(request_scale)}>"
         f'<caption class="modelTable-caption">{_esc(caption)} '
         f"{_REQUEST_CAPTION}</caption>"
-        f"<thead>{head}</thead>"
+        f'<thead class="modelTable-head">{head}</thead>'
         f"<tbody>{rows}</tbody>"
         f"</table>"
     )
@@ -1978,7 +2034,7 @@ def _all_models_table(
         f"All tracked models from models.dev and the Go console. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
         f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
-        f"<thead>{head}</thead>"
+        f'<thead class="modelTable-head">{head}</thead>'
         f"<tbody>{rows}</tbody>"
         f"</table></div>"
     )
