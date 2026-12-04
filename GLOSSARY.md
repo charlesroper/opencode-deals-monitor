@@ -28,6 +28,10 @@ _Avoid_: Chart maximum, page maximum
 A collapsible section on the status page that holds a model table (`New`, `Free models`, `Limited time` or `All tracked models`) or **Recent changes**.
 _Avoid_: Panel, accordion, drawer
 
+**Table key**:
+The key inside the sticky controls bar above the **Disclosures** that explains **Request bar pairs**, **Last 7 days** flags, **Heat tiers** and **Trend** markers.
+_Avoid_: Legend bar, colour guide
+
 **Go filter**:
 The status-page toggle (`Show models not in Go`) that controls whether **Not in Go** models appear in tables.
 _Avoid_: Unavailable filter, row filter

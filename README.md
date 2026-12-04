@@ -49,9 +49,18 @@ command. One run follows six steps:
 ## The status page
 
 The page loads no third-party assets, works with JavaScript disabled and uses
-a few lines of inline JavaScript for sorting and session state.
+inline JavaScript for sorting, session state and a light/dark theme toggle.
 
-- **Disclosures.** New, Free models, Limited time and All tracked models start collapsed.
+- **Disclosures.** New, Free models, Limited time, All tracked models and
+  **Recent changes** start collapsed. Following a `#chg-...` fragment link
+  auto-opens **Recent changes** and scrolls to that entry.
+- **Sticky controls and table heads.** The **Table key** and **Go filter** stick
+  to the top of the viewport. Tables scroll inside bounded regions with sticky
+  column headers and a sticky `Model` column.
+- **Theme toggle.** Follows the system `prefers-color-scheme` by default.
+  JavaScript injects a floating top-right two-state toggle that saves an
+  override in `localStorage` and clears it when clicked back to the system
+  theme. Nothing is rendered when JavaScript is disabled.
 - **Sorting.** Every table opens sorted by Go monthly allowance, largest first.
   Click any column to re-sort; ties fall back to Go order. The paired
   **Estimated requests** column sorts by its Go estimate, then its Go Plus

@@ -1987,11 +1987,13 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
 
     from opencode_monitor.html_builder import _STYLESHEET
 
-    dark_marker = "@media (prefers-color-scheme: dark)"
-    light_css, dark_css = _STYLESHEET.split(dark_marker, 1)
-    token_re = re.compile(r"--(color-[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;")
-    light_tokens = dict(token_re.findall(light_css))
-    dark_tokens = {**light_tokens, **dict(token_re.findall(dark_css))}
+    token_re = re.compile(
+        r"--(color-[a-z0-9-]+):\s*light-dark\(\s*(#[0-9a-fA-F]{6})\s*,\s*(#[0-9a-fA-F]{6})\s*\)\s*;"
+    )
+    matches = token_re.findall(_STYLESHEET)
+    assert matches, "Expected light-dark() color tokens in _STYLESHEET"
+    light_tokens = {name: light for name, light, _ in matches}
+    dark_tokens = {name: dark for name, _, dark in matches}
 
     bg_names = [
         "color-bg",

@@ -7,7 +7,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const repoRoot = path.resolve(import.meta.dirname, '..');
-const tmpPublic = fs.mkdtempSync(path.join(os.tmpdir(), 'opencode-browser-test-'));
+const skipRender = process.argv.includes('--skip-render');
+const tmpPublic = skipRender ? null : fs.mkdtempSync(path.join(os.tmpdir(), 'opencode-browser-test-'));
+const serveDir = skipRender ? path.join(repoRoot, 'public') : tmpPublic;
 
 const shotIdx = process.argv.indexOf('--screenshots');
 const shotDir = shotIdx >= 0
@@ -19,12 +21,14 @@ if (shotDir) {
   fs.mkdirSync(shotDir, { recursive: true });
 }
 
-// Build fresh HTML from current src + saved data/ so tests always exercise latest code.
-execFileSync('uv', ['run', 'opencode-monitor', '--render-only'], {
-  cwd: repoRoot,
-  env: { ...process.env, PUBLIC_DIR: tmpPublic },
-  stdio: 'pipe',
-});
+if (!skipRender) {
+  // Build fresh HTML from current src + saved data/ so tests always exercise latest code.
+  execFileSync('uv', ['run', 'opencode-monitor', '--render-only'], {
+    cwd: repoRoot,
+    env: { ...process.env, PUBLIC_DIR: serveDir },
+    stdio: 'pipe',
+  });
+}
 
 const browsersPath = path.join(os.homedir(), '.config/agent/browsers.json');
 const browsers = JSON.parse(fs.readFileSync(browsersPath, 'utf8'));
@@ -38,8 +42,8 @@ const server = http.createServer((req, res) => {
     return;
   }
   const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-  const fp = path.join(tmpPublic, rel);
-  if (!fp.startsWith(tmpPublic) || !fs.existsSync(fp)) {
+  const fp = path.join(serveDir, rel);
+  if (!fp.startsWith(serveDir) || !fs.existsSync(fp)) {
     res.writeHead(404);
     res.end('Not found');
     return;
@@ -825,6 +829,78 @@ try {
     await context.close();
   }
 
+  // 6d. High-DPI (DPR 3) sticky border separation and balanced H1 line break at 390px
+  {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 3,
+      colorScheme: 'dark',
+    });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+
+    const h1Lines = await page.locator('h1').evaluate((h1) => {
+      const node = h1.firstChild;
+      const text = node?.textContent || '';
+      const dealsAt = text.indexOf('Deals');
+      if (dealsAt <= 0) { return null; }
+      const r1 = document.createRange();
+      r1.setStart(node, 0);
+      r1.setEnd(node, dealsAt - 1);
+      const r2 = document.createRange();
+      r2.setStart(node, dealsAt);
+      r2.setEnd(node, text.length);
+      return {
+        textWrap: getComputedStyle(h1).textWrap,
+        line1Rects: r1.getClientRects().length,
+        line1Bottom: r1.getBoundingClientRect().bottom,
+        line2Rects: r2.getClientRects().length,
+        line2Top: r2.getBoundingClientRect().top,
+      };
+    });
+    assert.ok(h1Lines, 'Expected "Deals" in H1 text');
+    assert.equal(h1Lines.textWrap, 'balance');
+    assert.equal(h1Lines.line1Rects, 1, `H1 before "Deals" must fit one line at 390px: ${JSON.stringify(h1Lines)}`);
+    assert.equal(h1Lines.line2Rects, 1, `H1 from "Deals" onward must fit one line at 390px: ${JSON.stringify(h1Lines)}`);
+    assert.ok(h1Lines.line2Top >= h1Lines.line1Bottom - 2, `H1 must wrap before "Deals" at 390px: ${JSON.stringify(h1Lines)}`);
+
+    const allDisclosure = disclosureFor(page, 'all-models-heading');
+    await allDisclosure.locator('summary').click();
+    const dpr3Metrics = await allDisclosure.locator('.tableScroll').evaluate((scrollBox) => {
+      scrollBox.scrollTop = 240;
+      scrollBox.scrollLeft = 110;
+      const table = scrollBox.querySelector('table');
+      const tableStyle = getComputedStyle(table);
+      const headCell = table.querySelector('thead th');
+      const box = scrollBox.getBoundingClientRect();
+      const headRect = headCell.getBoundingClientRect();
+      return {
+        borderCollapse: tableStyle.borderCollapse,
+        borderSpacing: tableStyle.borderSpacing,
+        headBoxShadow: getComputedStyle(headCell).boxShadow,
+        boxTop: box.top,
+        headTop: headRect.top,
+      };
+    });
+    assert.equal(dpr3Metrics.borderCollapse, 'separate', 'Tables must use separate borders to avoid 1px sticky gaps');
+    assert.equal(dpr3Metrics.borderSpacing, '0px');
+    assert.ok(Math.abs(dpr3Metrics.headTop - dpr3Metrics.boxTop) <= 1, `DPR 3 sticky thead top mismatch: ${JSON.stringify(dpr3Metrics)}`);
+    assert.notEqual(dpr3Metrics.headBoxShadow, 'none', 'Sticky thead cells must retain top mask shadow');
+
+    if (shotDir) {
+      await allDisclosure.locator('summary').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+      await page.evaluate(() => window.scrollBy(0, -210));
+      const dpr3Shot = path.join(shotDir, 'dark-390-dpr3-sticky.png');
+      await page.screenshot({ path: dpr3Shot, fullPage: false });
+      console.log(`SCREENSHOT: ${dpr3Shot}`);
+    }
+
+    assert.deepEqual(errors, [], 'DPR 3 check must not log errors');
+    await context.close();
+  }
+
   // 7. Light & dark reflow check across required viewports (and optional --screenshots)
   {
     const viewports = [
@@ -889,6 +965,21 @@ try {
           const changesShot = path.join(shotDir, `${colorScheme}-${vp.width}-changes.png`);
           await page.screenshot({ path: changesShot, fullPage: false });
           console.log(`SCREENSHOT: ${changesShot}`);
+          await changesDisclosure.locator('summary').click();
+
+          const allShotDisclosure = disclosureFor(page, 'all-models-heading');
+          if (!(await allShotDisclosure.evaluate((d) => d.open))) {
+            await allShotDisclosure.locator('summary').click();
+          }
+          await allShotDisclosure.locator('.tableScroll').evaluate((scrollBox) => {
+            scrollBox.scrollIntoView({ block: 'center' });
+            scrollBox.scrollTop = 240;
+            scrollBox.scrollLeft = 200;
+          });
+          const tableShot = path.join(shotDir, `${colorScheme}-${vp.width}-scrolled-table.png`);
+          await page.screenshot({ path: tableShot, fullPage: false });
+          console.log(`SCREENSHOT: ${tableShot}`);
+          await allShotDisclosure.locator('summary').click();
         }
       }
       assert.deepEqual(errors, [], `${colorScheme} reflow check must have no page errors`);
@@ -900,5 +991,7 @@ try {
 } finally {
   await browser.close();
   server.close();
-  fs.rmSync(tmpPublic, { recursive: true, force: true });
+  if (tmpPublic) {
+    fs.rmSync(tmpPublic, { recursive: true, force: true });
+  }
 }

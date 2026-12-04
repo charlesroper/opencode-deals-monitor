@@ -257,36 +257,6 @@ _FONT_FACE_CSS = "".join(
   }
 """
 
-_DARK_COLOR_TOKENS = """\
-      --color-bg: #141414;
-      --color-surface: #1e1e1e;
-      --color-text: #f2f2f2;
-      --color-text-muted: #b8b8b8;
-      --color-border: #6e6e6e;
-      --color-notice-bg: #2b2617;
-      --color-tier1-bg: #33311a;
-      --color-tier2-bg: #312711;
-      --color-tier3-bg: #2f1e11;
-      --color-tier4-bg: #2e2229;
-      --color-tier5-bg: #1d2a32;
-      --color-new-bg: #112721;
-      --color-changed-bg: #192131;
-      --color-tier1-accent: #f0e442;
-      --color-tier2-accent: #e69f00;
-      --color-tier3-accent: #d55e00;
-      --color-tier4-accent: #cc79a7;
-      --color-tier5-accent: #56b4e9;
-      --color-new-accent: #009e73;
-      --color-changed-accent: #3b73e0;
-      --color-up: #00c28d;
-      --color-down: #ff7c14;
-      --color-score-ring: #0cce6b;
-      --color-request-go: #7cc7ef;
-      --color-request-go-plus: #ffb000;
-      --color-request-track: #3a3a3a;
-      --color-request-track-border: #8a8a8a;
-"""
-
 _STYLESHEET = """
 @layer reset, tokens, base, layout, components;
 
@@ -298,37 +268,35 @@ _STYLESHEET = """
 }
 
 @layer tokens {
-  :root { color-scheme: light dark; }
-
-  :root,
-  :root[data-theme="light"] {
-    --color-bg: #ffffff;
-    --color-surface: #f7f7f7;
-    --color-text: #1a1a1a;
-    --color-text-muted: #565656;
-    --color-border: #767676;
-    --color-notice-bg: #fff4d6;
-    --color-tier1-bg: #f8f3e6;
-    --color-tier2-bg: #fbf1e6;
-    --color-tier3-bg: #f8ece6;
-    --color-tier4-bg: #f6edf2;
-    --color-tier5-bg: #e6f1f8;
-    --color-new-bg: #e6f2ef;
-    --color-changed-bg: #e8edfb;
-    --color-tier1-accent: #e0c200;
-    --color-tier2-accent: #c86800;
-    --color-tier3-accent: #8f2900;
-    --color-tier4-accent: #9e4279;
-    --color-tier5-accent: #0077b6;
-    --color-new-accent: #00664a;
-    --color-changed-accent: #1d4ed8;
-    --color-up: #00664a;
-    --color-down: #8f2900;
-    --color-score-ring: #009e4f;
-    --color-request-go: #005f8f;
-    --color-request-go-plus: #8a5a00;
-    --color-request-track: #e4e4e4;
-    --color-request-track-border: #767676;
+  :root {
+    color-scheme: light dark;
+    --color-bg: light-dark(#ffffff, #141414);
+    --color-surface: light-dark(#f7f7f7, #1e1e1e);
+    --color-text: light-dark(#1a1a1a, #f2f2f2);
+    --color-text-muted: light-dark(#565656, #b8b8b8);
+    --color-border: light-dark(#767676, #6e6e6e);
+    --color-notice-bg: light-dark(#fff4d6, #2b2617);
+    --color-tier1-bg: light-dark(#f8f3e6, #33311a);
+    --color-tier2-bg: light-dark(#fbf1e6, #312711);
+    --color-tier3-bg: light-dark(#f8ece6, #2f1e11);
+    --color-tier4-bg: light-dark(#f6edf2, #2e2229);
+    --color-tier5-bg: light-dark(#e6f1f8, #1d2a32);
+    --color-new-bg: light-dark(#e6f2ef, #112721);
+    --color-changed-bg: light-dark(#e8edfb, #192131);
+    --color-tier1-accent: light-dark(#e0c200, #f0e442);
+    --color-tier2-accent: light-dark(#c86800, #e69f00);
+    --color-tier3-accent: light-dark(#8f2900, #d55e00);
+    --color-tier4-accent: light-dark(#9e4279, #cc79a7);
+    --color-tier5-accent: light-dark(#0077b6, #56b4e9);
+    --color-new-accent: light-dark(#00664a, #009e73);
+    --color-changed-accent: light-dark(#1d4ed8, #3b73e0);
+    --color-up: light-dark(#00664a, #00c28d);
+    --color-down: light-dark(#8f2900, #ff7c14);
+    --color-score-ring: light-dark(#009e4f, #0cce6b);
+    --color-request-go: light-dark(#005f8f, #7cc7ef);
+    --color-request-go-plus: light-dark(#8a5a00, #ffb000);
+    --color-request-track: light-dark(#e4e4e4, #3a3a3a);
+    --color-request-track-border: light-dark(#767676, #8a8a8a);
     --radius-pill: 999px;
     --font-mono: "Iosevka Charon Mono Subset", "Iosevka Fallback",
                  ui-monospace, "Cascadia Mono", SFMono-Regular, Menlo,
@@ -345,15 +313,7 @@ _STYLESHEET = """
   }
 
   :root[data-theme="light"] { color-scheme: light; }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-__DARK_COLOR_TOKENS__    }
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-__DARK_COLOR_TOKENS__  }
+  :root[data-theme="dark"] { color-scheme: dark; }
 }
 
 @layer base {
@@ -1100,8 +1060,7 @@ __FONT_FACE_CSS__
 """
 
 _STYLESHEET = (
-    _STYLESHEET.replace("__DARK_COLOR_TOKENS__", _DARK_COLOR_TOKENS)
-    .replace("__FAVICON_AA__", _FAVICON_AA)
+    _STYLESHEET.replace("__FAVICON_AA__", _FAVICON_AA)
     .replace("__FAVICON_BRAVE__", _FAVICON_BRAVE)
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__ICON_FEED__", _ICON_FEED)
