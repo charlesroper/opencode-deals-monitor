@@ -2196,7 +2196,7 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
         "span",
         "a",
     ]
-    source_link = scores_line.select_one(".pageFooter-sourceLink")
+    source_link = scores_line.select_one(".pageFooter-link--source")
     assert source_link is not None
     assert source_link.get("href") == repo_link.get("href")
     assert len(scores_line.find_all("a")) == 2
@@ -2208,7 +2208,7 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     ]
     byline = footer.select_one(".pageFooter-byline")
     assert byline is not None
-    byline_link = byline.select_one(".pageFooter-bylineLink")
+    byline_link = byline.select_one(".pageFooter-link--byline")
     assert byline_link is not None
     assert byline_link["href"] == "https://charlesroper.com/"
     assert byline_link["target"] == "_blank"

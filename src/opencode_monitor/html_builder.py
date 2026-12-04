@@ -726,7 +726,7 @@ __FONT_FACE_CSS__
   .requestBars-fill {
     display: block;
     height: 100%;
-    width: 0;
+    width: 0; /* Fallback when CSS log() is unsupported. */
     border-radius: inherit;
     width: max(
       2px,
@@ -799,14 +799,14 @@ __FONT_FACE_CSS__
     box-shadow: inset 0 -2px 0 var(--color-text);
   }
 
-  .modelTable-sort-icon {
+  .modelTable-sortIcon {
     flex: none;
     width: 0.75em;
     height: 1em;
     color: var(--color-text-muted);
   }
 
-  .modelTable-sort-icon-isActive {
+  .modelTable-sortIcon-isActive {
     color: var(--color-text);
   }
 
@@ -1076,7 +1076,7 @@ __FONT_FACE_CSS__
 
   /* Overhang the 18px text row without changing its height. */
   .pageFooter-scoresLabel,
-  .pageFooter-sourceLink {
+  .pageFooter-link--source {
     margin-block: calc((1.5em - 1.5rem) / 2);
   }
 
@@ -1091,7 +1091,7 @@ __FONT_FACE_CSS__
     min-height: 1.5rem;
   }
 
-  .pageFooter-sourceLink {
+  .pageFooter-link--source {
     min-height: 1.5rem;
     margin-left: var(--space-s);
   }
@@ -1117,7 +1117,7 @@ __FONT_FACE_CSS__
     font-size: 0.75rem;
   }
 
-  .pageFooter-bylineLink {
+  .pageFooter-link--byline {
     min-height: 1.5rem;
     margin-block: calc((1.5em - 1.5rem) / 2);
   }
@@ -1287,9 +1287,9 @@ function syncHeaderState(th) {
   const isDesc = sort === "descending";
   button.classList.toggle("modelTable-sort-isAsc", isAsc);
   button.classList.toggle("modelTable-sort-isDesc", isDesc);
-  const icon = button.querySelector(".modelTable-sort-icon");
+  const icon = button.querySelector(".modelTable-sortIcon");
   if (icon) {
-    icon.classList.toggle("modelTable-sort-icon-isActive", isAsc || isDesc);
+    icon.classList.toggle("modelTable-sortIcon-isActive", isAsc || isDesc);
     icon.innerHTML = isAsc
       ? SORT_ICON_PATHS.ascending
       : isDesc ? SORT_ICON_PATHS.descending : SORT_ICON_PATHS.none;
@@ -1398,7 +1398,7 @@ tables.forEach(function (table) {
         th.removeAttribute("aria-label");
       }
       const icon = document.createElementNS(SORT_SVG_NS, "svg");
-      icon.classList.add("modelTable-sort-icon");
+      icon.classList.add("modelTable-sortIcon");
       icon.setAttribute("viewBox", "0 0 12 16");
       icon.setAttribute("width", "12");
       icon.setAttribute("height", "16");
@@ -2420,9 +2420,9 @@ destinations where they exist. External links open in a new tab.</p>
 href="{_PAGESPEED_URL}" target="_blank" rel="noopener noreferrer"
 aria-label="{_PAGESPEED_LABEL}">PageSpeed Insights</a><span aria-hidden="true">:</span></span>
 {_PAGESPEED_SCORES}
-<a class="pageFooter-link pageFooter-sourceLink" href="{_REPO_URL}"
+<a class="pageFooter-link pageFooter-link--source" href="{_REPO_URL}"
 target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a></p>
-<p class="pageFooter-byline"><a class="pageFooter-link pageFooter-bylineLink"
+<p class="pageFooter-byline"><a class="pageFooter-link pageFooter-link--byline"
 href="{_BYLINE_URL}" target="_blank"
 rel="noopener noreferrer">{_BYLINE_ICON}A little project by Charles Roper</a></p>
 </footer>

@@ -242,7 +242,7 @@ try {
       total: ths.length,
       sortable: ths.filter((th) => Boolean(th.dataset.sortId)).length,
       buttons: ths.filter((th) => th.querySelector('button[type="button"].modelTable-sort')).length,
-      icons: ths.filter((th) => th.querySelector('button svg.modelTable-sort-icon[aria-hidden="true"]')).length,
+      icons: ths.filter((th) => th.querySelector('button svg.modelTable-sortIcon[aria-hidden="true"]')).length,
       linksPlain: ths
         .filter((th) => th.textContent.trim() === 'Links')
         .every((th) => !th.querySelector('button') && !th.hasAttribute('aria-sort') && !th.classList.contains('modelTable-headCell-isSortable')),
@@ -259,7 +259,7 @@ try {
         .filter((th) => th.dataset.sortId === 'go-monthly')
         .every((th) => th.getAttribute('aria-sort') === 'descending'
           && th.querySelector('button')?.classList.contains('modelTable-sort-isDesc')
-          && th.querySelector('svg')?.classList.contains('modelTable-sort-icon-isActive')),
+          && th.querySelector('svg')?.classList.contains('modelTable-sortIcon-isActive')),
     }));
     assert.ok(headerStats.sortable > 0 && headerStats.sortable < headerStats.total, `Expected sortable and non-sortable headers, got ${JSON.stringify(headerStats)}`);
     assert.equal(headerStats.buttons, headerStats.sortable, 'Every sortable th must get a sort button');
@@ -332,10 +332,10 @@ try {
       const scoresEl = document.querySelector('.pageFooter-scores');
       const scores = rect(scoresEl);
       const circle = rect(document.querySelector('.pageFooter-score'));
-      const source = rect(document.querySelector('.pageFooter-sourceLink'));
+      const source = rect(document.querySelector('.pageFooter-link--source'));
       const bylineEl = document.querySelector('.pageFooter-byline');
       const byline = rect(bylineEl);
-      const bylineLink = rect(document.querySelector('.pageFooter-bylineLink'));
+      const bylineLink = rect(document.querySelector('.pageFooter-link--byline'));
       const bylineIcon = rect(document.querySelector('.pageFooter-bylineIcon'));
       return {
         scores,
