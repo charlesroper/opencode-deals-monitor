@@ -333,20 +333,36 @@ try {
       const scores = rect(scoresEl);
       const circle = rect(document.querySelector('.pageFooter-score'));
       const source = rect(document.querySelector('.pageFooter-sourceLink'));
+      const bylineEl = document.querySelector('.pageFooter-byline');
+      const byline = rect(bylineEl);
+      const bylineLink = rect(document.querySelector('.pageFooter-bylineLink'));
+      const bylineIcon = rect(document.querySelector('.pageFooter-bylineIcon'));
       return {
         scores,
         lineHeight: parseFloat(getComputedStyle(scoresEl).lineHeight),
         circle,
         source,
+        byline,
+        bylineLineHeight: parseFloat(getComputedStyle(bylineEl).lineHeight),
+        bylineLink,
+        bylineIcon,
         circleCenter: circle.top + circle.height / 2,
         scoresCenter: scores.top + scores.height / 2,
         sourceCenter: source.top + source.height / 2,
+        bylineCenter: byline.top + byline.height / 2,
+        bylineIconCenter: bylineIcon.top + bylineIcon.height / 2,
       };
     });
     assert.ok(Math.abs(footerRhythm.scores.height - footerRhythm.lineHeight) <= 0.5, `Footer score row must stay one text line high, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.circleCenter - footerRhythm.scoresCenter) <= 1, `Footer score circles must centre on the score row, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.sourceCenter - footerRhythm.scoresCenter) <= 1, `Footer source link must sit inline with the score row, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(footerRhythm.source.left > footerRhythm.circle.right, `Footer source link must sit right of the score circles, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(footerRhythm.byline.top > footerRhythm.scores.bottom, `Footer byline must sit below the score row, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(footerRhythm.bylineLink.height >= 24, `Footer byline link must be >= 24px tall, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.bylineIcon.height - 28) <= 0.5, `Footer byline icon must match 1.75rem (28px) score circles, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.bylineIconCenter - footerRhythm.bylineCenter) <= 1, `Footer byline icon must centre on the byline row, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.bylineIcon.left - footerRhythm.bylineLink.left) <= 1, `Footer byline icon must sit at the start of the link, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(footerRhythm.bylineIcon.right < footerRhythm.bylineLink.right, `Footer byline text must follow the icon, got ${JSON.stringify(footerRhythm)}`);
     await firstDisclosure.locator('summary').click();
 
     // Verify sorting works across all four tables

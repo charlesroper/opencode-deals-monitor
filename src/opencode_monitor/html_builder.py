@@ -91,6 +91,40 @@ _GITHUB_ICON = (
     '16 8c0-4.42-3.58-8-8-8"/></svg>'
 )
 
+_BYLINE_URL = "https://charlesroper.com/"
+_BYLINE_ICON = (
+    '<svg class="pageFooter-bylineIcon" viewBox="-2 -2 104 104" width="28" height="28" '
+    'aria-hidden="true">'
+    "<defs>"
+    '<g id="cr-letters">'
+    '<path d="M 43.5 57.5 C 39 66.5 32.5 73.5 25 73.5 C 17 73.5 13.8 66.5 15 57.5 '
+    "C 16.5 46.5 25.5 26 38.5 26 C 44.5 26 47.2 29.8 45.5 35 C 44 40 41 46.5 37 46.5 "
+    "C 34.5 46.5 33.2 44.8 34.5 43 C 36 40.5 38.5 38.2 39.2 35.5 C 39.8 33 38.8 32 37 32 "
+    "C 29.5 32 23.2 46.5 22 57.5 C 21.2 64 23 67.5 27 67.5 C 33 67.5 38 62.5 42 56.5 "
+    'C 42.8 55.4 44.3 56.3 43.5 57.5 Z"/>'
+    '<path d="M 58.3 34.5 C 59 31.8 65.2 33 64.5 36.2 C 61.5 48 56.8 61.5 53 73.5 '
+    'C 52 76 47.4 75.2 47.6 72.4 C 51.2 60 55.4 46.5 58.3 34.5 Z"/>'
+    '<path d="M 47.2 43.5 C 46.5 34.5 56.5 22 72 22 C 81 22 86 26.5 85.5 32.5 '
+    "C 85 39.5 80.5 44.5 73 47.5 C 65.5 51 56.5 54.5 48.5 56 C 46.2 56.2 46 52.8 48 52.2 "
+    "C 55.5 50.2 64 46.5 70.5 42.5 C 75.5 39.2 76.8 36 75.5 33 C 74.5 30 73 28.5 70.5 28.5 "
+    'C 59.5 28.5 52.5 36.5 51.5 44 C 51 46.2 47.4 45.8 47.2 43.5 Z"/>'
+    '<path d="M 64.5 50.5 C 68.5 59.5 74.5 69.5 81.5 74 C 86.5 77 91 76.5 94.5 73.5 '
+    "C 95.8 72.4 96.8 73.8 95.2 75.6 C 90.5 80.5 83.5 81.5 76.5 78 "
+    'C 68.5 74 62 64.5 56.5 53 Z"/>'
+    "</g>"
+    '<mask id="cr-ring-mask">'
+    '<rect x="-2" y="-2" width="104" height="104" fill="white"/>'
+    '<use href="#cr-letters" fill="black" stroke="black" stroke-width="6.4" '
+    'stroke-linejoin="round" stroke-linecap="round"/>'
+    "</mask>"
+    "</defs>"
+    '<path d="M 47 10 A 40 40 0 1 1 47 90 A 40 40 0 1 1 47 10 Z '
+    'M 47 18.5 A 31.5 31.5 0 1 0 47 81.5 A 31.5 31.5 0 1 0 47 18.5 Z" '
+    'fill="currentColor" fill-rule="evenodd" mask="url(#cr-ring-mask)"/>'
+    '<use href="#cr-letters" fill="currentColor"/>'
+    "</svg>"
+)
+
 # Inline site and destination icons. Embedded as data URIs so the page keeps
 # making no external asset requests.
 _FAVICON_SITE = (
@@ -1074,6 +1108,25 @@ __FONT_FACE_CSS__
     background: var(--color-new-bg);
     color: var(--color-up);
     font-weight: 700;
+  }
+
+  .pageFooter-byline {
+    display: flex;
+    align-items: center;
+    margin-top: var(--space-m);
+    font-size: 0.75rem;
+  }
+
+  .pageFooter-bylineLink {
+    min-height: 1.5rem;
+    margin-block: calc((1.5em - 1.5rem) / 2);
+  }
+
+  .pageFooter-bylineIcon {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-block: calc((1.5em - 1.75rem) / 2);
   }
 
 }
@@ -2369,6 +2422,9 @@ aria-label="{_PAGESPEED_LABEL}">PageSpeed Insights</a><span aria-hidden="true">:
 {_PAGESPEED_SCORES}
 <a class="pageFooter-link pageFooter-sourceLink" href="{_REPO_URL}"
 target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a></p>
+<p class="pageFooter-byline"><a class="pageFooter-link pageFooter-bylineLink"
+href="{_BYLINE_URL}" target="_blank"
+rel="noopener noreferrer">{_BYLINE_ICON}A little project by Charles Roper</a></p>
 </footer>
 </div>
 <script>{_SCRIPT}</script>

@@ -2204,7 +2204,23 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
         ["pageFooter-text"],
         ["pageFooter-text"],
         ["pageFooter-scores"],
+        ["pageFooter-byline"],
     ]
+    byline = footer.select_one(".pageFooter-byline")
+    assert byline is not None
+    byline_link = byline.select_one(".pageFooter-bylineLink")
+    assert byline_link is not None
+    assert byline_link["href"] == "https://charlesroper.com/"
+    assert byline_link["target"] == "_blank"
+    assert byline_link["rel"] == ["noopener", "noreferrer"]
+    assert byline_link.get_text(" ", strip=True) == "A little project by Charles Roper"
+    assert byline_link.select_one(".visuallyHidden") is None
+    byline_svg = byline_link.select_one("svg.pageFooter-bylineIcon")
+    assert byline_svg is not None
+    assert byline_link.contents[0] is byline_svg
+    assert byline_svg.get("aria-hidden") == "true"
+    assert byline_svg.select_one("#cr-letters") is not None
+    assert byline_svg.select_one("#cr-ring-mask") is not None
 
 
 def test_stylesheet_follows_maintainable_css_rules() -> None:
