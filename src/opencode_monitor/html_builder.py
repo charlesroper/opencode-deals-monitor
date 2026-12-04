@@ -358,11 +358,7 @@ __DARK_COLOR_TOKENS__  }
 
 @layer base {
 __FONT_FACE_CSS__
-  html { scroll-padding-top: 8rem; }
-
-  @media (max-width: 40rem) {
-    html { scroll-padding-top: 13rem; }
-  }
+  html { scroll-padding-top: var(--space-l); }
 
   body {
     font-family: var(--font-mono);
@@ -372,10 +368,11 @@ __FONT_FACE_CSS__
     color: var(--color-text);
   }
 
-  h1 { font-size: 1.5rem; line-height: 1.25; }
+  h1 { font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
   h2 { font-size: 1.25rem; line-height: 1.3; }
   h3 { font-size: 1rem; line-height: 1.4; }
   h4 { font-size: 0.9375rem; line-height: 1.4; }
+  p { text-wrap: pretty; }
 
   a { color: var(--color-text); text-decoration: underline; }
 
@@ -460,16 +457,12 @@ __FONT_FACE_CSS__
   }
 
   .tableControls {
-    position: sticky;
-    top: 0;
-    z-index: 10;
     display: grid;
     grid-template-columns: auto auto;
     justify-content: start;
     align-items: start;
     gap: var(--space-s) var(--space-xl);
     padding: var(--space-s) 0;
-    background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
     font-size: 0.8125rem;
   }
@@ -938,11 +931,7 @@ __FONT_FACE_CSS__
     margin-top: var(--space-m);
     padding-top: var(--space-m);
     border-top: 1px solid var(--color-border);
-    scroll-margin-top: 8rem;
-  }
-
-  @media (max-width: 40rem) {
-    .changesLog-entry { scroll-margin-top: 13rem; }
+    scroll-margin-top: var(--space-l);
   }
 
   .changesLog-entry:first-child {

@@ -77,15 +77,14 @@ function trackPageErrors(page) {
   return errors;
 }
 
-async function assertClearsStickyBar(locator, msg) {
+async function assertInViewport(locator, msg) {
   const rect = await locator.evaluate((el) => {
     const r = el.getBoundingClientRect();
-    const bar = document.querySelector('.tableControls').getBoundingClientRect();
-    return { top: r.top, bottom: r.bottom, barBottom: bar.bottom, vh: window.innerHeight };
+    return { top: r.top, bottom: r.bottom, vh: window.innerHeight };
   });
   assert.ok(
-    rect.top >= rect.barBottom - 1 && rect.bottom <= rect.vh,
-    `${msg} must clear sticky .tableControls, got ${JSON.stringify(rect)}`,
+    rect.top >= -1 && rect.bottom <= rect.vh,
+    `${msg} must sit inside viewport, got ${JSON.stringify(rect)}`,
   );
 }
 
@@ -429,7 +428,7 @@ try {
     );
     const hashScrollY = await page.evaluate(() => window.scrollY);
     assert.ok(hashScrollY > savedY + 100, `URL fragment must jump past savedY (${savedY}), got ${hashScrollY}`);
-    await assertClearsStickyBar(
+    await assertInViewport(
       page.locator(`#${lastEntryId} .changesLog-entryTitle`),
       'fragment target',
     );
@@ -451,15 +450,15 @@ try {
     await page.goto(crossOriginExternalUrl, { waitUntil: 'load' });
     await page.goto(`${baseUrl}#${lastEntryId}`, { waitUntil: 'load' });
     await page.waitForTimeout(50);
-    await assertClearsStickyBar(
+    await assertInViewport(
       page.locator(`#${lastEntryId} .changesLog-entryTitle`),
       'fragment target when Disclosure was already saved open',
     );
 
-    // Keyboard focus scrolling back up clears sticky .tableControls (WCAG 2.4.11)
+    // Keyboard focus scrolling back up keeps link visible in viewport (WCAG 2.4.11)
     const fifthRowLink = allDisclosure.locator('tbody tr:nth-child(5) th a');
     await fifthRowLink.focus();
-    await assertClearsStickyBar(fifthRowLink, 'focused link');
+    await assertInViewport(fifthRowLink, 'focused link');
 
     // Scrollable table region shows visible inset focus ring on keyboard Tab
     await assertTableScrollFocusOnTab(page, allDisclosure);
@@ -745,6 +744,12 @@ try {
     const allDisclosure = disclosureFor(page, 'all-models-heading');
     await allDisclosure.locator('summary').click();
 
+    assert.equal(
+      await page.evaluate(() => getComputedStyle(document.querySelector('.tableControls')).position),
+      'static',
+      '.tableControls must not stick over scrolled table heads',
+    );
+    await allDisclosure.locator('.tableScroll').evaluate((el) => el.scrollIntoView({ block: 'start' }));
     const stickyMetrics = await allDisclosure.locator('.tableScroll').evaluate((scrollBox) => {
       scrollBox.scrollTop = 250;
       scrollBox.scrollLeft = 400;
@@ -772,7 +777,7 @@ try {
     });
     assert.ok(stickyMetrics.scrollHeight > stickyMetrics.clientHeight, `All tracked models must scroll vertically: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(stickyMetrics.scrollWidth > stickyMetrics.clientWidth, `All tracked models must scroll horizontally: ${JSON.stringify(stickyMetrics)}`);
-    assert.ok(Math.abs(stickyMetrics.headModelTop - stickyMetrics.boxTop) <= 1, `Model thead must stick to top: ${JSON.stringify(stickyMetrics)}`);
+    assert.ok(stickyMetrics.headModelTop >= 0 && Math.abs(stickyMetrics.headModelTop - stickyMetrics.boxTop) <= 1, `Model thead must stick visibly at top: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(Math.abs(stickyMetrics.headGoTop - stickyMetrics.boxTop) <= 1, `Go monthly thead must stick to top: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(Math.abs(stickyMetrics.headModelLeft - stickyMetrics.boxLeft) <= 1, `Model thead must stick to left: ${JSON.stringify(stickyMetrics)}`);
     assert.ok(Math.abs(stickyMetrics.bodyModelLeft - stickyMetrics.boxLeft) <= 1, `Model tbody column must stick to left: ${JSON.stringify(stickyMetrics)}`);
@@ -799,7 +804,7 @@ try {
     assert.ok(mobileModelCol.width <= 165, `Mobile sticky Model column must cap at <= 10rem (~160px), got ${JSON.stringify(mobileModelCol)}`);
     assert.equal(mobileModelCol.whiteSpace, 'normal', 'Mobile sticky Model column must wrap long names');
 
-    await page.locator('#changes-heading').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await page.locator('.tableControls').evaluate((el) => el.scrollIntoView({ block: 'start' }));
     const toggleOverlap = await page.evaluate(() => {
       const btn = document.querySelector('.themeToggle').getBoundingClientRect();
       const overlaps = (rect) => !(
@@ -810,7 +815,7 @@ try {
         .filter((el) => overlaps(el.getBoundingClientRect()))
         .map((el) => el.textContent.trim());
     });
-    assert.deepEqual(toggleOverlap, [], `Theme toggle must not overlap sticky tableControls on 320px: ${JSON.stringify(toggleOverlap)}`);
+    assert.deepEqual(toggleOverlap, [], `Theme toggle must not overlap tableControls on 320px: ${JSON.stringify(toggleOverlap)}`);
 
     assert.deepEqual(errors, [], 'Sticky table check must not log errors');
     await context.close();
@@ -844,7 +849,7 @@ try {
           const secondEntryId = await page.locator('.changesLog-entry').nth(1).getAttribute('id');
           await page.goto(`${baseUrl}#${secondEntryId}`, { waitUntil: 'load' });
           await page.waitForTimeout(50);
-          await assertClearsStickyBar(
+          await assertInViewport(
             page.locator(`#${secondEntryId} .changesLog-entryTitle`),
             'mobile 390px fragment target',
           );
@@ -854,7 +859,7 @@ try {
           await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
           const mobileRowLink = mobileAll.locator('tbody tr:nth-child(5) th a');
           await mobileRowLink.focus();
-          await assertClearsStickyBar(mobileRowLink, 'mobile 390px focused link');
+          await assertInViewport(mobileRowLink, 'mobile 390px focused link');
         }
         if (colorScheme === 'dark' && vp.width === 1280) {
           const darkDisclosure = disclosureFor(page, 'all-models-heading');

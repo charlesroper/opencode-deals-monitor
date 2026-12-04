@@ -513,6 +513,8 @@ def test_row_colour_key_appears_above_tables() -> None:
     assert "pageshow" in page
     assert "location.hash" in page
     assert "position: sticky;" in page
+    assert "h1 { font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }" in page
+    assert "p { text-wrap: pretty; }" in page
     children = [child.name for child in main_el.find_all(recursive=False)]
     assert children.index("div") < children.index("details")
 
