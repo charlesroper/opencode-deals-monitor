@@ -8,7 +8,7 @@ Pushing to `main` runs `ci.yml` only; run `gh workflow run monitor.yml -f force=
 For monitor-state rebase conflicts, reseeding, and deployment verification, read `docs/agents/deploy.md`.
 
 Local runs and flags: README "Run it yourself". For local preview, run
-`node scripts/preview.mjs`; it rebuilds `public/` from saved `data/` files and
+`uv run python scripts/preview.py`; it rebuilds `public/` from saved `data/` files and
 starts or reuses the server on `127.0.0.1:8000`.
 
 ## Where things live

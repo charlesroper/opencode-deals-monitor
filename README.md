@@ -200,7 +200,7 @@ workflow pushes a keepalive commit when `main` has been idle for 45 days.
    local server:
 
    ```bash
-   node scripts/preview.mjs
+   uv run python scripts/preview.py
    ```
 
 6. Check Lighthouse scores. The script builds a compressed local copy and
