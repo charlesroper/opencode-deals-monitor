@@ -485,5 +485,20 @@
     "names": {
       "subqsavant14free": "SubQ Savant 1.4 Free"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-05:8cb275f13d",
+    "timestamp": "2026-12-05T17:16:40Z",
+    "title": "1 model started",
+    "added": [
+      "tinselalphafree"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "tinselalphafree": "Tinsel Alpha Free"
+    }
   }
 ]
