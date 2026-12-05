@@ -29,23 +29,6 @@ Each publishing run writes static files to `public/` and deploys them to GitHub 
 
 Quiet days write nothing and exit `0`, so the live site stays untouched.
 
-## How it works
-
-The run happens on GitHub Actions, in this public repository. A cron
-schedule starts it at 08:23 UTC each day. To start it by hand, open
-**Actions**, pick **Monitor**, then **Run workflow**. The optional `force`
-input rebuilds the site even when nothing changed.
-
-The runner installs Python 3.14 with `uv` and runs the `opencode-monitor`
-command. One run follows six steps:
-
-1. **Fetch.** Get `models.dev/api.json` and the Go console page. Both requests retry transient failures twice.
-2. **Parse.** Read the JSON directly. Read the console table with BeautifulSoup; the table ships complete in the HTML.
-3. **Merge.** Join on a normalised key, keep models found in only one source, and carry forward allowances and badges when the console scrape degrades.
-4. **Diff.** Compare with the last snapshot. Sort the result into models that started, changed or ended, and stamp each change with its date and trend.
-5. **Publish.** Stop on a quiet day and write nothing. Otherwise write state and history, run the link check, then write the Atom feed, status page, JSON snapshot, site icon and crawler metadata.
-6. **Deploy.** The workflow commits state changes, uploads the site and deploys it from a second job. GitHub sends a failure email.
-
 ## The status page
 
 The page loads no third-party assets, works with JavaScript disabled and uses
@@ -97,7 +80,7 @@ The status page targets WCAG 2.2 AA while keeping plain HTML usable without
 JavaScript:
 
 - **Colour and meaning.** Heat-tier row accents and light or dark
-  `prefers-color-scheme` themes use the colourblind-safe Okabe-Ito palette.
+  themes use the same colourblind-safe palette as the status page.
   Text tokens are tested to meet at least 4.5:1 contrast on every
   background, and every colour tint or symbol (`▲`, `▼`, **Not in Go**) is
   paired with visible or screen-reader text rather than colour alone. Request
@@ -115,6 +98,119 @@ JavaScript:
   plain `<th>` elements without dead buttons.
 - **Reflow.** Automated browser checks verify zero horizontal page overflow
   in light and dark modes from `320x568` (WCAG Reflow) up to `1280x800`.
+
+## How it works
+
+The run happens on GitHub Actions, in this public repository. A cron
+schedule starts it at 08:23 UTC each day. To start it by hand, open
+**Actions**, pick **Monitor**, then **Run workflow**. The optional `force`
+input rebuilds the site even when nothing changed.
+
+The runner installs Python 3.14 with `uv` and runs the `opencode-monitor`
+command. One run follows six steps:
+
+1. **Fetch.** Get `models.dev/api.json` and the Go console page. Both requests retry transient failures twice.
+2. **Parse.** Read the JSON directly. Read the console table with BeautifulSoup; the table ships complete in the HTML.
+3. **Merge.** Join on a normalised key, keep models found in only one source, and carry forward allowances and badges when the console scrape degrades.
+4. **Diff.** Compare with the last snapshot. Sort the result into models that started, changed or ended, and stamp each change with its date and trend.
+5. **Publish.** Stop on a quiet day and write nothing. Otherwise write state and history, run the link check, then write the Atom feed, status page, JSON snapshot, site icon and crawler metadata.
+6. **Deploy.** The workflow commits state changes. When a deploy happens and `pyproject.toml` is not already at today's UTC date, it bumps the CalVer version (`YYYY.M.D`) in `pyproject.toml` and `uv.lock`, commits it and re-renders the page. It then uploads the site and deploys it from a second job. On failure GitHub sends an email.
+
+## Set up the repository
+
+1. Create a public GitHub repository and push this code to `main`.
+2. Open **Settings**, then **Pages**, and set **Source** to **GitHub Actions**.
+3. Open your account's **Settings**, then **Notifications**, then **Actions**,
+   and turn on email alerts for failed workflow runs.
+4. Open **Actions**, pick **Monitor**, then **Run workflow** for the first run.
+   It seeds `data/state.json` and `data/history.json` and deploys the site.
+5. Add `https://<owner>.github.io/<repo>/feed.xml` to your feed reader, or
+   read `https://<owner>.github.io/<repo>/deals.json` from your scripts.
+
+The schedule runs daily at 08:23 UTC, off the hour to reduce cron jitter.
+GitHub disables schedules after 60 days without repository activity, so the
+workflow pushes a keepalive commit when `main` has been idle for 45 days.
+
+## Run it yourself
+
+### Set up
+
+1. Install [uv](https://docs.astral.sh/uv/).
+2. Sync the environment. The repository pins Python 3.14 in `.python-version`;
+   `uv` installs it:
+
+   ```bash
+   uv sync
+   ```
+
+### Run the monitor
+
+Try a run without writing anything:
+
+```bash
+uv run opencode-monitor --dry-run
+```
+
+`opencode-monitor` takes these flags:
+
+- `--dry-run`: print the computed diff without writing files.
+- `--force`: rebuild the public outputs even when nothing changed.
+- `--render-only`: rebuild `public/` from saved `data/` files without fetching.
+- `--verbose`: log quiet runs instead of exiting silently.
+- `--json-fixture=<path>`: read the models.dev payload from a local file.
+- `--html-fixture=<path>`: read the console page from a local file.
+- `--no-link-check`: skip the link check against the review sites.
+
+The first publishing run checks every model against OpenCode, Artificial
+Analysis and Epoch AI, which adds about 75 seconds for 49 models. Later runs
+check only new models, and misses are rechecked monthly.
+
+### Check and preview
+
+1. Lint, typecheck and test:
+
+   ```bash
+   uv run ruff check .
+   uv run ty check
+   uv run pytest
+   ```
+
+2. Run the headless Chromium suite after HTML, CSS or JavaScript changes. It
+   needs `~/.config/agent/browsers.json`; add `--screenshots` to save images:
+
+   ```bash
+   node tests/browser_ui_check.mjs
+   ```
+
+3. Preview the status page. This rebuilds `public/` and starts or reuses the
+   local server:
+
+   ```bash
+   uv run python scripts/preview.py
+   ```
+
+4. Check Lighthouse scores. The script builds a compressed local copy and
+   fails unless desktop Accessibility, Best practices, and SEO all score
+   `100`. Performance is reported separately because host CPU speed affects
+   it; add `--strict` to require Performance `100` as well:
+
+   ```bash
+   node scripts/lighthouse_check.mjs
+   ```
+
+### Configuration
+
+All settings have defaults and can be overridden with environment variables:
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `MODELS_API_URL` | `https://models.dev/api.json` | Structured models JSON endpoint |
+| `CONSOLE_GO_URL` | `https://opencode.ai/console/go` | OpenCode Go console page |
+| `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links, canonical/OG tags, robots.txt and sitemap |
+| `FEED_TITLE` | `OpenCode Go Deals Monitor` | Page and feed title |
+| `HISTORY_LIMIT` | `30` | Entries kept in `data/history.json` and `feed.xml` |
+| `DATA_DIR` | `data` | Directory for `state.json` and `history.json` |
+| `PUBLIC_DIR` | `public` | Directory for the published files |
 
 ## Data sources
 
@@ -159,87 +255,17 @@ Fault tolerance differs by source:
 | `1` | Fatal: `models.dev/api.json` could not be fetched or parsed. Nothing written. |
 | `2` | Partial degradation: the console scrape failed or dropped by more than half. Previous allowances carried forward; run still published. |
 
-## Set up the repository
+## Troubleshooting
 
-1. Create a public GitHub repository and push this code to `main`.
-2. Open **Settings**, then **Pages**, and set **Source** to **GitHub Actions**.
-3. Open your account's **Settings**, then **Notifications**, then **Actions**,
-   and turn on email alerts for failed workflow runs.
-4. Open **Actions**, pick **Monitor**, then **Run workflow** for the first run.
-   It seeds `data/state.json` and `data/history.json` and deploys the site.
-5. Add `https://<owner>.github.io/<repo>/feed.xml` to your feed reader, or
-   read `https://<owner>.github.io/<repo>/deals.json` from your scripts.
-
-The schedule runs daily at 08:23 UTC, off the hour to reduce cron jitter.
-GitHub disables schedules after 60 days without repository activity, so the
-workflow pushes a keepalive commit when `main` has been idle for 45 days.
-
-## Run it yourself
-
-1. Install [uv](https://docs.astral.sh/uv/).
-2. Sync the environment:
-
-   ```bash
-   uv sync
-   ```
-
-3. Try a run without writing anything:
-
-   ```bash
-   uv run opencode-monitor --dry-run
-   ```
-
-4. Lint and test:
-
-   ```bash
-   uv run ruff check .
-   uv run pytest
-   ```
-
-5. Preview the status page. This rebuilds `public/` and starts or reuses the
-   local server:
-
-   ```bash
-   uv run python scripts/preview.py
-   ```
-
-6. Check Lighthouse scores. The script builds a compressed local copy and
-   fails unless desktop Accessibility, Best practices, and SEO all score
-   `100`. Performance is reported separately because host CPU speed affects
-   it; add `--strict` to require Performance `100` as well:
-
-   ```bash
-   node scripts/lighthouse_check.mjs
-   ```
-
-Flags:
-
-- `--dry-run`: print the computed diff without writing files.
-- `--force`: rebuild the public outputs even when nothing changed.
-- `--render-only`: rebuild `public/` from saved `data/` files without fetching.
-- `--json-fixture=<path>`: read the models.dev payload from a local file.
-- `--html-fixture=<path>`: read the console page from a local file.
-- `--no-link-check`: skip the link check against the review sites.
-
-The first publishing run checks every model against OpenCode, Artificial
-Analysis and Epoch AI, which adds about two minutes. Later runs check only
-new models, and misses are rechecked monthly.
-
-The repository pins Python 3.14 in `.python-version`; `uv` installs it.
-
-## Configuration
-
-All settings have defaults and can be overridden with environment variables:
-
-| Variable | Default | Purpose |
-| :--- | :--- | :--- |
-| `MODELS_API_URL` | `https://models.dev/api.json` | Structured models JSON endpoint |
-| `CONSOLE_GO_URL` | `https://opencode.ai/console/go` | OpenCode Go console page |
-| `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links, canonical/OG tags, robots.txt and sitemap |
-| `FEED_TITLE` | `OpenCode Go Deals Monitor` | Page and feed title |
-| `HISTORY_LIMIT` | `30` | Entries kept in `data/history.json` and `feed.xml` |
-| `DATA_DIR` | `data` | Directory for `state.json` and `history.json` |
-| `PUBLIC_DIR` | `public` | Directory for the published files |
+- **The job fails with exit code 1.** `models.dev/api.json` was unreachable
+  or invalid. Check the URL, then rerun the workflow.
+- **The job fails with exit code 2.** The console scrape degraded. Open
+  `https://opencode.ai/console/go` in a browser to check the page structure.
+  The previous allowances stay live until a healthy scrape arrives.
+- **The feed shows nothing new.** The day was quiet: no diff, no writes. Run
+  the workflow manually with the `force` input to rebuild the page.
+- **GitHub Pages does not update.** Check whether the failing run built
+  `public/index.html`. The deploy job only runs when that file exists.
 
 ## Dependencies
 
@@ -258,7 +284,7 @@ Python standard library. Exact versions are pinned in `uv.lock`.
 - One client type for sync and async code, though the monitor uses only sync.
 
 The link check reuses one client for all HEAD requests, so connections stay
-open. The first full check takes about 30 seconds. A new connection for each
+open. The first full check takes about 75 seconds. A new connection for each
 request took over three minutes.
 
 Those two packages bring their own short chain: `httpcore` and `h11` for
@@ -271,6 +297,7 @@ Development tools:
 | :--- | :--- |
 | `pytest` | Test runner |
 | `ruff` | Linter and formatter |
+| `ty` | Type checker |
 | `hatchling` | Build backend that creates the package and the `opencode-monitor` command |
 
 The standard library covers the rest:
@@ -284,18 +311,6 @@ The standard library covers the rest:
 
 The project does not use a web framework, a template engine, a feed library
 or a test double library. The tests use `httpx.MockTransport` instead.
-
-## Troubleshooting
-
-- **The job fails with exit code 1.** `models.dev/api.json` was unreachable
-  or invalid. Check the URL, then rerun the workflow.
-- **The job fails with exit code 2.** The console scrape degraded. Open
-  `https://opencode.ai/console/go` in a browser to check the page structure.
-  The previous allowances stay live until a healthy scrape arrives.
-- **The feed shows nothing new.** The day was quiet: no diff, no writes. Run
-  the workflow manually with the `force` input to rebuild the page.
-- **GitHub Pages does not update.** Check whether the failing run built
-  `public/index.html`. The deploy job only runs when that file exists.
 
 ## Licence
 
