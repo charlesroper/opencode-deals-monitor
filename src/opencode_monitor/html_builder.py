@@ -332,7 +332,7 @@ _STYLESHEET = """
     --color-changed-accent: light-dark(#1d4ed8, #3b73e0);
     --color-up: light-dark(#00664a, #00c28d);
     --color-down: light-dark(#8f2900, #ff7c14);
-    --color-score-ring: light-dark(#009e4f, #0cce6b);
+    --color-score-ring: light-dark(#2b6f4e, #2ca36a);
     --color-request-go: light-dark(#005f8f, #7cc7ef);
     --color-request-go-plus: light-dark(#8a5a00, #ffb000);
     --color-request-track: light-dark(#e4e4e4, #3a3a3a);
@@ -1143,19 +1143,20 @@ __FONT_FACE_CSS__
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
-    margin-block: calc((1.5em - 2rem) / 2);
+    margin-block: calc((1.5em - 1.75rem) / 2);
   }
 
   .pageFooter-score {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
     border: 2px solid var(--color-score-ring);
     border-radius: 50%;
     background: var(--color-new-bg);
-    color: var(--color-up);
+    color: var(--color-score-ring);
+    font-size: 0.75rem;
     font-weight: 700;
   }
 
