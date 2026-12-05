@@ -346,7 +346,7 @@ try {
       const source = rect(sourceEl);
       const sourceLinkEl = sourceEl.querySelector('.pageFooter-link');
       const sourceLink = rect(sourceLinkEl);
-      const sourceIcon = rect(sourceEl.querySelector('.pageFooter-icon'));
+      const sourceIcon = rect(sourceEl.querySelector('.pageFooter-sourceIcon'));
       const bylineEl = document.querySelector('.pageFooter-byline');
       const byline = rect(bylineEl);
       const bylineLinkEl = bylineEl.querySelector('.pageFooter-link');
@@ -414,7 +414,8 @@ try {
     assert.ok(Math.abs(footerRhythm.sourceIconCenter - footerRhythm.sourceCenter) <= 1, `Footer GitHub icon must centre on the source row, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(footerRhythm.byline.top > footerRhythm.source.bottom, `Footer byline must sit below the source row, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(footerRhythm.bylineLink.height >= 24, `Footer byline link must be >= 24px tall, got ${JSON.stringify(footerRhythm)}`);
-    assert.ok(Math.abs(footerRhythm.bylineIcon.height - 28) <= 0.5, `Footer byline icon must match 1.75rem (28px) score circles, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.circle.height - 32) <= 0.5, `Footer score circles must be 2rem (32px), got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.bylineIcon.height - 28) <= 0.5, `Footer byline icon must be 1.75rem (28px), got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.bylineIconCenter - footerRhythm.bylineCenter) <= 1, `Footer byline icon must centre on the byline row, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.bylineIcon.left - footerRhythm.bylineLink.left) <= 1, `Footer byline icon must sit at the start of the link, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(footerRhythm.bylineIcon.right < footerRhythm.bylineLink.right, `Footer byline text must follow the icon, got ${JSON.stringify(footerRhythm)}`);

@@ -2229,20 +2229,21 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     score_label = scores_line.select_one(".pageFooter-scoresLabel")
     assert score_label is not None
     assert score_label.get_text(strip=True) == "PageSpeed Insights:"
-    scores = scores_line.select(".pageFooter-score")
+    score_group = scores_line.select_one(".pageFooter-scoreGroup")
+    assert score_group is not None
+    assert score_group.get("aria-hidden") == "true"
+    scores = score_group.select(".pageFooter-score")
     assert [score.get_text(strip=True) for score in scores] == ["100"] * 4
-    assert all(score.get("aria-hidden") == "true" for score in scores)
-    assert [child.name for child in scores_line.find_all(recursive=False)] == [
-        "span",
-        "span",
-        "span",
-        "span",
-        "span",
+    assert [child.get("class") for child in scores_line.find_all(recursive=False)] == [
+        ["pageFooter-scoresLabel"],
+        ["pageFooter-scoreGroup"],
     ]
     assert len(scores_line.find_all("a")) == 1
     source_line = footer.select_one(".pageFooter-source")
     assert source_line is not None
     source_link = source_line.select_one(".pageFooter-link")
+    assert source_link is not None
+    assert source_link.select_one("svg.pageFooter-sourceIcon") is not None
     assert source_link is not None
     assert source_link.get("href") == repo_link.get("href")
     assert source_link.get_text(" ", strip=True) == "Source on GitHub"

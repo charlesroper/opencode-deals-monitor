@@ -66,9 +66,13 @@ _PAGESPEED_URL = (
     "q1wgj69it2if7s2tb3q8ul?form_factor=mobile"
 )
 _PAGESPEED_CATEGORIES = ("Performance", "Accessibility", "Best practices", "SEO")
-_PAGESPEED_SCORES = "".join(
-    '<span class="pageFooter-score" aria-hidden="true">100</span>'
-    for _ in _PAGESPEED_CATEGORIES
+_PAGESPEED_SCORES = (
+    '<span class="pageFooter-scoreGroup" aria-hidden="true">'
+    + "".join(
+        '<span class="pageFooter-score">100</span>'
+        for _ in _PAGESPEED_CATEGORIES
+    )
+    + "</span>"
 )
 _PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
     f"{category} 100" for category in _PAGESPEED_CATEGORIES
@@ -79,7 +83,7 @@ _PAGE_DESCRIPTION = (
     "and JSON snapshot."
 )
 _GITHUB_ICON = (
-    '<svg class="pageFooter-icon" viewBox="0 0 16 16" width="22" height="22" '
+    '<svg class="pageFooter-sourceIcon" viewBox="0 0 16 16" width="22" height="22" '
     'aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 '
     "3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37"
     "-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 "
@@ -1088,7 +1092,7 @@ __FONT_FACE_CSS__
     margin-block: calc((1.5em - 1.5rem) / 2);
   }
 
-  .pageFooter-icon {
+  .pageFooter-sourceIcon {
     flex: none;
     width: 1.375rem;
     height: 1.375rem;
@@ -1100,7 +1104,7 @@ __FONT_FACE_CSS__
     flex-wrap: wrap;
     align-items: center;
     column-gap: var(--space-xs);
-    row-gap: var(--space-s);
+    row-gap: var(--space-m);
     margin-top: var(--space-l);
   }
 
@@ -1117,13 +1121,19 @@ __FONT_FACE_CSS__
     min-height: 1.5rem;
   }
 
+  .pageFooter-scoreGroup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-block: calc((1.5em - 2rem) / 2);
+  }
+
   .pageFooter-score {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-block: calc((1.5em - 1.75rem) / 2);
+    width: 2rem;
+    height: 2rem;
     border: 2px solid var(--color-score-ring);
     border-radius: 50%;
     background: var(--color-new-bg);
