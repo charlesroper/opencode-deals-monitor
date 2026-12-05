@@ -357,7 +357,11 @@ _STYLESHEET = """
 
 @layer base {
 __FONT_FACE_CSS__
-  html { scroll-padding-top: 14rem; }
+  html {
+    scroll-padding-top: 14rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
 
   @media (max-width: 40rem) {
     html { scroll-padding-top: 17rem; }
@@ -588,7 +592,10 @@ __FONT_FACE_CSS__
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
-    min-height: 24px;
+    min-height: 1.5rem;
+    margin-block: calc((1.5em - 1.5rem) / 2);
+    color: var(--color-text-muted);
+    font-size: inherit;
     white-space: nowrap;
     cursor: pointer;
   }

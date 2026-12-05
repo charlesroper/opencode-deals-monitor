@@ -1015,13 +1015,32 @@ try {
           })
           .map((list) => list.previousElementSibling?.textContent.trim());
         const filterEl = document.querySelector('.goFilter');
+        const filterStyle = getComputedStyle(filterEl);
+        const filterRect = filterEl.getBoundingClientRect();
+        const trendListEl = document.querySelector('.rowKey-group--trend .rowKey-list');
+        const trendStyle = getComputedStyle(trendListEl);
+        const trendRect = trendListEl.getBoundingClientRect();
         const filterText = Array.from(filterEl.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
         const range = document.createRange();
         range.selectNodeContents(filterText);
+        const filterTextRect = range.getBoundingClientRect();
+        const trendText = Array.from(trendListEl.firstElementChild.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        const trendRange = document.createRange();
+        trendRange.selectNodeContents(trendText);
+        const trendTextRect = trendRange.getBoundingClientRect();
         return {
           toggleOverlap,
           wrappedLists,
           filterLineCount: range.getClientRects().length,
+          filterFontSize: filterStyle.fontSize,
+          trendFontSize: trendStyle.fontSize,
+          filterColor: filterStyle.color,
+          trendColor: trendStyle.color,
+          filterHeight: filterRect.height,
+          filterCenterY: filterRect.top + filterRect.height / 2,
+          trendCenterY: trendRect.top + trendRect.height / 2,
+          filterTextTop: filterTextRect.top,
+          trendTextTop: trendTextRect.top,
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
         };
@@ -1029,6 +1048,11 @@ try {
       assert.deepEqual(controlsMetrics.toggleOverlap, [], `Theme toggle must not overlap tableControls at ${width}px: ${JSON.stringify(controlsMetrics)}`);
       assert.deepEqual(controlsMetrics.wrappedLists, [], `Table key lists must not wrap at ${width}px: ${JSON.stringify(controlsMetrics)}`);
       assert.equal(controlsMetrics.filterLineCount, 1, `Go filter must stay on one line at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.equal(controlsMetrics.filterFontSize, controlsMetrics.trendFontSize, `Go filter font size must match Table key at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.equal(controlsMetrics.filterColor, controlsMetrics.trendColor, `Go filter colour must match Table key items at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.ok(controlsMetrics.filterHeight >= 24, `Go filter must stay >= 24px tall at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.ok(Math.abs(controlsMetrics.filterCenterY - controlsMetrics.trendCenterY) <= 1, `Go filter must align vertically with Trend key row at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.ok(Math.abs(controlsMetrics.filterTextTop - controlsMetrics.trendTextTop) <= 1, `Go filter text baseline must align with Trend key text at ${width}px: ${JSON.stringify(controlsMetrics)}`);
       assert.ok(controlsMetrics.scrollWidth <= controlsMetrics.innerWidth, `Page must not overflow at ${width}px: ${JSON.stringify(controlsMetrics)}`);
     }
 
