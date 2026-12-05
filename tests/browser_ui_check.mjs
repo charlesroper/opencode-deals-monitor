@@ -995,20 +995,41 @@ try {
     assert.ok(mobileModelCol.width <= 165, `Mobile sticky Model column must cap at <= 10rem (~160px), got ${JSON.stringify(mobileModelCol)}`);
     assert.equal(mobileModelCol.whiteSpace, 'normal', 'Mobile sticky Model column must wrap long names');
 
-    for (const width of [768, 320]) {
+    for (const width of [768, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 800 });
       await page.locator('.tableControls').evaluate((el) => el.scrollIntoView({ block: 'start' }));
-      const toggleOverlap = await page.evaluate(() => {
+      const controlsMetrics = await page.evaluate(() => {
         const btn = document.querySelector('.themeToggle').getBoundingClientRect();
         const overlaps = (rect) => !(
           rect.right <= btn.left || rect.left >= btn.right
           || rect.bottom <= btn.top || rect.top >= btn.bottom
         );
-        return Array.from(document.querySelectorAll('.rowKey-item, .goFilter'))
+        const toggleOverlap = Array.from(document.querySelectorAll('.rowKey-item, .goFilter'))
           .filter((el) => overlaps(el.getBoundingClientRect()))
           .map((el) => el.textContent.trim());
+        const wrappedLists = Array.from(document.querySelectorAll('.rowKey-list'))
+          .filter((list) => {
+            const items = Array.from(list.children);
+            return items.length > 1
+              && Math.abs(items[0].getBoundingClientRect().top - items[items.length - 1].getBoundingClientRect().top) > 2;
+          })
+          .map((list) => list.previousElementSibling?.textContent.trim());
+        const filterEl = document.querySelector('.goFilter');
+        const filterText = Array.from(filterEl.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        const range = document.createRange();
+        range.selectNodeContents(filterText);
+        return {
+          toggleOverlap,
+          wrappedLists,
+          filterLineCount: range.getClientRects().length,
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        };
       });
-      assert.deepEqual(toggleOverlap, [], `Theme toggle must not overlap tableControls at ${width}px: ${JSON.stringify(toggleOverlap)}`);
+      assert.deepEqual(controlsMetrics.toggleOverlap, [], `Theme toggle must not overlap tableControls at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.deepEqual(controlsMetrics.wrappedLists, [], `Table key lists must not wrap at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.equal(controlsMetrics.filterLineCount, 1, `Go filter must stay on one line at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.ok(controlsMetrics.scrollWidth <= controlsMetrics.innerWidth, `Page must not overflow at ${width}px: ${JSON.stringify(controlsMetrics)}`);
     }
 
     assert.deepEqual(errors, [], 'Sticky table check must not log errors');

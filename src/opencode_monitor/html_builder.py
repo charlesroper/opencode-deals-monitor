@@ -477,17 +477,14 @@ __FONT_FACE_CSS__
     justify-content: start;
     align-items: start;
     gap: var(--space-s) var(--space-xl);
-    padding: var(--space-s) var(--theme-toggle-clearance) var(--space-s) 0;
+    padding: var(--space-s) 0;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
-    font-size: 0.875rem;
+    font-size: clamp(0.625rem, 0.1rem + 2.6vw, 0.875rem);
   }
 
   @media (max-width: 40rem) {
-    .tableControls {
-      gap: var(--space-s) var(--space-m);
-      font-size: 0.8125rem;
-    }
+    .tableControls { gap: var(--space-s); }
   }
 
   .rowKey { display: contents; }
@@ -499,7 +496,11 @@ __FONT_FACE_CSS__
   }
 
   .rowKey-group--allowance { grid-column: 1 / -1; grid-row: 2; }
-  .rowKey-group--recent { grid-column: 2; grid-row: 1; }
+  .rowKey-group--recent {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: var(--theme-toggle-clearance);
+  }
   .rowKey-group--trend { grid-column: 1; grid-row: 3; }
   .rowKey-group--requests { grid-column: 1; grid-row: 1; }
 
@@ -510,14 +511,14 @@ __FONT_FACE_CSS__
 
   .rowKey-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: var(--space-xs) var(--space-m);
     color: var(--color-text-muted);
   }
 
   @media (max-width: 40rem) {
-    .rowKey-list { gap: var(--space-xs) var(--space-s); }
+    .rowKey-list { gap: var(--space-xs); }
   }
 
   .rowKey-item {
@@ -533,6 +534,13 @@ __FONT_FACE_CSS__
     height: 0.75rem;
     border: 1px solid var(--color-border);
     border-radius: 2px;
+  }
+
+  @media (max-width: 40rem) {
+    .rowKey-swatch {
+      width: 0.875rem;
+      height: 0.625rem;
+    }
   }
 
   .rowKey-swatch--tier1 {
@@ -581,12 +589,8 @@ __FONT_FACE_CSS__
     align-items: center;
     gap: var(--space-xs);
     min-height: 24px;
-    font-size: 0.875rem;
+    white-space: nowrap;
     cursor: pointer;
-  }
-
-  @media (max-width: 40rem) {
-    .goFilter { font-size: 0.8125rem; }
   }
 
   .goFilter-input {
@@ -595,6 +599,13 @@ __FONT_FACE_CSS__
     margin: 0;
     accent-color: var(--color-text);
     cursor: pointer;
+  }
+
+  @media (max-width: 40rem) {
+    .goFilter-input {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
   }
 
   .disclosure {
