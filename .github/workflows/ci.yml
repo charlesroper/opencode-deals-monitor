@@ -25,6 +25,9 @@ jobs:
       - name: Lint
         run: uv run ruff check .
 
+      - name: Lint workflows
+        run: uvx --from actionlint-py actionlint
+
       - name: Typecheck
         run: uv run ty check
 

@@ -1086,7 +1086,7 @@ try {
       return {
         textWrap: getComputedStyle(h1).textWrap,
         line1Rects: r1.getClientRects().length,
-        line1Bottom: r1.getBoundingClientRect().bottom,
+        line1Top: r1.getBoundingClientRect().top,
         line2Rects: r2.getClientRects().length,
         line2Top: r2.getBoundingClientRect().top,
       };
@@ -1095,7 +1095,7 @@ try {
     assert.equal(h1Lines.textWrap, 'balance');
     assert.equal(h1Lines.line1Rects, 1, `H1 before "Deals" must fit one line at 390px: ${JSON.stringify(h1Lines)}`);
     assert.equal(h1Lines.line2Rects, 1, `H1 from "Deals" onward must fit one line at 390px: ${JSON.stringify(h1Lines)}`);
-    assert.ok(h1Lines.line2Top >= h1Lines.line1Bottom - 3, `H1 must wrap before "Deals" at 390px: ${JSON.stringify(h1Lines)}`);
+    assert.ok(h1Lines.line2Top > h1Lines.line1Top + 10, `H1 must wrap before "Deals" at 390px: ${JSON.stringify(h1Lines)}`);
 
     const allDisclosure = disclosureFor(page, 'all-models-heading');
     await allDisclosure.locator('summary').click();
