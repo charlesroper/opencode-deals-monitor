@@ -518,7 +518,7 @@ def test_row_colour_key_appears_above_tables() -> None:
     assert "pageshow" in page
     assert "location.hash" in page
     assert "position: sticky;" in page
-    assert "h1 { font-size: 1.5rem; line-height: 1.18; text-wrap: balance; }" in page
+    assert "h1 { font-size: 1.625rem; line-height: 1.18; text-wrap: balance; }" in page
     assert "p { text-wrap: pretty; }" in page
     children = [child.name for child in main_el.find_all(recursive=False)]
     assert children.index("div") < children.index("details")
@@ -1763,8 +1763,14 @@ def test_section_spacing_is_consistent() -> None:
     assert ".page-main { margin-top: var(--space-l); }" in page
     assert ".page-main > * + * { margin-top: var(--space-xl); }" in page
     assert ".disclosure + .disclosure { margin-top: var(--space-m); }" in page
+    assert "font-size: 1rem;" in page
     assert (
-        ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.75rem; }" in page
+        ".pageHeader-meta { color: var(--color-text-muted); font-size: 0.9375rem; }"
+        in page
+    )
+    assert (
+        ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.8125rem; }"
+        in page
     )
     assert ".pageHeader-meta--subscribe { margin-top: var(--space-s); }" in page
     assert '<h2 class="disclosure-title" id="changes-heading">Recent changes</h2>' in page
@@ -1774,9 +1780,10 @@ def test_section_spacing_is_consistent() -> None:
         "    border-top: 1px solid var(--color-border);\n"
         "  }"
     ) in page
-    assert ".pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }" in page
-    assert "--space-2xl: 2rem;" in page
-    assert "margin-top: var(--space-2xl);" in page
+    assert ".pageFooter-meta {\n    display: grid;" in page
+    assert ".pageFooter-text { margin-top: var(--space-l); }" in page
+    assert ".pageFooter-divider {" in page
+    assert ".pageFooter-scores {\n" in page
     # Recent changes heading tokens are space-separated in DOM text, and the time
     # sits visually above the title via flex order without altering DOM order.
     assert "</span> <time class=\"changesLog-time\"" in page
@@ -1787,8 +1794,18 @@ def test_section_spacing_is_consistent() -> None:
     # separate flex columns.
     assert ".changesLog-marker { flex: none; width: 1em;" in page
     assert ".changesLog-text { flex: 1 1 auto; min-width: 0; }" in page
-    # Links are full-contrast text colour, underlined; no muted grey links.
-    assert "a { color: var(--color-text); text-decoration: underline; }" in page
+    # Links are full-contrast text colour with a subtle offset underline that
+    # brightens to currentColor on hover/focus.
+    assert (
+        "a {\n"
+        "    color: var(--color-text);\n"
+        "    text-decoration: underline;\n"
+        "    text-decoration-thickness: 1px;\n"
+        "    text-underline-offset: 0.25em;\n"
+        "    text-decoration-color: var(--color-border);\n"
+        "  }"
+    ) in page
+    assert "a:hover,\n  a:focus-visible { text-decoration-color: currentColor; }" in page
     assert "outline: 2px solid var(--color-text);" in page
     assert "solid var(--color-text);" in page
     assert "--color-accent" not in page
@@ -2180,6 +2197,33 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
         "PageSpeed Insights mobile report: Performance 100, Accessibility 100, "
         "Best practices 100, SEO 100"
     )
+    assert footer.find("details") is None
+    assert [
+        (el.name, el.get("class")) for el in footer.find_all(recursive=False)
+    ] == [
+        ("dl", ["pageFooter-meta"]),
+        ("p", ["pageFooter-text"]),
+        ("hr", ["pageFooter-divider"]),
+        ("p", ["pageFooter-scores"]),
+        ("p", ["pageFooter-source"]),
+        ("p", ["pageFooter-byline"]),
+    ]
+    meta = footer.select_one(".pageFooter-meta")
+    assert meta is not None
+    assert [dt.get_text(strip=True) for dt in meta.select(".pageFooter-metaLabel")] == [
+        "Data:",
+        "Sources:",
+    ]
+    meta_values = meta.select(".pageFooter-metaValue")
+    assert len(meta_values) == 2
+    assert meta_values[0].find("a", href="deals.json") is not None
+    assert meta_values[1].get_text(" ", strip=True) == (
+        "models.dev and the OpenCode\u00a0Go console"
+    )
+    footer_text = footer.select_one(".pageFooter-text")
+    assert footer_text is not None
+    assert "Model names link to the OpenCode model page" in footer_text.get_text()
+
     scores_line = footer.select_one(".pageFooter-scores")
     assert scores_line is not None
     score_label = scores_line.select_one(".pageFooter-scoresLabel")
@@ -2194,21 +2238,17 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
         "span",
         "span",
         "span",
-        "a",
     ]
-    source_link = scores_line.select_one(".pageFooter-link--source")
+    assert len(scores_line.find_all("a")) == 1
+    source_line = footer.select_one(".pageFooter-source")
+    assert source_line is not None
+    source_link = source_line.select_one(".pageFooter-link")
     assert source_link is not None
     assert source_link.get("href") == repo_link.get("href")
-    assert len(scores_line.find_all("a")) == 2
-    assert [p.get("class") for p in footer.find_all("p", recursive=False)] == [
-        ["pageFooter-text"],
-        ["pageFooter-text"],
-        ["pageFooter-scores"],
-        ["pageFooter-byline"],
-    ]
+    assert source_link.get_text(" ", strip=True) == "Source on GitHub"
     byline = footer.select_one(".pageFooter-byline")
     assert byline is not None
-    byline_link = byline.select_one(".pageFooter-link--byline")
+    byline_link = byline.select_one(".pageFooter-link")
     assert byline_link is not None
     assert byline_link["href"] == "https://charlesroper.com/"
     assert byline_link["target"] == "_blank"

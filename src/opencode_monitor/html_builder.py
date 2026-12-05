@@ -79,7 +79,7 @@ _PAGE_DESCRIPTION = (
     "and JSON snapshot."
 )
 _GITHUB_ICON = (
-    '<svg class="pageFooter-icon" viewBox="0 0 16 16" width="14" height="14" '
+    '<svg class="pageFooter-icon" viewBox="0 0 16 16" width="22" height="22" '
     'aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 '
     "3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37"
     "-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 "
@@ -297,8 +297,9 @@ _STYLESHEET = """
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
-  body, h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+  body, h1, h2, h3, h4, p, ul, ol, dl, dd, hr, figure { margin: 0; }
   ul, ol { padding: 0; list-style: none; }
+  hr { border: 0; }
   table { border-collapse: separate; border-spacing: 0; }
 }
 
@@ -341,7 +342,6 @@ _STYLESHEET = """
     --space-m: 0.75rem;
     --space-l: 1.25rem;
     --space-xl: 1.5rem;
-    --space-2xl: 2rem;
     --radius-s: 4px;
     --request-track-width: 7rem;
     --theme-toggle-clearance: 3rem;
@@ -361,19 +361,28 @@ __FONT_FACE_CSS__
 
   body {
     font-family: var(--font-mono);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5;
     background: var(--color-bg);
     color: var(--color-text);
   }
 
-  h1 { font-size: 1.5rem; line-height: 1.18; text-wrap: balance; }
-  h2 { font-size: 1.25rem; line-height: 1.3; }
-  h3 { font-size: 1rem; line-height: 1.4; }
-  h4 { font-size: 0.9375rem; line-height: 1.4; }
+  h1 { font-size: 1.625rem; line-height: 1.18; text-wrap: balance; }
+  h2 { font-size: 1.3125rem; line-height: 1.3; }
+  h3 { font-size: 1.0625rem; line-height: 1.4; }
+  h4 { font-size: 1rem; line-height: 1.4; }
   p { text-wrap: pretty; }
 
-  a { color: var(--color-text); text-decoration: underline; }
+  a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-border);
+  }
+
+  a:hover,
+  a:focus-visible { text-decoration-color: currentColor; }
 
   :focus-visible {
     outline: 2px solid var(--color-text);
@@ -444,8 +453,8 @@ __FONT_FACE_CSS__
 
   .pageHeader-icon { flex: none; }
 
-  .pageHeader-meta { color: var(--color-text-muted); font-size: 0.875rem; }
-  .pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.75rem; }
+  .pageHeader-meta { color: var(--color-text-muted); font-size: 0.9375rem; }
+  .pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.8125rem; }
   .pageHeader-meta--subscribe { margin-top: var(--space-s); }
 
   .statusBanner {
@@ -467,13 +476,13 @@ __FONT_FACE_CSS__
     padding: var(--space-s) var(--theme-toggle-clearance) var(--space-s) 0;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   @media (max-width: 40rem) {
     .tableControls {
       gap: var(--space-s) var(--space-m);
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
     }
   }
 
@@ -568,12 +577,12 @@ __FONT_FACE_CSS__
     align-items: center;
     gap: var(--space-xs);
     min-height: 24px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     cursor: pointer;
   }
 
   @media (max-width: 40rem) {
-    .goFilter { font-size: 0.75rem; }
+    .goFilter { font-size: 0.8125rem; }
   }
 
   .goFilter-input {
@@ -628,7 +637,7 @@ __FONT_FACE_CSS__
     .disclosure-toggle::before { transition: none; }
   }
 
-  .disclosure-title { font-size: 1.0625rem; margin: 0; }
+  .disclosure-title { font-size: 1.125rem; margin: 0; }
 
   .tableScroll {
     content-visibility: auto;
@@ -861,7 +870,7 @@ __FONT_FACE_CSS__
     padding: 0.125rem var(--space-s);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     white-space: nowrap;
   }
 
@@ -967,14 +976,14 @@ __FONT_FACE_CSS__
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-xs) var(--space-s);
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .changesLog-time {
     order: -1;
     flex: 0 0 100%;
     color: var(--color-text-muted);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 400;
   }
 
@@ -992,7 +1001,7 @@ __FONT_FACE_CSS__
   .changesLog-label {
     margin-top: var(--space-s);
     color: var(--color-text-muted);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .changesLog-research {
@@ -1000,7 +1009,7 @@ __FONT_FACE_CSS__
     align-items: baseline;
     gap: var(--space-s);
     margin-top: var(--space-s);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .changesLog-researchText { flex: 1 1 auto; min-width: 0; }
@@ -1032,7 +1041,7 @@ __FONT_FACE_CSS__
     display: flex;
     align-items: baseline;
     gap: var(--space-s);
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .changesLog-modelItems {
@@ -1048,52 +1057,64 @@ __FONT_FACE_CSS__
   .changesLog-note + .changesLog-note { margin-top: var(--space-s); }
 
   .pageFooter {
-    padding-top: var(--space-m);
+    padding-top: var(--space-l);
     border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
-  .pageFooter-text + .pageFooter-text { margin-top: var(--space-s); }
+  .pageFooter-meta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-s) var(--space-l);
+    align-items: baseline;
+  }
+
+  .pageFooter-metaLabel { color: var(--color-text); }
+  .pageFooter-metaValue { min-width: 0; }
+
+  .pageFooter-text { margin-top: var(--space-l); }
+
+  .pageFooter-divider {
+    margin-top: var(--space-l);
+    border-top: 1px solid var(--color-border);
+  }
 
   .pageFooter-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-xs);
+    gap: var(--space-s);
+    min-height: 1.5rem;
+    margin-block: calc((1.5em - 1.5rem) / 2);
   }
 
-  .pageFooter-icon { flex: none; }
+  .pageFooter-icon {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-inline: 0.1875rem;
+  }
 
   .pageFooter-scores {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: var(--space-xs);
-    row-gap: var(--space-m);
-    margin-top: var(--space-2xl);
-    font-size: 0.75rem;
+    row-gap: var(--space-s);
+    margin-top: var(--space-l);
   }
 
-  /* Overhang the 18px text row without changing its height. */
-  .pageFooter-scoresLabel,
-  .pageFooter-link--source {
-    margin-block: calc((1.5em - 1.5rem) / 2);
-  }
-
+  /* Overhang the text row without changing its line-box height. */
   .pageFooter-scoresLabel {
     display: inline-flex;
     align-items: center;
+    margin-block: calc((1.5em - 1.5rem) / 2);
   }
 
   .pageFooter-scoresLink {
     display: inline-flex;
     align-items: center;
     min-height: 1.5rem;
-  }
-
-  .pageFooter-link--source {
-    min-height: 1.5rem;
-    margin-left: var(--space-s);
   }
 
   .pageFooter-score {
@@ -1110,16 +1131,11 @@ __FONT_FACE_CSS__
     font-weight: 700;
   }
 
+  .pageFooter-source,
   .pageFooter-byline {
     display: flex;
     align-items: center;
     margin-top: var(--space-m);
-    font-size: 0.75rem;
-  }
-
-  .pageFooter-link--byline {
-    min-height: 1.5rem;
-    margin-block: calc((1.5em - 1.5rem) / 2);
   }
 
   .pageFooter-bylineIcon {
@@ -2409,20 +2425,25 @@ aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 {_disclosure("changes-heading", "Recent changes", _changes_log(history, models))}
 </main>
 <footer class="pageFooter">
-<p class="pageFooter-text">Data: <a href="deals.json">deals.json</a>
-&middot; sources: models.dev and the OpenCode&nbsp;Go console.</p>
+<dl class="pageFooter-meta">
+<dt class="pageFooter-metaLabel">Data:</dt>
+<dd class="pageFooter-metaValue"><a href="deals.json">deals.json</a></dd>
+<dt class="pageFooter-metaLabel">Sources:</dt>
+<dd class="pageFooter-metaValue">models.dev and the OpenCode&nbsp;Go console</dd>
+</dl>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
 Analysis or a Brave Ask search where no page exists. The Links
 column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. External links open in a new tab.</p>
+<hr class="pageFooter-divider">
 <p class="pageFooter-scores">
 <span class="pageFooter-scoresLabel"><a class="pageFooter-scoresLink"
 href="{_PAGESPEED_URL}" target="_blank" rel="noopener noreferrer"
 aria-label="{_PAGESPEED_LABEL}">PageSpeed Insights</a><span aria-hidden="true">:</span></span>
-{_PAGESPEED_SCORES}
-<a class="pageFooter-link pageFooter-link--source" href="{_REPO_URL}"
+{_PAGESPEED_SCORES}</p>
+<p class="pageFooter-source"><a class="pageFooter-link" href="{_REPO_URL}"
 target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a></p>
-<p class="pageFooter-byline"><a class="pageFooter-link pageFooter-link--byline"
+<p class="pageFooter-byline"><a class="pageFooter-link"
 href="{_BYLINE_URL}" target="_blank"
 rel="noopener noreferrer">{_BYLINE_ICON}A little project by Charles Roper</a></p>
 </footer>

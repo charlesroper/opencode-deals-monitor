@@ -329,40 +329,105 @@ try {
         const r = el.getBoundingClientRect();
         return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, height: r.height };
       };
+      const textLeft = (link) => {
+        const textNode = Array.from(link.childNodes).find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        const r = document.createRange();
+        r.selectNodeContents(textNode);
+        return r.getBoundingClientRect().left;
+      };
+      const metaEl = document.querySelector('.pageFooter-meta');
+      const metaLabels = Array.from(document.querySelectorAll('.pageFooter-metaLabel')).map(rect);
+      const metaValues = Array.from(document.querySelectorAll('.pageFooter-metaValue')).map(rect);
+      const divider = rect(document.querySelector('.pageFooter-divider'));
       const scoresEl = document.querySelector('.pageFooter-scores');
       const scores = rect(scoresEl);
       const circle = rect(document.querySelector('.pageFooter-score'));
-      const source = rect(document.querySelector('.pageFooter-link--source'));
+      const sourceEl = document.querySelector('.pageFooter-source');
+      const source = rect(sourceEl);
+      const sourceLinkEl = sourceEl.querySelector('.pageFooter-link');
+      const sourceLink = rect(sourceLinkEl);
+      const sourceIcon = rect(sourceEl.querySelector('.pageFooter-icon'));
       const bylineEl = document.querySelector('.pageFooter-byline');
       const byline = rect(bylineEl);
-      const bylineLink = rect(document.querySelector('.pageFooter-link--byline'));
+      const bylineLinkEl = bylineEl.querySelector('.pageFooter-link');
+      const bylineLink = rect(bylineLinkEl);
       const bylineIcon = rect(document.querySelector('.pageFooter-bylineIcon'));
+      const dataLink = metaEl.querySelector('a');
+      const dataLinkStyle = getComputedStyle(dataLink);
       return {
+        bodyFontSize: getComputedStyle(document.body).fontSize,
+        footerFontSizes: [metaEl, document.querySelector('.pageFooter-text'), scoresEl, sourceEl, bylineEl]
+          .map((el) => getComputedStyle(el).fontSize),
+        dataLinkDecoration: {
+          line: dataLinkStyle.textDecorationLine,
+          thickness: dataLinkStyle.textDecorationThickness,
+          offset: dataLinkStyle.textUnderlineOffset,
+          color: dataLinkStyle.color,
+          decorationColor: dataLinkStyle.textDecorationColor,
+        },
+        metaLabels,
+        metaValues,
+        divider,
         scores,
         lineHeight: parseFloat(getComputedStyle(scoresEl).lineHeight),
         circle,
         source,
+        sourceLink,
+        sourceIcon,
+        sourceTextLeft: textLeft(sourceLinkEl),
         byline,
-        bylineLineHeight: parseFloat(getComputedStyle(bylineEl).lineHeight),
         bylineLink,
         bylineIcon,
+        bylineTextLeft: textLeft(bylineLinkEl),
         circleCenter: circle.top + circle.height / 2,
         scoresCenter: scores.top + scores.height / 2,
         sourceCenter: source.top + source.height / 2,
+        sourceIconCenter: sourceIcon.top + sourceIcon.height / 2,
         bylineCenter: byline.top + byline.height / 2,
         bylineIconCenter: bylineIcon.top + bylineIcon.height / 2,
       };
     });
+    assert.equal(footerRhythm.bodyFontSize, '16px', `Body text should be 16px, got ${footerRhythm.bodyFontSize}`);
+    assert.deepEqual(
+      footerRhythm.footerFontSizes,
+      ['15px', '15px', '15px', '15px', '15px'],
+      `Footer sections must share uniform 15px size, got ${JSON.stringify(footerRhythm.footerFontSizes)}`,
+    );
+    assert.equal(footerRhythm.dataLinkDecoration.line, 'underline');
+    assert.equal(footerRhythm.dataLinkDecoration.thickness, '1px');
+    assert.notEqual(
+      footerRhythm.dataLinkDecoration.decorationColor,
+      footerRhythm.dataLinkDecoration.color,
+      'Resting link underline must be subtler than text colour',
+    );
+    assert.ok(
+      Math.abs(footerRhythm.metaValues[0].left - footerRhythm.metaValues[1].left) <= 1,
+      `Data and Sources values must align in column 2: ${JSON.stringify(footerRhythm.metaValues)}`,
+    );
+    assert.ok(footerRhythm.metaValues[0].left > footerRhythm.metaLabels[1].right, 'Meta values must sit right of Sources label');
+    assert.ok(footerRhythm.divider.top > footerRhythm.metaValues[1].bottom, 'Divider must sit below top footer block');
+    assert.ok(footerRhythm.scores.top > footerRhythm.divider.bottom, 'PageSpeed scores must sit below divider');
     assert.ok(Math.abs(footerRhythm.scores.height - footerRhythm.lineHeight) <= 0.5, `Footer score row must stay one text line high, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.circleCenter - footerRhythm.scoresCenter) <= 1, `Footer score circles must centre on the score row, got ${JSON.stringify(footerRhythm)}`);
-    assert.ok(Math.abs(footerRhythm.sourceCenter - footerRhythm.scoresCenter) <= 1, `Footer source link must sit inline with the score row, got ${JSON.stringify(footerRhythm)}`);
-    assert.ok(footerRhythm.source.left > footerRhythm.circle.right, `Footer source link must sit right of the score circles, got ${JSON.stringify(footerRhythm)}`);
-    assert.ok(footerRhythm.byline.top > footerRhythm.scores.bottom, `Footer byline must sit below the score row, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(footerRhythm.source.top > footerRhythm.scores.bottom, `Footer source link must sit below the score row, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(footerRhythm.sourceLink.height >= 24, `Footer source link must be >= 24px tall, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(Math.abs(footerRhythm.sourceIconCenter - footerRhythm.sourceCenter) <= 1, `Footer GitHub icon must centre on the source row, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(footerRhythm.byline.top > footerRhythm.source.bottom, `Footer byline must sit below the source row, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(footerRhythm.bylineLink.height >= 24, `Footer byline link must be >= 24px tall, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.bylineIcon.height - 28) <= 0.5, `Footer byline icon must match 1.75rem (28px) score circles, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.bylineIconCenter - footerRhythm.bylineCenter) <= 1, `Footer byline icon must centre on the byline row, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(Math.abs(footerRhythm.bylineIcon.left - footerRhythm.bylineLink.left) <= 1, `Footer byline icon must sit at the start of the link, got ${JSON.stringify(footerRhythm)}`);
     assert.ok(footerRhythm.bylineIcon.right < footerRhythm.bylineLink.right, `Footer byline text must follow the icon, got ${JSON.stringify(footerRhythm)}`);
+    assert.ok(
+      Math.abs(footerRhythm.sourceTextLeft - footerRhythm.bylineTextLeft) <= 1,
+      `Source and byline link text must align horizontally: source=${footerRhythm.sourceTextLeft}, byline=${footerRhythm.bylineTextLeft}`,
+    );
+    await page.locator('.pageFooter-meta a').hover();
+    const hoverDecoration = await page.locator('.pageFooter-meta a').evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { color: s.color, decorationColor: s.textDecorationColor };
+    });
+    assert.equal(hoverDecoration.decorationColor, hoverDecoration.color, 'Hovered link underline must brighten to currentColor');
     await firstDisclosure.locator('summary').click();
 
     // Verify sorting works across all four tables
@@ -984,7 +1049,7 @@ try {
     assert.equal(h1Lines.textWrap, 'balance');
     assert.equal(h1Lines.line1Rects, 1, `H1 before "Deals" must fit one line at 390px: ${JSON.stringify(h1Lines)}`);
     assert.equal(h1Lines.line2Rects, 1, `H1 from "Deals" onward must fit one line at 390px: ${JSON.stringify(h1Lines)}`);
-    assert.ok(h1Lines.line2Top >= h1Lines.line1Bottom - 2, `H1 must wrap before "Deals" at 390px: ${JSON.stringify(h1Lines)}`);
+    assert.ok(h1Lines.line2Top >= h1Lines.line1Bottom - 3, `H1 must wrap before "Deals" at 390px: ${JSON.stringify(h1Lines)}`);
 
     const allDisclosure = disclosureFor(page, 'all-models-heading');
     await allDisclosure.locator('summary').click();
@@ -1100,6 +1165,11 @@ try {
           await page.screenshot({ path: tableShot, fullPage: false });
           console.log(`SCREENSHOT: ${tableShot}`);
           await allShotDisclosure.locator('summary').click();
+
+          await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+          const footerShot = path.join(shotDir, `${colorScheme}-${vp.width}-footer.png`);
+          await page.locator('.pageFooter').screenshot({ path: footerShot });
+          console.log(`SCREENSHOT: ${footerShot}`);
         }
       }
       assert.deepEqual(errors, [], `${colorScheme} reflow check must have no page errors`);
