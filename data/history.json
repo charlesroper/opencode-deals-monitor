@@ -500,5 +500,52 @@
     "names": {
       "tinselalphafree": "Tinsel Alpha Free"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-06:76cd50812c",
+    "timestamp": "2026-12-06T10:30:51Z",
+    "title": "5 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "subqsavant14free",
+        "field": "go_allowance",
+        "old": null,
+        "new": "∞"
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "go_plus_allowance",
+        "old": null,
+        "new": "∞"
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "go_estimated_requests_per_5h",
+        "old": null,
+        "new": "∞"
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": null,
+        "new": "∞"
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New",
+          "Limited time"
+        ]
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "subqsavant14free": "SubQ Savant 1.4 Free"
+    }
   }
 ]

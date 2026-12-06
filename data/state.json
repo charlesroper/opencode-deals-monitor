@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-05T17:16:40Z",
-  "console_html_verified_at": "2026-12-05T17:16:40Z",
+  "updated_at": "2026-12-06T10:30:51Z",
+  "console_html_verified_at": "2026-12-06T10:30:51Z",
   "console_html_degraded": false,
   "models": {
     "beamcontributor": {
@@ -4893,21 +4893,25 @@
       "name": "SubQ Savant 1.4 Free",
       "canonical_model_id": "subquadratic/subq-savant-1.4",
       "providers": [
+        "opencode-go",
         "opencode"
       ],
       "context_limit": 4194304,
       "output_limit": 4194304,
       "input_cost_per_m": 0,
       "output_cost_per_m": 0,
-      "go_allowance": null,
-      "go_plus_allowance": null,
-      "go_estimated_requests_per_5h": null,
-      "go_plus_estimated_requests_per_5h": null,
-      "badges": [],
+      "go_allowance": "∞",
+      "go_plus_allowance": "∞",
+      "go_estimated_requests_per_5h": "∞",
+      "go_plus_estimated_requests_per_5h": "∞",
+      "badges": [
+        "New",
+        "Limited time"
+      ],
       "is_free": true,
       "first_seen": "2026-12-04",
-      "allowance_since": null,
-      "last_changed": "2026-12-04",
+      "allowance_since": "2026-12-06",
+      "last_changed": "2026-12-06",
       "last_trend": "up",
       "info_url": null,
       "info_checked": "2026-12-04",
