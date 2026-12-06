@@ -43,9 +43,7 @@ def _console_fields(entry: ModelEntry, console: ConsoleModel, today: str) -> Non
     entry["go_allowance"] = console.go_allowance
     entry["go_plus_allowance"] = console.go_plus_allowance
     entry["go_estimated_requests_per_5h"] = console.go_estimated_requests_per_5h
-    entry["go_plus_estimated_requests_per_5h"] = (
-        console.go_plus_estimated_requests_per_5h
-    )
+    entry["go_plus_estimated_requests_per_5h"] = console.go_plus_estimated_requests_per_5h
     entry["badges"] = list(console.badges)
     entry["allowance_since"] = today
     entry["is_free"] = entry["is_free"] or console.is_free
@@ -128,15 +126,9 @@ def merge_snapshot(
             info_url=previous_entry.get("info_url") if previous_entry else None,
             info_checked=previous_entry.get("info_checked") if previous_entry else None,
             epoch_url=previous_entry.get("epoch_url") if previous_entry else None,
-            epoch_checked=(
-                previous_entry.get("epoch_checked") if previous_entry else None
-            ),
-            opencode_url=(
-                previous_entry.get("opencode_url") if previous_entry else None
-            ),
-            opencode_checked=(
-                previous_entry.get("opencode_checked") if previous_entry else None
-            ),
+            epoch_checked=(previous_entry.get("epoch_checked") if previous_entry else None),
+            opencode_url=(previous_entry.get("opencode_url") if previous_entry else None),
+            opencode_checked=(previous_entry.get("opencode_checked") if previous_entry else None),
         )
         console = console_models.get(key)
         if console is not None:
@@ -164,9 +156,7 @@ def merge_snapshot(
             go_allowance=console.go_allowance,
             go_plus_allowance=console.go_plus_allowance,
             go_estimated_requests_per_5h=console.go_estimated_requests_per_5h,
-            go_plus_estimated_requests_per_5h=(
-                console.go_plus_estimated_requests_per_5h
-            ),
+            go_plus_estimated_requests_per_5h=(console.go_plus_estimated_requests_per_5h),
             badges=list(console.badges),
             is_free=console.is_free,
             first_seen=previous_entry["first_seen"] if previous_entry else today,
@@ -176,15 +166,9 @@ def merge_snapshot(
             info_url=previous_entry.get("info_url") if previous_entry else None,
             info_checked=previous_entry.get("info_checked") if previous_entry else None,
             epoch_url=previous_entry.get("epoch_url") if previous_entry else None,
-            epoch_checked=(
-                previous_entry.get("epoch_checked") if previous_entry else None
-            ),
-            opencode_url=(
-                previous_entry.get("opencode_url") if previous_entry else None
-            ),
-            opencode_checked=(
-                previous_entry.get("opencode_checked") if previous_entry else None
-            ),
+            epoch_checked=(previous_entry.get("epoch_checked") if previous_entry else None),
+            opencode_url=(previous_entry.get("opencode_url") if previous_entry else None),
+            opencode_checked=(previous_entry.get("opencode_checked") if previous_entry else None),
         )
         entries[key] = entry
 

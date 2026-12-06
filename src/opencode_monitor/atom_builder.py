@@ -197,9 +197,7 @@ def _entry_content_html(entry: HistoryEntry) -> str:
         for key, trend, group in group_changes_by_model(entry["changed"]):
             lines.append(f"<h4>{_atom_marker(trend)}{_escape(_model_name(names, key))}</h4>")
             lines.append("<ul>")
-            lines.extend(
-                f"<li>{_escape(format_change_text(change))}</li>" for change in group
-            )
+            lines.extend(f"<li>{_escape(format_change_text(change))}</li>" for change in group)
             lines.append("</ul>")
     if entry["removed"]:
         lines.append("<p>Ended:</p>")

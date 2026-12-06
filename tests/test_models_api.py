@@ -110,10 +110,7 @@ def test_canonical_model_id_parsed() -> None:
 def test_artificial_analysis_slug() -> None:
     from opencode_monitor.models import artificial_analysis_url
 
-    assert (
-        artificial_analysis_url("GLM-5.3")
-        == "https://artificialanalysis.ai/models/glm-5-3"
-    )
+    assert artificial_analysis_url("GLM-5.3") == "https://artificialanalysis.ai/models/glm-5-3"
     assert (
         artificial_analysis_url("DeepSeek V4.1 Flash 1017")
         == "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"

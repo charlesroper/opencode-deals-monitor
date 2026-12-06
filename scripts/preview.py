@@ -26,7 +26,7 @@ def _responds() -> bool:
     try:
         with urllib.request.urlopen(URL, timeout=1.0) as response:
             return response.status == 200
-    except (OSError, urllib.error.URLError):
+    except OSError, urllib.error.URLError:
         return False
 
 

@@ -157,9 +157,7 @@ def test_estimated_request_change_is_readable_in_feed_and_page() -> None:
     content = root.find(f"{ATOM}entry/{ATOM}content")
     assert content is not None
     assert "Go estimated requests / 5 hr from 600 to 900" in (content.text or "")
-    assert "Go Plus estimated requests / 5 hr from 1,200 to 1,000" in (
-        content.text or ""
-    )
+    assert "Go Plus estimated requests / 5 hr from 1,200 to 1,000" in (content.text or "")
 
     soup = BeautifulSoup(build_page(_snapshot(alpha=_entry()), history, settings), "html.parser")
     text = soup.select_one(".changesLog").get_text(" ", strip=True)
@@ -292,16 +290,11 @@ def test_page_structure_and_accessibility() -> None:
 
 
 def test_self_hosted_font_faces_and_metric_matched_fallback() -> None:
-    page = build_page(
-        _snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-fonts"))
-    )
+    page = build_page(_snapshot(alpha=_entry()), [], _settings(Path("/tmp/opencode/test-fonts")))
     assert page.count("@font-face") == 3
     assert 'font-family: "Iosevka Charon Mono Subset"' in page
     assert "font-display: swap" in page
-    assert (
-        'src: url("fonts/IosevkaCharonMono-Regular-subset.woff2") format("woff2")'
-        in page
-    )
+    assert 'src: url("fonts/IosevkaCharonMono-Regular-subset.woff2") format("woff2")' in page
     assert "size-adjust: 83.3333%" in page
     assert 'rel="preload"' not in page
     assert "font-src 'self'" in page
@@ -374,10 +367,7 @@ def test_page_head_includes_seo_and_social_metadata() -> None:
     assert desc is not None
     assert desc["content"] == expected_desc
 
-    og = {
-        tag["property"]: tag["content"]
-        for tag in soup.select("meta[property^='og:']")
-    }
+    og = {tag["property"]: tag["content"] for tag in soup.select("meta[property^='og:']")}
     assert og == {
         "og:type": "website",
         "og:title": "OpenCode & Go Deals",
@@ -507,8 +497,7 @@ def test_row_colour_key_appears_above_tables() -> None:
     assert checkbox.get("type") == "checkbox"
     assert not checkbox.has_attr("checked")
     assert (
-        "main:has(.goFilter-input:not(:checked)) .modelTable-row-isNotInGo "
-        "{ display: none; }"
+        "main:has(.goFilter-input:not(:checked)) .modelTable-row-isNotInGo { display: none; }"
     ) in page
     assert "grid-template-columns: auto auto;" in page
     assert "justify-content: start;" in page
@@ -571,16 +560,26 @@ def test_new_free_and_limited_time_tables() -> None:
         alpha=_entry(badges=["New"]),  # new only
         beta=_entry(key="beta", id="beta", name="Beta", is_free=True, badges=[]),  # free only
         gamma=_entry(
-            key="gamma", id="gamma", name="Gamma", is_free=True,
-            badges=["New", "Limited time"], go_allowance="$120",
+            key="gamma",
+            id="gamma",
+            name="Gamma",
+            is_free=True,
+            badges=["New", "Limited time"],
+            go_allowance="$120",
         ),
         delta=_entry(
-            key="delta", id="delta", name="Delta",
-            badges=["Limited regions"], go_allowance="$60",
+            key="delta",
+            id="delta",
+            name="Delta",
+            badges=["Limited regions"],
+            go_allowance="$60",
         ),
         epsilon=_entry(
-            key="epsilon", id="epsilon", name="Epsilon",
-            badges=["Limited time"], go_allowance="$30",
+            key="epsilon",
+            id="epsilon",
+            name="Epsilon",
+            badges=["Limited time"],
+            go_allowance="$30",
         ),
     )
     page = build_page(snapshot, [], settings)
@@ -722,17 +721,15 @@ def test_estimated_requests_request_bar_pair_markup() -> None:
     assert plans[0].select_one(".requestBars-value").get_text(" ", strip=True) == "Go: 9,800"
     assert plans[1].select_one(".requestBars-value").get_text(" ", strip=True) == "Go Plus: 12,000"
 
-    unlimited_plans = rows["Unlimited"].find_all(["td", "th"])[request_index].select(
-        ".requestBars-plan"
+    unlimited_plans = (
+        rows["Unlimited"].find_all(["td", "th"])[request_index].select(".requestBars-plan")
     )
-    assert "requestBars-fill--unlimited" in unlimited_plans[0].select_one(
-        ".requestBars-fill"
-    ).get("class", [])
+    assert "requestBars-fill--unlimited" in unlimited_plans[0].select_one(".requestBars-fill").get(
+        "class", []
+    )
     assert unlimited_plans[0].select_one(".requestBars-fill").get("style") is None
 
-    zero_plans = rows["Zero"].find_all(["td", "th"])[request_index].select(
-        ".requestBars-plan"
-    )
+    zero_plans = rows["Zero"].find_all(["td", "th"])[request_index].select(".requestBars-plan")
     assert zero_plans[0].select_one(".requestBars-fill") is None
     assert zero_plans[0].select_one(".requestBars-track") is not None
     assert zero_plans[1].select_one(".requestBars-track") is None
@@ -745,12 +742,8 @@ def test_all_models_columns_match_deal_table_order() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp14"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
     soup = BeautifulSoup(page, "html.parser")
-    deal_headers = soup.select(
-        '[aria-labelledby="new-heading"] .modelTable thead th'
-    )
-    model_headers = soup.select(
-        '[aria-labelledby="all-models-heading"] .modelTable thead th'
-    )
+    deal_headers = soup.select('[aria-labelledby="new-heading"] .modelTable thead th')
+    model_headers = soup.select('[aria-labelledby="all-models-heading"] .modelTable thead th')
     deals_head = [th.get_text() for th in deal_headers]
     models_head = [th.get_text() for th in model_headers]
     # The shared columns keep the same relative order and stable sort IDs.
@@ -790,7 +783,10 @@ def test_all_models_default_sorted_by_go_descending() -> None:
         paid60=_entry(key="paid60", id="paid60", name="Paid 60", go_allowance="$60"),
         paid500=_entry(key="paid500", id="paid500", name="Paid 500", go_allowance="$500"),
         unlimited=_entry(
-            key="unlimited", id="unlimited", name="Unlimited", is_free=True,
+            key="unlimited",
+            id="unlimited",
+            name="Unlimited",
+            is_free=True,
             go_allowance="$∞",
         ),
         noallowance=_entry(
@@ -825,7 +821,10 @@ def test_heat_tiers_are_granular() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp17"))
     snapshot = _snapshot(
         unlimited=_entry(
-            key="unlimited", id="unlimited", name="Unlimited", is_free=True,
+            key="unlimited",
+            id="unlimited",
+            name="Unlimited",
+            is_free=True,
             go_allowance="$∞",
         ),
         top=_entry(key="top", id="top", name="Top", go_allowance="$500"),
@@ -833,9 +832,7 @@ def test_heat_tiers_are_granular() -> None:
         mid=_entry(key="mid", id="mid", name="Mid", go_allowance="$60"),
         low=_entry(key="low", id="low", name="Low", go_allowance="$20"),
         basic=_entry(key="basic", id="basic", name="Basic", go_allowance="$15"),
-        not_in_go=_entry(
-            key="not-in-go", id="not-in-go", name="Outside Go", go_allowance=None
-        ),
+        not_in_go=_entry(key="not-in-go", id="not-in-go", name="Outside Go", go_allowance=None),
     )
     page = build_page(snapshot, [], settings)
     soup = BeautifulSoup(page, "html.parser")
@@ -890,15 +887,24 @@ def test_new_and_recently_changed_flags() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp18"))
     snapshot = _snapshot(
         fresh=_entry(
-            key="fresh", id="fresh", name="Fresh", first_seen="2026-11-23",
+            key="fresh",
+            id="fresh",
+            name="Fresh",
+            first_seen="2026-11-23",
             last_changed="2026-11-23",
         ),
         updated=_entry(
-            key="updated", id="updated", name="Updated", first_seen="2026-11-01",
+            key="updated",
+            id="updated",
+            name="Updated",
+            first_seen="2026-11-01",
             last_changed="2026-11-22",
         ),
         stale=_entry(
-            key="stale", id="stale", name="Stale", first_seen="2026-11-01",
+            key="stale",
+            id="stale",
+            name="Stale",
+            first_seen="2026-11-01",
             last_changed="2026-11-01",
         ),
     )
@@ -924,17 +930,21 @@ def test_baseline_inventory_is_not_flagged_new() -> None:
 
     settings = _settings(Path("/tmp/opencode/test-tmp19"))
     # Monitoring began today: everything first seen today is baseline stock.
-    history = [
-        _history(timestamp="2026-11-23T08:23:00Z", title="Monitoring started")
-    ]
+    history = [_history(timestamp="2026-11-23T08:23:00Z", title="Monitoring started")]
     snapshot = _snapshot(
         launchday=_entry(
-            key="launchday", id="launchday", name="Launchday",
-            first_seen="2026-11-23", last_changed="2026-11-23",
+            key="launchday",
+            id="launchday",
+            name="Launchday",
+            first_seen="2026-11-23",
+            last_changed="2026-11-23",
         ),
         postlaunch=_entry(
-            key="postlaunch", id="postlaunch", name="Postlaunch",
-            first_seen="2026-11-23", last_changed="2026-11-23",
+            key="postlaunch",
+            id="postlaunch",
+            name="Postlaunch",
+            first_seen="2026-11-23",
+            last_changed="2026-11-23",
         ),
     )
     page = build_page(snapshot, history, settings)
@@ -1148,9 +1158,7 @@ def test_estimated_request_seed_after_degraded_scrape_has_no_change_entry(
 
     degraded_html = tmp_path / "degraded-console.html"
     degraded_html.write_text("<html><body></body></html>", encoding="utf-8")
-    assert main(
-        ["--json-fixture", JSON_FIXTURE, "--html-fixture", str(degraded_html)]
-    ) == 2
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", str(degraded_html)]) == 2
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
 
     recovered = json.loads(settings.state_path.read_text(encoding="utf-8"))
@@ -1169,24 +1177,18 @@ def test_dry_run_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
         assert not path.exists()
 
 
-def test_publish_writes_font_assets(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_publish_writes_font_assets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     for name in FONT_FILES:
         assert (settings.fonts_dir / name).read_bytes() == (FONT_DIR / name).read_bytes()
 
 
-def test_force_rebuilds_public_only(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_force_rebuilds_public_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     state_before = settings.state_path.read_text(encoding="utf-8")
-    assert main(
-        ["--force", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]
-    ) == 0
+    assert main(["--force", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     assert settings.state_path.read_text(encoding="utf-8") == state_before
     assert settings.html_path.exists()
     assert settings.feed_path.exists()
@@ -1224,9 +1226,7 @@ def test_render_only_without_state_returns_error(
     )
 
 
-def test_missing_json_fixture_is_fatal(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_missing_json_fixture_is_fatal(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
     code = main(["--json-fixture", str(tmp_path / "nope.json")])
     assert code == 1
@@ -1272,9 +1272,7 @@ def test_degraded_console_exits_two_and_carries_forward(
     assert state_final["console_html_degraded"] is False
 
 
-def test_history_appends_and_caps(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_history_appends_and_caps(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
     monkeypatch.setenv("HISTORY_LIMIT", "2")
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
@@ -1293,9 +1291,7 @@ def test_history_appends_and_caps(
         if entry["providers"] == ["opencode"] and entry["go_allowance"] is None
     )
     opencode_models = payload["opencode"]["models"]
-    raw_id = next(
-        rid for rid in opencode_models if normalise_key(rid) == candidate
-    )
+    raw_id = next(rid for rid in opencode_models if normalise_key(rid) == candidate)
     del opencode_models[raw_id]
     trimmed_json = tmp_path / "trimmed.json"
     trimmed_json.write_text(json.dumps(payload), encoding="utf-8")
@@ -1345,14 +1341,10 @@ def test_estimated_request_change_is_published_without_resetting_active_since(
     state = json.loads(settings.state_path.read_text(encoding="utf-8"))
     active_since = state["models"]["glm53"]["allowance_since"]
 
-    changed_html = Path(HTML_FIXTURE).read_text(encoding="utf-8").replace(
-        ">6,600<", ">7,600<", 1
-    )
+    changed_html = Path(HTML_FIXTURE).read_text(encoding="utf-8").replace(">6,600<", ">7,600<", 1)
     changed_fixture = tmp_path / "changed-console.html"
     changed_fixture.write_text(changed_html, encoding="utf-8")
-    assert main(
-        ["--json-fixture", JSON_FIXTURE, "--html-fixture", str(changed_fixture)]
-    ) == 0
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", str(changed_fixture)]) == 0
 
     updated = json.loads(settings.state_path.read_text(encoding="utf-8"))
     glm = updated["models"]["glm53"]
@@ -1371,9 +1363,7 @@ def test_estimated_request_change_is_published_without_resetting_active_since(
     ]
 
 
-def test_link_check_records_verified_urls(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_link_check_records_verified_urls(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
     monkeypatch.setattr(
         "opencode_monitor.cli.url_exists",
@@ -1410,9 +1400,7 @@ def test_no_link_check_flag_skips_verification(
         raise AssertionError("link check should not run")
 
     monkeypatch.setattr("opencode_monitor.cli.url_exists", explode)
-    code = main(
-        ["--no-link-check", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]
-    )
+    code = main(["--no-link-check", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE])
     assert code == 0
     state = json.loads(settings.state_path.read_text(encoding="utf-8"))
     assert state["models"]["glm53"]["info_url"] is None
@@ -1546,9 +1534,7 @@ def test_atom_entry_links_match_recent_changes_anchors() -> None:
         _history(
             added=[],
             title="1 change",
-            changed=[
-                {"key": "glm53", "field": "input_cost_per_m", "old": 1.4, "new": 2.75}
-            ],
+            changed=[{"key": "glm53", "field": "input_cost_per_m", "old": 1.4, "new": 2.75}],
             names={"glm53": "GLM-5.3"},
         )
     ]
@@ -1717,7 +1703,9 @@ def test_model_names_link_when_verified() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp27"))
     snapshot = _snapshot(
         linked=_entry(
-            key="linked", id="linked", name="Linked",
+            key="linked",
+            id="linked",
+            name="Linked",
             info_url="https://artificialanalysis.ai/models/linked",
         ),
         plain=_entry(key="plain", id="plain", name="Plain"),
@@ -1764,14 +1752,8 @@ def test_section_spacing_is_consistent() -> None:
     assert ".page-main > * + * { margin-top: var(--space-xl); }" in page
     assert ".disclosure + .disclosure { margin-top: var(--space-m); }" in page
     assert "font-size: 1rem;" in page
-    assert (
-        ".pageHeader-meta { color: var(--color-text-muted); font-size: 0.9375rem; }"
-        in page
-    )
-    assert (
-        ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.8125rem; }"
-        in page
-    )
+    assert ".pageHeader-meta { color: var(--color-text-muted); font-size: 0.9375rem; }" in page
+    assert ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.8125rem; }" in page
     assert ".pageHeader-meta--subscribe { margin-top: var(--space-s); }" in page
     assert '<h2 class="disclosure-title" id="changes-heading">Recent changes</h2>' in page
     assert (
@@ -1786,8 +1768,8 @@ def test_section_spacing_is_consistent() -> None:
     assert ".pageFooter-scores {\n" in page
     # Recent changes heading tokens are space-separated in DOM text, and the time
     # sits visually above the title via flex order without altering DOM order.
-    assert "</span> <time class=\"changesLog-time\"" in page
-    assert "</time> <a class=\"changesLog-permalink\"" in page
+    assert '</span> <time class="changesLog-time"' in page
+    assert '</time> <a class="changesLog-permalink"' in page
     assert "order: -1;" in page
     assert "flex: 0 0 100%;" in page
     # Wrapped Recent changes lines align under the text: marker and text are
@@ -1815,9 +1797,10 @@ def test_force_run_populates_links_without_history_entry(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     settings = _configure_cli_env(tmp_path, monkeypatch)
-    assert main(
-        ["--no-link-check", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]
-    ) == 0
+    assert (
+        main(["--no-link-check", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE])
+        == 0
+    )
     history_before = settings.history_path.read_text(encoding="utf-8")
     state_before = json.loads(settings.state_path.read_text(encoding="utf-8"))
     assert state_before["models"]["glm53"]["info_url"] is None
@@ -1826,9 +1809,7 @@ def test_force_run_populates_links_without_history_entry(
         "opencode_monitor.cli.url_exists",
         lambda url, **_: url.endswith("/glm-5-3"),
     )
-    assert main(
-        ["--force", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]
-    ) == 0
+    assert main(["--force", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     state_after = json.loads(settings.state_path.read_text(encoding="utf-8"))
     assert state_after["models"]["glm53"]["info_url"].endswith("/glm-5-3")
     assert state_after["models"]["glm53"]["epoch_url"].endswith("/glm-5-3")
@@ -1843,13 +1824,17 @@ def test_links_column_order_and_presence() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp30"))
     snapshot = _snapshot(
         full=_entry(
-            key="full", id="full", name="Full Model",
+            key="full",
+            id="full",
+            name="Full Model",
             info_url="https://artificialanalysis.ai/models/full-model",
             epoch_url="https://epoch.ai/models/full-model",
             opencode_url="https://opencode.ai/data/maker/full-model",
         ),
         aa_only=_entry(
-            key="aaonly", id="aaonly", name="AA Only",
+            key="aaonly",
+            id="aaonly",
+            name="AA Only",
             info_url="https://artificialanalysis.ai/models/aa-only",
         ),
         bare=_entry(key="bare", id="bare", name="Bare"),
@@ -1908,12 +1893,16 @@ def test_model_name_prefers_opencode_page() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp31"))
     snapshot = _snapshot(
         page=_entry(
-            key="page", id="page", name="Page Model",
+            key="page",
+            id="page",
+            name="Page Model",
             opencode_url="https://opencode.ai/data/maker/page-model",
             info_url="https://artificialanalysis.ai/models/page-model",
         ),
         fallback=_entry(
-            key="fallback", id="fallback", name="Fallback",
+            key="fallback",
+            id="fallback",
+            name="Fallback",
             info_url="https://artificialanalysis.ai/models/fallback",
         ),
     )
@@ -1936,22 +1925,35 @@ def test_models_outside_the_go_sets_are_faded() -> None:
     snapshot = _snapshot(
         listed=_entry(key="listed", id="listed", name="Listed"),
         not_in_go=_entry(
-            key="not-in-go", id="not-in-go", name="Outside Go",
-            go_allowance=None, go_plus_allowance=None,
+            key="not-in-go",
+            id="not-in-go",
+            name="Outside Go",
+            go_allowance=None,
+            go_plus_allowance=None,
             go_estimated_requests_per_5h=None,
-            go_plus_estimated_requests_per_5h=None, badges=[],
+            go_plus_estimated_requests_per_5h=None,
+            badges=[],
         ),
         badged=_entry(
-            key="badged", id="badged", name="Badged",
-            go_allowance=None, go_plus_allowance=None,
+            key="badged",
+            id="badged",
+            name="Badged",
+            go_allowance=None,
+            go_plus_allowance=None,
             go_estimated_requests_per_5h=None,
-            go_plus_estimated_requests_per_5h=None, badges=["New"],
+            go_plus_estimated_requests_per_5h=None,
+            badges=["New"],
         ),
         freeonly=_entry(
-            key="freeonly", id="freeonly", name="Free Only", is_free=True,
-            go_allowance=None, go_plus_allowance=None,
+            key="freeonly",
+            id="freeonly",
+            name="Free Only",
+            is_free=True,
+            go_allowance=None,
+            go_plus_allowance=None,
             go_estimated_requests_per_5h=None,
-            go_plus_estimated_requests_per_5h=None, badges=[],
+            go_plus_estimated_requests_per_5h=None,
+            badges=[],
         ),
     )
     page = build_page(snapshot, [], settings)
@@ -1981,9 +1983,7 @@ def test_models_outside_the_go_sets_are_faded() -> None:
     assert ".badges-item--muted {" in page
 
 
-def test_step_summary_written(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_step_summary_written(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _configure_cli_env(tmp_path, monkeypatch)
     summary = tmp_path / "summary.md"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
@@ -2077,25 +2077,18 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
                 f"{mode} Not in Go text on {bg} contrast {dimmed_ratio:.2f} < 4.5"
             )
             for trend_token in ("color-up", "color-down"):
-                dimmed_trend = blend(
-                    tokens[trend_token], tokens["color-bg"], not_in_go_opacity
-                )
+                dimmed_trend = blend(tokens[trend_token], tokens["color-bg"], not_in_go_opacity)
                 trend_ratio = _contrast(dimmed_bg, dimmed_trend)
                 assert trend_ratio >= 3.0, (
-                    f"{mode} Not in Go {trend_token} on {bg} contrast "
-                    f"{trend_ratio:.2f} < 3.0"
+                    f"{mode} Not in Go {trend_token} on {bg} contrast {trend_ratio:.2f} < 3.0"
                 )
-            track_border_ratio = _contrast(
-                tokens[bg], tokens["color-request-track-border"]
-            )
+            track_border_ratio = _contrast(tokens[bg], tokens["color-request-track-border"])
             assert track_border_ratio >= 3.0, (
-                f"{mode} request track border on {bg} contrast "
-                f"{track_border_ratio:.2f} < 3.0"
+                f"{mode} request track border on {bg} contrast {track_border_ratio:.2f} < 3.0"
             )
         score_ring_ratio = _contrast(tokens["color-score-ring"], tokens["color-new-bg"])
         assert score_ring_ratio >= 3.0, (
-            f"{mode} score ring on score fill contrast "
-            f"{score_ring_ratio:.2f} < 3.0"
+            f"{mode} score ring on score fill contrast {score_ring_ratio:.2f} < 3.0"
         )
         tier_colours = {
             value
@@ -2105,8 +2098,7 @@ def test_css_tokens_meet_wcag_aa_contrast() -> None:
         for fill_token in ("color-request-go", "color-request-go-plus"):
             fill_ratio = _contrast(tokens[fill_token], tokens["color-request-track"])
             assert fill_ratio >= 3.0, (
-                f"{mode} {fill_token} on request track contrast "
-                f"{fill_ratio:.2f} < 3.0"
+                f"{mode} {fill_token} on request track contrast {fill_ratio:.2f} < 3.0"
             )
             assert tokens[fill_token] not in tier_colours, (
                 f"{mode} {fill_token} must not reuse a heat-tier colour"
@@ -2198,9 +2190,7 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
         "Best practices 100, SEO 100"
     )
     assert footer.find("details") is None
-    assert [
-        (el.name, el.get("class")) for el in footer.find_all(recursive=False)
-    ] == [
+    assert [(el.name, el.get("class")) for el in footer.find_all(recursive=False)] == [
         ("dl", ["pageFooter-meta"]),
         ("p", ["pageFooter-text"]),
         ("hr", ["pageFooter-divider"]),
@@ -2269,9 +2259,7 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
 
     from opencode_monitor.html_builder import _STYLESHEET
 
-    assert _STYLESHEET.lstrip().startswith(
-        "@layer reset, tokens, base, layout, components;"
-    )
+    assert _STYLESHEET.lstrip().startswith("@layer reset, tokens, base, layout, components;")
     assert "all: unset" not in _STYLESHEET
 
     # Strip comments and url(...) literals before checking selector headers for #id.
@@ -2288,12 +2276,8 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
         sel for sel in selectors if re.search(r"\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+", sel)
     ]
     assert chained_classes == []
-    grammar = re.compile(
-        r"^[a-z][a-zA-Z0-9]*(?:-[a-z][a-zA-Z0-9]*)*(?:--[a-z][a-zA-Z0-9]*)?$"
-    )
-    css_classes = {
-        cls for sel in selectors for cls in re.findall(r"\.([a-zA-Z0-9_-]+)", sel)
-    }
+    grammar = re.compile(r"^[a-z][a-zA-Z0-9]*(?:-[a-z][a-zA-Z0-9]*)*(?:--[a-z][a-zA-Z0-9]*)?$")
+    css_classes = {cls for sel in selectors for cls in re.findall(r"\.([a-zA-Z0-9_-]+)", sel)}
     for cls in sorted(css_classes):
         assert grammar.match(cls), f"CSS class {cls!r} breaks MaintainableCSS grammar"
         assert not cls.startswith("is"), f"Unprefixed state class {cls!r} in CSS"
@@ -2324,11 +2308,9 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
     single_class_re = re.compile(r"^\.[a-z][a-zA-Z0-9-]*(?::+[\w-]+)*$")
     sibling_re = re.compile(r"^(\.[a-z][a-zA-Z0-9-]*) \+ \1$")
     for sel in component_selectors:
-        assert (
-            single_class_re.match(sel)
-            or sibling_re.match(sel)
-            or sel in allowed_zero_js
-        ), f"Selector {sel!r} in @layer components breaks MaintainableCSS single-class rule"
+        assert single_class_re.match(sel) or sibling_re.match(sel) or sel in allowed_zero_js, (
+            f"Selector {sel!r} in @layer components breaks MaintainableCSS single-class rule"
+        )
 
 
 def test_stylesheet_has_no_unused_css_classes() -> None:
@@ -2345,33 +2327,47 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
         for sel in re.findall(r"([^{};]+)\{", stripped)
         if not sel.lstrip().startswith("@")
     ]
-    css_classes = {
-        cls for sel in selectors for cls in re.findall(r"\.([a-zA-Z0-9_-]+)", sel)
-    }
+    css_classes = {cls for sel in selectors for cls in re.findall(r"\.([a-zA-Z0-9_-]+)", sel)}
 
     full_snapshot = _snapshot(
         unlimited=_entry(
-            key="u", id="u", name="Unlimited", go_allowance="$∞",
+            key="u",
+            id="u",
+            name="Unlimited",
+            go_allowance="$∞",
             go_estimated_requests_per_5h="∞",
             go_plus_estimated_requests_per_5h="∞",
-            last_trend="up", first_seen="2026-11-23", last_changed="2026-11-23",
-            badges=["New", "Free", "Limited time"], opencode_url="https://opencode.ai/data/u",
+            last_trend="up",
+            first_seen="2026-11-23",
+            last_changed="2026-11-23",
+            badges=["New", "Free", "Limited time"],
+            opencode_url="https://opencode.ai/data/u",
             info_url="https://artificialanalysis.ai/models/u",
             epoch_url="https://epoch.ai/models/u",
         ),
         top=_entry(
-            key="t", id="t", name="Top", go_allowance="$200",
-            last_trend="down", first_seen="2026-11-01", last_changed="2026-11-22",
-            info_url="https://artificialanalysis.ai/models/t", badges=[],
+            key="t",
+            id="t",
+            name="Top",
+            go_allowance="$200",
+            last_trend="down",
+            first_seen="2026-11-01",
+            last_changed="2026-11-22",
+            info_url="https://artificialanalysis.ai/models/t",
+            badges=[],
         ),
         mid=_entry(key="m", id="m", name="Mid", go_allowance="$60", badges=[]),
         low=_entry(key="l", id="l", name="Low", go_allowance="$20", badges=[]),
         basic=_entry(key="b", id="b", name="Basic", go_allowance="$10", badges=[]),
         outside=_entry(
-            key="o", id="o", name="Outside",
-            go_allowance=None, go_plus_allowance=None,
+            key="o",
+            id="o",
+            name="Outside",
+            go_allowance=None,
+            go_plus_allowance=None,
             go_estimated_requests_per_5h=None,
-            go_plus_estimated_requests_per_5h=None, badges=[],
+            go_plus_estimated_requests_per_5h=None,
+            badges=[],
         ),
     )
     full_snapshot["console_html_degraded"] = True
@@ -2396,9 +2392,7 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
         emitted_classes.update(
             cls for el in soup.find_all(class_=True) for cls in el.get("class", [])
         )
-    for match in re.findall(
-        r"(?:className\s*=|classList\.(?:add|toggle)\()\s*([^;\n)]+)", _SCRIPT
-    ):
+    for match in re.findall(r"(?:className\s*=|classList\.(?:add|toggle)\()\s*([^;\n)]+)", _SCRIPT):
         for token in re.findall(r"""['"]([a-z][a-zA-Z0-9-\s]+)['"]""", match):
             emitted_classes.update(token.split())
     unused_css = sorted(css_classes - emitted_classes)
@@ -2417,14 +2411,22 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
     snapshot = _snapshot(
         listed=_entry(key="listed", id="listed", name="Go Alpha", last_trend="up"),
         changed=_entry(
-            key="changed", id="changed", name="Changed", last_trend="down",
-            first_seen="2026-11-23", last_changed="2026-11-23",
+            key="changed",
+            id="changed",
+            name="Changed",
+            last_trend="down",
+            first_seen="2026-11-23",
+            last_changed="2026-11-23",
         ),
         outside=_entry(
-            key="outside", id="outside", name="Outside Go",
-            go_allowance=None, go_plus_allowance=None,
+            key="outside",
+            id="outside",
+            name="Outside Go",
+            go_allowance=None,
+            go_plus_allowance=None,
             go_estimated_requests_per_5h=None,
-            go_plus_estimated_requests_per_5h=None, badges=[],
+            go_plus_estimated_requests_per_5h=None,
+            badges=[],
         ),
     )
     snapshot["console_html_degraded"] = True
@@ -2467,16 +2469,11 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
                     return phrase
         return None
 
-    avoided_phrases = {
-        " ".join(words(term)) for term in avoided_terms if words(term)
-    }
+    avoided_phrases = {" ".join(words(term)) for term in avoided_terms if words(term)}
     phrase_terms = sorted(avoided_terms, key=len, reverse=True)
     prose_drift = re.compile(
         r"\b(?:"
-        + "|".join(
-            r"\s+".join(re.escape(part) for part in term.split())
-            for term in phrase_terms
-        )
+        + "|".join(r"\s+".join(re.escape(part) for part in term.split()) for term in phrase_terms)
         + r")\b",
         re.IGNORECASE,
     )
@@ -2517,8 +2514,7 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
                 if docstring:
                     drifted = prose_drift.search(docstring)
                     assert drifted is None, (
-                        f"{source_file}:1 docstring uses drifted "
-                        f"glossary term {drifted.group(0)!r}"
+                        f"{source_file}:1 docstring uses drifted glossary term {drifted.group(0)!r}"
                     )
             elif isinstance(node, ast.Name):
                 identifiers.append(node.id)
@@ -2553,9 +2549,7 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
         text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
         text = re.sub(r"`[^`\n]*`", "", text)
         drifted = prose_drift.search(text)
-        assert drifted is None, (
-            f"{markdown_file} uses drifted glossary term {drifted.group(0)!r}"
-        )
+        assert drifted is None, f"{markdown_file} uses drifted glossary term {drifted.group(0)!r}"
 
 
 def test_page_headings_follow_outline_and_reset_margins() -> None:

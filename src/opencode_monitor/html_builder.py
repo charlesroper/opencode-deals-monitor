@@ -68,10 +68,7 @@ _PAGESPEED_URL = (
 _PAGESPEED_CATEGORIES = ("Performance", "Accessibility", "Best practices", "SEO")
 _PAGESPEED_SCORES = (
     '<span class="pageFooter-scoreGroup" aria-hidden="true">'
-    + "".join(
-        '<span class="pageFooter-score">100</span>'
-        for _ in _PAGESPEED_CATEGORIES
-    )
+    + "".join('<span class="pageFooter-score">100</span>' for _ in _PAGESPEED_CATEGORIES)
     + "</span>"
 )
 _PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
@@ -277,8 +274,9 @@ FONT_FILES = (*(name for name, _ in _FONT_FACES), "OFL.txt")
 
 # Iosevka advances 0.5em; the named system monos advance ~0.6em, so the
 # fallback is scaled to match and the swap causes only minor hinting shifts.
-_FONT_FACE_CSS = "".join(
-    f"""  @font-face {{
+_FONT_FACE_CSS = (
+    "".join(
+        f"""  @font-face {{
     font-family: "Iosevka Charon Mono Subset";
     font-style: normal;
     font-weight: {weight};
@@ -287,14 +285,16 @@ _FONT_FACE_CSS = "".join(
     unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC;
   }}
 """
-    for name, weight in _FONT_FACES
-) + """  @font-face {
+        for name, weight in _FONT_FACES
+    )
+    + """  @font-face {
     font-family: "Iosevka Fallback";
     src: local("DejaVu Sans Mono"), local("Liberation Mono"), local("Menlo"),
          local("Cascadia Mono"), local("SFMono-Regular");
     size-adjust: 83.3333%;
   }
 """
+)
 
 _STYLESHEET = """
 @layer reset, tokens, base, layout, components;
@@ -1617,7 +1617,7 @@ def _git_short_sha() -> str | None:
             text=True,
             timeout=2,
         ).strip()
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return None
     return out or None
 
@@ -1663,8 +1663,7 @@ def _allowance_float(value: str | None) -> float:
 RequestScale = tuple[float, float]
 
 _REQUEST_CAPTION = (
-    "Bars for Estimated requests share one logarithmic scale; "
-    "printed figures are exact."
+    "Bars for Estimated requests share one logarithmic scale; printed figures are exact."
 )
 
 
@@ -1753,9 +1752,7 @@ def _is_within_window(today: str, date_str: str | None) -> bool:
     return days is not None and days <= RECENT_WINDOW_DAYS
 
 
-def _computed_flags(
-    entry: ModelEntry, today: str, baseline_date: str | None
-) -> list[str]:
+def _computed_flags(entry: ModelEntry, today: str, baseline_date: str | None) -> list[str]:
     """New and Recently changed labels for the All tracked models table.
 
     ``New`` marks models that first appeared after monitoring began (the
@@ -1831,7 +1828,7 @@ def _th(
         attrs.append(f'data-sort-default="{first_dir}"')
     if aria_label:
         attrs.append(f'aria-label="{_esc(aria_label)}"')
-    return f'<th {" ".join(attrs)}>{_esc(label)}</th>'
+    return f"<th {' '.join(attrs)}>{_esc(label)}</th>"
 
 
 def _td(
@@ -1878,13 +1875,9 @@ def _links_cell(entry: ModelEntry) -> str:
             ("opencode", entry["opencode_url"], "OpenCode", f"OpenCode page for {name}")
         )
     if entry.get("info_url"):
-        destinations.append(
-            ("aa", entry["info_url"], "AA", f"Artificial Analysis page for {name}")
-        )
+        destinations.append(("aa", entry["info_url"], "AA", f"Artificial Analysis page for {name}"))
     if entry.get("epoch_url"):
-        destinations.append(
-            ("epoch", entry["epoch_url"], "Epoch", f"Epoch AI page for {name}")
-        )
+        destinations.append(("epoch", entry["epoch_url"], "Epoch", f"Epoch AI page for {name}"))
     links = "".join(
         f'<a class="linksCell-link linksCell-link--{variant}" href="{_esc(href)}" '
         f'target="_blank" rel="noopener noreferrer" '
@@ -1962,9 +1955,7 @@ def _request_bar(label: str, modifier: str, value: str | None) -> str:
                 f'<span class="requestBars-fill requestBars-fill--{modifier}" '
                 f'style="--request-value: {_request_number_text(number)}"></span>'
             )
-    track = (
-        f'<span class="requestBars-track" aria-hidden="true">{fill}</span>'
-    )
+    track = f'<span class="requestBars-track" aria-hidden="true">{fill}</span>'
     return f'<div class="requestBars-plan">{track}{value_span}</div>'
 
 
@@ -1973,9 +1964,11 @@ def _request_bars_cell(entry: ModelEntry) -> str:
         ("Go", "go", entry.get("go_estimated_requests_per_5h")),
         ("Go Plus", "goPlus", entry.get("go_plus_estimated_requests_per_5h")),
     )
-    content = '<div class="requestBars">' + "".join(
-        _request_bar(label, modifier, value) for label, modifier, value in plans
-    ) + "</div>"
+    content = (
+        '<div class="requestBars">'
+        + "".join(_request_bar(label, modifier, value) for label, modifier, value in plans)
+        + "</div>"
+    )
     return _td(
         content,
         value=_plan_sort_value(entry.get("go_estimated_requests_per_5h")),
@@ -2059,12 +2052,12 @@ def _model_row(
         f"{_td(badge_block, value=' '.join(entry['badges']))}"
         f"{_td(in_cost, value=in_value)}"
         f"{_td(out_cost, value=out_value)}"
-        f'{_td(_esc(entry["id"]))}'
-        f'{_td(_esc(providers), value=_empty_sort_value(entry["providers"]))}'
+        f"{_td(_esc(entry['id']))}"
+        f"{_td(_esc(providers), value=_empty_sort_value(entry['providers']))}"
         f"{_td(context, value=context_value)}"
         f"{_td(output, value=output_value)}"
-        f'{_td(_fmt_date(entry["first_seen"]), value=_empty_sort_value(entry["first_seen"]))}'
-        f'{_td(_fmt_date(entry["last_changed"]), value=_empty_sort_value(entry["last_changed"]))}'
+        f"{_td(_fmt_date(entry['first_seen']), value=_empty_sort_value(entry['first_seen']))}"
+        f"{_td(_fmt_date(entry['last_changed']), value=_empty_sort_value(entry['last_changed']))}"
         f"</tr>"
     )
 
@@ -2085,15 +2078,15 @@ def _shared_head_cells() -> str:
         first_dir="descending",
     )
     return (
-        f'{_th("Model", "text", "model", extra_class="modelTable-headCell--first")}'
-        f'{_th("Trend", "text", "trend", first_dir="descending")}'
-        f'{_th("Links")}'
+        f"{_th('Model', 'text', 'model', extra_class='modelTable-headCell--first')}"
+        f"{_th('Trend', 'text', 'trend', first_dir='descending')}"
+        f"{_th('Links')}"
         f"{request_header}"
         f"{go_header}"
-        f'{_th("Go Plus monthly", "num", "go-plus-monthly", first_dir="descending")}'
-        f'{_th("Badges", "text", "badges")}'
-        f'{_th("In $/M", "num", "input-cost")}'
-        f'{_th("Out $/M", "num", "output-cost")}'
+        f"{_th('Go Plus monthly', 'num', 'go-plus-monthly', first_dir='descending')}"
+        f"{_th('Badges', 'text', 'badges')}"
+        f"{_th('In $/M', 'num', 'input-cost')}"
+        f"{_th('Out $/M', 'num', 'output-cost')}"
     )
 
 
@@ -2134,12 +2127,12 @@ def _all_models_table(
 ) -> str:
     head = (
         f"<tr>{_shared_head_cells()}"
-        f'{_th("ID", "text", "model-id")}'
-        f'{_th("Providers", "text", "providers")}'
-        f'{_th("Context", "num", "context", first_dir="descending")}'
-        f'{_th("Output cap", "num", "output-cap", first_dir="descending")}'
-        f'{_th("First seen", "text", "first-seen", first_dir="descending")}'
-        f'{_th("Last changed", "text", "last-changed", first_dir="descending")}</tr>'
+        f"{_th('ID', 'text', 'model-id')}"
+        f"{_th('Providers', 'text', 'providers')}"
+        f"{_th('Context', 'num', 'context', first_dir='descending')}"
+        f"{_th('Output cap', 'num', 'output-cap', first_dir='descending')}"
+        f"{_th('First seen', 'text', 'first-seen', first_dir='descending')}"
+        f"{_th('Last changed', 'text', 'last-changed', first_dir='descending')}</tr>"
     )
     ordered = _order_by_allowance(entries)
     rows = "".join(_model_row(entry, today, baseline_date) for entry in ordered)
@@ -2251,16 +2244,12 @@ def _banner(snapshot: Snapshot) -> str:
     )
 
 
-def _model_label(
-    names: dict[str, str], models: dict[str, ModelEntry], key: str
-) -> str:
+def _model_label(names: dict[str, str], models: dict[str, ModelEntry], key: str) -> str:
     current = models.get(key)
     return names.get(key) or (current["name"] if current else key)
 
 
-def _changes_log(
-    history: list[HistoryEntry], models: dict[str, ModelEntry]
-) -> str:
+def _changes_log(history: list[HistoryEntry], models: dict[str, ModelEntry]) -> str:
     if not history:
         return '<p class="emptyState">No changes recorded yet.</p>'
     items: list[str] = []
@@ -2298,8 +2287,7 @@ def _changes_log(
             for key, trend, group in group_changes_by_model(entry["changed"]):
                 direction = 1 if trend == "up" else -1 if trend == "down" else 0
                 items_html = "".join(
-                    f'<li class="changesLog-modelItem">'
-                    f"{_esc(format_change_text(change))}</li>"
+                    f'<li class="changesLog-modelItem">{_esc(format_change_text(change))}</li>'
                     for change in group
                 )
                 groups.append(
@@ -2309,9 +2297,7 @@ def _changes_log(
                     f'<ul class="changesLog-modelItems">{items_html}</ul>'
                     f"</div>"
                 )
-            details.append(
-                f'<p class="changesLog-label">Changed</p>{"".join(groups)}'
-            )
+            details.append(f'<p class="changesLog-label">Changed</p>{"".join(groups)}')
         if entry["removed"]:
             ended = "".join(
                 f'<li class="changesLog-item">{_change_marker(-1)}'
@@ -2319,8 +2305,7 @@ def _changes_log(
                 for key in entry["removed"]
             )
             details.append(
-                f'<p class="changesLog-label">Ended</p>'
-                f'<ul class="changesLog-items">{ended}</ul>'
+                f'<p class="changesLog-label">Ended</p><ul class="changesLog-items">{ended}</ul>'
             )
         if affected_keys:
             research_links = ", ".join(
@@ -2349,7 +2334,7 @@ def _changes_log(
         items.append(
             f'<li class="changesLog-entry" id="{_esc(anchor)}">'
             f'<h3 class="changesLog-entryTitle">'
-            f'<span>{_esc(entry["title"])}</span> '
+            f"<span>{_esc(entry['title'])}</span> "
             f'<time class="changesLog-time" datetime="{_esc(timestamp)}">'
             f"{_esc(format_timestamp(timestamp))}</time> "
             f'<a class="changesLog-permalink" href="#{_esc(anchor)}" '
@@ -2368,9 +2353,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
     models = snapshot["models"]
     new_entries = [entry for entry in models.values() if _has_badge(entry, "New")]
     free_entries = [entry for entry in models.values() if entry["is_free"]]
-    limited_entries = [
-        entry for entry in models.values() if _has_badge(entry, "Limited time")
-    ]
+    limited_entries = [entry for entry in models.values() if _has_badge(entry, "Limited time")]
     updated = snapshot["updated_at"]
     updated_human = format_timestamp(updated)
     today = updated.split("T")[0]
@@ -2397,9 +2380,7 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
         "No models are marked Limited time.",
         request_scale,
     )
-    all_models = _all_models_table(
-        list(models.values()), today, baseline_date, request_scale
-    )
+    all_models = _all_models_table(list(models.values()), today, baseline_date, request_scale)
     base = settings.base_url
     canonical_url = f"{base}/"
     icon_url = f"{base}/icon.png"

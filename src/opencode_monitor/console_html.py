@@ -64,9 +64,7 @@ def _parse_badges(row) -> tuple[str, ...]:
     for note in row.find_all("span", class_="console-go-models-note"):
         text = _clean(note.get_text())
         if text:
-            badges.extend(
-                part.strip() for part in text.split(_NOTE_SEPARATOR) if part.strip()
-            )
+            badges.extend(part.strip() for part in text.split(_NOTE_SEPARATOR) if part.strip())
     # Preserve order, drop duplicates.
     return tuple(dict.fromkeys(badges))
 

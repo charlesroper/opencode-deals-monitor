@@ -287,10 +287,14 @@ def test_models_sorted_deterministically() -> None:
 def test_is_free_or_from_console() -> None:
     console = _console("alpha")
     console = ConsoleModel(
-        key="alpha", name="ALPHA", go_allowance="$60", go_plus_allowance="$120",
+        key="alpha",
+        name="ALPHA",
+        go_allowance="$60",
+        go_plus_allowance="$120",
         go_estimated_requests_per_5h="600",
         go_plus_estimated_requests_per_5h="1,200",
-        badges=(), is_free=True,
+        badges=(),
+        is_free=True,
     )
     snapshot = merge_snapshot({"alpha": _api("alpha")}, {"alpha": console}, None, now=NOW)
     assert snapshot["models"]["alpha"]["is_free"] is True

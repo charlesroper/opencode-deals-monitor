@@ -51,9 +51,7 @@ def change_direction(field: str, old: Any, new: Any) -> int:
 
 def trend_for_changes(changes: list[Change]) -> str | None:
     """Overall direction for one model's changes: up, down, or mixed."""
-    directions = {
-        change_direction(change.field, change.old, change.new) for change in changes
-    }
+    directions = {change_direction(change.field, change.old, change.new) for change in changes}
     positive = 1 in directions
     negative = -1 in directions
     if positive and not negative:

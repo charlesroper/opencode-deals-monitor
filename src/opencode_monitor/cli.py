@@ -168,9 +168,7 @@ def _to_snapshot(payload: Any) -> Snapshot | None:
     return payload  # type: ignore[return-value]
 
 
-def _needs_link_check(
-    entry: ModelEntry, url_key: str, checked_key: str, today: str
-) -> bool:
+def _needs_link_check(entry: ModelEntry, url_key: str, checked_key: str, today: str) -> bool:
     if entry.get(url_key):
         return False
     checked = entry.get(checked_key)
@@ -240,9 +238,7 @@ def _sitemap_xml(snapshot: Snapshot, settings: Settings) -> str:
     return ET.tostring(urlset, encoding="utf-8", xml_declaration=True).decode("utf-8")
 
 
-def _publish_outputs(
-    snapshot: Snapshot, history: list[HistoryEntry], settings: Settings
-) -> None:
+def _publish_outputs(snapshot: Snapshot, history: list[HistoryEntry], settings: Settings) -> None:
     """Write all static public outputs atomically."""
     write_text_atomic(settings.feed_path, build_feed(history, settings))
     write_text_atomic(settings.html_path, build_page(snapshot, history, settings))
@@ -314,8 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if not api_models:
         print(
-            "error: models.dev payload contained no tracked models; "
-            "check the models.dev response",
+            "error: models.dev payload contained no tracked models; check the models.dev response",
             file=sys.stderr,
         )
         return 1
@@ -440,10 +435,7 @@ def main(argv: list[str] | None = None) -> int:
     elif diff.is_empty():
         print("Rebuilt public outputs; no model changes.")
     else:
-        print(
-            f"Updated {_diff_title(diff)}; "
-            f"{len(snapshot['models'])} models tracked."
-        )
+        print(f"Updated {_diff_title(diff)}; {len(snapshot['models'])} models tracked.")
     return 2 if snapshot["console_html_degraded"] else 0
 
 
