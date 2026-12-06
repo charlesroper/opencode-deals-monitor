@@ -9,7 +9,7 @@ import httpx
 
 USER_AGENT = (
     "opencode-deals-monitor/0.1 "
-    "(+https://github.com/example/opencode-deals-monitor; daily GitHub Actions run)"
+    "(+https://github.com/example/opencode-deals-monitor; 6-hourly GitHub Actions run)"
 )
 
 # Transient failures are retried twice: 2s then 5s.

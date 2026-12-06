@@ -10,7 +10,7 @@
 
 **Live site:** https://charlesroper.github.io/opencode-deals-monitor/
 
-A daily Python CLI that checks OpenCode Go model deals and publishes what
+A Python CLI that checks OpenCode Go model deals every 6 hours and publishes what
 changed. It runs on GitHub Actions in a public repository, needs no secrets,
 and costs nothing to run.
 
@@ -102,7 +102,7 @@ JavaScript:
 ## How it works
 
 The run happens on GitHub Actions, in this public repository. A cron
-schedule starts it at 08:23 UTC each day. To start it by hand, open
+schedule starts it every 6 hours at 02:23, 08:23, 14:23 and 20:23 UTC. To start it by hand, open
 **Actions**, pick **Monitor**, then **Run workflow**. The optional `force`
 input rebuilds the site even when nothing changed.
 
@@ -127,7 +127,7 @@ command. One run follows six steps:
 5. Add `https://<owner>.github.io/<repo>/feed.xml` to your feed reader, or
    read `https://<owner>.github.io/<repo>/deals.json` from your scripts.
 
-The schedule runs daily at 08:23 UTC, off the hour to reduce cron jitter.
+The schedule runs every 6 hours at 02:23, 08:23, 14:23 and 20:23 UTC, off the hour to reduce cron jitter.
 GitHub disables schedules after 60 days without repository activity, so the
 workflow pushes a keepalive commit when `main` has been idle for 45 days.
 
