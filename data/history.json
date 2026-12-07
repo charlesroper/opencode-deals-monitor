@@ -547,5 +547,71 @@
     "names": {
       "subqsavant14free": "SubQ Savant 1.4 Free"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-07:7ba6f9fcb2",
+    "timestamp": "2026-12-07T11:43:05Z",
+    "title": "1 model started, 8 changes",
+    "added": [
+      "deepseekv41flashultrafast"
+    ],
+    "changed": [
+      {
+        "key": "hy3",
+        "field": "go_allowance",
+        "old": "$60",
+        "new": null
+      },
+      {
+        "key": "hy3",
+        "field": "go_plus_allowance",
+        "old": "$240",
+        "new": null
+      },
+      {
+        "key": "hy3",
+        "field": "go_estimated_requests_per_5h",
+        "old": "4,300",
+        "new": null
+      },
+      {
+        "key": "hy3",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "17,200",
+        "new": null
+      },
+      {
+        "key": "hy4preview",
+        "field": "go_allowance",
+        "old": "$30",
+        "new": null
+      },
+      {
+        "key": "hy4preview",
+        "field": "go_plus_allowance",
+        "old": "$120",
+        "new": null
+      },
+      {
+        "key": "hy4preview",
+        "field": "go_estimated_requests_per_5h",
+        "old": "1,350",
+        "new": null
+      },
+      {
+        "key": "hy4preview",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "5,410",
+        "new": null
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "deepseekv41flashultrafast": "DeepSeek V4.1 Flash Ultra Fast",
+      "hy3": "Hy3",
+      "hy4preview": "Hy4 preview"
+    }
   }
 ]
