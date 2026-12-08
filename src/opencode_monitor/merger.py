@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import TypedDict
 
 from .models import (
     ESTIMATED_REQUEST_FIELDS,
@@ -64,6 +65,25 @@ def _carry_forward(entry: ModelEntry, previous_entry: ModelEntry | None) -> None
     entry["allowance_since"] = previous_entry["allowance_since"]
     # is_free stays models.dev-derived: masking a real free-tier change on a
     # degraded day would hide a genuine deal signal.
+
+
+class _CarriedPydanticAI(TypedDict):
+    pydantic_ai_score: float | None
+    pydantic_ai_combined_score: float | None
+    pydantic_ai_url: str | None
+    pydantic_ai_checked: str | None
+
+
+def _carried_pydantic_ai(previous_entry: ModelEntry | None) -> _CarriedPydanticAI:
+    """Pydantic AI fields kept when the registry cannot be refreshed."""
+    return _CarriedPydanticAI(
+        pydantic_ai_score=previous_entry.get("pydantic_ai_score") if previous_entry else None,
+        pydantic_ai_combined_score=(
+            previous_entry.get("pydantic_ai_combined_score") if previous_entry else None
+        ),
+        pydantic_ai_url=previous_entry.get("pydantic_ai_url") if previous_entry else None,
+        pydantic_ai_checked=previous_entry.get("pydantic_ai_checked") if previous_entry else None,
+    )
 
 
 def _backfill_last_changed(previous_entry: ModelEntry | None) -> str | None:
@@ -129,6 +149,7 @@ def merge_snapshot(
             epoch_checked=(previous_entry.get("epoch_checked") if previous_entry else None),
             opencode_url=(previous_entry.get("opencode_url") if previous_entry else None),
             opencode_checked=(previous_entry.get("opencode_checked") if previous_entry else None),
+            **_carried_pydantic_ai(previous_entry),
         )
         console = console_models.get(key)
         if console is not None:
@@ -169,6 +190,7 @@ def merge_snapshot(
             epoch_checked=(previous_entry.get("epoch_checked") if previous_entry else None),
             opencode_url=(previous_entry.get("opencode_url") if previous_entry else None),
             opencode_checked=(previous_entry.get("opencode_checked") if previous_entry else None),
+            **_carried_pydantic_ai(previous_entry),
         )
         entries[key] = entry
 

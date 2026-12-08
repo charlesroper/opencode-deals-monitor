@@ -14,9 +14,10 @@ A Python CLI that checks OpenCode Go model deals every 6 hours and publishes wha
 changed. It runs on GitHub Actions in a public repository, needs no secrets,
 and costs nothing to run.
 
-Two live sources feed it: models.dev for model data and prices, and the
-OpenCode Go console for monthly allowances, Estimated requests, and promotional
-badges.
+Three live sources feed it: models.dev for model data and prices, the
+OpenCode Go console for monthly allowances, Estimated requests and promotional
+badges, and the Pydantic AI Model Registry for Pydantic AI registry scores.
+Pydantic AI is the AI model registry, not the Pydantic Python validation library.
 
 ## What gets published
 
@@ -27,7 +28,8 @@ Each publishing run writes static files to `public/` and deploys them to GitHub 
 - **`deals.json`** is a JSON snapshot for scripts and dashboards.
 - **`icon.png`**, **`robots.txt`** and **`sitemap.xml`** provide the site icon and crawler metadata.
 
-Quiet days write nothing and exit `0`, so the live site stays untouched.
+Quiet days with no deal or Pydantic AI registry score changes write nothing and exit `0`, so the
+live site stays untouched.
 
 ## The status page
 
@@ -47,7 +49,14 @@ inline JavaScript for sorting, session state and a light/dark theme toggle.
 - **Sorting.** Every table opens sorted by Go monthly allowance, largest first.
   Click any column to re-sort; ties fall back to Go order. The paired
   **Estimated requests** column sorts by its Go estimate, then its Go Plus
-  estimate.
+  estimate. The **Pydantic AI** column sorts numerically; its first click is
+  highest first, so missing scores fall last.
+- **Pydantic AI registry scores.** The **Pydantic AI** column shows the registry's 0–100
+  Intelligence Index, linked to the model's registry page. The Pydantic AI
+  Combined score appears beneath it as `Combined n`. A model with no registry match
+  or no index shows `—`; a matched model with only a combined score still
+  links its page. Pydantic AI registry score refreshes are not **Change entries**, so they
+  do not appear in **Recent changes** or the Atom feed.
 - **Estimated requests.** A **Request bar pair** compares Go and Go Plus
   estimates in a five-hour window. Bars share one logarithmic scale across
   the page, normalised from the smallest finite estimate to the largest,
@@ -161,7 +170,8 @@ uv run opencode-monitor --dry-run
 - `--html-fixture=<path>`: read the console page from a local file.
 - `--no-link-check`: skip the link check against the review sites.
 
-The first publishing run checks every model against OpenCode, Artificial
+Every normal monitor run refreshes Pydantic AI registry scores from the Pydantic AI Model Registry. The
+first publishing run also checks every model against OpenCode, Artificial
 Analysis and Epoch AI, which adds about 75 seconds for 49 models. Later runs
 check only new models, and misses are rechecked monthly.
 
@@ -205,6 +215,7 @@ All settings have defaults and can be overridden with environment variables:
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
 | `MODELS_API_URL` | `https://models.dev/api.json` | Structured models JSON endpoint |
+| `PYDANTIC_AI_API_URL` | `https://pydantic.dev/models/api/models` | Pydantic AI Model Registry endpoint |
 | `CONSOLE_GO_URL` | `https://opencode.ai/console/go` | OpenCode Go console page |
 | `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links, canonical/OG tags, robots.txt and sitemap |
 | `FEED_TITLE` | `OpenCode Go Deals Monitor` | Page and feed title |
@@ -219,10 +230,20 @@ All settings have defaults and can be overridden with environment variables:
 - **`opencode.ai/console/go`**: monthly Go and Go Plus allowances, Estimated
   requests for the next five hours, plus badges such as `New` or
   `Limited time`.
+- **`pydantic.dev/models/api/models`**: the Pydantic AI Model Registry's 0–100
+  Intelligence Index and the Pydantic AI Combined score. This is the AI model
+  registry, not the Pydantic Python validation library. The endpoint needs no
+  key and pages with `limit` and `offset`; the monitor reads every page.
 
 Entries join on a normalised key: the name or ID is lowercased, with
 punctuation and spaces removed. `GLM-5.3-Flash` and `glm-5.3-flash` both become
 `glm53flash`. A model found in only one source is kept.
+
+Pydantic AI registry entries match on exact signals only: the model part of
+`canonical_model_id` first, then the local `id` with any `-free` or
+`-contributor` suffixes removed, then a normalised name when exactly one
+registry model has it. Ambiguous names and missing signals leave the model
+unmatched rather than guessed. No alias map is applied.
 
 The console page is server-rendered, so the parser reads the static DOM:
 
@@ -237,6 +258,16 @@ The console page is server-rendered, so the parser reads the static DOM:
 The table ships complete in the HTML, so no hydration payload is parsed.
 `deals.json` stores each estimate in `go_estimated_requests_per_5h` and
 `go_plus_estimated_requests_per_5h`; values keep the console format.
+Pydantic AI registry scores are stored in `pydantic_ai_score` and
+`pydantic_ai_combined_score`, rounded to one decimal place, with the registry page
+in `pydantic_ai_url` and the date of the last Pydantic AI registry score change in
+`pydantic_ai_checked`. The scores and URL are `null` when no exact match exists.
+`pydantic_ai_checked` is `null` until a model first gets a score, combined score or
+registry URL; a quiet recheck that changes nothing does not move the date.
+
+The unmatched-model report lives in
+[`docs/agents/pydantic-ai-match-report.md`](docs/agents/pydantic-ai-match-report.md);
+regenerate it with `uv run python scripts/pydantic_ai_report.py`.
 
 Fault tolerance differs by source:
 
@@ -246,6 +277,10 @@ Fault tolerance differs by source:
   half, the run carries forward the previous allowances, Estimated requests,
   and badges. It shows a stale-data notice, publishes what it has and exits
   `2`.
+- If the Pydantic AI registry fails, returns malformed data, returns no models, or
+  its scored count collapses by more than half, the run keeps the previous
+  Pydantic AI values and their `pydantic_ai_checked` date, then publishes the deal
+  data normally. A partial set of registry pages is never applied.
 
 ## Exit codes
 

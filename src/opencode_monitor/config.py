@@ -12,6 +12,7 @@ class Settings:
     """Run settings. Every field can be overridden by an environment variable."""
 
     models_api_url: str
+    pydantic_ai_api_url: str
     console_go_url: str
     public_base_url: str
     feed_title: str
@@ -25,6 +26,9 @@ class Settings:
         e = os.environ if env is None else env
         return cls(
             models_api_url=e.get("MODELS_API_URL", "https://models.dev/api.json"),
+            pydantic_ai_api_url=e.get(
+                "PYDANTIC_AI_API_URL", "https://pydantic.dev/models/api/models"
+            ),
             console_go_url=e.get("CONSOLE_GO_URL", "https://opencode.ai/console/go"),
             public_base_url=e.get(
                 "PUBLIC_BASE_URL", "https://example.github.io/opencode-deals-monitor"

@@ -138,6 +138,10 @@ class ModelEntry(TypedDict):
     epoch_checked: str | None
     opencode_url: str | None
     opencode_checked: str | None
+    pydantic_ai_score: float | None
+    pydantic_ai_combined_score: float | None
+    pydantic_ai_url: str | None
+    pydantic_ai_checked: str | None
 
 
 class Snapshot(TypedDict):

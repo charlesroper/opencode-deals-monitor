@@ -76,8 +76,8 @@ _PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
 )
 _PAGE_DESCRIPTION = (
     "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-    "promotional badges, free models, and pricing changes, with an Atom feed "
-    "and JSON snapshot."
+    "promotional badges, free models, pricing changes and Pydantic AI registry scores, "
+    "with an Atom feed and JSON snapshot."
 )
 _GITHUB_ICON = (
     '<svg class="pageFooter-sourceIcon" viewBox="0 0 16 16" width="22" height="22" '
@@ -252,6 +252,19 @@ _FAVICON_OPENCODE = (
     "/gZ7ePJ3YWDVBsBVmwsgtgiB5WH4fFBOxzh9PCFYAHQni+5oDWi8RdJXr9INwPVuTNtwTfEOIPj1"
     "ZHXPV72+C+jz84bw/XnSI8AgaNbZIfiCqg58j4CSoqwTUh0Ba4o8L4w9BNrkWZYb/UOQfAZXmrrS"
     "HYHgndXaOh/2QYyhL8YapH93esCkh1x60CaGfWLiXNc/BA8P0wSsq9EAAAAASUVORK5CYII="
+)
+
+# Pydantic AI favicon from ai.pydantic.dev/docs/favicon.png, quantised to 16
+# colours with pngquant and optimised with oxipng.
+_FAVICON_PYDANTIC_AI = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAMFBMVEVHcEzlH+nmH+nmH+nmH+nm"
+    "H+nnIevmH+nmH+nmH+nqG+rlIOnmH+nnH+jnH+nmIOlsIaCYAAAAD3RSTlMAOfDftYsRy3JcBUme"
+    "Kx7vamKTAAAA4UlEQVR42q2TSXLEIBAE2ZtFKP//W9uA3YEHzWm46JBJqKo7MJ8+SSS9FQKEdzwD"
+    "5GfeHSK4/sSrQP+R6oNwQR6/uc68QVhB24nfDpdGVY+7D4JetJxiZIjG1Na+Udy66q3ULgculCRg"
+    "d548iGMdJ+DT3nCRAGF6e9cy6NWqBVtt9ABlbxjtijK/0aFd68ykwt5VW6mgvdV9EeqYnE5WBU02"
+    "uwbNq4JuT7erwr5/mcN9FVIJDsQUD8BwprAoAL4YU3ucjuR7CEpj+2u3nBAh/tJ/++zLOVF15Imq"
+    "k3P/9HP+ApJjDo1ypsbxAAAAAElFTkSuQmCC"
 )
 
 _ICON_FEED = (
@@ -955,6 +968,34 @@ __FONT_FACE_CSS__
   .linksCell-link--epoch::before { background-image: url("__FAVICON_EPOCH__"); }
   .linksCell-link--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
+  .scoreCell {
+    display: inline-grid;
+    gap: 0.125rem;
+    justify-items: start;
+  }
+
+  .scoreCell-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  .scoreCell-link::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: var(--space-xs);
+    background-image: url("__FAVICON_PYDANTIC_AI__");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .scoreCell-combined {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+  }
+
   .visuallyHidden {
     position: absolute;
     width: 1px;
@@ -1183,6 +1224,7 @@ _STYLESHEET = (
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
+    .replace("__FAVICON_PYDANTIC_AI__", _FAVICON_PYDANTIC_AI)
     .replace("__FONT_FACE_CSS__", _FONT_FACE_CSS)
 )
 
@@ -1635,16 +1677,16 @@ def _fmt_cost(value: float | None) -> str:
     return "—" if value is None else f"${value:.2f}"
 
 
-def _cost_sort_value(value: float | None) -> str:
+def _number_sort_value(value: float | int | None) -> str:
     return "-Infinity" if value is None else str(value)
+
+
+def _fmt_score(value: float | None) -> str:
+    return "—" if value is None else f"{value:.1f}"
 
 
 def _fmt_int(value: int | None) -> str:
     return "—" if value is None else f"{value:,}"
-
-
-def _int_sort_value(value: int | None) -> str:
-    return "-Infinity" if value is None else str(value)
 
 
 def _plan_sort_value(value: str | None) -> str:
@@ -1887,6 +1929,32 @@ def _links_cell(entry: ModelEntry) -> str:
     return f'<td class="modelTable-cell"><div class="linksCell">{links}</div></td>'
 
 
+def _score_cell(entry: ModelEntry) -> str:
+    """Pydantic AI registry score, with the Pydantic AI Combined score beneath."""
+    score = entry.get("pydantic_ai_score")
+    combined_score = entry.get("pydantic_ai_combined_score")
+    url = entry.get("pydantic_ai_url")
+    label = f"Pydantic AI registry score for {entry['name']}"
+    label += f": {score:.1f}" if score is not None else ": not available"
+    primary = _fmt_score(score)
+    if url:
+        primary = (
+            f'<a class="scoreCell-link" href="{_esc(url)}" target="_blank" '
+            f'rel="noopener noreferrer" aria-label="{_esc(label)}">{primary}</a>'
+        )
+    secondary = ""
+    if combined_score is not None:
+        secondary = (
+            '<span class="scoreCell-combined">'
+            '<span class="visuallyHidden">Pydantic AI Combined score: </span>'
+            f"Combined {combined_score:.1f}</span>"
+        )
+    return _td(
+        f'<div class="scoreCell">{primary}{secondary}</div>',
+        value=_number_sort_value(score),
+    )
+
+
 def _trend_cell(entry: ModelEntry) -> str:
     trend = entry.get("last_trend")
     if trend == "up":
@@ -1985,8 +2053,8 @@ def _deal_row(entry: ModelEntry) -> str:
     badges = " ".join(entry["badges"])
     in_cost = _fmt_cost(entry["input_cost_per_m"])
     out_cost = _fmt_cost(entry["output_cost_per_m"])
-    in_value = _cost_sort_value(entry["input_cost_per_m"])
-    out_value = _cost_sort_value(entry["output_cost_per_m"])
+    in_value = _number_sort_value(entry["input_cost_per_m"])
+    out_value = _number_sort_value(entry["output_cost_per_m"])
     since = _fmt_date(entry["allowance_since"])
     since_value = _empty_sort_value(entry["allowance_since"])
     row_classes = "modelTable-row" + _tier_class(entry)
@@ -1997,6 +2065,7 @@ def _deal_row(entry: ModelEntry) -> str:
         f"{_model_heading_cell(entry)}"
         f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
+        f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
         f"{_td(go_plus, value=go_plus_value)}"
@@ -2020,12 +2089,12 @@ def _model_row(
     go_plus_value = _plan_sort_value(entry["go_plus_allowance"])
     context = _fmt_int(entry["context_limit"])
     output = _fmt_int(entry["output_limit"])
-    context_value = _int_sort_value(entry["context_limit"])
-    output_value = _int_sort_value(entry["output_limit"])
+    context_value = _number_sort_value(entry["context_limit"])
+    output_value = _number_sort_value(entry["output_limit"])
     in_cost = _fmt_cost(entry["input_cost_per_m"])
     out_cost = _fmt_cost(entry["output_cost_per_m"])
-    in_value = _cost_sort_value(entry["input_cost_per_m"])
-    out_value = _cost_sort_value(entry["output_cost_per_m"])
+    in_value = _number_sort_value(entry["input_cost_per_m"])
+    out_value = _number_sort_value(entry["output_cost_per_m"])
     flags = _computed_flags(entry, today, baseline_date)
     badges = [*entry["badges"], *flags]
     if entry["is_free"]:
@@ -2046,6 +2115,7 @@ def _model_row(
         f"{_model_heading_cell(entry)}"
         f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
+        f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
         f"{_td(go_plus, value=go_plus_value)}"
@@ -2077,10 +2147,18 @@ def _shared_head_cells() -> str:
         initial_sort="descending",
         first_dir="descending",
     )
+    score_header = _th(
+        "Pydantic AI",
+        "num",
+        "pydantic-ai-score",
+        first_dir="descending",
+        aria_label="Pydantic AI registry score",
+    )
     return (
         f"{_th('Model', 'text', 'model', extra_class='modelTable-headCell--first')}"
         f"{_th('Trend', 'text', 'trend', first_dir='descending')}"
         f"{_th('Links')}"
+        f"{score_header}"
         f"{request_header}"
         f"{go_header}"
         f"{_th('Go Plus monthly', 'num', 'go-plus-monthly', first_dir='descending')}"
@@ -2143,6 +2221,7 @@ def _all_models_table(
         f"{_request_scale_style(request_scale)}>"
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
+        f"Pydantic AI registry scores come from the Pydantic AI Model Registry. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
         f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
         f"<thead>{head}</thead>"
@@ -2439,12 +2518,16 @@ aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 <dt class="pageFooter-metaLabel">Data:</dt>
 <dd class="pageFooter-metaValue"><a href="deals.json">deals.json</a></dd>
 <dt class="pageFooter-metaLabel">Sources:</dt>
-<dd class="pageFooter-metaValue">models.dev and the OpenCode&nbsp;Go console</dd>
+<dd class="pageFooter-metaValue">models.dev, the OpenCode&nbsp;Go console and the
+<a href="https://pydantic.dev/models/"
+target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a></dd>
 </dl>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
 Analysis or a Brave Ask search where no page exists. The Links
 column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
-destinations where they exist. External links open in a new tab.</p>
+destinations where they exist. The Pydantic AI column links each Pydantic AI
+registry score to its registry page; Pydantic AI is the AI model registry,
+not the Pydantic Python validation library. External links open in a new tab.</p>
 <hr class="pageFooter-divider">
 <p class="pageFooter-scores">
 <span class="pageFooter-scoresLabel"><a class="pageFooter-scoresLink"

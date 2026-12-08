@@ -55,6 +55,42 @@ def _snapshot(models: dict, *, verified_at: str | None = "2026-11-22T08:23:00Z")
     )
 
 
+def _previous_entry(**overrides: object) -> dict:
+    base = {
+        "key": "alpha",
+        "id": "alpha",
+        "name": "ALPHA",
+        "canonical_model_id": None,
+        "providers": ["opencode-go"],
+        "context_limit": 1000,
+        "output_limit": 100,
+        "input_cost_per_m": 1.0,
+        "output_cost_per_m": 2.0,
+        "go_allowance": "$60",
+        "go_plus_allowance": "$120",
+        "go_estimated_requests_per_5h": None,
+        "go_plus_estimated_requests_per_5h": None,
+        "badges": [],
+        "is_free": False,
+        "first_seen": "2026-11-01",
+        "allowance_since": "2026-11-02",
+        "last_changed": "2026-11-02",
+        "last_trend": None,
+        "info_url": None,
+        "info_checked": None,
+        "epoch_url": None,
+        "epoch_checked": None,
+        "opencode_url": None,
+        "opencode_checked": None,
+        "pydantic_ai_score": None,
+        "pydantic_ai_combined_score": None,
+        "pydantic_ai_url": None,
+        "pydantic_ai_checked": None,
+    }
+    base.update(overrides)
+    return base
+
+
 def test_join_by_normalised_key() -> None:
     console = _console("glm53", "$500", "$1,000")
     snapshot = merge_snapshot({"glm53": _api("glm53")}, {"glm53": console}, None, now=NOW)
@@ -82,35 +118,7 @@ def test_unmatched_entries_retained() -> None:
 
 
 def test_first_seen_preserved_and_allowance_since_resets() -> None:
-    previous = _snapshot(
-        {
-            "alpha": {
-                "key": "alpha",
-                "id": "alpha",
-                "name": "ALPHA",
-                "canonical_model_id": None,
-                "providers": ["opencode-go"],
-                "context_limit": 1000,
-                "output_limit": 100,
-                "input_cost_per_m": 1.0,
-                "output_cost_per_m": 2.0,
-                "go_allowance": "$60",
-                "go_plus_allowance": "$120",
-                "badges": [],
-                "is_free": False,
-                "first_seen": "2026-11-01",
-                "allowance_since": "2026-11-02",
-                "last_changed": "2026-11-02",
-                "last_trend": None,
-                "info_url": None,
-                "info_checked": None,
-                "epoch_url": None,
-                "epoch_checked": None,
-                "opencode_url": None,
-                "opencode_checked": None,
-            }
-        }
-    )
+    previous = _snapshot({"alpha": _previous_entry()})
     # Same allowance: first_seen and allowance_since carry over.
     snapshot = merge_snapshot(
         {"alpha": _api("alpha")}, {"alpha": _console("alpha")}, previous, now=NOW
@@ -126,36 +134,35 @@ def test_first_seen_preserved_and_allowance_since_resets() -> None:
     assert snapshot["models"]["alpha"]["allowance_since"] == TODAY
 
 
+def test_pydantic_ai_fields_carry_forward() -> None:
+    previous = _snapshot(
+        {
+            "alpha": _previous_entry(
+                pydantic_ai_score=84.6,
+                pydantic_ai_combined_score=89.3,
+                pydantic_ai_url="https://pydantic.dev/models/list/alpha/",
+                pydantic_ai_checked="2026-11-22",
+            )
+        }
+    )
+    snapshot = merge_snapshot(
+        {"alpha": _api("alpha")}, {"alpha": _console("alpha")}, previous, now=NOW
+    )
+    entry = snapshot["models"]["alpha"]
+    assert entry["pydantic_ai_score"] == 84.6
+    assert entry["pydantic_ai_combined_score"] == 89.3
+    assert entry["pydantic_ai_url"] == "https://pydantic.dev/models/list/alpha/"
+    assert entry["pydantic_ai_checked"] == "2026-11-22"
+
+
 def test_degraded_scrape_carries_fields_forward() -> None:
     previous = _snapshot(
         {
-            "alpha": {
-                "key": "alpha",
-                "id": "alpha",
-                "name": "ALPHA",
-                "canonical_model_id": None,
-                "providers": ["opencode-go"],
-                "context_limit": 1000,
-                "output_limit": 100,
-                "input_cost_per_m": 1.0,
-                "output_cost_per_m": 2.0,
-                "go_allowance": "$60",
-                "go_plus_allowance": "$120",
-                "go_estimated_requests_per_5h": "700",
-                "go_plus_estimated_requests_per_5h": "1,400",
-                "badges": ["Promo"],
-                "is_free": False,
-                "first_seen": "2026-11-01",
-                "allowance_since": "2026-11-02",
-                "last_changed": "2026-11-02",
-                "last_trend": None,
-                "info_url": None,
-                "info_checked": None,
-                "epoch_url": None,
-                "epoch_checked": None,
-                "opencode_url": None,
-                "opencode_checked": None,
-            }
+            "alpha": _previous_entry(
+                go_estimated_requests_per_5h="700",
+                go_plus_estimated_requests_per_5h="1,400",
+                badges=["Promo"],
+            )
         }
     )
     snapshot = merge_snapshot(
@@ -173,35 +180,7 @@ def test_degraded_scrape_carries_fields_forward() -> None:
 
 
 def test_recovery_clears_degraded_flag() -> None:
-    previous = _snapshot(
-        {
-            "alpha": {
-                "key": "alpha",
-                "id": "alpha",
-                "name": "ALPHA",
-                "canonical_model_id": None,
-                "providers": ["opencode-go"],
-                "context_limit": 1000,
-                "output_limit": 100,
-                "input_cost_per_m": 1.0,
-                "output_cost_per_m": 2.0,
-                "go_allowance": "$60",
-                "go_plus_allowance": "$120",
-                "badges": [],
-                "is_free": False,
-                "first_seen": "2026-11-01",
-                "allowance_since": "2026-11-02",
-                "last_changed": "2026-11-02",
-                "last_trend": None,
-                "info_url": None,
-                "info_checked": None,
-                "epoch_url": None,
-                "epoch_checked": None,
-                "opencode_url": None,
-                "opencode_checked": None,
-            }
-        }
-    )
+    previous = _snapshot({"alpha": _previous_entry()})
     previous["console_html_degraded"] = True
     snapshot = merge_snapshot(
         {"alpha": _api("alpha")}, {"alpha": _console("alpha")}, previous, now=NOW

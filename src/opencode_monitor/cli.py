@@ -32,6 +32,12 @@ from .models import (
     opencode_model_url,
 )
 from .models_api import parse_models_api
+from .pydantic_ai_registry import (
+    PydanticAIError,
+    enrich_pydantic_ai_snapshot,
+    fetch_pydantic_ai_models,
+    pydantic_ai_score_collapse,
+)
 from .state_store import load_json, write_bytes_atomic, write_json_atomic, write_text_atomic
 
 # Models without a verified info link are rechecked this often.
@@ -105,7 +111,12 @@ def _step_summary_path() -> Path | None:
 
 
 def _append_step_summary(
-    snapshot: Snapshot, diff: DiffResult, *, first_run: bool, settings: Settings
+    snapshot: Snapshot,
+    diff: DiffResult,
+    *,
+    first_run: bool,
+    settings: Settings,
+    pydantic_ai_changed: bool = False,
 ) -> None:
     path = _step_summary_path()
     if path is None:
@@ -129,6 +140,8 @@ def _append_step_summary(
             else f"healthy, verified {snapshot['console_html_verified_at']}"
         ),
     ]
+    if pydantic_ai_changed:
+        lines.append("- Pydantic AI registry scores refreshed")
     if not diff.is_empty():
         lines.append(f"- {_diff_title(diff)}")
         for label, items in (("Starting", diff.added), ("Ended", diff.removed)):
@@ -330,6 +343,9 @@ def main(argv: list[str] | None = None) -> int:
     previous = _to_snapshot(load_json(settings.state_path))
     history: list[HistoryEntry] = load_json(settings.history_path) or []
     first_run = previous is None
+    pydantic_ai_schema_gap = previous is not None and any(
+        "pydantic_ai_score" not in entry for entry in previous["models"].values()
+    )
 
     snapshot = merge_snapshot(
         api_models,
@@ -346,11 +362,31 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
 
+    # Pydantic AI registry scores are cache-safe enrichment: a failed fetch keeps
+    # the previous snapshot values and never blocks publishing deal changes.
+    today = now.strftime("%Y-%m-%d")
+    pydantic_ai_changed = False
+    if not args.dry_run:
+        try:
+            with make_client() as client:
+                pydantic_ai_models = fetch_pydantic_ai_models(
+                    client=client, base_url=settings.pydantic_ai_api_url
+                )
+        except (FetchError, PydanticAIError) as exc:
+            print(f"warning: Pydantic AI registry fetch failed: {exc}", file=sys.stderr)
+        else:
+            warning = pydantic_ai_score_collapse(snapshot, pydantic_ai_models)
+            if warning is not None:
+                print(f"warning: {warning}", file=sys.stderr)
+            else:
+                pydantic_ai_changed = enrich_pydantic_ai_snapshot(
+                    snapshot, pydantic_ai_models, today
+                )
+
     diff = DiffResult() if first_run else diff_snapshots(previous, snapshot)
     tracked_field_gap = previous is not None and has_missing_tracked_fields(previous)
 
     # A tracked-field change stamps the model's last_changed date and trend.
-    today = now.strftime("%Y-%m-%d")
     for change in diff.changed:
         changed_entry = snapshot["models"].get(change.key)
         if changed_entry is not None:
@@ -379,6 +415,8 @@ def main(argv: list[str] | None = None) -> int:
         and not tracked_field_gap
         and not snapshot["console_html_degraded"]
         and not degraded_flip
+        and not pydantic_ai_changed
+        and not pydantic_ai_schema_gap
     )
     if quiet and not args.force:
         if args.dry_run:
@@ -400,6 +438,8 @@ def main(argv: list[str] | None = None) -> int:
         or tracked_field_gap
         or snapshot["console_html_degraded"]
         or degraded_flip
+        or pydantic_ai_changed
+        or pydantic_ai_schema_gap
     )
     should_check_links = not args.no_link_check and (write_state or args.force)
     if should_check_links and _refresh_model_links(snapshot, today):
@@ -424,7 +464,13 @@ def main(argv: list[str] | None = None) -> int:
     # 4. Publish the static outputs atomically.
     _publish_outputs(snapshot, history, settings)
 
-    _append_step_summary(snapshot, diff, first_run=first_run, settings=settings)
+    _append_step_summary(
+        snapshot,
+        diff,
+        first_run=first_run,
+        settings=settings,
+        pydantic_ai_changed=pydantic_ai_changed,
+    )
 
     if first_run:
         promo_count = sum(1 for entry in snapshot["models"].values() if _is_promo(entry))
@@ -433,7 +479,10 @@ def main(argv: list[str] | None = None) -> int:
             f"{promo_count} with an active promo or free tier."
         )
     elif diff.is_empty():
-        print("Rebuilt public outputs; no model changes.")
+        if pydantic_ai_changed:
+            print("Rebuilt public outputs; Pydantic AI registry scores refreshed.")
+        else:
+            print("Rebuilt public outputs; no model changes.")
     else:
         print(f"Updated {_diff_title(diff)}; {len(snapshot['models'])} models tracked.")
     return 2 if snapshot["console_html_degraded"] else 0

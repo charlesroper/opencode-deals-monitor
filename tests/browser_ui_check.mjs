@@ -423,8 +423,8 @@ try {
       Math.abs(footerRhythm.sourceTextLeft - footerRhythm.bylineTextLeft) <= 1,
       `Source and byline link text must align horizontally: source=${footerRhythm.sourceTextLeft}, byline=${footerRhythm.bylineTextLeft}`,
     );
-    await page.locator('.pageFooter-meta a').hover();
-    const hoverDecoration = await page.locator('.pageFooter-meta a').evaluate((el) => {
+    await page.locator('.pageFooter-meta a[href="deals.json"]').hover();
+    const hoverDecoration = await page.locator('.pageFooter-meta a[href="deals.json"]').evaluate((el) => {
       const s = getComputedStyle(el);
       return { color: s.color, decorationColor: s.textDecorationColor };
     });
@@ -522,6 +522,48 @@ try {
     assert.ok(
       requestSort.every((value, index) => index === 0 || requestSort[index - 1] <= value),
       `Estimated requests ascending sort must use raw data-values, got ${JSON.stringify(requestSort)}`,
+    );
+
+    // Give a few rows real score keys so the numeric sorter has something to order.
+    await modelsTable.evaluate((table) => {
+      const cells = table.querySelectorAll('tbody td .scoreCell');
+      ['10', '90', '50', '70', '30'].forEach((value, index) => {
+        if (cells[index]) cells[index].closest('td').dataset.value = value;
+      });
+    });
+
+    // Pydantic AI registry score sorts numerically; missing scores stay at the bottom descending.
+    await modelsTable.locator('thead button', { hasText: /^Pydantic AI$/ }).click();
+    assert.equal(
+      await modelsTable.locator('thead th', { hasText: /^Pydantic AI$/ }).getAttribute('aria-sort'),
+      'descending',
+    );
+    assert.equal(
+      await sortAnnouncement(page),
+      'Sorted by Pydantic AI registry score, descending.',
+    );
+    const pydanticValues = await modelsTable.locator('tbody td .scoreCell').evaluateAll(
+      (cells) => cells.map((cell) => Number.parseFloat(cell.closest('td').dataset.value)),
+    );
+    assert.equal(
+      pydanticValues.length,
+      await modelsTable.locator('tbody tr').count(),
+      'Every row must have a Pydantic AI registry score cell',
+    );
+    const scoreIcon = await modelsTable.locator('tbody a.scoreCell-link').first().evaluate((el) => {
+      const style = getComputedStyle(el, '::before');
+      return { backgroundImage: style.backgroundImage, width: style.width, height: style.height };
+    });
+    assert.ok(
+      scoreIcon.backgroundImage.includes('data:image/png;base64,'),
+      `Pydantic AI score link must render its icon, got ${JSON.stringify(scoreIcon)}`,
+    );
+    assert.equal(scoreIcon.width, '12px');
+    assert.equal(scoreIcon.height, '12px');
+    assert.ok(pydanticValues.some(Number.isFinite), 'Pydantic AI sort test needs real score keys');
+    assert.ok(
+      pydanticValues.every((value, index) => index === 0 || pydanticValues[index - 1] >= value),
+      `Pydantic AI descending sort must use raw data-values, got ${JSON.stringify(pydanticValues)}`,
     );
 
     // Click Model twice (unsorted -> ascending -> descending) then verify saved descending sort & rows

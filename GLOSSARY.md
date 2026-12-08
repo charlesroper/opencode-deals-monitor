@@ -1,6 +1,6 @@
 # OpenCode Go Deals Monitor
 
-Tracks OpenCode Go model allowances, Estimated requests, promotional badges and pricing changes from `models.dev` and the OpenCode Go console, and publishes a static status page, Atom feed and JSON snapshot.
+Tracks OpenCode Go model allowances, Estimated requests, promotional badges, pricing changes and Pydantic AI registry scores from `models.dev`, the OpenCode Go console and the Pydantic AI Model Registry, and publishes a static status page, Atom feed and JSON snapshot.
 
 ## Language
 
@@ -11,6 +11,18 @@ _Avoid_: Curated model, listed model, available model
 **Not in Go**:
 A tracked model present in `models.dev` that is not a **Go model** (no Go allowance, Go Plus allowance, **Estimated requests** or promotional badge on the Go console).
 _Avoid_: Unlisted model, unavailable model, uncurated model
+
+**Pydantic AI**:
+The AI model registry and benchmark suite. It is not the Pydantic Python validation library.
+_Avoid_: Pydantic without AI, Pydantic library
+
+**Pydantic AI registry score**:
+The Pydantic AI Model Registry's 0–100 Intelligence Index for a tracked model, shown to one decimal place. A tracked model with no registry match or no index has no Pydantic AI registry score.
+_Avoid_: Benchmark score, model score, Pydantic score
+
+**Pydantic AI Combined score**:
+The Pydantic AI Model Registry's mean of its six Pydantic AI benchmarks, shown beneath the **Pydantic AI registry score** as a secondary figure. It is not part of the Intelligence Index.
+_Avoid_: combined benchmark
 
 **Estimated requests**:
 The estimated number of requests included with Go or Go Plus for a **Go model** in a five-hour window, rather than observed usage or requests remaining.

@@ -53,6 +53,12 @@ def test_no_change_is_quiet() -> None:
     assert diff_snapshots(previous, current).is_empty()
 
 
+def test_pydantic_ai_scores_are_not_deal_events() -> None:
+    previous = _snapshot({"alpha": _entry(pydantic_ai_score=70.0, pydantic_ai_combined_score=75.0)})
+    current = _snapshot({"alpha": _entry(pydantic_ai_score=80.0, pydantic_ai_combined_score=85.0)})
+    assert diff_snapshots(previous, current).is_empty()
+
+
 def test_added_and_removed() -> None:
     previous = _snapshot({"alpha": _entry()})
     current = _snapshot({"alpha": _entry(), "beta": _entry(key="beta", id="beta", name="Beta")})
