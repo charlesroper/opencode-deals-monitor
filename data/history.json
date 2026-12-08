@@ -665,5 +665,20 @@
       "amazonergo10": "Amazon Ergo 1.0",
       "step5": "Step 5"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-08:43454e915d",
+    "timestamp": "2026-12-08T20:33:25Z",
+    "title": "1 model started",
+    "added": [
+      "museember11free"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "museember11free": "Muse Ember 1.1 Free"
+    }
   }
 ]

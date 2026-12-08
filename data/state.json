@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T13:19:40Z",
-  "console_html_verified_at": "2026-12-08T13:19:40Z",
+  "updated_at": "2026-12-08T20:33:25Z",
+  "console_html_verified_at": "2026-12-08T20:33:25Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -4650,6 +4650,39 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-ember-1-0",
       "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
+    },
+    "museember11free": {
+      "key": "museember11free",
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 Free",
+      "canonical_model_id": "meta/muse-ember-1.1",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1048576,
+      "output_limit": 270000,
+      "input_cost_per_m": 0,
+      "output_cost_per_m": 0,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": true,
+      "first_seen": "2026-12-08",
+      "allowance_since": null,
+      "last_changed": "2026-12-08",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-08",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-08",
+      "opencode_url": "https://opencode.ai/data/meta/muse-ember-1-1",
+      "opencode_checked": "2026-12-08",
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
