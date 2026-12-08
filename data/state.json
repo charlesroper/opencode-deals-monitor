@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T03:37:07Z",
-  "console_html_verified_at": "2026-12-08T03:37:07Z",
+  "updated_at": "2026-12-08T13:19:40Z",
+  "console_html_verified_at": "2026-12-08T13:19:40Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -30,7 +30,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-12-08",
       "opencode_url": "https://opencode.ai/data/amazon/ergo-1-0",
-      "opencode_checked": "2026-12-08"
+      "opencode_checked": "2026-12-08",
+      "pydantic_ai_score": 67.1,
+      "pydantic_ai_combined_score": 61.7,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/ergo-1.0/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "beamcontributor": {
       "key": "beamcontributor",
@@ -63,7 +67,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-12-01",
       "opencode_url": "https://opencode.ai/data/reflection/beam-1-0-501b-a23b",
-      "opencode_checked": "2026-12-01"
+      "opencode_checked": "2026-12-01",
+      "pydantic_ai_score": 54.2,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/beam-1.0-501b-a23b/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "beamfree": {
       "key": "beamfree",
@@ -93,7 +101,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/reflection/beam-1-0-501b-a23b",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 54.2,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/beam-1.0-501b-a23b/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "bigpickle": {
       "key": "bigpickle",
@@ -122,7 +134,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "catjamfree": {
       "key": "catjamfree",
@@ -152,7 +168,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "claude35haiku": {
       "key": "claude35haiku",
@@ -181,7 +201,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-3-5-haiku-20241022",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "claudefable5": {
       "key": "claudefable5",
@@ -210,7 +234,11 @@
       "epoch_url": "https://epoch.ai/models/claude-fable-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-fable-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 72.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudefable51": {
       "key": "claudefable51",
@@ -239,7 +267,11 @@
       "epoch_url": "https://epoch.ai/models/claude-fable-5-1",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-fable-5-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 76.4,
+      "pydantic_ai_combined_score": 91.0,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5.1/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudefable52": {
       "key": "claudefable52",
@@ -268,7 +300,11 @@
       "epoch_url": "https://epoch.ai/models/claude-fable-5-2",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-fable-5-2",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 80.0,
+      "pydantic_ai_combined_score": 89.4,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5.2/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudehaiku45": {
       "key": "claudehaiku45",
@@ -297,7 +333,11 @@
       "epoch_url": "https://epoch.ai/models/claude-haiku-4-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-haiku-4-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 43.1,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-haiku-4.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudehaiku55": {
       "key": "claudehaiku55",
@@ -327,7 +367,11 @@
       "epoch_url": "https://epoch.ai/models/claude-haiku-5-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-haiku-5-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 60.3,
+      "pydantic_ai_combined_score": 58.9,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-haiku-5.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudeopus41": {
       "key": "claudeopus41",
@@ -356,7 +400,11 @@
       "epoch_url": "https://epoch.ai/models/claude-opus-4-1",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 45.4,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.1/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudeopus45": {
       "key": "claudeopus45",
@@ -385,7 +433,11 @@
       "epoch_url": "https://epoch.ai/models/claude-opus-4-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 55.6,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudeopus46": {
       "key": "claudeopus46",
@@ -414,7 +466,11 @@
       "epoch_url": "https://epoch.ai/models/claude-opus-4-6",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-6",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 64.8,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.6/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudeopus47": {
       "key": "claudeopus47",
@@ -443,7 +499,11 @@
       "epoch_url": "https://epoch.ai/models/claude-opus-4-7",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-7",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 64.9,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.7/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudeopus48": {
       "key": "claudeopus48",
@@ -472,7 +532,11 @@
       "epoch_url": "https://epoch.ai/models/claude-opus-4-8",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-8",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 63.6,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.8/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudeopus5": {
       "key": "claudeopus5",
@@ -501,7 +565,11 @@
       "epoch_url": "https://epoch.ai/models/claude-opus-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 72.6,
+      "pydantic_ai_combined_score": 81.9,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudeopus55": {
       "key": "claudeopus55",
@@ -530,7 +598,11 @@
       "epoch_url": "https://epoch.ai/models/claude-opus-5-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-5-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 78.4,
+      "pydantic_ai_combined_score": 83.6,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-5.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudesonnet4": {
       "key": "claudesonnet4",
@@ -559,7 +631,11 @@
       "epoch_url": "https://epoch.ai/models/claude-sonnet-4",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-4-0",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "claudesonnet45": {
       "key": "claudesonnet45",
@@ -588,7 +664,11 @@
       "epoch_url": "https://epoch.ai/models/claude-sonnet-4-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-4-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 49.4,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-4.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudesonnet46": {
       "key": "claudesonnet46",
@@ -617,7 +697,11 @@
       "epoch_url": "https://epoch.ai/models/claude-sonnet-4-6",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-4-6",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 56.6,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-4.6/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudesonnet5": {
       "key": "claudesonnet5",
@@ -646,7 +730,11 @@
       "epoch_url": "https://epoch.ai/models/claude-sonnet-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 61.3,
+      "pydantic_ai_combined_score": 69.8,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "claudesonnet55": {
       "key": "claudesonnet55",
@@ -675,7 +763,11 @@
       "epoch_url": "https://epoch.ai/models/claude-sonnet-5-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-5-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 73.7,
+      "pydantic_ai_combined_score": 71.7,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-5.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "croutonalphafree": {
       "key": "croutonalphafree",
@@ -705,7 +797,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "deepseekv41flash": {
       "key": "deepseekv41flash",
@@ -735,7 +831,11 @@
       "epoch_url": "https://epoch.ai/models/deepseek-v4-1-flash-1017",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 72.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "deepseekv41flashfree": {
       "key": "deepseekv41flashfree",
@@ -764,7 +864,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 72.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "deepseekv41flashultrafast": {
       "key": "deepseekv41flashultrafast",
@@ -793,7 +897,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-12-07",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
-      "opencode_checked": "2026-12-07"
+      "opencode_checked": "2026-12-07",
+      "pydantic_ai_score": 72.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "deepseekv4flash": {
       "key": "deepseekv4flash",
@@ -822,7 +930,11 @@
       "epoch_url": "https://epoch.ai/models/deepseek-v4-flash",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-flash-0731",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 60.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-0731/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "deepseekv4flashfree": {
       "key": "deepseekv4flashfree",
@@ -851,7 +963,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-flash-0731",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 60.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-0731/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "deepseekv4flashvisionexp": {
       "key": "deepseekv4flashvisionexp",
@@ -880,7 +996,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-flash-vision-exp",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-vision-exp/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "deepseekv4pro": {
       "key": "deepseekv4pro",
@@ -910,7 +1030,11 @@
       "epoch_url": "https://epoch.ai/models/deepseek-v4-pro",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-pro",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 58.7,
+      "pydantic_ai_combined_score": 71.6,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-pro/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "exofree": {
       "key": "exofree",
@@ -939,7 +1063,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "fledgealphafree": {
       "key": "fledgealphafree",
@@ -968,7 +1096,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "flint40bfree": {
       "key": "flint40bfree",
@@ -997,7 +1129,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/recursive/flint",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "gemini31pro": {
       "key": "gemini31pro",
@@ -1026,7 +1162,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-1-pro-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 62.7,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.1-pro-preview/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini35flash": {
       "key": "gemini35flash",
@@ -1055,7 +1195,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-3-5-flash",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-5-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 59.2,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.5-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini35flashlite": {
       "key": "gemini35flashlite",
@@ -1084,7 +1228,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-3-5-flash-lite",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-5-flash-lite",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 45.4,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.5-flash-lite/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini36flash": {
       "key": "gemini36flash",
@@ -1113,7 +1261,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-3-6-flash",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-6-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 63.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.6-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini37flash": {
       "key": "gemini37flash",
@@ -1142,7 +1294,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-3-7-flash",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-7-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 72.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.7-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini38flash": {
       "key": "gemini38flash",
@@ -1171,7 +1327,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-3-8-flash",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-8-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 71.6,
+      "pydantic_ai_combined_score": 77.5,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.8-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini3flash": {
       "key": "gemini3flash",
@@ -1200,7 +1360,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-3-flash",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-flash-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 63.1,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3-flash-preview/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini3pro": {
       "key": "gemini3pro",
@@ -1229,7 +1393,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-3-pro",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-pro-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "gemini4argon": {
       "key": "gemini4argon",
@@ -1259,7 +1427,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-4-argon",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-argon",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 80.3,
+      "pydantic_ai_combined_score": 89.8,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-argon/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini4argoncontributor": {
       "key": "gemini4argoncontributor",
@@ -1288,7 +1460,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-argon",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 80.3,
+      "pydantic_ai_combined_score": 89.8,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-argon/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini4carbon": {
       "key": "gemini4carbon",
@@ -1317,7 +1493,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-4-carbon",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-carbon",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 82.4,
+      "pydantic_ai_combined_score": 83.5,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-carbon/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini4hydrogen": {
       "key": "gemini4hydrogen",
@@ -1346,7 +1526,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-4-hydrogen",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-hydrogen",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 81.0,
+      "pydantic_ai_combined_score": 84.3,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-hydrogen/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gemini4neon": {
       "key": "gemini4neon",
@@ -1375,7 +1559,11 @@
       "epoch_url": "https://epoch.ai/models/gemini-4-neon",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-neon",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 84.6,
+      "pydantic_ai_combined_score": 89.3,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-neon/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm46": {
       "key": "glm46",
@@ -1404,7 +1592,11 @@
       "epoch_url": "https://epoch.ai/models/glm-4-6",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-4-6",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.6/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm47": {
       "key": "glm47",
@@ -1433,7 +1625,11 @@
       "epoch_url": "https://epoch.ai/models/glm-4-7",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-4-7",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 53.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.7/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm47free": {
       "key": "glm47free",
@@ -1462,7 +1658,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-4-7",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 53.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.7/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm5": {
       "key": "glm5",
@@ -1491,7 +1691,11 @@
       "epoch_url": "https://epoch.ai/models/glm-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 52.3,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm51": {
       "key": "glm51",
@@ -1520,7 +1724,11 @@
       "epoch_url": "https://epoch.ai/models/glm-5-1",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 54.6,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.1/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm52": {
       "key": "glm52",
@@ -1550,7 +1758,11 @@
       "epoch_url": "https://epoch.ai/models/glm-5-2",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-2",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 57.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.2/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm53": {
       "key": "glm53",
@@ -1580,7 +1792,11 @@
       "epoch_url": "https://epoch.ai/models/glm-5-3",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 65.2,
+      "pydantic_ai_combined_score": 56.5,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm53flash": {
       "key": "glm53flash",
@@ -1610,7 +1826,11 @@
       "epoch_url": "https://epoch.ai/models/glm-5-3-flash",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 62.5,
+      "pydantic_ai_combined_score": 59.9,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm53flashfree": {
       "key": "glm53flashfree",
@@ -1639,7 +1859,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 62.5,
+      "pydantic_ai_combined_score": 59.9,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm54": {
       "key": "glm54",
@@ -1670,7 +1894,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-12-04",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-4",
-      "opencode_checked": "2026-12-04"
+      "opencode_checked": "2026-12-04",
+      "pydantic_ai_score": 65.6,
+      "pydantic_ai_combined_score": 64.6,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.4/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "glm5free": {
       "key": "glm5free",
@@ -1699,7 +1927,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 52.3,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt5": {
       "key": "gpt5",
@@ -1728,7 +1960,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 50.8,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt51": {
       "key": "gpt51",
@@ -1757,7 +1993,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-1",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 53.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.1/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt51codex": {
       "key": "gpt51codex",
@@ -1786,7 +2026,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-1-codex",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-1-codex",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "gpt51codexmax": {
       "key": "gpt51codexmax",
@@ -1815,7 +2059,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-1-codex-max",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-1-codex-max",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "gpt51codexmini": {
       "key": "gpt51codexmini",
@@ -1844,7 +2092,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-1-codex-mini",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-1-codex-mini",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.1-codex-mini/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt52": {
       "key": "gpt52",
@@ -1873,7 +2125,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-2",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-2",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 58.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.2/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt52codex": {
       "key": "gpt52codex",
@@ -1902,7 +2158,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-2-codex",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-2-codex",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "gpt53codex": {
       "key": "gpt53codex",
@@ -1931,7 +2191,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-3-codex",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-3-codex",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.3-codex/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt53codexspark": {
       "key": "gpt53codexspark",
@@ -1960,7 +2224,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-3-codex-spark",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "gpt54": {
       "key": "gpt54",
@@ -1989,7 +2257,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-4",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 65.4,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt54mini": {
       "key": "gpt54mini",
@@ -2018,7 +2290,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-4-mini",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4-mini",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 53.1,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-mini/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt54nano": {
       "key": "gpt54nano",
@@ -2047,7 +2323,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-4-nano",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4-nano",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 45.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-nano/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt54pro": {
       "key": "gpt54pro",
@@ -2076,7 +2356,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-4-pro",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4-pro",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 78.1,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-pro/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt55": {
       "key": "gpt55",
@@ -2105,7 +2389,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 67.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt55pro": {
       "key": "gpt55pro",
@@ -2134,7 +2422,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-5-pro",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-5-pro",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.5-pro/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt56luna": {
       "key": "gpt56luna",
@@ -2164,7 +2456,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-6-luna",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-6-luna",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 59.6,
+      "pydantic_ai_combined_score": 45.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-luna/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt56sol": {
       "key": "gpt56sol",
@@ -2193,7 +2489,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-6-sol",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-6-sol",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 69.6,
+      "pydantic_ai_combined_score": 67.0,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-sol/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt56terra": {
       "key": "gpt56terra",
@@ -2222,7 +2522,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-6-terra",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-6-terra",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 66.3,
+      "pydantic_ai_combined_score": 57.2,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-terra/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt5codex": {
       "key": "gpt5codex",
@@ -2251,7 +2555,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-codex",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-codex",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "gpt5nano": {
       "key": "gpt5nano",
@@ -2280,7 +2588,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-5-nano",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-nano",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 31.3,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5-nano/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt61sol": {
       "key": "gpt61sol",
@@ -2309,7 +2621,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-6-1-sol",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-1-sol",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 69.5,
+      "pydantic_ai_combined_score": 74.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.1-sol/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt62astra": {
       "key": "gpt62astra",
@@ -2338,7 +2654,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-6-2-astra",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-2-astra",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 74.2,
+      "pydantic_ai_combined_score": 71.0,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.2-astra/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt62sol": {
       "key": "gpt62sol",
@@ -2367,7 +2687,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-6-2-sol",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-2-sol",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 71.1,
+      "pydantic_ai_combined_score": 66.4,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.2-sol/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt6astra": {
       "key": "gpt6astra",
@@ -2396,7 +2720,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-6-astra",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-astra",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 70.7,
+      "pydantic_ai_combined_score": 75.2,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-astra/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt6luna": {
       "key": "gpt6luna",
@@ -2426,7 +2754,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-6-luna",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-luna",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 57.9,
+      "pydantic_ai_combined_score": 58.4,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-luna/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "gpt6sol": {
       "key": "gpt6sol",
@@ -2455,7 +2787,11 @@
       "epoch_url": "https://epoch.ai/models/gpt-6-sol",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-sol",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 64.9,
+      "pydantic_ai_combined_score": 66.7,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-sol/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "grok45": {
       "key": "grok45",
@@ -2484,7 +2820,11 @@
       "epoch_url": "https://epoch.ai/models/grok-4-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-4-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 62.9,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "grok46": {
       "key": "grok46",
@@ -2513,7 +2853,11 @@
       "epoch_url": "https://epoch.ai/models/grok-4-6",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-4-6",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 66.0,
+      "pydantic_ai_combined_score": 79.0,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.6/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "grok47": {
       "key": "grok47",
@@ -2543,7 +2887,11 @@
       "epoch_url": "https://epoch.ai/models/grok-4-7",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-4-7",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 65.2,
+      "pydantic_ai_combined_score": 78.6,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.7/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "grokbuild01": {
       "key": "grokbuild01",
@@ -2572,7 +2920,11 @@
       "epoch_url": "https://epoch.ai/models/grok-build-0-1",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-build-0-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "grokcode": {
       "key": "grokcode",
@@ -2601,7 +2953,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-code-fast-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "hungergfree": {
       "key": "hungergfree",
@@ -2630,7 +2986,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-24",
       "opencode_url": null,
-      "opencode_checked": "2026-11-24"
+      "opencode_checked": "2026-11-24",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "hy3": {
       "key": "hy3",
@@ -2659,7 +3019,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/hy3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "hy3free": {
       "key": "hy3free",
@@ -2688,7 +3052,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/hy3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "hy3previewfree": {
       "key": "hy3previewfree",
@@ -2717,7 +3085,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy3-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "hy4": {
       "key": "hy4",
@@ -2746,7 +3118,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy4",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/hy4/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "hy4flash": {
       "key": "hy4flash",
@@ -2777,7 +3153,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-30",
       "opencode_url": "https://opencode.ai/data/tencent/hy4-flash",
-      "opencode_checked": "2026-11-30"
+      "opencode_checked": "2026-11-30",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/hy4-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "hy4flashfree": {
       "key": "hy4flashfree",
@@ -2806,7 +3186,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy4-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/hy4-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "hy4preview": {
       "key": "hy4preview",
@@ -2835,7 +3219,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy4-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/hy4-preview/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "icemancontributorfree": {
       "key": "icemancontributorfree",
@@ -2866,7 +3254,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "icemanfree": {
       "key": "icemanfree",
@@ -2895,7 +3287,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "inkling2smallfree": {
       "key": "inkling2smallfree",
@@ -2924,7 +3320,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/thinkingmachines/inkling-2-small",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 57.1,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/inkling-2-small/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "kimik2": {
       "key": "kimik2",
@@ -2953,7 +3353,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-0905",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2-0905/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "kimik25": {
       "key": "kimik25",
@@ -2982,7 +3386,11 @@
       "epoch_url": "https://epoch.ai/models/kimi-k2-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 52.7,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "kimik25free": {
       "key": "kimik25free",
@@ -3011,7 +3419,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 52.7,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "kimik26": {
       "key": "kimik26",
@@ -3040,7 +3452,11 @@
       "epoch_url": "https://epoch.ai/models/kimi-k2-6",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-6",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 60.2,
+      "pydantic_ai_combined_score": 54.9,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.6/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "kimik2thinking": {
       "key": "kimik2thinking",
@@ -3069,7 +3485,11 @@
       "epoch_url": "https://epoch.ai/models/kimi-k2-thinking",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-thinking",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2-thinking/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "kimik3": {
       "key": "kimik3",
@@ -3099,7 +3519,11 @@
       "epoch_url": "https://epoch.ai/models/kimi-k3",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 64.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "kimik31pro": {
       "key": "kimik31pro",
@@ -3129,7 +3553,11 @@
       "epoch_url": "https://epoch.ai/models/kimi-k3-1-pro",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k3-1-pro",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 69.5,
+      "pydantic_ai_combined_score": 76.2,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3.1-pro/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "lagunas21free": {
       "key": "lagunas21free",
@@ -3158,7 +3586,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/poolside/laguna-s-2-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "ling26flashfree": {
       "key": "ling26flashfree",
@@ -3187,7 +3619,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "ling30flashfinfree": {
       "key": "ling30flashfinfree",
@@ -3216,7 +3652,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/inclusionai/ling-3-0-flash-fin",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "ling30flashfree": {
       "key": "ling30flashfree",
@@ -3245,7 +3685,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/inclusionai/ling-3-0-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "ling30tinyfree": {
       "key": "ling30tinyfree",
@@ -3274,7 +3718,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "ling31flashfree": {
       "key": "ling31flashfree",
@@ -3303,7 +3751,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/inclusionai/ling-3-1-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "llalphafree": {
       "key": "llalphafree",
@@ -3332,7 +3784,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "longcat20": {
       "key": "longcat20",
@@ -3361,7 +3817,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-0",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "longcat20free": {
       "key": "longcat20free",
@@ -3390,7 +3850,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-0",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "longcat25": {
       "key": "longcat25",
@@ -3419,7 +3883,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "longcat25free": {
       "key": "longcat25free",
@@ -3449,7 +3917,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "longcat25previewfree": {
       "key": "longcat25previewfree",
@@ -3479,7 +3951,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-5-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "mimov25": {
       "key": "mimov25",
@@ -3508,7 +3984,11 @@
       "epoch_url": "https://epoch.ai/models/mimo-v2-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "mimov25free": {
       "key": "mimov25free",
@@ -3537,7 +4017,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "mimov25pro": {
       "key": "mimov25pro",
@@ -3566,7 +4050,11 @@
       "epoch_url": "https://epoch.ai/models/mimo-v2-5-pro",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-5-pro",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.5-pro/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "mimov26flash": {
       "key": "mimov26flash",
@@ -3595,7 +4083,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-6-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.6-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "mimov26flashfree": {
       "key": "mimov26flashfree",
@@ -3624,7 +4116,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-6-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.6-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "mimov26pro": {
       "key": "mimov26pro",
@@ -3653,7 +4149,11 @@
       "epoch_url": "https://epoch.ai/models/mimo-v2-6-pro",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-6-pro",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 66.2,
+      "pydantic_ai_combined_score": 71.6,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.6-pro/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "mimov2flashfree": {
       "key": "mimov2flashfree",
@@ -3682,7 +4182,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "mimov2omnifree": {
       "key": "mimov2omnifree",
@@ -3711,7 +4215,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-omni",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "mimov2profree": {
       "key": "mimov2profree",
@@ -3740,7 +4248,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-pro",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "minimaxm21": {
       "key": "minimaxm21",
@@ -3769,7 +4281,11 @@
       "epoch_url": "https://epoch.ai/models/minimax-m2-1",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m2-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "minimaxm21free": {
       "key": "minimaxm21free",
@@ -3798,7 +4314,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m2-1",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "minimaxm25": {
       "key": "minimaxm25",
@@ -3827,7 +4347,11 @@
       "epoch_url": "https://epoch.ai/models/minimax-m2-5",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m2.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "minimaxm25free": {
       "key": "minimaxm25free",
@@ -3856,7 +4380,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m2-5",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m2.5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "minimaxm27": {
       "key": "minimaxm27",
@@ -3886,7 +4414,11 @@
       "epoch_url": "https://epoch.ai/models/minimax-m2-7",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m2-7",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m2.7/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "minimaxm3": {
       "key": "minimaxm3",
@@ -3916,7 +4448,11 @@
       "epoch_url": "https://epoch.ai/models/minimax-m3",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 52.3,
+      "pydantic_ai_combined_score": 51.0,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "minimaxm31flash": {
       "key": "minimaxm31flash",
@@ -3945,7 +4481,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3-1-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 70.9,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3.1-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "minimaxm31flashfree": {
       "key": "minimaxm31flashfree",
@@ -3975,7 +4515,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3-1-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 70.9,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3.1-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "minimaxm3free": {
       "key": "minimaxm3free",
@@ -4004,7 +4548,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 52.3,
+      "pydantic_ai_combined_score": 51.0,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "minimaxm4": {
       "key": "minimaxm4",
@@ -4035,7 +4583,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-12-04",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m4",
-      "opencode_checked": "2026-12-04"
+      "opencode_checked": "2026-12-04",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 71.3,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m4/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "mistrallarge4": {
       "key": "mistrallarge4",
@@ -4064,7 +4616,11 @@
       "epoch_url": "https://epoch.ai/models/mistral-large-4",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/mistral/mistral-large-4",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 57.9,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/mistral-large-4-0/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "museember10": {
       "key": "museember10",
@@ -4093,7 +4649,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-ember-1-0",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "musespark12": {
       "key": "musespark12",
@@ -4122,7 +4682,11 @@
       "epoch_url": "https://epoch.ai/models/muse-spark-1-2",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 62.3,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "musespark12contributor": {
       "key": "musespark12contributor",
@@ -4153,7 +4717,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 62.3,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "musespark12contributorfree": {
       "key": "musespark12contributorfree",
@@ -4182,7 +4750,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 62.3,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "musespark13": {
       "key": "musespark13",
@@ -4211,7 +4783,11 @@
       "epoch_url": "https://epoch.ai/models/muse-spark-1-3",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 68.3,
+      "pydantic_ai_combined_score": 67.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "musespark13contributor": {
       "key": "musespark13contributor",
@@ -4242,7 +4818,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 68.3,
+      "pydantic_ai_combined_score": 67.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "musespark13contributorfree": {
       "key": "musespark13contributorfree",
@@ -4271,7 +4851,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 68.3,
+      "pydantic_ai_combined_score": 67.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "musewonder10": {
       "key": "musewonder10",
@@ -4300,7 +4884,11 @@
       "epoch_url": "https://epoch.ai/models/muse-wonder",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-wonder-1-0",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 71.8,
+      "pydantic_ai_combined_score": 69.8,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-wonder/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "nemotron35lightningfree": {
       "key": "nemotron35lightningfree",
@@ -4329,7 +4917,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-5-lightning",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3.5-lightning/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "nemotron35supervlfree": {
       "key": "nemotron35supervlfree",
@@ -4358,7 +4950,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-5-super-vl-120b-a12b",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 30.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3.5-super-vl/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "nemotron3superfree": {
       "key": "nemotron3superfree",
@@ -4387,7 +4983,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-super-120b-a12b",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3-super-120b-a12b/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "nemotron3ultrafree": {
       "key": "nemotron3ultrafree",
@@ -4416,7 +5016,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-ultra-550b-a55b",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 47.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3-ultra-550b-a55b/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "northminicodefree": {
       "key": "northminicodefree",
@@ -4445,7 +5049,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/cohere/north-mini-code-1-0",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "pulsealphafree": {
       "key": "pulsealphafree",
@@ -4474,7 +5082,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "qwen35plus": {
       "key": "qwen35plus",
@@ -4503,7 +5115,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-5-plus",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "qwen36plus": {
       "key": "qwen36plus",
@@ -4532,7 +5148,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-6-plus",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 53.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.6-plus/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "qwen36plusfree": {
       "key": "qwen36plusfree",
@@ -4561,7 +5181,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-6-plus",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 53.0,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.6-plus/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "qwen37plus": {
       "key": "qwen37plus",
@@ -4590,7 +5214,11 @@
       "epoch_url": "https://epoch.ai/models/qwen3-7-plus",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-7-plus",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 55.7,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.7-plus/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "qwen38flash": {
       "key": "qwen38flash",
@@ -4620,7 +5248,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-8-flash",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.8-flash/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "qwen38max": {
       "key": "qwen38max",
@@ -4650,7 +5282,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-8-max",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "qwen3coder": {
       "key": "qwen3coder",
@@ -4679,7 +5315,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-coder-480b-a35b-instruct",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3-coder/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "qwen4max": {
       "key": "qwen4max",
@@ -4708,7 +5348,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen4-max",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": 76.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen4-max/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "qwen4maxfree": {
       "key": "qwen4maxfree",
@@ -4737,7 +5381,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-23",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen4-max",
-      "opencode_checked": "2026-11-23"
+      "opencode_checked": "2026-11-23",
+      "pydantic_ai_score": 76.5,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen4-max/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "ring261tfree": {
       "key": "ring261tfree",
@@ -4766,7 +5414,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "seaglassalphafree": {
       "key": "seaglassalphafree",
@@ -4795,7 +5447,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-26",
       "opencode_url": null,
-      "opencode_checked": "2026-11-26"
+      "opencode_checked": "2026-11-26",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "spacebunny": {
       "key": "spacebunny",
@@ -4824,7 +5480,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "spacebunnyfree": {
       "key": "spacebunnyfree",
@@ -4853,7 +5513,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "step5": {
       "key": "step5",
@@ -4885,7 +5549,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-30",
       "opencode_url": null,
-      "opencode_checked": "2026-11-30"
+      "opencode_checked": "2026-11-30",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/step-5/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "step5preview": {
       "key": "step5preview",
@@ -4914,7 +5582,11 @@
       "epoch_url": "https://epoch.ai/models/step-5-preview",
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/stepfun/step-5-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/step-5-preview/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "step5previewfree": {
       "key": "step5previewfree",
@@ -4944,7 +5616,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/stepfun/step-5-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/step-5-preview/",
+      "pydantic_ai_checked": "2026-12-08"
     },
     "subqsavant14free": {
       "key": "subqsavant14free",
@@ -4977,7 +5653,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-12-04",
       "opencode_url": "https://opencode.ai/data/subquadratic/subq-savant-1-4",
-      "opencode_checked": "2026-12-04"
+      "opencode_checked": "2026-12-04",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "tidepoolalphafree": {
       "key": "tidepoolalphafree",
@@ -5006,7 +5686,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "tinselalphafree": {
       "key": "tinselalphafree",
@@ -5035,7 +5719,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-12-05",
       "opencode_url": null,
-      "opencode_checked": "2026-12-05"
+      "opencode_checked": "2026-12-05",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "trinitylargepreviewfree": {
       "key": "trinitylargepreviewfree",
@@ -5064,7 +5752,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/arcee-ai/trinity-large-preview",
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "xpreviewffree": {
       "key": "xpreviewffree",
@@ -5093,7 +5785,11 @@
       "epoch_url": null,
       "epoch_checked": "2026-11-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22"
+      "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     }
   }
 }
