@@ -613,5 +613,57 @@
       "hy3": "Hy3",
       "hy4preview": "Hy4 preview"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-08:63bea7a605",
+    "timestamp": "2026-12-08T03:37:07Z",
+    "title": "1 model started, 5 changes",
+    "added": [
+      "amazonergo10"
+    ],
+    "changed": [
+      {
+        "key": "step5",
+        "field": "go_allowance",
+        "old": "$15",
+        "new": "$60"
+      },
+      {
+        "key": "step5",
+        "field": "go_plus_allowance",
+        "old": "$60",
+        "new": "$180"
+      },
+      {
+        "key": "step5",
+        "field": "go_estimated_requests_per_5h",
+        "old": "426",
+        "new": "1,700"
+      },
+      {
+        "key": "step5",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "1,700",
+        "new": "5,110"
+      },
+      {
+        "key": "step5",
+        "field": "badges",
+        "old": [
+          "New"
+        ],
+        "new": [
+          "New",
+          "Limited time"
+        ]
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "amazonergo10": "Amazon Ergo 1.0",
+      "step5": "Step 5"
+    }
   }
 ]
