@@ -2729,6 +2729,9 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
         *sorted((project_root / "src").rglob("*.py")),
         *sorted((project_root / "tests").glob("test_*.py")),
     ]
+    # The canonical Pydantic AI namespace may contain an avoided prose phrase;
+    # those identifiers are the vocabulary, not drift.
+    canonical_prefixes = ("pydantic_ai_", "test_pydantic_ai_")
     for source_file in source_files:
         text = source_file.read_text(encoding="utf-8")
         tree = ast.parse(text)
@@ -2758,6 +2761,8 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
             elif isinstance(node, ast.Attribute):
                 identifiers.append(node.attr)
             for identifier in identifiers:
+                if identifier.startswith(canonical_prefixes):
+                    continue
                 drifted = identifier_drift(identifier)
                 assert drifted is None, (
                     f"{source_file}:{node.lineno} identifier {identifier!r} "

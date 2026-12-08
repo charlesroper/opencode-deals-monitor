@@ -18,11 +18,11 @@ _Avoid_: Pydantic without AI, Pydantic library
 
 **Pydantic AI registry score**:
 The Pydantic AI Model Registry's 0–100 Intelligence Index for a tracked model, shown to one decimal place. A tracked model with no registry match or no index has no Pydantic AI registry score.
-_Avoid_: Benchmark score, model score, Pydantic score
+_Avoid_: Benchmark score, AI score, model score, Pydantic score
 
 **Pydantic AI Combined score**:
 The Pydantic AI Model Registry's mean of its six Pydantic AI benchmarks, shown beneath the **Pydantic AI registry score** as a secondary figure. It is not part of the Intelligence Index.
-_Avoid_: combined benchmark
+_Avoid_: Pydantic AI score, combined benchmark
 
 **Estimated requests**:
 The estimated number of requests included with Go or Go Plus for a **Go model** in a five-hour window, rather than observed usage or requests remaining.

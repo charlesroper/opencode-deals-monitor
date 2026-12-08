@@ -550,19 +550,34 @@ try {
       await modelsTable.locator('tbody tr').count(),
       'Every row must have a Pydantic AI registry score cell',
     );
-    const scoreLink = modelsTable.locator('tbody a.scoreCell-link').first();
-    if (await scoreLink.count()) {
-      const scoreIcon = await scoreLink.evaluate((el) => {
-        const style = getComputedStyle(el, '::before');
-        return { backgroundImage: style.backgroundImage, width: style.width, height: style.height };
-      });
-      assert.ok(
-        scoreIcon.backgroundImage.includes('data:image/png;base64,'),
-        `Pydantic AI score link must render its icon, got ${JSON.stringify(scoreIcon)}`,
-      );
-      assert.equal(scoreIcon.width, '12px');
-      assert.equal(scoreIcon.height, '12px');
-    }
+    const scoreIcon = await modelsTable.evaluate((table) => {
+      let link = table.querySelector('tbody a.scoreCell-link');
+      const temporary = !link;
+      if (!link) {
+        const row = table.tBodies[0] && table.tBodies[0].rows[0];
+        if (!row) { return null; }
+        link = document.createElement('a');
+        link.className = 'scoreCell-link';
+        link.href = '#';
+        link.textContent = '0.0';
+        row.cells[0].appendChild(link);
+      }
+      const style = getComputedStyle(link, '::before');
+      const result = {
+        backgroundImage: style.backgroundImage,
+        width: style.width,
+        height: style.height,
+      };
+      if (temporary) { link.remove(); }
+      return result;
+    });
+    assert.ok(scoreIcon, 'Pydantic AI icon check needs a table row');
+    assert.ok(
+      scoreIcon.backgroundImage.includes('data:image/png;base64,'),
+      `Pydantic AI score link must render its icon, got ${JSON.stringify(scoreIcon)}`,
+    );
+    assert.equal(scoreIcon.width, '12px');
+    assert.equal(scoreIcon.height, '12px');
     assert.ok(pydanticValues.some(Number.isFinite), 'Pydantic AI sort test needs real score keys');
     assert.ok(
       pydanticValues.every((value, index) => index === 0 || pydanticValues[index - 1] >= value),

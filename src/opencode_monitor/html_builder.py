@@ -128,6 +128,14 @@ _BYLINE_ICON = (
 
 # Inline site and destination icons. Embedded as data URIs so the page keeps
 # making no external asset requests.
+#
+# Raster destination icons are 32x32 PNGs. To replace one, save the source
+# favicon as a PNG, then:
+#   pngquant --force --strip --quality=0-100 --speed 1 16 --output icon.png icon-source.png
+#   oxipng -o max --strip safe --alpha icon.png
+# Base64-encode the optimised PNG into the matching constant. SVG icons can be
+# base64-encoded directly; no raster optimisation is needed. Record the source
+# URL above the constant when it is known.
 _FAVICON_SITE = (
     "data:image/svg+xml;base64,"
     "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2"
@@ -254,8 +262,7 @@ _FAVICON_OPENCODE = (
     "HYHgndXaOh/2QYyhL8YapH93esCkh1x60CaGfWLiXNc/BA8P0wSsq9EAAAAASUVORK5CYII="
 )
 
-# Pydantic AI favicon from ai.pydantic.dev/docs/favicon.png, quantised to 16
-# colours with pngquant and optimised with oxipng.
+# Source: https://ai.pydantic.dev/docs/favicon.png
 _FAVICON_PYDANTIC_AI = (
     "data:image/png;base64,"
     "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAMFBMVEVHcEzlH+nmH+nmH+nmH+nm"
