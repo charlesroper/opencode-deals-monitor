@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T20:33:25Z",
-  "console_html_verified_at": "2026-12-08T20:33:25Z",
+  "updated_at": "2026-12-09T15:00:24Z",
+  "console_html_verified_at": "2026-12-09T15:00:24Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -4661,6 +4661,7 @@
       "name": "Muse Ember 1.1 Free",
       "canonical_model_id": "meta/muse-ember-1.1",
       "providers": [
+        "opencode-go",
         "opencode"
       ],
       "context_limit": 1048576,
@@ -5320,6 +5321,39 @@
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
       "pydantic_ai_checked": null
+    },
+    "qwen38omniflash": {
+      "key": "qwen38omniflash",
+      "id": "qwen3.8-omni-flash",
+      "name": "Qwen3.8 Omni Flash",
+      "canonical_model_id": "alibaba/qwen3.8-omni-flash",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 131072,
+      "input_cost_per_m": 0.113,
+      "output_cost_per_m": 0.382,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "first_seen": "2026-12-09",
+      "allowance_since": null,
+      "last_changed": "2026-12-09",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-09",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-09",
+      "opencode_url": "https://opencode.ai/data/alibaba/qwen3-8-omni-flash",
+      "opencode_checked": "2026-12-09",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.8-omni-flash/",
+      "pydantic_ai_checked": "2026-12-09"
     },
     "qwen3coder": {
       "key": "qwen3coder",

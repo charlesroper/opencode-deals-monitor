@@ -680,5 +680,20 @@
     "names": {
       "museember11free": "Muse Ember 1.1 Free"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-09:752ae1c362",
+    "timestamp": "2026-12-09T15:00:24Z",
+    "title": "1 model started",
+    "added": [
+      "qwen38omniflash"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "qwen38omniflash": "Qwen3.8 Omni Flash"
+    }
   }
 ]
