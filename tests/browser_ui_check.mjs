@@ -1083,6 +1083,7 @@ try {
     await page.goto(baseUrl, { waitUntil: 'load' });
     const googleSegment = page.locator('.researchSearchToggle .segmentedToggle-segment[data-value="google"]');
     assert.equal(await googleSegment.getAttribute('aria-checked'), 'true', 'Stored Duck AI choice must migrate to Google AI Mode');
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), 'google', 'Migrated choice must be written back as google');
     const hrefs = await page.evaluate(() => Array.from(
       document.querySelectorAll('a[href*="google.com/search"]'),
       (a) => a.href,

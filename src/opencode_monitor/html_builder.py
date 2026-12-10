@@ -1361,7 +1361,7 @@ const STATE_KEY = "opencode-deals-ui-state";
 const THEME_KEY = "__THEME_KEY__";
 const RESEARCH_SEARCH_KEY = "__RESEARCH_SEARCH_KEY__";
 const BRAVE_URL_PREFIX = "__BRAVE_URL_PREFIX__";
-const GOOGLE_URL_PREFIX = "__GOOGLE_URL_PREFIX__";
+const GOOGLE_AI_URL_PREFIX = "__GOOGLE_AI_URL_PREFIX__";
 const SORT_ALIASES = { "Go": "go-monthly", "Go Plus": "go-plus-monthly" };
 const SUN_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
@@ -1469,14 +1469,15 @@ const RESEARCH_LABELS = { brave: "Brave Ask", google: "Google AI Mode" };
 function storedResearchSearch() {
   try {
     const stored = window.localStorage.getItem(RESEARCH_SEARCH_KEY);
-    // "duck" migrates to Google AI Mode.
+    // "duck" migrates to Google AI Mode and is rewritten to match.
+    if (stored === "duck") { window.localStorage.setItem(RESEARCH_SEARCH_KEY, "google"); }
     return stored === "google" || stored === "duck" ? "google" : "brave";
   } catch (_) { return "brave"; }
 }
 
 function applyResearchSearch(target) {
   const other = target === "google" ? "brave" : "google";
-  const prefix = target === "google" ? GOOGLE_URL_PREFIX : BRAVE_URL_PREFIX;
+  const prefix = target === "google" ? GOOGLE_AI_URL_PREFIX : BRAVE_URL_PREFIX;
   document.querySelectorAll("a").forEach(function (anchor) {
     if (!anchor.href.includes("search.brave.com/ask")
         && !anchor.href.includes("google.com/search")) { return; }
@@ -1871,7 +1872,7 @@ _SCRIPT = (
     _SCRIPT.replace("__THEME_KEY__", _THEME_KEY)
     .replace("__RESEARCH_SEARCH_KEY__", _RESEARCH_SEARCH_KEY)
     .replace("__BRAVE_URL_PREFIX__", BRAVE_AI_URL_PREFIX)
-    .replace("__GOOGLE_URL_PREFIX__", GOOGLE_AI_URL_PREFIX)
+    .replace("__GOOGLE_AI_URL_PREFIX__", GOOGLE_AI_URL_PREFIX)
 )
 
 
