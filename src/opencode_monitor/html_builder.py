@@ -337,11 +337,11 @@ _STYLESHEET = """
 @layer reset, tokens, base, layout, components;
 
 @layer reset {
-  *, *::before, *::after { box-sizing: border-box; }
-  body, h1, h2, h3, h4, p, ul, ol, dl, dd, hr, figure { margin: 0; }
-  ul, ol { padding: 0; list-style: none; }
-  hr { border: 0; }
-  table { border-collapse: separate; border-spacing: 0; }
+  :where(*, *::before, *::after) { box-sizing: border-box; }
+  :where(body, h1, h2, h3, h4, p, ul, ol, dl, dd, hr, figure) { margin: 0; }
+  :where(ul, ol) { padding: 0; list-style: none; }
+  :where(hr) { border: 0; }
+  :where(table) { border-collapse: separate; border-spacing: 0; }
 }
 
 @layer tokens {
@@ -394,17 +394,17 @@ _STYLESHEET = """
 
 @layer base {
 __FONT_FACE_CSS__
-  html {
+  :where(html) {
     scroll-padding-top: 14rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   @media (max-width: 40rem) {
-    html { scroll-padding-top: 17rem; }
+    :where(html) { scroll-padding-top: 17rem; }
   }
 
-  body {
+  :where(body) {
     font-family: var(--font-mono);
     font-size: 1rem;
     line-height: 1.5;
@@ -412,13 +412,13 @@ __FONT_FACE_CSS__
     color: var(--color-text);
   }
 
-  h1 { font-size: 1.625rem; line-height: 1.18; text-wrap: balance; }
-  h2 { font-size: 1.3125rem; line-height: 1.3; }
-  h3 { font-size: 1.0625rem; line-height: 1.4; }
-  h4 { font-size: 1rem; line-height: 1.4; }
-  p { text-wrap: pretty; }
+  :where(h1) { font-size: 1.625rem; line-height: 1.18; text-wrap: balance; }
+  :where(h2) { font-size: 1.3125rem; line-height: 1.3; }
+  :where(h3) { font-size: 1.0625rem; line-height: 1.4; }
+  :where(h4) { font-size: 1rem; line-height: 1.4; }
+  :where(p) { text-wrap: pretty; }
 
-  a {
+  :where(a) {
     color: var(--color-text);
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -426,8 +426,8 @@ __FONT_FACE_CSS__
     text-decoration-color: var(--color-border);
   }
 
-  a:hover,
-  a:focus-visible { text-decoration-color: currentColor; }
+  :where(a:hover),
+  :where(a:focus-visible) { text-decoration-color: currentColor; }
 
   :focus-visible {
     outline: 2px solid var(--color-text);

@@ -520,8 +520,8 @@ def test_row_colour_key_appears_above_tables() -> None:
     assert "pageshow" in page
     assert "location.hash" in page
     assert "position: sticky;" in page
-    assert "h1 { font-size: 1.625rem; line-height: 1.18; text-wrap: balance; }" in page
-    assert "p { text-wrap: pretty; }" in page
+    assert ":where(h1) { font-size: 1.625rem; line-height: 1.18; text-wrap: balance; }" in page
+    assert ":where(p) { text-wrap: pretty; }" in page
     children = [child.name for child in main_el.find_all(recursive=False)]
     assert children.index("div") < children.index("details")
 
@@ -2010,7 +2010,7 @@ def test_section_spacing_is_consistent() -> None:
     # Links are full-contrast text colour with a subtle offset underline that
     # brightens to currentColor on hover/focus.
     assert (
-        "a {\n"
+        ":where(a) {\n"
         "    color: var(--color-text);\n"
         "    text-decoration: underline;\n"
         "    text-decoration-thickness: 1px;\n"
@@ -2018,7 +2018,9 @@ def test_section_spacing_is_consistent() -> None:
         "    text-decoration-color: var(--color-border);\n"
         "  }"
     ) in page
-    assert "a:hover,\n  a:focus-visible { text-decoration-color: currentColor; }" in page
+    assert (
+        ":where(a:hover),\n  :where(a:focus-visible) { text-decoration-color: currentColor; }"
+    ) in page
     assert "outline: 2px solid var(--color-text);" in page
     assert "solid var(--color-text);" in page
     assert "--color-accent" not in page
