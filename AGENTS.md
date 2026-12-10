@@ -13,6 +13,7 @@ Local CLI flags, checks, and preview (`scripts/preview.py`, `scripts/lighthouse_
 ## Navigation pointers
 
 - `src/opencode_monitor/html_builder.py` — for HTML/CSS/JS changes or review, read `CODING_STANDARDS.md` and `.agents/skills/maintainable-css/SKILL.md`.
+- **Research search** value changes: prefixes and `_research_prompt` in `src/opencode_monitor/models.py`, toggle/JS/icons in `html_builder.py` (favicon recipe above the constants), values in `GLOSSARY.md`, behaviour locked in `tests/browser_ui_check.mjs` §6b.
 - `src/opencode_monitor/merger.py` + `models_api.py` + `html_builder.py` (`_is_go_model`) — for **Go model** / **Not in Go** classification or allowance inference: provenance runs models.dev → merger (Console join/inference) → builder (classification); raw models.dev fields the parser drops (e.g. `status`) are visible only in the payload, and selectability in OpenCode is checked with `opencode models`.
 - **Live freshness:** `public/` is untracked generated output and goes stale — judge last update and row presence from live `deals.json` `updated_at` (https://charlesroper.github.io/opencode-deals-monitor/deals.json), never local `public/`.
 - `src/opencode_monitor/pydantic_ai_registry.py` — for Pydantic AI registry score fetching, matching or history changes, read `docs/adr/0002-pydantic-ai-benchmark-enrichment.md` first.

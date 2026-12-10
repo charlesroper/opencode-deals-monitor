@@ -31,7 +31,12 @@ def _responds() -> bool:
 
 
 def main() -> None:
-    subprocess.run([UV, "run", "opencode-monitor", "--render-only"], cwd=ROOT, check=True)
+    subprocess.run(
+        [UV, "run", "opencode-monitor", "--render-only"],
+        cwd=ROOT,
+        check=True,
+        env={**os.environ, "PUBLIC_BASE_URL": URL},
+    )
     if _responds():
         print(f"Preview reused: {URL}")
         return
