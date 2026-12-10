@@ -6,6 +6,10 @@ Judgement-call standards for code review (`/code-review`). Mechanical formatting
 
 - Match [GLOSSARY.md](./GLOSSARY.md) in issue titles, test names, prose, and new identifiers; avoid drifted synonyms (`unavailable`, `unlisted`, `panel`, `curated`).
 
+## Field provenance
+
+- When a later stage synthesizes a field (e.g. allowance inference in `merger.py`), gate on the source-of-record value from the raw source, fill per-field only where empty, and apply exclusion states (e.g. **Deprecated model**) across every provider or source that carries the field.
+
 ## Status page (`src/opencode_monitor/html_builder.py`)
 
 - **MaintainableCSS:** Follow [.agents/skills/maintainable-css/SKILL.md](./.agents/skills/maintainable-css/SKILL.md) for module boundaries, single-class selectors, and co-located `@media` rules. Two intentional zero-JS exceptions are permitted so progressive enhancement works without JS state classes: `.disclosure[open] > .disclosure-toggle::before` (native `<details>` state) and `main:has(.goFilter-input:not(:checked)) .modelTable-row-isNotInGo` (CSS-only **Go filter**). Sticky first-column table overrides (sticky positioning, `z-index`, mask shadows, and mobile wrapping) are permitted on `.modelTable-headCell--first` and `.modelTable-cell--first`.

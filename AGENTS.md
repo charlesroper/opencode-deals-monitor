@@ -1,8 +1,8 @@
 # opencode-deals-monitor
 
 Run project Python commands through `uv`. Use `GLOSSARY.md` terms in all prose, comments, tests, and identifiers.
-Before finishing a code change, `uv run ruff check . && uv run ty check && uv run pytest` must pass.
-Enable the tracked hooks once per clone: `git config core.hooksPath .githooks` (`pre-commit` runs `ruff` and `ty`; `pre-push` runs `pytest` and `browser_ui_check.mjs`).
+Before finishing a code change, `uv run ruff check . && uv run ruff format --check . && uv run ty check && uv run pytest` must pass.
+**Fresh clone:** `git config core.hooksPath .githooks` first — no hook runs until set (`pre-commit` runs `ruff check`, `ruff format --check` and `ty`; `pre-push` runs `pytest` and `browser_ui_check.mjs`).
 Before pushing to `main`, run `git fetch && git pull --ff-only` (or `git rebase origin/main` if `.github/workflows/monitor.yml` committed `data/` updates directly to `main`).
 Leave `data/` refreshes to the monitor workflow. If you run the generator locally to verify a change, keep the resulting data changes out of the feature commit: discard them or commit them separately.
 Pushing to `main` runs `ci.yml` only; run `gh workflow run monitor.yml -f force=true` to deploy status-page changes immediately.
@@ -13,10 +13,12 @@ Local CLI flags, checks, and preview (`scripts/preview.py`, `scripts/lighthouse_
 ## Navigation pointers
 
 - `src/opencode_monitor/html_builder.py` — for HTML/CSS/JS changes or review, read `CODING_STANDARDS.md` and `.agents/skills/maintainable-css/SKILL.md`.
+- `src/opencode_monitor/merger.py` + `models_api.py` + `html_builder.py` (`_is_go_model`) — for **Go model** / **Not in Go** classification or allowance inference: provenance runs models.dev → merger (Console join/inference) → builder (classification); raw models.dev fields the parser drops (e.g. `status`) are visible only in the payload, and selectability in OpenCode is checked with `opencode models`.
+- **Live freshness:** `public/` is untracked generated output and goes stale — judge last update and row presence from live `deals.json` `updated_at` (https://charlesroper.github.io/opencode-deals-monitor/deals.json), never local `public/`.
 - `src/opencode_monitor/pydantic_ai_registry.py` — for Pydantic AI registry score fetching, matching or history changes, read `docs/adr/0002-pydantic-ai-benchmark-enrichment.md` first.
 - `src/opencode_monitor/fonts/README.md` — read before changing the type stack on the status page.
 - `tests/test_builders.py` — search `src/` and `tests/*.py` so minified files in `tests/fixtures/` do not flood grep output.
-- `tests/browser_ui_check.mjs` — headless Chromium suite; run `node tests/browser_ui_check.mjs` (or `--screenshots <dir>`) after HTML/CSS/JS changes (requires `~/.config/agent/browsers.json`).
+- `tests/browser_ui_check.mjs` — headless Chromium suite; run `node tests/browser_ui_check.mjs` (or `--screenshots <dir>`) after HTML/CSS/JS changes (requires `~/.config/agent/browsers.json`); tables ship collapsed, so verify rows in the DOM or `deals.json`, not visually.
 - `scripts/pydantic_ai_report.py` — regenerates `docs/agents/pydantic-ai-match-report.md` from the enriched `public/deals.json`; run after a monitor update.
 
 ## Agent skills
