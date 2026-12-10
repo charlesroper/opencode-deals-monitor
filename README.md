@@ -71,11 +71,12 @@ inline JavaScript for sorting, session state and a light/dark theme toggle.
 - **Heat tiers.** Rows are tinted in five tiers by Go monthly allowance using
   the colourblind-safe Okabe-Ito palette: unlimited, $100 and up, $50 and up,
   $20 and up, then lower paid tiers.
-- **Models not in Go.** Rows for models with no Go or Go Plus allowance,
-  Estimated requests, or badge are faded and marked **Not in Go**. They come
-  from the OpenCode price
-  list rather than the Go console, and the **Go filter**
-  (`Show models not in Go`) leaves them hidden until checked.
+- **Models not in Go.** Rows for models that are not **Go models** — absent
+  from the `opencode-go` provider and the Go console allowance listing, or a
+  **Deprecated model** — are faded and marked **Not in Go**, and the
+  **Go filter** (`Show models not in Go`) leaves them hidden until checked.
+  Free **Go models** the console does not list with an allowance carry
+  unlimited Go allowances.
 - **New and Recently changed.** Models that arrived after monitoring began,
   or that changed in the last 7 days, are flagged. The starting inventory is
   never flagged New.

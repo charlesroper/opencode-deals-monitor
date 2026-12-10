@@ -5,12 +5,16 @@ Tracks OpenCode Go model allowances, Estimated requests, promotional badges, pri
 ## Language
 
 **Go model**:
-A tracked model listed on the OpenCode Go console with a Go allowance, Go Plus allowance, **Estimated requests** or promotional badge.
+A tracked model in the `opencode-go` provider in `models.dev` that is not a **Deprecated model**, or listed on the OpenCode Go console with a Go allowance, Go Plus allowance, **Estimated requests** or promotional badge.
 _Avoid_: Curated model, listed model, available model
 
 **Not in Go**:
-A tracked model present in `models.dev` that is not a **Go model** (no Go allowance, Go Plus allowance, **Estimated requests** or promotional badge on the Go console).
-_Avoid_: Unlisted model, unavailable model, uncurated model
+A tracked model that is not a **Go model** — absent from the `opencode-go` provider and the Go console allowance listing, or a **Deprecated model**.
+_Avoid_: Unlisted model, uncurated model
+
+**Deprecated model**:
+A tracked model marked `deprecated` in `models.dev`. A **Deprecated model** is not selectable in OpenCode, whatever provider lists it.
+_Avoid_: Removed model, unavailable model
 
 **Pydantic AI**:
 The AI model registry and benchmark suite. It is not the Pydantic Python validation library.

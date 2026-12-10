@@ -50,6 +50,15 @@ def _console_fields(entry: ModelEntry, console: ConsoleModel, today: str) -> Non
     entry["is_free"] = entry["is_free"] or console.is_free
 
 
+def _infer_unlimited_allowance(entry: ModelEntry, today: str) -> None:
+    """Infer unlimited allowances for a free Go model the Console gives no allowance."""
+    entry["go_allowance"] = "∞"
+    entry["go_plus_allowance"] = "∞"
+    entry["go_estimated_requests_per_5h"] = "∞"
+    entry["go_plus_estimated_requests_per_5h"] = "∞"
+    entry["allowance_since"] = today
+
+
 def _carry_forward(entry: ModelEntry, previous_entry: ModelEntry | None) -> None:
     """On a degraded scrape, keep the previous Console-derived fields."""
     if previous_entry is None:
@@ -139,6 +148,7 @@ def merge_snapshot(
             go_plus_estimated_requests_per_5h=None,
             badges=[],
             is_free=api.is_free,
+            is_deprecated=api.is_deprecated,
             first_seen=previous_entry["first_seen"] if previous_entry else today,
             allowance_since=None,
             last_changed=_backfill_last_changed(previous_entry) or today,
@@ -156,6 +166,13 @@ def merge_snapshot(
             _console_fields(entry, console, today)
         elif degraded:
             _carry_forward(entry, previous_entry)
+        if (
+            entry["go_allowance"] is None
+            and entry["is_free"]
+            and not entry["is_deprecated"]
+            and "opencode-go" in entry["providers"]
+        ):
+            _infer_unlimited_allowance(entry, today)
         entries[key] = entry
 
     for key, console in console_models.items():
@@ -180,6 +197,7 @@ def merge_snapshot(
             go_plus_estimated_requests_per_5h=(console.go_plus_estimated_requests_per_5h),
             badges=list(console.badges),
             is_free=console.is_free,
+            is_deprecated=False,
             first_seen=previous_entry["first_seen"] if previous_entry else today,
             allowance_since=today,
             last_changed=_backfill_last_changed(previous_entry) or today,

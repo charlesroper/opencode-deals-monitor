@@ -94,6 +94,7 @@ class ApiModel:
     input_cost_per_m: float | None
     output_cost_per_m: float | None
     is_free: bool
+    is_deprecated: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,6 +129,7 @@ class ModelEntry(TypedDict):
     go_plus_estimated_requests_per_5h: str | None
     badges: list[str]
     is_free: bool
+    is_deprecated: bool
     first_seen: str
     allowance_since: str | None
     last_changed: str | None

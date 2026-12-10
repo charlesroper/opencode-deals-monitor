@@ -68,6 +68,7 @@ def _entry(**overrides) -> ModelEntry:
         go_plus_estimated_requests_per_5h="1,200",
         badges=["New"],
         is_free=False,
+        is_deprecated=False,
         first_seen="2026-11-01",
         allowance_since="2026-11-01",
         last_changed="2026-11-01",
@@ -2158,10 +2159,28 @@ def test_models_outside_the_go_sets_are_faded() -> None:
             key="not-in-go",
             id="not-in-go",
             name="Outside Go",
+            providers=["opencode"],
             go_allowance=None,
             go_plus_allowance=None,
             go_estimated_requests_per_5h=None,
             go_plus_estimated_requests_per_5h=None,
+            badges=[],
+        ),
+        provider_only=_entry(
+            key="provider-only",
+            id="provider-only",
+            name="Provider Only",
+            go_allowance=None,
+            go_plus_allowance=None,
+            go_estimated_requests_per_5h=None,
+            go_plus_estimated_requests_per_5h=None,
+            badges=[],
+        ),
+        deprecated=_entry(
+            key="deprecated-old",
+            id="deprecated-old",
+            name="Deprecated Old",
+            is_deprecated=True,
             badges=[],
         ),
         badged=_entry(
@@ -2201,14 +2220,20 @@ def test_models_outside_the_go_sets_are_faded() -> None:
     # A badge keeps a model inside the Go set, even with no allowance.
     assert "modelTable-row-isNotInGo" not in by_name["Badged"].get("class", [])
     assert "Not in Go" not in by_name["Badged"].get_text()
-    # Free-only models without an allowance are not in Go either.
+    # The opencode-go provider alone keeps a model in Go, allowance or not.
+    assert "modelTable-row-isNotInGo" not in by_name["Provider Only"].get("class", [])
+    assert "Not in Go" not in by_name["Provider Only"].get_text()
+    # A Deprecated model is never in Go, even with an allowance and the provider.
+    assert "modelTable-row-isNotInGo" in by_name["Deprecated Old"].get("class", [])
+    assert "Not in Go" in by_name["Deprecated Old"].get_text()
+    # Free Go models without an allowance are in Go either (merger infers ∞).
     free_row = next(
         row
         for row in soup.select('[aria-labelledby="free-heading"] .modelTable tbody tr')
         if "Free Only" in row.get_text()
     )
-    assert "modelTable-row-isNotInGo" in free_row.get("class", [])
-    assert "Not in Go" in free_row.get_text()
+    assert "modelTable-row-isNotInGo" not in free_row.get("class", [])
+    assert "Not in Go" not in free_row.get_text()
     assert ".modelTable-row-isNotInGo { opacity: 0.72; }" in page
     assert ".badges-item--muted {" in page
 
@@ -2597,6 +2622,7 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
             key="o",
             id="o",
             name="Outside",
+            providers=["opencode"],
             go_allowance=None,
             go_plus_allowance=None,
             go_estimated_requests_per_5h=None,

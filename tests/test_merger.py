@@ -11,18 +11,25 @@ NOW = datetime(2026, 11, 23, 8, 23, tzinfo=UTC)
 TODAY = "2026-11-23"
 
 
-def _api(key: str, *, is_free: bool = False) -> ApiModel:
+def _api(
+    key: str,
+    *,
+    is_free: bool = False,
+    is_deprecated: bool = False,
+    providers: tuple[str, ...] = ("opencode-go",),
+) -> ApiModel:
     return ApiModel(
         key=key,
         id=key,
         name=key.upper(),
         canonical_model_id=None,
-        providers=("opencode-go",),
+        providers=providers,
         context_limit=1000,
         output_limit=100,
         input_cost_per_m=1.0,
         output_cost_per_m=2.0,
         is_free=is_free,
+        is_deprecated=is_deprecated,
     )
 
 
@@ -72,6 +79,7 @@ def _previous_entry(**overrides: object) -> dict:
         "go_plus_estimated_requests_per_5h": None,
         "badges": [],
         "is_free": False,
+        "is_deprecated": False,
         "first_seen": "2026-11-01",
         "allowance_since": "2026-11-02",
         "last_changed": "2026-11-02",
@@ -277,3 +285,35 @@ def test_is_free_or_from_console() -> None:
     )
     snapshot = merge_snapshot({"alpha": _api("alpha")}, {"alpha": console}, None, now=NOW)
     assert snapshot["models"]["alpha"]["is_free"] is True
+
+
+def test_free_go_model_without_console_allowance_infers_unlimited() -> None:
+    snapshot = merge_snapshot({"ember": _api("ember", is_free=True)}, {}, None, now=NOW)
+    entry = snapshot["models"]["ember"]
+    assert entry["go_allowance"] == "∞"
+    assert entry["go_plus_allowance"] == "∞"
+    assert entry["go_estimated_requests_per_5h"] == "∞"
+    assert entry["go_plus_estimated_requests_per_5h"] == "∞"
+    assert entry["allowance_since"] == TODAY
+
+
+def test_deprecated_free_go_model_gets_no_inferred_allowance() -> None:
+    api = _api("oldfree", is_free=True, is_deprecated=True)
+    snapshot = merge_snapshot({"oldfree": api}, {}, None, now=NOW)
+    assert snapshot["models"]["oldfree"]["go_allowance"] is None
+    assert snapshot["models"]["oldfree"]["is_deprecated"] is True
+
+
+def test_free_opencode_only_model_gets_no_inferred_allowance() -> None:
+    api = _api("pickle", is_free=True, providers=("opencode",))
+    snapshot = merge_snapshot({"pickle": api}, {}, None, now=NOW)
+    assert snapshot["models"]["pickle"]["go_allowance"] is None
+
+
+def test_console_allowance_not_overwritten_by_inference() -> None:
+    snapshot = merge_snapshot(
+        {"alpha": _api("alpha", is_free=True)}, {"alpha": _console("alpha")}, None, now=NOW
+    )
+    entry = snapshot["models"]["alpha"]
+    assert entry["go_allowance"] == "$60"
+    assert entry["go_estimated_requests_per_5h"] == "600"

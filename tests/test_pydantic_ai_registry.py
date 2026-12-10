@@ -52,6 +52,7 @@ def _entry(**overrides: object) -> ModelEntry:
         go_plus_estimated_requests_per_5h="1,200",
         badges=[],
         is_free=False,
+        is_deprecated=False,
         first_seen="2026-11-01",
         allowance_since="2026-11-01",
         last_changed="2026-11-01",

@@ -58,6 +58,7 @@ def parse_models_api(payload: Any) -> dict[str, ApiModel]:
                         input_cost_per_m=existing.input_cost_per_m,
                         output_cost_per_m=existing.output_cost_per_m,
                         is_free=existing.is_free,
+                        is_deprecated=existing.is_deprecated,
                     )
                 continue
             limit = raw_model.get("limit") or {}
@@ -73,5 +74,7 @@ def parse_models_api(payload: Any) -> dict[str, ApiModel]:
                 input_cost_per_m=cost.get("input") if cost else None,
                 output_cost_per_m=cost.get("output") if cost else None,
                 is_free=_is_free(model_id, cost),
+                # shortcut: winning provider's status covers both providers.
+                is_deprecated=raw_model.get("status") == "deprecated",
             )
     return models
