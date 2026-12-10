@@ -37,17 +37,29 @@ def numeric_plan_value(value: str | None) -> float:
         return float("-inf")
 
 
+BRAVE_AI_URL_PREFIX = "https://search.brave.com/ask?q="
+DUCK_AI_URL_PREFIX = "https://duck.ai/chat?q="
+
+
+def _research_prompt(name: str) -> str:
+    return (
+        f"What is {name}? Summarise OpenCode announcements and changelog "
+        "notes, plus wider context window, pricing, coding benchmarks and "
+        "broad community opinion. Cite sources."
+    )
+
+
 def brave_ai_url(name: str) -> str:
     """Brave Ask research link for a model without a verified review page.
 
     Opens Ask with the existing prompt for a summary grounded in search results.
     """
-    prompt = (
-        f"What is {name}? Summarise OpenCode announcements and changelog "
-        "notes, plus wider context window, pricing, coding benchmarks and "
-        "broad community opinion. Cite sources."
-    )
-    return "https://search.brave.com/ask?q=" + quote_plus(prompt)
+    return BRAVE_AI_URL_PREFIX + quote_plus(_research_prompt(name))
+
+
+def duck_ai_url(name: str) -> str:
+    """Duck AI research link, sharing the Brave Ask prompt verbatim."""
+    return DUCK_AI_URL_PREFIX + quote_plus(_research_prompt(name))
 
 
 def _model_slug(name: str) -> str:

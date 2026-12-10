@@ -180,3 +180,20 @@ def test_brave_ai_url() -> None:
     assert "OpenCode+announcements+and+changelog" in url
     assert "broad+community+opinion" in url
     assert "Cite+sources" in url
+
+
+def test_duck_ai_url() -> None:
+    from urllib.parse import parse_qs, urlparse
+
+    from opencode_monitor.models import brave_ai_url, duck_ai_url
+
+    url = duck_ai_url("Icy Model")
+    assert url.startswith("https://duck.ai/chat?q=")
+    assert "What+is+Icy+Model%3F" in url
+    assert "OpenCode+announcements+and+changelog" in url
+    assert "broad+community+opinion" in url
+    assert "Cite+sources" in url
+    # Research search destinations share the identical prompt.
+    duck_prompt = parse_qs(urlparse(url).query)["q"]
+    brave_prompt = parse_qs(urlparse(brave_ai_url("Icy Model")).query)["q"]
+    assert duck_prompt == brave_prompt

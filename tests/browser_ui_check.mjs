@@ -151,9 +151,9 @@ try {
       'JS disabled: table headers must not render dead <button> elements',
     );
     assert.equal(
-      await page.locator('.themeToggle').count(),
+      await page.locator('.toggleStack').count(),
       0,
-      'JS disabled: theme toggle must not render without JS',
+      'JS disabled: theme and Research search toggles must not render without JS',
     );
     assert.equal(await page.evaluate(() => history.scrollRestoration), 'auto');
 
@@ -931,7 +931,8 @@ try {
     await page2.goto(baseUrl, { waitUntil: 'load' });
     await page2.locator('details.disclosure > summary').first().click();
     await page2.locator('.goFilter-input').check();
-    await page2.locator('.themeToggle').click();
+    await page2.locator('.themeToggle .segmentedToggle-segment').last().click();
+    await page2.locator('.researchSearchToggle .segmentedToggle-segment').last().click();
     assert.deepEqual(errors2, [], 'blocked sessionStorage and localStorage must not throw');
 
     await context.close();
@@ -953,36 +954,117 @@ try {
     const altScheme = osScheme === 'dark' ? 'light' : 'dark';
     const altBg = altScheme === 'dark' ? darkBg : lightBg;
 
-    const btn = page.locator('.themeToggle');
+    const themeSegment = (value) => page.locator(`.themeToggle .segmentedToggle-segment[data-value="${value}"]`);
     assert.equal(
-      await btn.evaluate((el) => document.querySelector('header.pageHeader')?.firstElementChild === el),
+      await page.locator('.toggleStack').evaluate((el) => document.querySelector('header.pageHeader')?.firstElementChild === el),
       true,
-      'Theme toggle must sit first inside the header landmark',
+      'Toggle stack must sit first inside the header landmark',
     );
-    const btnBox = await btn.boundingBox();
-    assert.ok(btnBox && btnBox.width >= 36 && btnBox.height >= 36, `Theme toggle must be >= 36x36, got ${JSON.stringify(btnBox)}`);
-    assert.equal(await btn.getAttribute('aria-label'), `Switch to ${altScheme} mode`);
+    const themeGroup = page.locator('.themeToggle');
+    assert.equal(await themeGroup.getAttribute('role'), 'radiogroup');
+    assert.equal(await themeGroup.getAttribute('aria-label'), 'Theme');
+    const osSegBox = await themeSegment(osScheme).boundingBox();
+    assert.ok(osSegBox && osSegBox.width >= 32 && osSegBox.height >= 36, `Theme segment must be >= 32x36, got ${JSON.stringify(osSegBox)}`);
+    assert.equal(await themeSegment(osScheme).getAttribute('aria-checked'), 'true');
+    assert.equal(await themeSegment(altScheme).getAttribute('aria-checked'), 'false');
+    assert.equal(await page.locator('.themeToggle .segmentedToggle-segment-isSelected').count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), null);
     assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), null);
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), osBg);
 
-    await btn.click();
+    await themeSegment(altScheme).click();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), altScheme);
     assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), altScheme);
-    assert.equal(await btn.getAttribute('aria-label'), `Switch to ${osScheme} mode`);
+    assert.equal(await themeSegment(altScheme).getAttribute('aria-checked'), 'true');
+    assert.equal(await themeSegment(osScheme).getAttribute('aria-checked'), 'false');
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), altBg);
 
     await page.reload({ waitUntil: 'load' });
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), altScheme);
+    assert.equal(await themeSegment(altScheme).getAttribute('aria-checked'), 'true');
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), altBg);
 
-    await btn.click();
+    await themeSegment(osScheme).click();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), null);
     assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), null);
-    assert.equal(await btn.getAttribute('aria-label'), `Switch to ${altScheme} mode`);
+    assert.equal(await themeSegment(osScheme).getAttribute('aria-checked'), 'true');
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), osBg);
 
+    await themeSegment(osScheme).focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await themeSegment(altScheme).getAttribute('aria-checked'), 'true', 'ArrowRight must select the next theme segment');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await themeSegment(osScheme).getAttribute('aria-checked'), 'true', 'ArrowLeft must select the previous theme segment');
+
     assert.deepEqual(errors, [], `${osScheme} OS theme toggle check must not log errors`);
+    await context.close();
+  }
+
+  // 6b2. Research search toggle (default Brave Ask -> Duck AI rewrite -> persistence -> restore)
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+
+    const researchSegment = (value) => page.locator(`.researchSearchToggle .segmentedToggle-segment[data-value="${value}"]`);
+    const researchHrefs = () => page.evaluate(() => Array.from(
+      document.querySelectorAll('a[href*="search.brave.com/ask"], a[href*="duck.ai/chat"]'),
+      (a) => a.href,
+    ));
+    const braveClassCount = () => page.locator('.linksCell-link--brave, .modelTable-modelLink--brave, .linkIcon--brave').count();
+
+    assert.equal(
+      await page.locator('.toggleStack > *').first().evaluate((el) => el.classList.contains('themeToggle')),
+      true,
+      'Theme toggle must sit above the Research search toggle in the stack',
+    );
+    const researchGroup = page.locator('.researchSearchToggle');
+    assert.equal(await researchGroup.getAttribute('role'), 'radiogroup');
+    assert.equal(await researchGroup.getAttribute('aria-label'), 'Research search');
+    assert.equal(await researchSegment('brave').getAttribute('aria-label'), 'Brave Ask');
+    assert.equal(await researchSegment('duck').getAttribute('aria-label'), 'Duck AI');
+    assert.equal(await researchSegment('brave').getAttribute('aria-checked'), 'true');
+    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'false');
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), null);
+
+    let hrefs = await researchHrefs();
+    assert.ok(hrefs.length > 0, 'Page must contain research links');
+    assert.ok(hrefs.every((h) => h.startsWith('https://search.brave.com/ask?q=')), 'Research links must default to Brave Ask');
+
+    await researchSegment('duck').click();
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), 'duck');
+    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'true');
+    hrefs = await researchHrefs();
+    assert.ok(hrefs.every((h) => h.startsWith('https://duck.ai/chat?q=')), `Flipping the toggle must rewrite every research link to Duck AI, got ${hrefs.slice(0, 3)}`);
+    const firstPrompt = await page.evaluate(() => new URL(document.querySelector('a[href*="duck.ai/chat"]').href).searchParams.get('q'));
+    assert.ok(firstPrompt.includes('Summarise OpenCode announcements and changelog'), 'Duck AI links must carry the research prompt');
+    assert.equal(await braveClassCount(), 0, 'No Brave icon classes must remain after flipping to Duck AI');
+    assert.ok(await page.locator('.linksCell-link--duck').count() > 0, 'Links column must gain Duck AI icon class');
+    const firstLink = page.locator('.linksCell-link').first();
+    assert.equal((await firstLink.textContent()).trim(), 'Duck AI');
+    assert.ok((await firstLink.getAttribute('aria-label')).startsWith('Duck AI research for '), 'Links column aria-label must name Duck AI');
+    const recentLabels = await page.locator('.changesLog-researchLabel').evaluateAll((els) => els.map((el) => el.textContent.trim()));
+    assert.ok(recentLabels.every((t) => t === 'Duck AI:'), `Recent changes labels must name Duck AI, got ${JSON.stringify(recentLabels)}`);
+
+    await page.reload({ waitUntil: 'load' });
+    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'true', 'Duck AI choice must persist across reload');
+    hrefs = await researchHrefs();
+    assert.ok(hrefs.every((h) => h.startsWith('https://duck.ai/chat?q=')), 'Research links must stay on Duck AI after reload');
+
+    await researchSegment('brave').click();
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), 'brave');
+    hrefs = await researchHrefs();
+    assert.ok(hrefs.every((h) => h.startsWith('https://search.brave.com/ask?q=')), 'Flipping back must restore Brave Ask links');
+    assert.equal((await firstLink.textContent()).trim(), 'Brave Ask');
+
+    await researchSegment('brave').focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'true', 'ArrowRight must select Duck AI');
+    hrefs = await researchHrefs();
+    assert.ok(hrefs.every((h) => h.startsWith('https://duck.ai/chat?q=')), 'Arrow-key selection must rewrite research links');
+
+    assert.deepEqual(errors, [], 'Research search toggle check must not log errors');
     await context.close();
   }
 
@@ -1059,10 +1141,10 @@ try {
       await page.setViewportSize({ width, height: 800 });
       await page.locator('.tableControls').evaluate((el) => el.scrollIntoView({ block: 'start' }));
       const controlsMetrics = await page.evaluate(() => {
-        const btn = document.querySelector('.themeToggle').getBoundingClientRect();
+        const stack = document.querySelector('.toggleStack').getBoundingClientRect();
         const overlaps = (rect) => !(
-          rect.right <= btn.left || rect.left >= btn.right
-          || rect.bottom <= btn.top || rect.top >= btn.bottom
+          rect.right <= stack.left || rect.left >= stack.right
+          || rect.bottom <= stack.top || rect.top >= stack.bottom
         );
         const toggleOverlap = Array.from(document.querySelectorAll('.rowKey-item, .goFilter'))
           .filter((el) => overlaps(el.getBoundingClientRect()))
@@ -1105,7 +1187,7 @@ try {
           innerWidth: window.innerWidth,
         };
       });
-      assert.deepEqual(controlsMetrics.toggleOverlap, [], `Theme toggle must not overlap tableControls at ${width}px: ${JSON.stringify(controlsMetrics)}`);
+      assert.deepEqual(controlsMetrics.toggleOverlap, [], `Toggle stack must not overlap tableControls at ${width}px: ${JSON.stringify(controlsMetrics)}`);
       assert.deepEqual(controlsMetrics.wrappedLists, [], `Table key lists must not wrap at ${width}px: ${JSON.stringify(controlsMetrics)}`);
       assert.equal(controlsMetrics.filterLineCount, 1, `Go filter must stay on one line at ${width}px: ${JSON.stringify(controlsMetrics)}`);
       assert.equal(controlsMetrics.filterFontSize, controlsMetrics.trendFontSize, `Go filter font size must match Table key at ${width}px: ${JSON.stringify(controlsMetrics)}`);

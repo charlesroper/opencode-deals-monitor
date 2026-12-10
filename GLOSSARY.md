@@ -52,6 +52,10 @@ _Avoid_: Legend bar, colour guide
 The status-page toggle (`Show models not in Go`) that controls whether **Not in Go** models appear in tables.
 _Avoid_: Unavailable filter, row filter
 
+**Research search**:
+The selectable anonymous AI search behind the status page research links. Its values are Brave Ask and Duck AI.
+_Avoid_: Anonymous AI search, AI search provider, search engine
+
 **Model started**:
 A tracked model appearing for the first time in a snapshot, whether a **Go model** or **Not in Go**.
 _Avoid_: New model (reserved for the `New` **Disclosure**)

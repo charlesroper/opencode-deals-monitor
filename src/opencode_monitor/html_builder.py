@@ -44,6 +44,8 @@ from .atom_builder import (
 )
 from .config import Settings
 from .models import (
+    BRAVE_AI_URL_PREFIX,
+    DUCK_AI_URL_PREFIX,
     ESTIMATED_REQUEST_FIELDS,
     HistoryEntry,
     ModelEntry,
@@ -238,6 +240,20 @@ _FAVICON_BRAVE = (
     "gg=="
 )
 
+# Source: https://duckduckgo.com/favicon.ico (32x32 frame), optimised with
+# pngquant (16 colours) then oxipng per the recipe above.
+_FAVICON_DUCK = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAMFBMVEXfVDTeWDPeWDPeWDPeWDP/"
+    "///w49rojnTttaX69vLfa0ZStz7/0Ef4sjNygX+hrMwBuCqYAAAABHRSTlMB4TSY5vFT6QAAAUBJ"
+    "REFUeNqFk9tyhDAMQxuQr8vC//9tg8J6AtuZangAdLASYv9MWtbWgNbWpV7dXaD0zawAzDVEQt1O"
+    "5P55A0ylpAa05eZnt8MtgTTXjiSJ8i1EVQkArBaGIrov4qnK2lS6SCc+68sQR5fHCYJyicTKAEDp"
+    "WwhlH0KBhQVMNAGTS5EEUsVYAjjvkKIHS6g6KBNF6wm84eOjBEIMS09wcUZKDOTQWoX3jMYEAvvO"
+    "jP2wOaMhJAdwHDLkgL2BlOgAIAICjNdNt2179wvDKcBYfrv0TlxAReQJBL9MUCOiFgm9gGHXImub"
+    "cCHREaq2ucAkBk8Nf9Tkj6qMDAJ+S8B0WNACMuuw5uN2CY2T3V+vOu65YSz09VE1zNxyOQHVcnPT"
+    "ml5Aj6imvbd9nI64R7X9c3DiOTj/j948vHgO7xfy5/j/AtzYEuzrAkDOAAAAAElFTkSuQmCC"
+)
+
 
 _FAVICON_EPOCH = (
     "data:image/png;base64,"
@@ -369,7 +385,7 @@ _STYLESHEET = """
     --space-xl: 1.5rem;
     --radius-s: 4px;
     --request-track-width: 7rem;
-    --theme-toggle-clearance: 3rem;
+    --toggle-stack-clearance: 4.5rem;
   }
 
   :root[data-theme="light"] { color-scheme: light; }
@@ -451,27 +467,59 @@ __FONT_FACE_CSS__
 
   .skipLink:focus { left: var(--space-l); }
 
-  .themeToggle {
+  .toggleStack {
     position: fixed;
     top: var(--space-m);
     right: var(--space-m);
     z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-s);
+  }
+
+  .segmentedToggle {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0;
+    gap: 2px;
+    padding: 2px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--color-surface);
+  }
+
+  .segmentedToggle-segment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
     color: var(--color-text);
     cursor: pointer;
   }
 
-  .themeToggle:hover { background: var(--color-bg); }
+  .segmentedToggle-segment-isSelected {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
 
-  .pageHeader { padding-right: var(--theme-toggle-clearance); }
+  .segmentedToggle-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .segmentedToggle-icon--brave { background-image: url("__FAVICON_BRAVE__"); }
+  .segmentedToggle-icon--duck { background-image: url("__FAVICON_DUCK__"); }
+
+  .pageHeader { padding-right: var(--toggle-stack-clearance); }
 
   .pageHeader-heading {
     display: flex;
@@ -524,7 +572,7 @@ __FONT_FACE_CSS__
   .rowKey-group--recent {
     grid-column: 2;
     grid-row: 1;
-    padding-right: var(--theme-toggle-clearance);
+    padding-right: var(--toggle-stack-clearance);
   }
   .rowKey-group--trend { grid-column: 1; grid-row: 3; }
   .rowKey-group--requests { grid-column: 1; grid-row: 1; }
@@ -818,6 +866,7 @@ __FONT_FACE_CSS__
 
   .modelTable-modelLink--aa::before { background-image: url("__FAVICON_AA__"); }
   .modelTable-modelLink--brave::before { background-image: url("__FAVICON_BRAVE__"); }
+  .modelTable-modelLink--duck::before { background-image: url("__FAVICON_DUCK__"); }
   .modelTable-modelLink--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
   .modelTable-sort {
@@ -946,6 +995,7 @@ __FONT_FACE_CSS__
   }
 
   .linkIcon--brave { background-image: url("__FAVICON_BRAVE__"); }
+  .linkIcon--duck { background-image: url("__FAVICON_DUCK__"); }
   .linkIcon--feed { background-image: url("__ICON_FEED__"); }
 
   .linksCell {
@@ -973,6 +1023,7 @@ __FONT_FACE_CSS__
 
   .linksCell-link--aa::before { background-image: url("__FAVICON_AA__"); }
   .linksCell-link--brave::before { background-image: url("__FAVICON_BRAVE__"); }
+  .linksCell-link--duck::before { background-image: url("__FAVICON_DUCK__"); }
   .linksCell-link--epoch::before { background-image: url("__FAVICON_EPOCH__"); }
   .linksCell-link--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
@@ -1229,6 +1280,7 @@ __FONT_FACE_CSS__
 _STYLESHEET = (
     _STYLESHEET.replace("__FAVICON_AA__", _FAVICON_AA)
     .replace("__FAVICON_BRAVE__", _FAVICON_BRAVE)
+    .replace("__FAVICON_DUCK__", _FAVICON_DUCK)
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
@@ -1237,6 +1289,7 @@ _STYLESHEET = (
 )
 
 _THEME_KEY = "opencode-deals-theme"
+_RESEARCH_SEARCH_KEY = "opencode-deals-research-search"
 _HEAD_SCRIPT = (
     "try{const t=window.localStorage.getItem("
     f'"{_THEME_KEY}"'
@@ -1247,6 +1300,9 @@ _SCRIPT = """
 "use strict";
 const STATE_KEY = "opencode-deals-ui-state";
 const THEME_KEY = "__THEME_KEY__";
+const RESEARCH_SEARCH_KEY = "__RESEARCH_SEARCH_KEY__";
+const BRAVE_URL_PREFIX = "__BRAVE_URL_PREFIX__";
+const DUCK_URL_PREFIX = "__DUCK_URL_PREFIX__";
 const SORT_ALIASES = { "Go": "go-monthly", "Go Plus": "go-plus-monthly" };
 const SUN_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
@@ -1269,38 +1325,149 @@ function currentTheme() {
   return override === "light" || override === "dark" ? override : systemTheme();
 }
 
-function oppositeTheme() {
-  return currentTheme() === "dark" ? "light" : "dark";
-}
-
-const themeButton = document.createElement("button");
-themeButton.type = "button";
-themeButton.className = "themeToggle";
-
-function syncThemeButton() {
-  const next = oppositeTheme();
-  const label = next === "light" ? "Switch to light mode" : "Switch to dark mode";
-  themeButton.setAttribute("aria-label", label);
-  themeButton.innerHTML = next === "light" ? SUN_ICON : MOON_ICON;
-}
-
-themeButton.addEventListener("click", function () {
-  const next = oppositeTheme();
-  if (next === systemTheme()) {
-    delete document.documentElement.dataset.theme;
-    try { window.localStorage.removeItem(THEME_KEY); } catch (_) {}
-  } else {
-    document.documentElement.dataset.theme = next;
-    try { window.localStorage.setItem(THEME_KEY, next); } catch (_) {}
+function createSegmentedToggle(config) {
+  const group = document.createElement("div");
+  group.className = "segmentedToggle " + config.className;
+  group.setAttribute("role", "radiogroup");
+  group.setAttribute("aria-label", config.label);
+  const segments = config.values.map(function (value) {
+    const segment = document.createElement("button");
+    segment.type = "button";
+    segment.className = "segmentedToggle-segment";
+    segment.dataset.value = value;
+    segment.setAttribute("role", "radio");
+    segment.setAttribute("aria-label", config.segmentLabel(value));
+    const icon = config.icon(value);
+    if (typeof icon === "string") { segment.innerHTML = icon; } else { segment.appendChild(icon); }
+    segment.addEventListener("click", function () { choose(value, true); });
+    group.appendChild(segment);
+    return segment;
+  });
+  function choose(value, notify) {
+    segments.forEach(function (segment) {
+      const selected = segment.dataset.value === value;
+      segment.setAttribute("aria-checked", selected ? "true" : "false");
+      segment.tabIndex = selected ? 0 : -1;
+      segment.classList.toggle("segmentedToggle-segment-isSelected", selected);
+    });
+    if (notify) { config.onSelect(value); }
   }
-  syncThemeButton();
+  group.addEventListener("keydown", function (event) {
+    const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+    if (!keys.includes(event.key)) { return; }
+    const current = segments.indexOf(document.activeElement);
+    if (current < 0) { return; }
+    let next = current;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (current + 1) % segments.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = (current - 1 + segments.length) % segments.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else {
+      next = segments.length - 1;
+    }
+    event.preventDefault();
+    segments[next].focus();
+    choose(segments[next].dataset.value, true);
+  });
+  choose(config.initial, false);
+  return { group: group, choose: function (value) { choose(value, false); } };
+}
+
+const themeToggle = createSegmentedToggle({
+  className: "themeToggle",
+  label: "Theme",
+  values: ["light", "dark"],
+  initial: currentTheme(),
+  segmentLabel: function (value) { return value === "light" ? "Light" : "Dark"; },
+  icon: function (value) { return value === "light" ? SUN_ICON : MOON_ICON; },
+  onSelect: function (value) {
+    if (value === systemTheme()) {
+      delete document.documentElement.dataset.theme;
+      try { window.localStorage.removeItem(THEME_KEY); } catch (_) {}
+    } else {
+      document.documentElement.dataset.theme = value;
+      try { window.localStorage.setItem(THEME_KEY, value); } catch (_) {}
+    }
+  },
 });
 if (darkQuery && darkQuery.addEventListener) {
-  darkQuery.addEventListener("change", syncThemeButton);
+  darkQuery.addEventListener("change", function () {
+    if (!document.documentElement.dataset.theme) { themeToggle.choose(systemTheme()); }
+  });
 }
-syncThemeButton();
+
+const RESEARCH_LABELS = { brave: "Brave Ask", duck: "Duck AI" };
+
+function storedResearchSearch() {
+  try {
+    return window.localStorage.getItem(RESEARCH_SEARCH_KEY) === "duck" ? "duck" : "brave";
+  } catch (_) { return "brave"; }
+}
+
+function applyResearchSearch(target) {
+  const other = target === "duck" ? "brave" : "duck";
+  const prefix = target === "duck" ? DUCK_URL_PREFIX : BRAVE_URL_PREFIX;
+  document.querySelectorAll("a").forEach(function (anchor) {
+    if (!anchor.href.includes("search.brave.com/ask")
+        && !anchor.href.includes("duck.ai/chat")) { return; }
+    const prompt = new URL(anchor.href).searchParams.get("q");
+    if (prompt === null) { return; }
+    anchor.href = prefix + new URLSearchParams({ q: prompt }).toString().slice(2);
+    if (anchor.classList.contains("modelTable-modelLink--" + other)) {
+      anchor.classList.remove("modelTable-modelLink--" + other);
+      anchor.classList.add(target === "duck" ? "modelTable-modelLink--duck"
+        : "modelTable-modelLink--brave");
+    }
+    if (anchor.classList.contains("linksCell-link--" + other)) {
+      anchor.classList.remove("linksCell-link--" + other);
+      anchor.classList.add(target === "duck" ? "linksCell-link--duck" : "linksCell-link--brave");
+    }
+    const aria = anchor.getAttribute("aria-label");
+    if (aria && aria.startsWith(RESEARCH_LABELS[other] + " research for")) {
+      anchor.setAttribute(
+        "aria-label", RESEARCH_LABELS[target] + aria.slice(RESEARCH_LABELS[other].length));
+    }
+    if (anchor.textContent.trim() === RESEARCH_LABELS[other]) {
+      anchor.textContent = RESEARCH_LABELS[target];
+    }
+  });
+  document.querySelectorAll(".linkIcon--brave, .linkIcon--duck").forEach(function (icon) {
+    icon.classList.remove("linkIcon--" + other);
+    icon.classList.add(target === "duck" ? "linkIcon--duck" : "linkIcon--brave");
+  });
+  document.querySelectorAll(".changesLog-researchLabel").forEach(function (label) {
+    label.textContent = RESEARCH_LABELS[target] + ":";
+  });
+}
+
+const researchSearchToggle = createSegmentedToggle({
+  className: "researchSearchToggle",
+  label: "Research search",
+  values: ["brave", "duck"],
+  initial: storedResearchSearch(),
+  segmentLabel: function (value) { return RESEARCH_LABELS[value]; },
+  icon: function (value) {
+    const icon = document.createElement("span");
+    if (value === "duck") { icon.className = "segmentedToggle-icon segmentedToggle-icon--duck"; }
+    else { icon.className = "segmentedToggle-icon segmentedToggle-icon--brave"; }
+    icon.setAttribute("aria-hidden", "true");
+    return icon;
+  },
+  onSelect: function (value) {
+    try { window.localStorage.setItem(RESEARCH_SEARCH_KEY, value); } catch (_) {}
+    applyResearchSearch(value);
+  },
+});
+applyResearchSearch(storedResearchSearch());
+
+const toggleStack = document.createElement("div");
+toggleStack.className = "toggleStack";
+toggleStack.appendChild(themeToggle.group);
+toggleStack.appendChild(researchSearchToggle.group);
 const pageHeader = document.querySelector(".pageHeader");
-if (pageHeader) { pageHeader.prepend(themeButton); }
+if (pageHeader) { pageHeader.prepend(toggleStack); }
 
 function readState() {
   try {
@@ -1629,7 +1796,12 @@ window.addEventListener("pageshow", restoreState);
 """
 
 
-_SCRIPT = _SCRIPT.replace("__THEME_KEY__", _THEME_KEY)
+_SCRIPT = (
+    _SCRIPT.replace("__THEME_KEY__", _THEME_KEY)
+    .replace("__RESEARCH_SEARCH_KEY__", _RESEARCH_SEARCH_KEY)
+    .replace("__BRAVE_URL_PREFIX__", BRAVE_AI_URL_PREFIX)
+    .replace("__DUCK_URL_PREFIX__", DUCK_AI_URL_PREFIX)
+)
 
 
 def _csp_hash(text: str) -> str:
@@ -2535,8 +2707,8 @@ aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a></dd>
 </dl>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
-Analysis or a Brave Ask search where no page exists. The Links
-column lists Brave Ask, OpenCode, Artificial Analysis and Epoch AI
+Analysis or a Research search (Brave Ask or Duck AI) where no page exists. The Links
+column lists the Research search, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. The Pydantic AI column links each Pydantic AI
 registry score to its registry page; Pydantic AI is the AI model registry,
 not the Pydantic Python validation library. External links open in a new tab.</p>
