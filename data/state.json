@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T02:30:21Z",
-  "console_html_verified_at": "2026-12-10T02:30:21Z",
+  "updated_at": "2026-12-10T17:52:55Z",
+  "console_html_verified_at": "2026-12-10T17:52:55Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -1173,7 +1173,7 @@
       "key": "flintv11free",
       "id": "flint-v1.1-free",
       "name": "Flint 1.1 Free",
-      "canonical_model_id": null,
+      "canonical_model_id": "recursive/flint-v1.1",
       "providers": [
         "opencode"
       ],
@@ -3738,7 +3738,7 @@
       "key": "ling26flashfree",
       "id": "ling-2.6-flash-free",
       "name": "Ling 2.6 Flash Free",
-      "canonical_model_id": null,
+      "canonical_model_id": "inclusionai/ling-2.6-flash",
       "providers": [
         "opencode"
       ],
@@ -3840,7 +3840,7 @@
       "key": "ling30tinyfree",
       "id": "ling-3.0-tiny-free",
       "name": "Ling-3.0-tiny Free",
-      "canonical_model_id": null,
+      "canonical_model_id": "inclusionai/ling-3.0-tiny",
       "providers": [
         "opencode"
       ],
@@ -5656,7 +5656,7 @@
       "key": "ring261tfree",
       "id": "ring-2.6-1t-free",
       "name": "Ring 2.6 1T Free",
-      "canonical_model_id": null,
+      "canonical_model_id": "inclusionai/ring-2.6-1t",
       "providers": [
         "opencode"
       ],
@@ -5792,7 +5792,7 @@
       "key": "step5",
       "id": "step-5",
       "name": "Step 5",
-      "canonical_model_id": null,
+      "canonical_model_id": "stepfun/step-5",
       "providers": [
         "opencode-go"
       ],
@@ -5984,11 +5984,11 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
-      "is_deprecated": false,
+      "is_deprecated": true,
       "first_seen": "2026-12-05",
       "allowance_since": null,
-      "last_changed": "2026-12-05",
-      "last_trend": "up",
+      "last_changed": "2026-12-10",
+      "last_trend": "down",
       "info_url": null,
       "info_checked": "2026-12-05",
       "epoch_url": null,
