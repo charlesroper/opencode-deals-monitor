@@ -964,7 +964,8 @@ try {
     assert.equal(await themeGroup.getAttribute('role'), 'radiogroup');
     assert.equal(await themeGroup.getAttribute('aria-label'), 'Theme');
     const osSegBox = await themeSegment(osScheme).boundingBox();
-    assert.ok(osSegBox && osSegBox.width >= 32 && osSegBox.height >= 36, `Theme segment must be >= 32x36, got ${JSON.stringify(osSegBox)}`);
+    assert.ok(osSegBox && osSegBox.width >= 34 && osSegBox.height >= 30, `Theme segment must be >= 34x30, got ${JSON.stringify(osSegBox)}`);
+    assert.equal(await themeSegment(osScheme).evaluate((el) => getComputedStyle(el).webkitTapHighlightColor), 'rgba(0, 0, 0, 0)', 'Segment tap highlight must be transparent (the sliding indicator is the tap feedback)');
     assert.equal(await themeSegment(osScheme).getAttribute('aria-checked'), 'true');
     assert.equal(await themeSegment(altScheme).getAttribute('aria-checked'), 'false');
     assert.equal(await page.locator('.themeToggle .segmentedToggle-segment-isSelected').count(), 1);
