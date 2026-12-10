@@ -10,6 +10,7 @@ A free model listed in `models.dev`'s `opencode-go` provider but absent from the
 
 ## Consequences
 
-- `status` from `models.dev` is now ingested as `is_deprecated`; it is classification-only and deliberately not a tracked change field, so status flips alone emit no change events.
+- `status` from `models.dev` is ingested as `is_deprecated` (deprecated in any provider counts), and deprecation flips are tracked change events: becoming a Deprecated model counts against the reader, restoration favours them.
 - The first run after this change emits one-off change events for models whose allowances are newly inferred (allowance `None → ∞`), which then age out of Recently changed.
 - A non-deprecated provider-only model with no console allowance now shows as a Go model with `—` allowance cells until/unless the console lists it.
+- Inference derives from `models.dev` (free, in the `opencode-go` provider, not deprecated), so it also applies when the Go console scrape is degraded; carried-forward and Console-supplied values are never overwritten, and each allowance or estimate field is filled only when empty.

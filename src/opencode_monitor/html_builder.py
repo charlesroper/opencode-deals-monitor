@@ -49,6 +49,7 @@ from .models import (
     ModelEntry,
     Snapshot,
     brave_ai_url,
+    is_go_provider_model,
     numeric_plan_value,
 )
 
@@ -2004,7 +2005,7 @@ def _is_go_model(entry: ModelEntry) -> bool:
     if entry.get("is_deprecated"):
         return False
     return bool(
-        "opencode-go" in entry["providers"]
+        is_go_provider_model(entry)
         or entry["badges"]
         or entry["go_allowance"] is not None
         or entry["go_plus_allowance"] is not None

@@ -143,7 +143,7 @@ def test_opencode_model_url() -> None:
     assert opencode_model_url("no-slash") is None
 
 
-def test_status_deprecated_flagged() -> None:
+def test_deprecated_model_flagged() -> None:
     payload = {
         "opencode-go": {
             "models": {
@@ -155,6 +155,20 @@ def test_status_deprecated_flagged() -> None:
     models = parse_models_api(payload)
     assert models["oldmodel"].is_deprecated is True
     assert models["newmodel"].is_deprecated is False
+
+
+def test_deprecated_in_any_provider_flagged() -> None:
+    payload = {
+        "opencode-go": {"models": {"old-model": {"id": "old-model", "name": "Old Model"}}},
+        "opencode": {
+            "models": {
+                "old-model": {"id": "old-model", "name": "Old Model", "status": "deprecated"}
+            }
+        },
+    }
+    models = parse_models_api(payload)
+    assert models["oldmodel"].providers == ("opencode-go", "opencode")
+    assert models["oldmodel"].is_deprecated is True
 
 
 def test_brave_ai_url() -> None:

@@ -317,3 +317,41 @@ def test_console_allowance_not_overwritten_by_inference() -> None:
     entry = snapshot["models"]["alpha"]
     assert entry["go_allowance"] == "$60"
     assert entry["go_estimated_requests_per_5h"] == "600"
+
+
+def test_console_estimates_preserved_when_allowance_inferred() -> None:
+    console = ConsoleModel(
+        key="ember",
+        name="EMBER",
+        go_allowance=None,
+        go_plus_allowance=None,
+        go_estimated_requests_per_5h="600",
+        go_plus_estimated_requests_per_5h="1,200",
+        badges=(),
+        is_free=False,
+    )
+    snapshot = merge_snapshot(
+        {"ember": _api("ember", is_free=True)}, {"ember": console}, None, now=NOW
+    )
+    entry = snapshot["models"]["ember"]
+    assert entry["go_allowance"] == "∞"
+    assert entry["go_plus_allowance"] == "∞"
+    assert entry["go_estimated_requests_per_5h"] == "600"
+    assert entry["go_plus_estimated_requests_per_5h"] == "1,200"
+
+
+def test_console_derived_free_is_not_inferred() -> None:
+    console = ConsoleModel(
+        key="alpha",
+        name="ALPHA",
+        go_allowance=None,
+        go_plus_allowance=None,
+        go_estimated_requests_per_5h=None,
+        go_plus_estimated_requests_per_5h=None,
+        badges=(),
+        is_free=True,
+    )
+    snapshot = merge_snapshot({"alpha": _api("alpha")}, {"alpha": console}, None, now=NOW)
+    entry = snapshot["models"]["alpha"]
+    assert entry["is_free"] is True
+    assert entry["go_allowance"] is None

@@ -58,7 +58,9 @@ def parse_models_api(payload: Any) -> dict[str, ApiModel]:
                         input_cost_per_m=existing.input_cost_per_m,
                         output_cost_per_m=existing.output_cost_per_m,
                         is_free=existing.is_free,
-                        is_deprecated=existing.is_deprecated,
+                        is_deprecated=(
+                            existing.is_deprecated or raw_model.get("status") == "deprecated"
+                        ),
                     )
                 continue
             limit = raw_model.get("limit") or {}

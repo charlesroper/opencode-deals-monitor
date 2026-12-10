@@ -146,6 +146,11 @@ class ModelEntry(TypedDict):
     pydantic_ai_checked: str | None
 
 
+def is_go_provider_model(entry: ModelEntry) -> bool:
+    """True for a model in the opencode-go provider that is not a Deprecated model."""
+    return not entry.get("is_deprecated") and "opencode-go" in entry["providers"]
+
+
 class Snapshot(TypedDict):
     """The merged snapshot written to data/state.json and public/deals.json."""
 

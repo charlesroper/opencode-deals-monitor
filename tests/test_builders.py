@@ -2166,7 +2166,7 @@ def test_models_outside_the_go_sets_are_faded() -> None:
             go_plus_estimated_requests_per_5h=None,
             badges=[],
         ),
-        provider_only=_entry(
+        go_provider_only=_entry(
             key="provider-only",
             id="provider-only",
             name="Provider Only",

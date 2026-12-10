@@ -23,6 +23,7 @@ def _entry(**overrides) -> dict:
         "go_plus_estimated_requests_per_5h": "1,200",
         "badges": [],
         "is_free": False,
+        "is_deprecated": False,
         "first_seen": "2026-11-01",
         "allowance_since": "2026-11-01",
         "last_changed": "2026-11-01",
@@ -152,6 +153,9 @@ def test_change_direction_marks_better_and_worse() -> None:
     # Free tier and badges.
     assert change_direction("is_free", False, True) == 1
     assert change_direction("is_free", True, False) == -1
+    # Deprecation counts against the reader; restoration favours them.
+    assert change_direction("is_deprecated", False, True) == -1
+    assert change_direction("is_deprecated", True, False) == 1
     assert change_direction("badges", ["New"], ["New", "Promo"]) == 1
     assert change_direction("badges", ["New", "Promo"], []) == -1
     assert change_direction("badges", ["New"], ["Promo"]) == 0
@@ -168,3 +172,12 @@ def test_trend_for_changes_aggregates() -> None:
     assert trend_for_changes([down]) == "down"
     assert trend_for_changes([neutral]) is None
     assert trend_for_changes([up, down]) is None  # mixed stays unmarked
+
+
+def test_deprecation_flips_tracked() -> None:
+    previous = _snapshot({"alpha": _entry(is_deprecated=False)})
+    current = _snapshot({"alpha": _entry(is_deprecated=True)})
+    diff = diff_snapshots(previous, current)
+    assert [(c.field, c.old, c.new) for c in diff.changed] == [("is_deprecated", False, True)]
+    restored = diff_snapshots(current, previous)
+    assert [(c.field, c.old, c.new) for c in restored.changed] == [("is_deprecated", True, False)]

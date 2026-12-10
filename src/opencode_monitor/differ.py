@@ -21,6 +21,7 @@ TRACKED_FIELDS = (
     "input_cost_per_m",
     "output_cost_per_m",
     "is_free",
+    "is_deprecated",
     "badges",
 )
 _NUMERIC_PLAN_FIELDS = {
@@ -42,6 +43,8 @@ def change_direction(field: str, old: Any, new: Any) -> int:
         return 1 if new < old else -1 if new > old else 0
     if field == "is_free":
         return 1 if new and not old else -1 if old and not new else 0
+    if field == "is_deprecated":
+        return -1 if new and not old else 1 if old and not new else 0
     if field == "badges":
         old_count = len(old) if isinstance(old, list) else 0
         new_count = len(new) if isinstance(new, list) else 0

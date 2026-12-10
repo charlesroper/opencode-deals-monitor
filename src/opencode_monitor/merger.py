@@ -11,6 +11,7 @@ from .models import (
     ConsoleModel,
     ModelEntry,
     Snapshot,
+    is_go_provider_model,
 )
 
 _DEGRADATION_DROP_RATIO = 0.5
@@ -50,12 +51,16 @@ def _console_fields(entry: ModelEntry, console: ConsoleModel, today: str) -> Non
     entry["is_free"] = entry["is_free"] or console.is_free
 
 
-def _infer_unlimited_allowance(entry: ModelEntry, today: str) -> None:
+def _infer_unlimited_allowance_and_estimates(entry: ModelEntry, today: str) -> None:
     """Infer unlimited allowances for a free Go model the Console gives no allowance."""
-    entry["go_allowance"] = "∞"
-    entry["go_plus_allowance"] = "∞"
-    entry["go_estimated_requests_per_5h"] = "∞"
-    entry["go_plus_estimated_requests_per_5h"] = "∞"
+    for field_name in (
+        "go_allowance",
+        "go_plus_allowance",
+        "go_estimated_requests_per_5h",
+        "go_plus_estimated_requests_per_5h",
+    ):
+        if entry[field_name] is None:
+            entry[field_name] = "∞"
     entry["allowance_since"] = today
 
 
@@ -166,13 +171,8 @@ def merge_snapshot(
             _console_fields(entry, console, today)
         elif degraded:
             _carry_forward(entry, previous_entry)
-        if (
-            entry["go_allowance"] is None
-            and entry["is_free"]
-            and not entry["is_deprecated"]
-            and "opencode-go" in entry["providers"]
-        ):
-            _infer_unlimited_allowance(entry, today)
+        if entry["go_allowance"] is None and api.is_free and is_go_provider_model(entry):
+            _infer_unlimited_allowance_and_estimates(entry, today)
         entries[key] = entry
 
     for key, console in console_models.items():
