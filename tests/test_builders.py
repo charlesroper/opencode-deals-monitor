@@ -309,6 +309,9 @@ def test_self_hosted_font_faces_and_metric_matched_fallback() -> None:
     assert "font-display: swap" in page
     assert 'src: url("fonts/IosevkaCharonMono-Regular-subset.woff2") format("woff2")' in page
     assert "size-adjust: 83.3333%" in page
+    assert "ascent-override: 121.8%" in page
+    assert "descent-override: 31.8%" in page
+    assert "line-gap-override: 0%" in page
     assert 'rel="preload"' not in page
     assert "font-src 'self'" in page
     # The page deploys under a repository subpath, so font URLs must be relative.
@@ -1983,7 +1986,7 @@ def test_section_spacing_is_consistent() -> None:
     assert ".page-main > * + * { margin-top: var(--space-xl); }" in page
     assert ".disclosure + .disclosure { margin-top: var(--space-m); }" in page
     assert "font-size: 1rem;" in page
-    assert ".pageHeader-meta { color: var(--color-text-muted); font-size: 0.9375rem; }" in page
+    assert ".pageHeader-meta { color: var(--color-text-muted); font-size: 0.875rem; }" in page
     assert ".pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.8125rem; }" in page
     assert ".pageHeader-meta--subscribe { margin-top: var(--space-s); }" in page
     assert '<h2 class="disclosure-title" id="changes-heading">Recent changes</h2>' in page

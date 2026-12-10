@@ -328,6 +328,9 @@ FONT_FILES = (*(name for name, _ in _FONT_FACES), "OFL.txt")
 
 # Iosevka advances 0.5em; the named system monos advance ~0.6em, so the
 # fallback is scaled to match and the swap causes only minor hinting shifts.
+# The overrides match the subset's hhea metrics (ascent 1015, descent -265,
+# lineGap 0 of 1000 upm) so fallback line boxes keep the webfont's height;
+# they are pre-divided by size-adjust, which Chrome applies on top of them.
 _FONT_FACE_CSS = (
     "".join(
         f"""  @font-face {{
@@ -346,6 +349,9 @@ _FONT_FACE_CSS = (
     src: local("DejaVu Sans Mono"), local("Liberation Mono"), local("Menlo"),
          local("Cascadia Mono"), local("SFMono-Regular");
     size-adjust: 83.3333%;
+    ascent-override: 121.8%;
+    descent-override: 31.8%;
+    line-gap-override: 0%;
   }
 """
 )
@@ -583,7 +589,10 @@ __FONT_FACE_CSS__
 
   .pageHeader-icon { flex: none; }
 
-  .pageHeader-meta { color: var(--color-text-muted); font-size: 0.9375rem; }
+  /* 0.875rem, not 0.9375rem: at 15px the webfont advance rounds to 8px/char
+     and the Last-updated line wraps where the fallback (7px/char) fits,
+     shifting main on font swap; at 14px both round to 7px and wrap alike. */
+  .pageHeader-meta { color: var(--color-text-muted); font-size: 0.875rem; }
   .pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.8125rem; }
   .pageHeader-meta--subscribe { margin-top: var(--space-s); }
 
