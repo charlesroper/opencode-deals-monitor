@@ -695,5 +695,46 @@
     "names": {
       "qwen38omniflash": "Qwen3.8 Omni Flash"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-10:5dd17debed",
+    "timestamp": "2026-12-10T02:30:21Z",
+    "title": "1 model started, 4 changes",
+    "added": [
+      "flintv11free"
+    ],
+    "changed": [
+      {
+        "key": "museember11free",
+        "field": "go_allowance",
+        "old": null,
+        "new": "∞"
+      },
+      {
+        "key": "museember11free",
+        "field": "go_plus_allowance",
+        "old": null,
+        "new": "∞"
+      },
+      {
+        "key": "museember11free",
+        "field": "go_estimated_requests_per_5h",
+        "old": null,
+        "new": "∞"
+      },
+      {
+        "key": "museember11free",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": null,
+        "new": "∞"
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "flintv11free": "Flint 1.1 Free",
+      "museember11free": "Muse Ember 1.1 Free"
+    }
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T15:00:24Z",
-  "console_html_verified_at": "2026-12-09T15:00:24Z",
+  "updated_at": "2026-12-10T02:30:21Z",
+  "console_html_verified_at": "2026-12-10T02:30:21Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -21,6 +21,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-12-08",
       "allowance_since": null,
       "last_changed": "2026-12-08",
@@ -31,10 +32,10 @@
       "epoch_checked": "2026-12-08",
       "opencode_url": "https://opencode.ai/data/amazon/ergo-1-0",
       "opencode_checked": "2026-12-08",
-      "pydantic_ai_score": 67.1,
+      "pydantic_ai_score": 77.8,
       "pydantic_ai_combined_score": 61.7,
       "pydantic_ai_url": "https://pydantic.dev/models/list/ergo-1.0/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "beamcontributor": {
       "key": "beamcontributor",
@@ -58,6 +59,7 @@
         "Limited time"
       ],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-12-01",
       "allowance_since": "2026-12-01",
       "last_changed": "2026-12-01",
@@ -68,10 +70,10 @@
       "epoch_checked": "2026-12-01",
       "opencode_url": "https://opencode.ai/data/reflection/beam-1-0-501b-a23b",
       "opencode_checked": "2026-12-01",
-      "pydantic_ai_score": 54.2,
+      "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/beam-1.0-501b-a23b/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "beamfree": {
       "key": "beamfree",
@@ -92,6 +94,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-12-01",
@@ -102,10 +105,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/reflection/beam-1-0-501b-a23b",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 54.2,
+      "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/beam-1.0-501b-a23b/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "bigpickle": {
       "key": "bigpickle",
@@ -125,6 +128,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -159,6 +163,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -192,6 +197,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -225,6 +231,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -235,10 +242,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-fable-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 72.5,
+      "pydantic_ai_score": 82.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudefable51": {
       "key": "claudefable51",
@@ -258,6 +265,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -268,10 +276,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-fable-5-1",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 76.4,
+      "pydantic_ai_score": 87.1,
       "pydantic_ai_combined_score": 91.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5.1/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudefable52": {
       "key": "claudefable52",
@@ -291,6 +299,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -301,10 +310,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-fable-5-2",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 80.0,
+      "pydantic_ai_score": 86.4,
       "pydantic_ai_combined_score": 89.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5.2/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudehaiku45": {
       "key": "claudehaiku45",
@@ -324,6 +333,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -334,10 +344,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-haiku-4-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 43.1,
+      "pydantic_ai_score": 53.1,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-haiku-4.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudehaiku55": {
       "key": "claudehaiku55",
@@ -358,6 +368,7 @@
       "go_plus_estimated_requests_per_5h": "15,400",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -368,10 +379,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-haiku-5-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 60.3,
+      "pydantic_ai_score": 66.2,
       "pydantic_ai_combined_score": 58.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-haiku-5.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudeopus41": {
       "key": "claudeopus41",
@@ -391,6 +402,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -401,10 +413,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-1",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 45.4,
+      "pydantic_ai_score": 54.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.1/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudeopus45": {
       "key": "claudeopus45",
@@ -424,6 +436,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -434,10 +447,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 55.6,
+      "pydantic_ai_score": 66.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudeopus46": {
       "key": "claudeopus46",
@@ -457,6 +470,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -467,10 +481,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-6",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 64.8,
+      "pydantic_ai_score": 77.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.6/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudeopus47": {
       "key": "claudeopus47",
@@ -490,6 +504,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -500,10 +515,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-7",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 64.9,
+      "pydantic_ai_score": 78.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.7/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudeopus48": {
       "key": "claudeopus48",
@@ -523,6 +538,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -533,10 +549,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-8",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 63.6,
+      "pydantic_ai_score": 77.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.8/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudeopus5": {
       "key": "claudeopus5",
@@ -556,6 +572,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -566,10 +583,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 72.6,
+      "pydantic_ai_score": 83.7,
       "pydantic_ai_combined_score": 81.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudeopus55": {
       "key": "claudeopus55",
@@ -589,6 +606,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -599,10 +617,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-5-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 78.4,
+      "pydantic_ai_score": 86.3,
       "pydantic_ai_combined_score": 83.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-5.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudesonnet4": {
       "key": "claudesonnet4",
@@ -622,6 +640,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -655,6 +674,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -665,10 +685,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-4-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 49.4,
+      "pydantic_ai_score": 60.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-4.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudesonnet46": {
       "key": "claudesonnet46",
@@ -688,6 +708,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -698,10 +719,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-4-6",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 56.6,
+      "pydantic_ai_score": 69.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-4.6/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudesonnet5": {
       "key": "claudesonnet5",
@@ -721,6 +742,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -731,10 +753,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 61.3,
+      "pydantic_ai_score": 70.2,
       "pydantic_ai_combined_score": 69.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "claudesonnet55": {
       "key": "claudesonnet55",
@@ -754,6 +776,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -764,10 +787,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-5-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 73.7,
+      "pydantic_ai_score": 79.2,
       "pydantic_ai_combined_score": 71.7,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-5.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "croutonalphafree": {
       "key": "croutonalphafree",
@@ -788,6 +811,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -822,6 +846,7 @@
       "go_plus_estimated_requests_per_5h": "86,700",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -832,10 +857,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 72.0,
+      "pydantic_ai_score": 80.1,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "deepseekv41flashfree": {
       "key": "deepseekv41flashfree",
@@ -855,6 +880,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -865,10 +891,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 72.0,
+      "pydantic_ai_score": 80.1,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "deepseekv41flashultrafast": {
       "key": "deepseekv41flashultrafast",
@@ -888,6 +914,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-12-07",
       "allowance_since": null,
       "last_changed": "2026-12-07",
@@ -898,10 +925,10 @@
       "epoch_checked": "2026-12-07",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
       "opencode_checked": "2026-12-07",
-      "pydantic_ai_score": 72.0,
+      "pydantic_ai_score": 80.1,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "deepseekv4flash": {
       "key": "deepseekv4flash",
@@ -921,6 +948,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -931,10 +959,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-flash-0731",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 60.0,
+      "pydantic_ai_score": 72.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-0731/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "deepseekv4flashfree": {
       "key": "deepseekv4flashfree",
@@ -954,6 +982,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -964,10 +993,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-flash-0731",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 60.0,
+      "pydantic_ai_score": 72.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-0731/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "deepseekv4flashvisionexp": {
       "key": "deepseekv4flashvisionexp",
@@ -987,6 +1016,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1021,6 +1051,7 @@
       "go_plus_estimated_requests_per_5h": "4,180",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -1031,10 +1062,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-pro",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 58.7,
+      "pydantic_ai_score": 70.5,
       "pydantic_ai_combined_score": 71.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-pro/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "exofree": {
       "key": "exofree",
@@ -1054,6 +1085,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1087,6 +1119,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1120,6 +1153,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1130,6 +1164,40 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/recursive/flint",
       "opencode_checked": "2026-11-22",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
+    },
+    "flintv11free": {
+      "key": "flintv11free",
+      "id": "flint-v1.1-free",
+      "name": "Flint 1.1 Free",
+      "canonical_model_id": null,
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 262144,
+      "output_limit": 262144,
+      "input_cost_per_m": 0,
+      "output_cost_per_m": 0,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": true,
+      "is_deprecated": false,
+      "first_seen": "2026-12-10",
+      "allowance_since": null,
+      "last_changed": "2026-12-10",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-10",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-10",
+      "opencode_url": null,
+      "opencode_checked": "2026-12-10",
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
@@ -1153,6 +1221,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1163,10 +1232,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-1-pro-preview",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 62.7,
+      "pydantic_ai_score": 79.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.1-pro-preview/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini35flash": {
       "key": "gemini35flash",
@@ -1186,6 +1255,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1196,10 +1266,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-5-flash",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 59.2,
+      "pydantic_ai_score": 78.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.5-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini35flashlite": {
       "key": "gemini35flashlite",
@@ -1219,6 +1289,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1229,10 +1300,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-5-flash-lite",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 45.4,
+      "pydantic_ai_score": 60.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.5-flash-lite/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini36flash": {
       "key": "gemini36flash",
@@ -1252,6 +1323,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1262,10 +1334,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-6-flash",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 63.0,
+      "pydantic_ai_score": 77.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.6-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini37flash": {
       "key": "gemini37flash",
@@ -1285,6 +1357,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1295,10 +1368,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-7-flash",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 72.5,
+      "pydantic_ai_score": 81.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.7-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini38flash": {
       "key": "gemini38flash",
@@ -1318,6 +1391,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1328,10 +1402,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-8-flash",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 71.6,
+      "pydantic_ai_score": 82.4,
       "pydantic_ai_combined_score": 77.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.8-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini3flash": {
       "key": "gemini3flash",
@@ -1351,6 +1425,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1361,10 +1436,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-flash-preview",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 63.1,
+      "pydantic_ai_score": 78.6,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3-flash-preview/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini3pro": {
       "key": "gemini3pro",
@@ -1384,6 +1459,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1418,6 +1494,7 @@
       "go_plus_estimated_requests_per_5h": "566",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-12-02",
       "last_changed": "2026-12-02",
@@ -1428,10 +1505,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-argon",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 80.3,
+      "pydantic_ai_score": 88.5,
       "pydantic_ai_combined_score": 89.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-argon/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini4argoncontributor": {
       "key": "gemini4argoncontributor",
@@ -1451,6 +1528,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1461,10 +1539,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-argon",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 80.3,
+      "pydantic_ai_score": 88.5,
       "pydantic_ai_combined_score": 89.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-argon/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini4carbon": {
       "key": "gemini4carbon",
@@ -1484,6 +1562,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-29",
@@ -1494,10 +1573,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-carbon",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 82.4,
+      "pydantic_ai_score": 90.4,
       "pydantic_ai_combined_score": 83.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-carbon/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini4hydrogen": {
       "key": "gemini4hydrogen",
@@ -1517,6 +1596,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1527,10 +1607,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-hydrogen",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 81.0,
+      "pydantic_ai_score": 85.6,
       "pydantic_ai_combined_score": 84.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-hydrogen/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gemini4neon": {
       "key": "gemini4neon",
@@ -1550,6 +1630,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1560,10 +1641,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-neon",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 84.6,
+      "pydantic_ai_score": 88.6,
       "pydantic_ai_combined_score": 89.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-neon/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm46": {
       "key": "glm46",
@@ -1583,6 +1664,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1616,6 +1698,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1626,10 +1709,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-4-7",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 53.5,
+      "pydantic_ai_score": 65.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.7/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm47free": {
       "key": "glm47free",
@@ -1649,6 +1732,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1659,10 +1743,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-4-7",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 53.5,
+      "pydantic_ai_score": 65.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.7/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm5": {
       "key": "glm5",
@@ -1682,6 +1766,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1692,10 +1777,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 52.3,
+      "pydantic_ai_score": 68.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm51": {
       "key": "glm51",
@@ -1715,6 +1800,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1725,10 +1811,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-1",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 54.6,
+      "pydantic_ai_score": 68.3,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.1/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm52": {
       "key": "glm52",
@@ -1749,6 +1835,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-12-01",
@@ -1759,10 +1846,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-2",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 57.5,
+      "pydantic_ai_score": 71.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.2/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm53": {
       "key": "glm53",
@@ -1783,6 +1870,7 @@
       "go_plus_estimated_requests_per_5h": "5,280",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -1793,10 +1881,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 65.2,
+      "pydantic_ai_score": 74.5,
       "pydantic_ai_combined_score": 56.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm53flash": {
       "key": "glm53flash",
@@ -1817,6 +1905,7 @@
       "go_plus_estimated_requests_per_5h": "18,900",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -1827,10 +1916,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3-flash",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 62.5,
+      "pydantic_ai_score": 73.5,
       "pydantic_ai_combined_score": 59.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm53flashfree": {
       "key": "glm53flashfree",
@@ -1850,6 +1939,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1860,10 +1950,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3-flash",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 62.5,
+      "pydantic_ai_score": 73.5,
       "pydantic_ai_combined_score": 59.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm54": {
       "key": "glm54",
@@ -1885,6 +1975,7 @@
         "New"
       ],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-12-04",
       "allowance_since": "2026-12-04",
       "last_changed": "2026-12-04",
@@ -1895,10 +1986,10 @@
       "epoch_checked": "2026-12-04",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-4",
       "opencode_checked": "2026-12-04",
-      "pydantic_ai_score": 65.6,
+      "pydantic_ai_score": 76.2,
       "pydantic_ai_combined_score": 64.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.4/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "glm5free": {
       "key": "glm5free",
@@ -1918,6 +2009,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1928,10 +2020,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 52.3,
+      "pydantic_ai_score": 68.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt5": {
       "key": "gpt5",
@@ -1951,6 +2043,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1961,10 +2054,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 50.8,
+      "pydantic_ai_score": 66.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt51": {
       "key": "gpt51",
@@ -1984,6 +2077,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -1994,10 +2088,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-1",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 53.5,
+      "pydantic_ai_score": 69.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.1/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt51codex": {
       "key": "gpt51codex",
@@ -2017,6 +2111,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2050,6 +2145,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2083,6 +2179,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2116,6 +2213,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2126,10 +2224,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-2",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 58.0,
+      "pydantic_ai_score": 68.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.2/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt52codex": {
       "key": "gpt52codex",
@@ -2149,6 +2247,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2182,6 +2281,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2215,6 +2315,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2248,6 +2349,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2258,10 +2360,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 65.4,
+      "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt54mini": {
       "key": "gpt54mini",
@@ -2281,6 +2383,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2291,10 +2394,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4-mini",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 53.1,
+      "pydantic_ai_score": 63.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-mini/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt54nano": {
       "key": "gpt54nano",
@@ -2314,6 +2417,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2324,10 +2428,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4-nano",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 45.5,
+      "pydantic_ai_score": 54.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-nano/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt54pro": {
       "key": "gpt54pro",
@@ -2347,6 +2451,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2357,10 +2462,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-4-pro",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 78.1,
+      "pydantic_ai_score": 83.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-pro/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt55": {
       "key": "gpt55",
@@ -2380,6 +2485,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2390,10 +2496,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 67.0,
+      "pydantic_ai_score": 78.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt55pro": {
       "key": "gpt55pro",
@@ -2413,6 +2519,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2447,6 +2554,7 @@
       "go_plus_estimated_requests_per_5h": "8,200",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -2457,10 +2565,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-6-luna",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 59.6,
+      "pydantic_ai_score": 72.9,
       "pydantic_ai_combined_score": 45.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-luna/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt56sol": {
       "key": "gpt56sol",
@@ -2480,6 +2588,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2490,10 +2599,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-6-sol",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 69.6,
+      "pydantic_ai_score": 80.6,
       "pydantic_ai_combined_score": 67.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-sol/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt56terra": {
       "key": "gpt56terra",
@@ -2513,6 +2622,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2523,10 +2633,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-6-terra",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 66.3,
+      "pydantic_ai_score": 75.9,
       "pydantic_ai_combined_score": 57.2,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-terra/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt5codex": {
       "key": "gpt5codex",
@@ -2546,6 +2656,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2579,6 +2690,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2589,10 +2701,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-nano",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 31.3,
+      "pydantic_ai_score": 43.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5-nano/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt61sol": {
       "key": "gpt61sol",
@@ -2612,6 +2724,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2622,10 +2735,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-1-sol",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 69.5,
+      "pydantic_ai_score": 80.9,
       "pydantic_ai_combined_score": 74.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.1-sol/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt62astra": {
       "key": "gpt62astra",
@@ -2645,6 +2758,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2655,10 +2769,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-2-astra",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 74.2,
+      "pydantic_ai_score": 78.3,
       "pydantic_ai_combined_score": 71.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.2-astra/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt62sol": {
       "key": "gpt62sol",
@@ -2678,6 +2792,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2688,10 +2803,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-2-sol",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 71.1,
+      "pydantic_ai_score": 77.3,
       "pydantic_ai_combined_score": 66.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.2-sol/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt6astra": {
       "key": "gpt6astra",
@@ -2711,6 +2826,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2721,10 +2837,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-astra",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 70.7,
+      "pydantic_ai_score": 80.7,
       "pydantic_ai_combined_score": 75.2,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-astra/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt6luna": {
       "key": "gpt6luna",
@@ -2745,6 +2861,7 @@
       "go_plus_estimated_requests_per_5h": "16,900",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -2755,10 +2872,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-luna",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 57.9,
+      "pydantic_ai_score": 68.4,
       "pydantic_ai_combined_score": 58.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-luna/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "gpt6sol": {
       "key": "gpt6sol",
@@ -2778,6 +2895,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2788,10 +2906,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-6-sol",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 64.9,
+      "pydantic_ai_score": 73.7,
       "pydantic_ai_combined_score": 66.7,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-sol/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "grok45": {
       "key": "grok45",
@@ -2811,6 +2929,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2821,10 +2940,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-4-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 62.9,
+      "pydantic_ai_score": 72.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "grok46": {
       "key": "grok46",
@@ -2844,6 +2963,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2854,10 +2974,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-4-6",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 66.0,
+      "pydantic_ai_score": 72.2,
       "pydantic_ai_combined_score": 79.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.6/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "grok47": {
       "key": "grok47",
@@ -2878,6 +2998,7 @@
       "go_plus_estimated_requests_per_5h": "676",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -2888,10 +3009,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-4-7",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 65.2,
+      "pydantic_ai_score": 68.0,
       "pydantic_ai_combined_score": 78.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.7/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "grokbuild01": {
       "key": "grokbuild01",
@@ -2911,6 +3032,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2944,6 +3066,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -2977,6 +3100,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-24",
       "allowance_since": null,
       "last_changed": "2026-11-30",
@@ -3010,6 +3134,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-12-07",
@@ -3043,6 +3168,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3076,6 +3202,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3109,6 +3236,7 @@
       "go_plus_estimated_requests_per_5h": "10,800",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-12-01",
@@ -3144,6 +3272,7 @@
         "New"
       ],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-30",
       "allowance_since": "2026-11-30",
       "last_changed": "2026-11-30",
@@ -3177,6 +3306,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-30",
@@ -3210,6 +3340,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-12-07",
@@ -3245,6 +3376,7 @@
         "Limited time"
       ],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -3278,6 +3410,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3311,6 +3444,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3321,10 +3455,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/thinkingmachines/inkling-2-small",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 57.1,
+      "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/inkling-2-small/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "kimik2": {
       "key": "kimik2",
@@ -3344,6 +3478,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3377,6 +3512,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3387,10 +3523,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 52.7,
+      "pydantic_ai_score": 65.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "kimik25free": {
       "key": "kimik25free",
@@ -3410,6 +3546,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3420,10 +3557,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-5",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 52.7,
+      "pydantic_ai_score": 65.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "kimik26": {
       "key": "kimik26",
@@ -3443,6 +3580,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3453,10 +3591,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-6",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 60.2,
+      "pydantic_ai_score": 70.9,
       "pydantic_ai_combined_score": 54.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.6/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "kimik2thinking": {
       "key": "kimik2thinking",
@@ -3476,6 +3614,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3510,6 +3649,7 @@
       "go_plus_estimated_requests_per_5h": "392",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -3520,10 +3660,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k3",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 64.5,
+      "pydantic_ai_score": 77.3,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "kimik31pro": {
       "key": "kimik31pro",
@@ -3544,6 +3684,7 @@
       "go_plus_estimated_requests_per_5h": "1,180",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-12-01",
       "last_changed": "2026-12-01",
@@ -3554,10 +3695,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k3-1-pro",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 69.5,
+      "pydantic_ai_score": 78.5,
       "pydantic_ai_combined_score": 76.2,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3.1-pro/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "lagunas21free": {
       "key": "lagunas21free",
@@ -3577,6 +3718,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3610,6 +3752,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3643,6 +3786,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3676,6 +3820,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3709,6 +3854,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3742,6 +3888,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3775,6 +3922,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3808,6 +3956,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3841,6 +3990,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3874,6 +4024,7 @@
       "go_plus_estimated_requests_per_5h": "45,700",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-12-01",
@@ -3908,6 +4059,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3942,6 +4094,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -3975,6 +4128,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4008,6 +4162,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4041,6 +4196,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4074,6 +4230,7 @@
       "go_plus_estimated_requests_per_5h": "60,200",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -4107,6 +4264,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4140,6 +4298,7 @@
       "go_plus_estimated_requests_per_5h": "13,000",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -4150,10 +4309,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-6-pro",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 66.2,
+      "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 71.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.6-pro/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "mimov2flashfree": {
       "key": "mimov2flashfree",
@@ -4173,6 +4332,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4206,6 +4366,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4239,6 +4400,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4272,6 +4434,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4305,6 +4468,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4338,6 +4502,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4371,6 +4536,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4405,6 +4571,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4439,6 +4606,7 @@
       "go_plus_estimated_requests_per_5h": "9,620",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -4449,10 +4617,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 52.3,
+      "pydantic_ai_score": 64.6,
       "pydantic_ai_combined_score": 51.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "minimaxm31flash": {
       "key": "minimaxm31flash",
@@ -4472,6 +4640,7 @@
       "go_plus_estimated_requests_per_5h": "15,500",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -4506,6 +4675,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4539,6 +4709,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4549,10 +4720,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 52.3,
+      "pydantic_ai_score": 64.6,
       "pydantic_ai_combined_score": 51.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "minimaxm4": {
       "key": "minimaxm4",
@@ -4574,6 +4745,7 @@
         "New"
       ],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-12-04",
       "allowance_since": "2026-12-04",
       "last_changed": "2026-12-04",
@@ -4607,6 +4779,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4617,10 +4790,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/mistral/mistral-large-4",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 57.9,
+      "pydantic_ai_score": 64.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mistral-large-4-0/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "museember10": {
       "key": "museember10",
@@ -4640,6 +4813,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4668,15 +4842,16 @@
       "output_limit": 270000,
       "input_cost_per_m": 0,
       "output_cost_per_m": 0,
-      "go_allowance": null,
-      "go_plus_allowance": null,
-      "go_estimated_requests_per_5h": null,
-      "go_plus_estimated_requests_per_5h": null,
+      "go_allowance": "∞",
+      "go_plus_allowance": "∞",
+      "go_estimated_requests_per_5h": "∞",
+      "go_plus_estimated_requests_per_5h": "∞",
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-12-08",
-      "allowance_since": null,
-      "last_changed": "2026-12-08",
+      "allowance_since": "2026-12-10",
+      "last_changed": "2026-12-10",
       "last_trend": "up",
       "info_url": null,
       "info_checked": "2026-12-08",
@@ -4707,6 +4882,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4717,10 +4893,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 62.3,
+      "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "musespark12contributor": {
       "key": "musespark12contributor",
@@ -4742,6 +4918,7 @@
         "Limited regions"
       ],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -4752,10 +4929,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 62.3,
+      "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "musespark12contributorfree": {
       "key": "musespark12contributorfree",
@@ -4775,6 +4952,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4785,10 +4963,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 62.3,
+      "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "musespark13": {
       "key": "musespark13",
@@ -4808,6 +4986,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4818,10 +4997,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 68.3,
+      "pydantic_ai_score": 80.0,
       "pydantic_ai_combined_score": 67.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "musespark13contributor": {
       "key": "musespark13contributor",
@@ -4843,6 +5022,7 @@
         "Limited regions"
       ],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -4853,10 +5033,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 68.3,
+      "pydantic_ai_score": 80.0,
       "pydantic_ai_combined_score": 67.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "musespark13contributorfree": {
       "key": "musespark13contributorfree",
@@ -4876,6 +5056,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4886,10 +5067,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 68.3,
+      "pydantic_ai_score": 80.0,
       "pydantic_ai_combined_score": 67.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "musewonder10": {
       "key": "musewonder10",
@@ -4909,6 +5090,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4919,10 +5101,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-wonder-1-0",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 71.8,
+      "pydantic_ai_score": 82.8,
       "pydantic_ai_combined_score": 69.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-wonder/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "nemotron35lightningfree": {
       "key": "nemotron35lightningfree",
@@ -4942,6 +5124,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -4975,6 +5158,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5008,6 +5192,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5041,6 +5226,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5051,10 +5237,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-ultra-550b-a55b",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 47.5,
+      "pydantic_ai_score": 68.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3-ultra-550b-a55b/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "northminicodefree": {
       "key": "northminicodefree",
@@ -5074,6 +5260,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5107,6 +5294,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5140,6 +5328,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5173,6 +5362,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5183,10 +5373,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-6-plus",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 53.0,
+      "pydantic_ai_score": 66.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.6-plus/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "qwen36plusfree": {
       "key": "qwen36plusfree",
@@ -5206,6 +5396,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5216,10 +5407,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-6-plus",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 53.0,
+      "pydantic_ai_score": 66.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.6-plus/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "qwen37plus": {
       "key": "qwen37plus",
@@ -5239,6 +5430,7 @@
       "go_plus_estimated_requests_per_5h": "12,900",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -5249,10 +5441,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-7-plus",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 55.7,
+      "pydantic_ai_score": 67.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.7-plus/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "qwen38flash": {
       "key": "qwen38flash",
@@ -5273,6 +5465,7 @@
       "go_plus_estimated_requests_per_5h": "16,200",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -5307,6 +5500,7 @@
       "go_plus_estimated_requests_per_5h": "647",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-11-22",
@@ -5340,6 +5534,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-12-09",
       "allowance_since": null,
       "last_changed": "2026-12-09",
@@ -5373,6 +5568,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5406,6 +5602,7 @@
       "go_plus_estimated_requests_per_5h": "1,850",
       "badges": [],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": "2026-11-22",
       "last_changed": "2026-12-01",
@@ -5416,10 +5613,10 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen4-max",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 76.5,
+      "pydantic_ai_score": 85.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen4-max/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "qwen4maxfree": {
       "key": "qwen4maxfree",
@@ -5439,6 +5636,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-23",
       "allowance_since": null,
       "last_changed": "2026-11-23",
@@ -5449,10 +5647,10 @@
       "epoch_checked": "2026-11-23",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen4-max",
       "opencode_checked": "2026-11-23",
-      "pydantic_ai_score": 76.5,
+      "pydantic_ai_score": 85.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen4-max/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-10"
     },
     "ring261tfree": {
       "key": "ring261tfree",
@@ -5472,6 +5670,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5505,6 +5704,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-26",
       "allowance_since": null,
       "last_changed": "2026-11-26",
@@ -5538,6 +5738,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5571,6 +5772,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5607,6 +5809,7 @@
         "Limited time"
       ],
       "is_free": false,
+      "is_deprecated": false,
       "first_seen": "2026-11-30",
       "allowance_since": "2026-12-08",
       "last_changed": "2026-12-08",
@@ -5640,6 +5843,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-30",
@@ -5674,6 +5878,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5711,6 +5916,7 @@
         "Limited time"
       ],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-12-04",
       "allowance_since": "2026-12-06",
       "last_changed": "2026-12-06",
@@ -5744,6 +5950,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5777,6 +5984,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": false,
       "first_seen": "2026-12-05",
       "allowance_since": null,
       "last_changed": "2026-12-05",
@@ -5810,6 +6018,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
@@ -5843,6 +6052,7 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
       "last_changed": "2026-11-22",
