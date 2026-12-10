@@ -476,9 +476,16 @@ __FONT_FACE_CSS__
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-s);
+    animation: toggleStack-in 300ms ease both;
+  }
+
+  @keyframes toggleStack-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   .segmentedToggle {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 2px;
@@ -488,7 +495,22 @@ __FONT_FACE_CSS__
     background: var(--color-surface);
   }
 
+  .segmentedToggle-indicator {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 2rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    transition: transform 220ms ease-out;
+  }
+
+  /* Segment width (2rem) plus the 2px gap between segments. */
+  .segmentedToggle-indicator-isSecond { transform: translateX(calc(2rem + 2px)); }
+
   .segmentedToggle-segment {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -500,11 +522,18 @@ __FONT_FACE_CSS__
     background: transparent;
     color: var(--color-text);
     cursor: pointer;
+    transition: color 220ms ease, transform 220ms ease;
   }
 
   .segmentedToggle-segment-isSelected {
-    background: var(--color-text);
     color: var(--color-bg);
+    transform: scale(1.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggleStack { animation: none; }
+    .segmentedToggle-indicator { transition: none; }
+    .segmentedToggle-segment { transition: none; }
   }
 
   .segmentedToggle-icon {
@@ -1330,6 +1359,9 @@ function createSegmentedToggle(config) {
   group.className = "segmentedToggle " + config.className;
   group.setAttribute("role", "radiogroup");
   group.setAttribute("aria-label", config.label);
+  const indicator = document.createElement("div");
+  indicator.className = "segmentedToggle-indicator";
+  group.appendChild(indicator);
   const segments = config.values.map(function (value) {
     const segment = document.createElement("button");
     segment.type = "button";
@@ -1350,6 +1382,10 @@ function createSegmentedToggle(config) {
       segment.tabIndex = selected ? 0 : -1;
       segment.classList.toggle("segmentedToggle-segment-isSelected", selected);
     });
+    const selectedIndex = segments.findIndex(function (segment) {
+      return segment.dataset.value === value;
+    });
+    indicator.classList.toggle("segmentedToggle-indicator-isSecond", selectedIndex > 0);
     if (notify) { config.onSelect(value); }
   }
   group.addEventListener("keydown", function (event) {

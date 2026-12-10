@@ -2529,6 +2529,10 @@ def test_stylesheet_follows_maintainable_css_rules() -> None:
     # Strip comments and url(...) literals before checking selector headers for #id.
     stripped = re.sub(r"/\*.*?\*/", "", _STYLESHEET, flags=re.DOTALL)
     stripped = re.sub(r"url\([^)]*\)", "", stripped)
+    # Keyframe steps (from/to/%) are not selectors. Drop whole @keyframes
+    # blocks (one nesting level) so only real selectors are checked, wherever
+    # the keyframes sit in the cascade layers.
+    stripped = re.sub(r"@keyframes[^{]+\{(?:[^{}]|\{[^{}]*\})*\}", "", stripped)
     selectors = [
         sel.strip()
         for sel in re.findall(r"([^{};]+)\{", stripped)

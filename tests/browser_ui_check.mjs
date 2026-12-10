@@ -971,12 +971,17 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), null);
     assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), null);
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), osBg);
+    const themeIndicator = page.locator('.themeToggle .segmentedToggle-indicator');
+    assert.equal(await themeIndicator.evaluate((el) => el.classList.contains('segmentedToggle-indicator-isSecond')), osScheme === 'dark', 'Indicator must sit under the OS segment on load');
+    assert.notEqual(await themeIndicator.evaluate((el) => getComputedStyle(el).transitionDuration), '0s', 'Indicator must transition between segments');
+    assert.equal(await page.locator('.toggleStack').evaluate((el) => getComputedStyle(el).animationName), 'toggleStack-in', 'Toggle stack entrance animation must resolve under default motion');
 
     await themeSegment(altScheme).click();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme ?? null), altScheme);
     assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-theme')), altScheme);
     assert.equal(await themeSegment(altScheme).getAttribute('aria-checked'), 'true');
     assert.equal(await themeSegment(osScheme).getAttribute('aria-checked'), 'false');
+    assert.equal(await themeIndicator.evaluate((el) => el.classList.contains('segmentedToggle-indicator-isSecond')), altScheme === 'dark', 'Indicator must slide to the alternate segment');
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), altBg);
 
     await page.reload({ waitUntil: 'load' });
@@ -1065,6 +1070,26 @@ try {
     assert.ok(hrefs.every((h) => h.startsWith('https://duck.ai/chat?q=')), 'Arrow-key selection must rewrite research links');
 
     assert.deepEqual(errors, [], 'Research search toggle check must not log errors');
+    await context.close();
+  }
+
+  // 6b3. Toggle animation honours prefers-reduced-motion
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    assert.equal(
+      await page.locator('.segmentedToggle-indicator').first().evaluate((el) => getComputedStyle(el).transitionDuration),
+      '0s',
+      'Indicator transition must be disabled under prefers-reduced-motion',
+    );
+    assert.equal(
+      await page.locator('.toggleStack').evaluate((el) => getComputedStyle(el).animationName),
+      'none',
+      'Toggle stack entrance animation must be disabled under prefers-reduced-motion',
+    );
+    assert.deepEqual(errors, [], 'Reduced-motion toggle check must not log errors');
     await context.close();
   }
 
