@@ -1006,7 +1006,7 @@ try {
     await context.close();
   }
 
-  // 6b2. Research search toggle (default Brave Ask -> Duck AI rewrite -> persistence -> restore)
+  // 6b2. Research search toggle (default Brave Ask -> Google AI Mode rewrite -> persistence -> restore)
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
@@ -1015,7 +1015,7 @@ try {
 
     const researchSegment = (value) => page.locator(`.researchSearchToggle .segmentedToggle-segment[data-value="${value}"]`);
     const researchHrefs = () => page.evaluate(() => Array.from(
-      document.querySelectorAll('a[href*="search.brave.com/ask"], a[href*="duck.ai/chat"]'),
+      document.querySelectorAll('a[href*="search.brave.com/ask"], a[href*="google.com/search"]'),
       (a) => a.href,
     ));
     const braveClassCount = () => page.locator('.linksCell-link--brave, .modelTable-modelLink--brave, .linkIcon--brave').count();
@@ -1029,34 +1029,34 @@ try {
     assert.equal(await researchGroup.getAttribute('role'), 'radiogroup');
     assert.equal(await researchGroup.getAttribute('aria-label'), 'Research search');
     assert.equal(await researchSegment('brave').getAttribute('aria-label'), 'Brave Ask');
-    assert.equal(await researchSegment('duck').getAttribute('aria-label'), 'Duck AI');
+    assert.equal(await researchSegment('google').getAttribute('aria-label'), 'Google AI Mode');
     assert.equal(await researchSegment('brave').getAttribute('aria-checked'), 'true');
-    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'false');
+    assert.equal(await researchSegment('google').getAttribute('aria-checked'), 'false');
     assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), null);
 
     let hrefs = await researchHrefs();
     assert.ok(hrefs.length > 0, 'Page must contain research links');
     assert.ok(hrefs.every((h) => h.startsWith('https://search.brave.com/ask?q=')), 'Research links must default to Brave Ask');
 
-    await researchSegment('duck').click();
-    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), 'duck');
-    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'true');
+    await researchSegment('google').click();
+    assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), 'google');
+    assert.equal(await researchSegment('google').getAttribute('aria-checked'), 'true');
     hrefs = await researchHrefs();
-    assert.ok(hrefs.every((h) => h.startsWith('https://duck.ai/chat?q=')), `Flipping the toggle must rewrite every research link to Duck AI, got ${hrefs.slice(0, 3)}`);
-    const firstPrompt = await page.evaluate(() => new URL(document.querySelector('a[href*="duck.ai/chat"]').href).searchParams.get('q'));
-    assert.ok(firstPrompt.includes('Summarise OpenCode announcements and changelog'), 'Duck AI links must carry the research prompt');
-    assert.equal(await braveClassCount(), 0, 'No Brave icon classes must remain after flipping to Duck AI');
-    assert.ok(await page.locator('.linksCell-link--duck').count() > 0, 'Links column must gain Duck AI icon class');
+    assert.ok(hrefs.every((h) => h.startsWith('https://www.google.com/search?udm=50&q=')), `Flipping the toggle must rewrite every research link to Google AI Mode, got ${hrefs.slice(0, 3)}`);
+    const firstPrompt = await page.evaluate(() => new URL(document.querySelector('a[href*="google.com/search"]').href).searchParams.get('q'));
+    assert.ok(firstPrompt.includes('Summarise OpenCode announcements and changelog'), 'Google AI Mode links must carry the research prompt');
+    assert.equal(await braveClassCount(), 0, 'No Brave icon classes must remain after flipping to Google AI Mode');
+    assert.ok(await page.locator('.linksCell-link--google').count() > 0, 'Links column must gain Google AI Mode icon class');
     const firstLink = page.locator('.linksCell-link').first();
-    assert.equal((await firstLink.textContent()).trim(), 'Duck AI');
-    assert.ok((await firstLink.getAttribute('aria-label')).startsWith('Duck AI research for '), 'Links column aria-label must name Duck AI');
+    assert.equal((await firstLink.textContent()).trim(), 'Google AI Mode');
+    assert.ok((await firstLink.getAttribute('aria-label')).startsWith('Google AI Mode research for '), 'Links column aria-label must name Google AI Mode');
     const recentLabels = await page.locator('.changesLog-researchLabel').evaluateAll((els) => els.map((el) => el.textContent.trim()));
-    assert.ok(recentLabels.every((t) => t === 'Duck AI:'), `Recent changes labels must name Duck AI, got ${JSON.stringify(recentLabels)}`);
+    assert.ok(recentLabels.every((t) => t === 'Google AI Mode:'), `Recent changes labels must name Google AI Mode, got ${JSON.stringify(recentLabels)}`);
 
     await page.reload({ waitUntil: 'load' });
-    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'true', 'Duck AI choice must persist across reload');
+    assert.equal(await researchSegment('google').getAttribute('aria-checked'), 'true', 'Google AI Mode choice must persist across reload');
     hrefs = await researchHrefs();
-    assert.ok(hrefs.every((h) => h.startsWith('https://duck.ai/chat?q=')), 'Research links must stay on Duck AI after reload');
+    assert.ok(hrefs.every((h) => h.startsWith('https://www.google.com/search?udm=50&q=')), 'Research links must stay on Google AI Mode after reload');
 
     await researchSegment('brave').click();
     assert.equal(await page.evaluate(() => localStorage.getItem('opencode-deals-research-search')), 'brave');
@@ -1066,11 +1066,29 @@ try {
 
     await researchSegment('brave').focus();
     await page.keyboard.press('ArrowRight');
-    assert.equal(await researchSegment('duck').getAttribute('aria-checked'), 'true', 'ArrowRight must select Duck AI');
+    assert.equal(await researchSegment('google').getAttribute('aria-checked'), 'true', 'ArrowRight must select Google AI Mode');
     hrefs = await researchHrefs();
-    assert.ok(hrefs.every((h) => h.startsWith('https://duck.ai/chat?q=')), 'Arrow-key selection must rewrite research links');
+    assert.ok(hrefs.every((h) => h.startsWith('https://www.google.com/search?udm=50&q=')), 'Arrow-key selection must rewrite research links');
 
     assert.deepEqual(errors, [], 'Research search toggle check must not log errors');
+    await context.close();
+  }
+
+  // 6b2b. A stored Duck AI choice migrates to Google AI Mode (prototype swap)
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await context.addInitScript(() => localStorage.setItem('opencode-deals-research-search', 'duck'));
+    const page = await context.newPage();
+    const errors = trackPageErrors(page);
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    const googleSegment = page.locator('.researchSearchToggle .segmentedToggle-segment[data-value="google"]');
+    assert.equal(await googleSegment.getAttribute('aria-checked'), 'true', 'Stored Duck AI choice must migrate to Google AI Mode');
+    const hrefs = await page.evaluate(() => Array.from(
+      document.querySelectorAll('a[href*="google.com/search"]'),
+      (a) => a.href,
+    ));
+    assert.ok(hrefs.length > 0 && hrefs.every((h) => h.startsWith('https://www.google.com/search?udm=50&q=')), 'Migrated links must open Google AI Mode');
+    assert.deepEqual(errors, [], 'Duck-to-Google migration check must not log errors');
     await context.close();
   }
 

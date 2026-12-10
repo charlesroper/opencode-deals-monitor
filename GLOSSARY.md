@@ -53,7 +53,7 @@ The status-page toggle (`Show models not in Go`) that controls whether **Not in 
 _Avoid_: Unavailable filter, row filter
 
 **Research search**:
-The selectable anonymous AI search behind the status page research links. Its values are Brave Ask and Duck AI.
+The selectable anonymous AI search behind the status page research links. Its values are Brave Ask and Google AI Mode.
 _Avoid_: Anonymous AI search, AI search provider, search engine
 
 **Model started**:

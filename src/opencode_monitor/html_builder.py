@@ -45,8 +45,8 @@ from .atom_builder import (
 from .config import Settings
 from .models import (
     BRAVE_AI_URL_PREFIX,
-    DUCK_AI_URL_PREFIX,
     ESTIMATED_REQUEST_FIELDS,
+    GOOGLE_AI_URL_PREFIX,
     HistoryEntry,
     ModelEntry,
     Snapshot,
@@ -132,7 +132,7 @@ _BYLINE_ICON = (
 # Inline site and destination icons. Embedded as data URIs so the page keeps
 # making no external asset requests.
 #
-# Raster destination icons are 32x32 PNGs, except Brave and Duck AI at 64x64
+# Raster destination icons are 32x32 PNGs, except Brave and Google at 64x64
 # so the 18px toggle icons stay sharp on DPR-3 phone screens. To replace one,
 # save the source favicon as a PNG, then:
 #   pngquant --force --strip --quality=0-100 --speed 1 16 --output icon.png icon-source.png
@@ -250,25 +250,22 @@ _FAVICON_BRAVE = (
     "cAAAAABJRU5ErkJggg=="
 )
 
-# Source: https://www.google.com/s2/favicons?domain=duckduckgo.com&sz=128
+# Source: https://www.google.com/s2/favicons?domain=www.google.com&sz=128
 # (128x128 resized to 64x64), optimised with pngquant then oxipng per the
 # recipe above.
-_FAVICON_DUCK = (
+_FAVICON_GOOGLE = (
     "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAMFBMVEVHcEzrn4zibEzmgmbeWDP/"
-    "/v7fckr48Ovu2c/9yDnjvrnsp5RRtTvpkmlTaKGSzYPhHl1HAAAABHRSTlMAJOKS/p7roAAAAnlJ"
-    "REFUeNrtV8Fy6zAIfI4lICjY//+3LwQnEt6Jmnamt+4hB8e7Qgsy6N8f5lgO/JC8rpfLpVzuWNfv"
-    "iji5JLjI5/RgkzVVEdVmFBrL53QyFa4vsKjRhxKL05sEq7VmrT20WJpLLJ8sb1Ir+5IvkCnXKgZB"
-    "IL8U0lp9tYyISqmUrIB848pBRwmubFkB+Y2rUCnkQAmp3FxhylcnNmZ3HhR0phD8VhyNI3sg0ULh"
-    "Tf7syX/mzt9GBYtsIp+46hjuQwH2oZUpFGADWoW65c9KZKWzkxqbgA249AGT2iEnBa6GIayFJAzo"
-    "Hr5TaP5ghQBaf88yn7OVsZSHgAH0elGV1/qqOg0hasiYhwB0OM3s2UQX1tMOtOqQKK4Zck6l5j0s"
-    "pUi1/ncGi3Deg7niki3oOyBx1mCCbpprOt5eswVDlM6UbVOugX3bpJUECRNSErVnKQQ26WmoWhI0"
-    "Epk8bGX0gHVLVqgrk13pmUidCjg4mBzQO9nxVkBGAe7+XzOsl9JEwPjJv55AQx5xCyggQbP4taBP"
-    "PEhpcKSoAyiAaSykYwSUmJDGQC6k0nj0IDGxkLCU0UUzI7vjSqmU4TCBCZAHOEyji2ACSBAc52wC"
-    "UzYhwEejOx3GsCCZAKUEnxL4pOFHFU0Y48KPKoaAJrA9HtCNIIBJYwkT2H8eqnS7hQA0Fmxt3YT9"
-    "tu/Cst8OQGubNVcSF8iA5jpp74WUQQDa+2zAKA0FCAaMyYhTTEAARpzZkOUmiLN22fc9ahGGrPmY"
-    "p8x3+t5rCce8+aDpoexHRTccNL8edcdZW2DU/XLY7vRXj4Bh+5fG/fmF4xevPCixuEgAL12fixz4"
-    "uwFP8R+fgzW7OzJazwAAAABJRU5ErkJggg=="
+    "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAMFBMVEVHcEz3+Pj5+vr7+/v7+fr/"
+    "///i1dCd1Kv5vSaQt/hvvXZmnPVEnaNHifQ6q1jsU0VnvzWoAAAABXRSTlMALl2f4yk4RkgAAAHH"
+    "SURBVHja3ZdRcoMwDERrWZLBJPT+t23jpjD2A4d4pj99k68ku0grg/HH3xGCSCyIhPC2WqKqbahG"
+    "Ce+pDWiUq3K1E5QWRKJ1eFlFQPFoJPT19pKeA7oHTIL6cQfq/QkdLujVp8+NyeEAgtbyzwavfw/9"
+    "/B9y4NUs0IDtPIsnWjmgAVyenDcRoX+vCdFLek6CBWhfjxKQwFRJXNXUvdEzhYgGGoXXepRwVMDU"
+    "LCwjyg58wuUJexDbDSZMvIMggunBKz1D0L2AAho4QxnBD9UAfG4+2oYgunfwxHaW+3KvmWFgrYHb"
+    "ht7B0qTYN7BlxMD6FehABV2D8QxULkyhG2LAOqDBvLGcjJErMa9uRuZjA94L67pm22CcXt0LNFgf"
+    "JAMzhxAPbue8FjKaUEZggU+koqdD0aMDDXwmpqJmF77pl6NnYrCmhEJO/ivP640FqHBnLf/dyTl9"
+    "k8tXNyQQq60VTZBbPQITbO6vHRY/e9kSveTghgQ4iJIDwGhj9w0nH+q5qaAJFMHLswFOouCJSwIT"
+    "QAytR0o55dSqGQAdCPXjDjLwto38Bh04PxJ14LyBQ8uAHBbjch78eHAkpJxbtVDOruMH4I9/zxe4"
+    "xU3ufNiiIwAAAABJRU5ErkJggg=="
 )
 
 
@@ -576,7 +573,7 @@ __FONT_FACE_CSS__
   }
 
   .segmentedToggle-icon--brave { background-image: url("__FAVICON_BRAVE__"); }
-  .segmentedToggle-icon--duck { background-image: url("__FAVICON_DUCK__"); }
+  .segmentedToggle-icon--google { background-image: url("__FAVICON_GOOGLE__"); }
 
   .pageHeader { padding-right: var(--toggle-stack-clearance); }
 
@@ -928,7 +925,7 @@ __FONT_FACE_CSS__
 
   .modelTable-modelLink--aa::before { background-image: url("__FAVICON_AA__"); }
   .modelTable-modelLink--brave::before { background-image: url("__FAVICON_BRAVE__"); }
-  .modelTable-modelLink--duck::before { background-image: url("__FAVICON_DUCK__"); }
+  .modelTable-modelLink--google::before { background-image: url("__FAVICON_GOOGLE__"); }
   .modelTable-modelLink--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
   .modelTable-sort {
@@ -1057,7 +1054,7 @@ __FONT_FACE_CSS__
   }
 
   .linkIcon--brave { background-image: url("__FAVICON_BRAVE__"); }
-  .linkIcon--duck { background-image: url("__FAVICON_DUCK__"); }
+  .linkIcon--google { background-image: url("__FAVICON_GOOGLE__"); }
   .linkIcon--feed { background-image: url("__ICON_FEED__"); }
 
   .linksCell {
@@ -1085,7 +1082,7 @@ __FONT_FACE_CSS__
 
   .linksCell-link--aa::before { background-image: url("__FAVICON_AA__"); }
   .linksCell-link--brave::before { background-image: url("__FAVICON_BRAVE__"); }
-  .linksCell-link--duck::before { background-image: url("__FAVICON_DUCK__"); }
+  .linksCell-link--google::before { background-image: url("__FAVICON_GOOGLE__"); }
   .linksCell-link--epoch::before { background-image: url("__FAVICON_EPOCH__"); }
   .linksCell-link--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
@@ -1342,7 +1339,7 @@ __FONT_FACE_CSS__
 _STYLESHEET = (
     _STYLESHEET.replace("__FAVICON_AA__", _FAVICON_AA)
     .replace("__FAVICON_BRAVE__", _FAVICON_BRAVE)
-    .replace("__FAVICON_DUCK__", _FAVICON_DUCK)
+    .replace("__FAVICON_GOOGLE__", _FAVICON_GOOGLE)
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
@@ -1364,7 +1361,7 @@ const STATE_KEY = "opencode-deals-ui-state";
 const THEME_KEY = "__THEME_KEY__";
 const RESEARCH_SEARCH_KEY = "__RESEARCH_SEARCH_KEY__";
 const BRAVE_URL_PREFIX = "__BRAVE_URL_PREFIX__";
-const DUCK_URL_PREFIX = "__DUCK_URL_PREFIX__";
+const GOOGLE_URL_PREFIX = "__GOOGLE_URL_PREFIX__";
 const SORT_ALIASES = { "Go": "go-monthly", "Go Plus": "go-plus-monthly" };
 const SUN_ICON =
   '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
@@ -1467,31 +1464,34 @@ if (darkQuery && darkQuery.addEventListener) {
   });
 }
 
-const RESEARCH_LABELS = { brave: "Brave Ask", duck: "Duck AI" };
+const RESEARCH_LABELS = { brave: "Brave Ask", google: "Google AI Mode" };
 
 function storedResearchSearch() {
   try {
-    return window.localStorage.getItem(RESEARCH_SEARCH_KEY) === "duck" ? "duck" : "brave";
+    const stored = window.localStorage.getItem(RESEARCH_SEARCH_KEY);
+    // "duck" migrates to its prototype replacement, Google AI Mode.
+    return stored === "google" || stored === "duck" ? "google" : "brave";
   } catch (_) { return "brave"; }
 }
 
 function applyResearchSearch(target) {
-  const other = target === "duck" ? "brave" : "duck";
-  const prefix = target === "duck" ? DUCK_URL_PREFIX : BRAVE_URL_PREFIX;
+  const other = target === "google" ? "brave" : "google";
+  const prefix = target === "google" ? GOOGLE_URL_PREFIX : BRAVE_URL_PREFIX;
   document.querySelectorAll("a").forEach(function (anchor) {
     if (!anchor.href.includes("search.brave.com/ask")
-        && !anchor.href.includes("duck.ai/chat")) { return; }
+        && !anchor.href.includes("google.com/search")) { return; }
     const prompt = new URL(anchor.href).searchParams.get("q");
     if (prompt === null) { return; }
     anchor.href = prefix + new URLSearchParams({ q: prompt }).toString().slice(2);
     if (anchor.classList.contains("modelTable-modelLink--" + other)) {
       anchor.classList.remove("modelTable-modelLink--" + other);
-      anchor.classList.add(target === "duck" ? "modelTable-modelLink--duck"
+      anchor.classList.add(target === "google" ? "modelTable-modelLink--google"
         : "modelTable-modelLink--brave");
     }
     if (anchor.classList.contains("linksCell-link--" + other)) {
       anchor.classList.remove("linksCell-link--" + other);
-      anchor.classList.add(target === "duck" ? "linksCell-link--duck" : "linksCell-link--brave");
+      anchor.classList.add(target === "google" ? "linksCell-link--google"
+        : "linksCell-link--brave");
     }
     const aria = anchor.getAttribute("aria-label");
     if (aria && aria.startsWith(RESEARCH_LABELS[other] + " research for")) {
@@ -1502,9 +1502,9 @@ function applyResearchSearch(target) {
       anchor.textContent = RESEARCH_LABELS[target];
     }
   });
-  document.querySelectorAll(".linkIcon--brave, .linkIcon--duck").forEach(function (icon) {
+  document.querySelectorAll(".linkIcon--brave, .linkIcon--google").forEach(function (icon) {
     icon.classList.remove("linkIcon--" + other);
-    icon.classList.add(target === "duck" ? "linkIcon--duck" : "linkIcon--brave");
+    icon.classList.add(target === "google" ? "linkIcon--google" : "linkIcon--brave");
   });
   document.querySelectorAll(".changesLog-researchLabel").forEach(function (label) {
     label.textContent = RESEARCH_LABELS[target] + ":";
@@ -1514,12 +1514,14 @@ function applyResearchSearch(target) {
 const researchSearchToggle = createSegmentedToggle({
   className: "researchSearchToggle",
   label: "Research search",
-  values: ["brave", "duck"],
+  values: ["brave", "google"],
   initial: storedResearchSearch(),
   segmentLabel: function (value) { return RESEARCH_LABELS[value]; },
   icon: function (value) {
     const icon = document.createElement("span");
-    if (value === "duck") { icon.className = "segmentedToggle-icon segmentedToggle-icon--duck"; }
+    if (value === "google") {
+      icon.className = "segmentedToggle-icon segmentedToggle-icon--google";
+    }
     else { icon.className = "segmentedToggle-icon segmentedToggle-icon--brave"; }
     icon.setAttribute("aria-hidden", "true");
     return icon;
@@ -1869,7 +1871,7 @@ _SCRIPT = (
     _SCRIPT.replace("__THEME_KEY__", _THEME_KEY)
     .replace("__RESEARCH_SEARCH_KEY__", _RESEARCH_SEARCH_KEY)
     .replace("__BRAVE_URL_PREFIX__", BRAVE_AI_URL_PREFIX)
-    .replace("__DUCK_URL_PREFIX__", DUCK_AI_URL_PREFIX)
+    .replace("__GOOGLE_URL_PREFIX__", GOOGLE_AI_URL_PREFIX)
 )
 
 
@@ -2776,7 +2778,7 @@ aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
 target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a></dd>
 </dl>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
-Analysis or a Research search (Brave Ask or Duck AI) where no page exists. The Links
+Analysis or a Research search (Brave Ask or Google AI Mode) where no page exists. The Links
 column lists the Research search, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. The Pydantic AI column links each Pydantic AI
 registry score to its registry page; Pydantic AI is the AI model registry,

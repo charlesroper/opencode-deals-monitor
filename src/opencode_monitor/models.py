@@ -38,7 +38,10 @@ def numeric_plan_value(value: str | None) -> float:
 
 
 BRAVE_AI_URL_PREFIX = "https://search.brave.com/ask?q="
-DUCK_AI_URL_PREFIX = "https://duck.ai/chat?q="
+# PROTOTYPE (google-ai-mode): Google AI Mode replaces Duck AI as the second
+# Research search value so its feel can be judged against Brave Ask. The
+# udm=50 parameter selects AI Mode. Revert or fold in once decided.
+GOOGLE_AI_URL_PREFIX = "https://www.google.com/search?udm=50&q="
 
 
 def _research_prompt(name: str) -> str:
@@ -57,9 +60,9 @@ def brave_ai_url(name: str) -> str:
     return BRAVE_AI_URL_PREFIX + quote_plus(_research_prompt(name))
 
 
-def duck_ai_url(name: str) -> str:
-    """Duck AI research link, sharing the Brave Ask prompt verbatim."""
-    return DUCK_AI_URL_PREFIX + quote_plus(_research_prompt(name))
+def google_ai_url(name: str) -> str:
+    """Google AI Mode research link, sharing the Brave Ask prompt verbatim."""
+    return GOOGLE_AI_URL_PREFIX + quote_plus(_research_prompt(name))
 
 
 def _model_slug(name: str) -> str:
