@@ -132,8 +132,9 @@ _BYLINE_ICON = (
 # Inline site and destination icons. Embedded as data URIs so the page keeps
 # making no external asset requests.
 #
-# Raster destination icons are 32x32 PNGs. To replace one, save the source
-# favicon as a PNG, then:
+# Raster destination icons are 32x32 PNGs, except Brave and Duck AI at 64x64
+# so the 18px toggle icons stay sharp on DPR-3 phone screens. To replace one,
+# save the source favicon as a PNG, then:
 #   pngquant --force --strip --quality=0-100 --speed 1 16 --output icon.png icon-source.png
 #   oxipng -o max --strip safe --alpha icon.png
 # Base64-encode the optimised PNG into the matching constant. SVG icons can be
@@ -225,33 +226,49 @@ _FAVICON_AA = (
     "RK5CYII="
 )
 
+# Source: https://www.google.com/s2/favicons?domain=search.brave.com&sz=128
+# (128x128 resized to 64x64), optimised with pngquant then oxipng per the
+# recipe above.
 _FAVICON_BRAVE = (
     "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEVHcEz/NwD/LwD/PwD/QAD/"
-    "PQD/TgH/JgH/TgH/JwD/KQD/TwD/LgD/////9vP/5t3/08X/vKf/q43/mHb/hl//eE7/bDT/Xin/"
-    "UAT/SQT/QgH/PQP/NQD/LgH/KQH/JAF8jsASAAAADXRSTlMABxAnSnOKqq6/193o/6JY7QAAAX1J"
-    "REFUeNptk4diwyAMRJs9mWaDzf//ZQUXnHltph6ng4i/p84xkXIu5b77+6FjHEAu1+13/RBXgHTZ"
-    "vBdv4RbfgPk+L6fV5hhIDyAkAPOy1MuDOPS6VtoYLRhXxk5KFQIqGsHAsHepBlzhsKO64+xDhoAD"
-    "gD0Bkompd2C9h1WMx1pPAM4hTFQQ2qckGQslGXphstaKlLdmgMaRLJx5tMu17oeDZpBvzRXeywUO"
-    "2KaCg6UnbVmTIIPLugsQ3LcssshWT9jFCNFjiGjaQRXd3i5LjzBChBgELfYppKhbmHkhAgc5zlow"
-    "0pRsfw0EjAgIEd1jH4J1sAEjAkIAMKkTANa52hybRUvpaB7ahnicl3r/W7XvKScbnWLSZD+FNg+n"
-    "tb7ZYmAcTlyYPjAjAkJ0wHIE1ZgoRICOGLkekBuMHKZlbBRAooDCFwDoMHQeQ2tiBnB/vxqb88vY"
-    "ZwK+Ltfm/eKMO/GW47YCd/T/cfs6kC/D/odJA34vH79KOn8s/wccZTTKwkJdqgAAAABJRU5ErkJg"
-    "gg=="
+    "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAMFBMVEVHcEz/UQv/LgD/PQD/PQD/"
+    "SgL/LQD///7/SgP/QgH/JQD/OAH/39b/cUf/vqz/lnfV5p0bAAAAB3RSTlMA/v0xfMO5jU6HiAAA"
+    "AxVJREFUeNqdV4u24iAMXGiriQHy/3+7RAojj1085vbcU6szzAwB8c+yTuJawnLX8efrOlxHUCj8"
+    "4/gafxExU6/Ai4Bhj18p8GDY442ARgWZYYc9joLvJAg3Bv8oH1qjz8vlv8tBwKjAGB4+/zuXyp1z"
+    "5KjWnIGYhJddr9fjWOCtRrhhOwUZbwWGYXy7MIVMLkZnJA2dLzD0+KogqkbnjCVqCs9nSFo47B0y"
+    "/b4wdK2bsVVCeGZQRqWMrpU0cwW7kVercyIgu9Lzv6V+SXA0B/rcVGwEXQjX7SCGHUFwNUWg4WGP"
+    "RwznOAstgJCsEOH9TOszxSwMGZQAgtpk1kksT97N4MVp+IjhmBxEAOjdxDEU1+8m5qjhNsHw0PWR"
+    "QrE1DzOF8nkRcZpgSEcPBwSAQx0UOO3fk8HDsZyCxLHcRE54CgJ/jBYGgkBaCUZqP07DtZKQKN2W"
+    "pVeQXAlx00chUk1d4tSL81qYckxcPQXiNOLXa8EYIEBig8jn83+shVGDMmsFRZE04uEABGSXhhvU"
+    "EfgIPBzMi8FR2xGUOJPdW5pwqnhvYHQBQrgVgCFFbKrxdpDxHhHMHgpBC1+p7OukbT59IzhHAmzr"
+    "RgARZU2CYBkBOsEExM8Vxfy5jtxr/GJBXU1B6tqxa0IFAZBdCDUCtD1ewoNHBJ0HwjcL2hFNCIJp"
+    "ErGkTQEsJMfcMajH99pUV82guVbD53IJ68ivCdDN6KQUiYWsj9ruqj6XReCXJww0goaQMpKdpved"
+    "CMV8F8UPEcwhUKl8Y3C0pHhxjPMBHEwhVArAC0VGi7QTChxM3XxX2xcwoV68FAWIYA6hKdDnTCBi"
+    "eEQwe4ACJg09HsckRDB7gALmrgOdWNUQ4WDhoREwWlLJ0FUBHMwTCQnMXG0E7c6ZcLD0gBCMIYbb"
+    "PhSgDZcSiBwEMHNMZh8KcMzdSyhFLNwrsAT2DFyr4pEBDKwZmgACBRTgpL/7wULr07753zKc8NAz"
+    "eDl/+dUGBRj+CxGLEE/g93VegwW4/1pEY7BaDb8XAQsX4D+IEMbwP4gQxvA/idgN/xdwBE9+S3wR"
+    "cAAAAABJRU5ErkJggg=="
 )
 
-# Source: https://duckduckgo.com/favicon.ico (32x32 frame), optimised with
-# pngquant (16 colours) then oxipng per the recipe above.
+# Source: https://www.google.com/s2/favicons?domain=duckduckgo.com&sz=128
+# (128x128 resized to 64x64), optimised with pngquant then oxipng per the
+# recipe above.
 _FAVICON_DUCK = (
     "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAMFBMVEXfVDTeWDPeWDPeWDPeWDP/"
-    "///w49rojnTttaX69vLfa0ZStz7/0Ef4sjNygX+hrMwBuCqYAAAABHRSTlMB4TSY5vFT6QAAAUBJ"
-    "REFUeNqFk9tyhDAMQxuQr8vC//9tg8J6AtuZangAdLASYv9MWtbWgNbWpV7dXaD0zawAzDVEQt1O"
-    "5P55A0ylpAa05eZnt8MtgTTXjiSJ8i1EVQkArBaGIrov4qnK2lS6SCc+68sQR5fHCYJyicTKAEDp"
-    "WwhlH0KBhQVMNAGTS5EEUsVYAjjvkKIHS6g6KBNF6wm84eOjBEIMS09wcUZKDOTQWoX3jMYEAvvO"
-    "jP2wOaMhJAdwHDLkgL2BlOgAIAICjNdNt2179wvDKcBYfrv0TlxAReQJBL9MUCOiFgm9gGHXImub"
-    "cCHREaq2ucAkBk8Nf9Tkj6qMDAJ+S8B0WNACMuuw5uN2CY2T3V+vOu65YSz09VE1zNxyOQHVcnPT"
-    "ml5Aj6imvbd9nI64R7X9c3DiOTj/j948vHgO7xfy5/j/AtzYEuzrAkDOAAAAAElFTkSuQmCC"
+    "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAMFBMVEVHcEzrn4zibEzmgmbeWDP/"
+    "/v7fckr48Ovu2c/9yDnjvrnsp5RRtTvpkmlTaKGSzYPhHl1HAAAABHRSTlMAJOKS/p7roAAAAnlJ"
+    "REFUeNrtV8Fy6zAIfI4lICjY//+3LwQnEt6Jmnamt+4hB8e7Qgsy6N8f5lgO/JC8rpfLpVzuWNfv"
+    "iji5JLjI5/RgkzVVEdVmFBrL53QyFa4vsKjRhxKL05sEq7VmrT20WJpLLJ8sb1Ir+5IvkCnXKgZB"
+    "IL8U0lp9tYyISqmUrIB848pBRwmubFkB+Y2rUCnkQAmp3FxhylcnNmZ3HhR0phD8VhyNI3sg0ULh"
+    "Tf7syX/mzt9GBYtsIp+46hjuQwH2oZUpFGADWoW65c9KZKWzkxqbgA249AGT2iEnBa6GIayFJAzo"
+    "Hr5TaP5ghQBaf88yn7OVsZSHgAH0elGV1/qqOg0hasiYhwB0OM3s2UQX1tMOtOqQKK4Zck6l5j0s"
+    "pUi1/ncGi3Deg7niki3oOyBx1mCCbpprOt5eswVDlM6UbVOugX3bpJUECRNSErVnKQQ26WmoWhI0"
+    "Epk8bGX0gHVLVqgrk13pmUidCjg4mBzQO9nxVkBGAe7+XzOsl9JEwPjJv55AQx5xCyggQbP4taBP"
+    "PEhpcKSoAyiAaSykYwSUmJDGQC6k0nj0IDGxkLCU0UUzI7vjSqmU4TCBCZAHOEyji2ACSBAc52wC"
+    "UzYhwEejOx3GsCCZAKUEnxL4pOFHFU0Y48KPKoaAJrA9HtCNIIBJYwkT2H8eqnS7hQA0Fmxt3YT9"
+    "tu/Cst8OQGubNVcSF8iA5jpp74WUQQDa+2zAKA0FCAaMyYhTTEAARpzZkOUmiLN22fc9ahGGrPmY"
+    "p8x3+t5rCce8+aDpoexHRTccNL8edcdZW2DU/XLY7vRXj4Bh+5fG/fmF4xevPCixuEgAL12fixz4"
+    "uwFP8R+fgzW7OzJazwAAAABJRU5ErkJggg=="
 )
 
 
