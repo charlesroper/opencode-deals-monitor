@@ -182,18 +182,19 @@ def test_brave_ai_url() -> None:
     assert "Cite+sources" in url
 
 
-def test_duck_ai_url() -> None:
+def test_google_ai_url() -> None:
     from urllib.parse import parse_qs, urlparse
 
-    from opencode_monitor.models import brave_ai_url, duck_ai_url
+    from opencode_monitor.models import brave_ai_url, google_ai_url
 
-    url = duck_ai_url("Icy Model")
-    assert url.startswith("https://duck.ai/chat?q=")
+    url = google_ai_url("Icy Model")
+    assert url.startswith("https://www.google.com/search?udm=50&q=")
     assert "What+is+Icy+Model%3F" in url
     assert "OpenCode+announcements+and+changelog" in url
     assert "broad+community+opinion" in url
     assert "Cite+sources" in url
-    # Research search destinations share the identical prompt.
-    duck_prompt = parse_qs(urlparse(url).query)["q"]
+    # udm=50 selects Google AI Mode; destinations share the identical prompt.
+    query = parse_qs(urlparse(url).query)
+    assert query["udm"] == ["50"]
     brave_prompt = parse_qs(urlparse(brave_ai_url("Icy Model")).query)["q"]
-    assert duck_prompt == brave_prompt
+    assert query["q"] == brave_prompt

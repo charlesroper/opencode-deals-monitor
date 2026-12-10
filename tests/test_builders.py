@@ -2396,15 +2396,15 @@ def test_toggles_are_progressive_enhancement() -> None:
     assert "color-scheme: dark;" in page
     assert ".toggleStack {" in page
     assert ".segmentedToggle {" in page
-    assert ".linkIcon--duck" in page
+    assert ".linkIcon--google" in page
     assert "localStorage" in page
     assert "opencode-deals-theme" in page
     assert "opencode-deals-research-search" in page
-    # Static HTML defaults to Brave Ask; Duck exists only as the JS rewrite target.
+    # Static HTML defaults to Brave Ask; Google exists only as the JS rewrite target.
     assert 'href="https://search.brave.com/ask?q=' in page
-    assert 'href="https://duck.ai' not in page
-    assert "https://duck.ai/chat?q=" in page
-    assert "Research search (Brave Ask or Duck AI)" in page
+    assert 'href="https://www.google.com/search' not in page
+    assert "https://www.google.com/search?udm=50&q=" in page
+    assert "Research search (Brave Ask or Google AI Mode)" in page
 
 
 def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
