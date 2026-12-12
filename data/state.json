@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T17:52:55Z",
-  "console_html_verified_at": "2026-12-10T17:52:55Z",
+  "updated_at": "2026-12-12T01:36:48Z",
+  "console_html_verified_at": "2026-12-12T01:36:48Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -858,9 +858,9 @@
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
       "opencode_checked": "2026-11-22",
       "pydantic_ai_score": 80.1,
-      "pydantic_ai_combined_score": null,
+      "pydantic_ai_combined_score": 67.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-12"
     },
     "deepseekv41flashfree": {
       "key": "deepseekv41flashfree",
@@ -892,9 +892,9 @@
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
       "opencode_checked": "2026-11-22",
       "pydantic_ai_score": 80.1,
-      "pydantic_ai_combined_score": null,
+      "pydantic_ai_combined_score": 67.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-12"
     },
     "deepseekv41flashultrafast": {
       "key": "deepseekv41flashultrafast",
@@ -926,9 +926,9 @@
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
       "opencode_checked": "2026-12-07",
       "pydantic_ai_score": 80.1,
-      "pydantic_ai_combined_score": null,
+      "pydantic_ai_combined_score": 67.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-12"
     },
     "deepseekv4flash": {
       "key": "deepseekv4flash",
@@ -2807,6 +2807,40 @@
       "pydantic_ai_combined_score": 66.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.2-sol/",
       "pydantic_ai_checked": "2026-12-10"
+    },
+    "gpt63astra": {
+      "key": "gpt63astra",
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "canonical_model_id": "openai/gpt-6.3-astra",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1050000,
+      "output_limit": 128000,
+      "input_cost_per_m": 8,
+      "output_cost_per_m": 40,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-12",
+      "allowance_since": null,
+      "last_changed": "2026-12-12",
+      "last_trend": "up",
+      "info_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "info_checked": "2026-12-12",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-12",
+      "opencode_url": "https://opencode.ai/data/openai/gpt-6-3-astra",
+      "opencode_checked": "2026-12-12",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 76.0,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.3-astra/",
+      "pydantic_ai_checked": "2026-12-12"
     },
     "gpt6astra": {
       "key": "gpt6astra",
@@ -4860,9 +4894,9 @@
       "opencode_url": "https://opencode.ai/data/meta/muse-ember-1-1",
       "opencode_checked": "2026-12-08",
       "pydantic_ai_score": null,
-      "pydantic_ai_combined_score": null,
-      "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_combined_score": 73.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/muse-ember-1.1/",
+      "pydantic_ai_checked": "2026-12-12"
     },
     "musespark12": {
       "key": "musespark12",

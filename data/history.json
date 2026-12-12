@@ -756,5 +756,20 @@
     "names": {
       "tinselalphafree": "Tinsel Alpha Free"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-12:4dadd6c1cb",
+    "timestamp": "2026-12-12T01:36:48Z",
+    "title": "1 model started",
+    "added": [
+      "gpt63astra"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "gpt63astra": "GPT-6.3 Astra"
+    }
   }
 ]
