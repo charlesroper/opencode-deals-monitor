@@ -771,5 +771,25 @@
     "names": {
       "gpt63astra": "GPT-6.3 Astra"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-12:b5e243c63f",
+    "timestamp": "2026-12-12T16:59:38Z",
+    "title": "1 change",
+    "added": [],
+    "changed": [
+      {
+        "key": "seaglassalphafree",
+        "field": "is_deprecated",
+        "old": false,
+        "new": true
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "seaglassalphafree": "Seaglass Alpha Free"
+    }
   }
 ]

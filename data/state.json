@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T01:36:48Z",
-  "console_html_verified_at": "2026-12-12T01:36:48Z",
+  "updated_at": "2026-12-12T16:59:38Z",
+  "console_html_verified_at": "2026-12-12T16:59:38Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -5738,11 +5738,11 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
-      "is_deprecated": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-26",
       "allowance_since": null,
-      "last_changed": "2026-11-26",
-      "last_trend": "up",
+      "last_changed": "2026-12-12",
+      "last_trend": "down",
       "info_url": null,
       "info_checked": "2026-11-26",
       "epoch_url": null,
