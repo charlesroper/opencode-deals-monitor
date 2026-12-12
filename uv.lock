@@ -103,7 +103,7 @@ wheels = [
 
 [[package]]
 name = "opencode-deals-monitor"
-version = "2026.12.10"
+version = "2026.12.12"
 source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
