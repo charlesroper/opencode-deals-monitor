@@ -811,5 +811,78 @@
       "deepseekv41flashfast": "DeepSeek V4.1 Flash Fast",
       "deepseekv41flash": "DeepSeek V4.1 Flash 1017"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-15:dd14a639a1",
+    "timestamp": "2026-12-15T18:05:53Z",
+    "title": "2 models started, 5 changes, 2 models ended",
+    "added": [
+      "deepseekv41flashfree--deepseekv41flash1214",
+      "deepseekv41flashultrafast--deepseekv41flash1214"
+    ],
+    "changed": [
+      {
+        "key": "deepseekv41flash--1214",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New"
+        ]
+      },
+      {
+        "key": "deepseekv41flashfast",
+        "field": "name",
+        "old": "DeepSeek V4.1 Flash Fast",
+        "new": "DeepSeek V4.1 Flash 1214 Fast"
+      },
+      {
+        "key": "hy4flash",
+        "field": "badges",
+        "old": [
+          "New"
+        ],
+        "new": []
+      },
+      {
+        "key": "museember11free",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New",
+          "Limited regions",
+          "Limited time"
+        ]
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited time"
+        ],
+        "new": [
+          "New",
+          "Limited regions",
+          "Limited time"
+        ]
+      }
+    ],
+    "removed": [
+      "deepseekv41flashfree",
+      "deepseekv41flashultrafast"
+    ],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "deepseekv41flashfree--deepseekv41flash1214": "DeepSeek V4.1 Flash 1214 Free",
+      "deepseekv41flashultrafast--deepseekv41flash1214": "DeepSeek V4.1 Flash 1214 Ultra Fast",
+      "deepseekv41flash--1214": "DeepSeek V4.1 Flash 1214",
+      "deepseekv41flashfast": "DeepSeek V4.1 Flash 1214 Fast",
+      "hy4flash": "Hy4 flash",
+      "museember11free": "Muse Ember 1.1 Free",
+      "subqsavant14free": "SubQ Savant 1.4 Free",
+      "deepseekv41flashfree": "DeepSeek V4.1 Flash Free",
+      "deepseekv41flashultrafast": "DeepSeek V4.1 Flash Ultra Fast"
+    }
   }
 ]
