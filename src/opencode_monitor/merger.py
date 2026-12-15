@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import UTC, datetime
 from typing import TypedDict
 
@@ -12,6 +13,7 @@ from .models import (
     ModelEntry,
     Snapshot,
     is_go_provider_model,
+    normalise_key,
 )
 
 _DEGRADATION_DROP_RATIO = 0.5
@@ -100,6 +102,39 @@ def _carried_pydantic_ai(previous_entry: ModelEntry | None) -> _CarriedPydanticA
     )
 
 
+class _LinkFields(TypedDict):
+    info_url: str | None
+    info_checked: str | None
+    epoch_url: str | None
+    epoch_checked: str | None
+    opencode_url: str | None
+    opencode_checked: str | None
+
+
+def _carried_links(
+    previous_entry: ModelEntry | None,
+    keep_links: bool,
+) -> _LinkFields:
+    """Cached review and OpenCode links kept while the Model identity is stable."""
+    if previous_entry is None or not keep_links:
+        return _LinkFields(
+            info_url=None,
+            info_checked=None,
+            epoch_url=None,
+            epoch_checked=None,
+            opencode_url=None,
+            opencode_checked=None,
+        )
+    return _LinkFields(
+        info_url=previous_entry.get("info_url"),
+        info_checked=previous_entry.get("info_checked"),
+        epoch_url=previous_entry.get("epoch_url"),
+        epoch_checked=previous_entry.get("epoch_checked"),
+        opencode_url=previous_entry.get("opencode_url"),
+        opencode_checked=previous_entry.get("opencode_checked"),
+    )
+
+
 def _backfill_last_changed(previous_entry: ModelEntry | None) -> str | None:
     """Best-known change date for models tracked before last_changed existed."""
     if previous_entry is None:
@@ -114,6 +149,42 @@ def _backfill_last_changed(previous_entry: ModelEntry | None) -> str | None:
     return max(candidates)
 
 
+def _canonical_changed(
+    previous_entry: ModelEntry,
+    canonical_model_id: str | None,
+) -> bool:
+    """True when the canonical model identifier differs from the previous snapshot."""
+    return previous_entry.get("canonical_model_id") != canonical_model_id
+
+
+def _model_identity_key(
+    listing_key: str,
+    canonical_model_id: str | None,
+    previous_key: str,
+) -> str:
+    """Deterministic tracked key for a Model started under one Provider listing."""
+    canonical = canonical_model_id or ""
+    model = canonical.partition("/")[2] or canonical
+    token = normalise_key(model) or "unversioned"
+    if token.startswith(listing_key) and len(token) > len(listing_key):
+        token = token[len(listing_key) :]
+    candidate = f"{listing_key}--{token}"
+    if candidate == previous_key:
+        digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:8]
+        candidate = f"{candidate}-{digest}"
+    return candidate
+
+
+def _links_invalidated(
+    previous_entry: ModelEntry,
+    name: str,
+    canonical_model_id: str | None,
+) -> bool:
+    return previous_entry.get("name") != name or _canonical_changed(
+        previous_entry, canonical_model_id
+    )
+
+
 def merge_snapshot(
     api_models: dict[str, ApiModel],
     console_models: dict[str, ConsoleModel],
@@ -124,21 +195,46 @@ def merge_snapshot(
 ) -> Snapshot:
     """Build the merged snapshot.
 
-    Console rows join onto models.dev entries by normalised key. Unmatched
-    entries from either source are retained. When the Console scrape is
-    degraded, previous allowances, badges, and the verified-at timestamp are
-    carried forward so no false "deal ended" diffs are emitted.
+    Console rows join onto models.dev Provider listings by normalised key.
+    Unmatched entries from either source are retained. When the Console scrape
+    is degraded, previous allowances, badges, and the verified-at timestamp
+    are carried forward so no false "deal ended" diffs are emitted.
     """
     today = _date(now)
     degraded = is_console_degraded(console_models, previous, html_fetch_failed)
     previous_models = previous["models"] if previous else {}
+    previous_by_listing: dict[str, ModelEntry] = {}
+    for previous_entry in previous_models.values():
+        previous_by_listing.setdefault(normalise_key(previous_entry["id"]), previous_entry)
 
     entries: dict[str, ModelEntry] = {}
+    matched_listing_keys: set[str] = set()
 
-    for key, api in api_models.items():
-        previous_entry = previous_models.get(key)
+    for listing_key, api in api_models.items():
+        previous_listing_entry = previous_by_listing.get(listing_key) or previous_models.get(
+            listing_key
+        )
+        previous_entry = previous_listing_entry
+        if previous_entry is not None and _canonical_changed(
+            previous_entry, api.canonical_model_id
+        ):
+            tracked_key = _model_identity_key(
+                listing_key,
+                api.canonical_model_id,
+                previous_entry["key"],
+            )
+            previous_entry = None
+        elif previous_entry is not None:
+            tracked_key = previous_entry["key"]
+        else:
+            tracked_key = listing_key
+        keep_links = previous_entry is not None and not _links_invalidated(
+            previous_entry,
+            api.name,
+            api.canonical_model_id,
+        )
         entry = ModelEntry(
-            key=key,
+            key=tracked_key,
             id=api.id,
             name=api.name,
             canonical_model_id=api.canonical_model_id,
@@ -158,34 +254,35 @@ def merge_snapshot(
             allowance_since=None,
             last_changed=_backfill_last_changed(previous_entry) or today,
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
-            info_url=previous_entry.get("info_url") if previous_entry else None,
-            info_checked=previous_entry.get("info_checked") if previous_entry else None,
-            epoch_url=previous_entry.get("epoch_url") if previous_entry else None,
-            epoch_checked=(previous_entry.get("epoch_checked") if previous_entry else None),
-            opencode_url=(previous_entry.get("opencode_url") if previous_entry else None),
-            opencode_checked=(previous_entry.get("opencode_checked") if previous_entry else None),
+            **_carried_links(previous_entry, keep_links),
             **_carried_pydantic_ai(previous_entry),
         )
-        console = console_models.get(key)
+        console = console_models.get(listing_key)
         if console is not None:
             _console_fields(entry, console, today)
+            matched_listing_keys.add(listing_key)
         elif degraded:
-            _carry_forward(entry, previous_entry)
+            _carry_forward(entry, previous_listing_entry)
         if entry["go_allowance"] is None and api.is_free and is_go_provider_model(entry):
             _infer_unlimited_allowance_and_estimates(entry, today)
-        entries[key] = entry
+        entries[tracked_key] = entry
 
-    for key, console in console_models.items():
-        if key in entries:
+    for listing_key, console in console_models.items():
+        if listing_key in matched_listing_keys:
             continue
-        previous_entry = previous_models.get(key)
+        previous_entry = previous_by_listing.get(listing_key) or previous_models.get(listing_key)
+        tracked_key = previous_entry["key"] if previous_entry else listing_key
+        canonical_model_id = previous_entry.get("canonical_model_id") if previous_entry else None
+        keep_links = previous_entry is not None and not _links_invalidated(
+            previous_entry,
+            console.name,
+            canonical_model_id,
+        )
         entry = ModelEntry(
-            key=key,
+            key=tracked_key,
             id=console.name,
             name=console.name,
-            canonical_model_id=(
-                previous_entry.get("canonical_model_id") if previous_entry else None
-            ),
+            canonical_model_id=canonical_model_id,
             providers=[],
             context_limit=None,
             output_limit=None,
@@ -202,15 +299,10 @@ def merge_snapshot(
             allowance_since=today,
             last_changed=_backfill_last_changed(previous_entry) or today,
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
-            info_url=previous_entry.get("info_url") if previous_entry else None,
-            info_checked=previous_entry.get("info_checked") if previous_entry else None,
-            epoch_url=previous_entry.get("epoch_url") if previous_entry else None,
-            epoch_checked=(previous_entry.get("epoch_checked") if previous_entry else None),
-            opencode_url=(previous_entry.get("opencode_url") if previous_entry else None),
-            opencode_checked=(previous_entry.get("opencode_checked") if previous_entry else None),
+            **_carried_links(previous_entry, keep_links),
             **_carried_pydantic_ai(previous_entry),
         )
-        entries[key] = entry
+        entries[tracked_key] = entry
 
     # allowance_since only resets when the allowance value actually changed.
     if previous is not None and not degraded:

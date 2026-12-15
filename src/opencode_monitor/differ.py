@@ -23,6 +23,8 @@ TRACKED_FIELDS = (
     "is_free",
     "is_deprecated",
     "badges",
+    "name",
+    "canonical_model_id",
 )
 _NUMERIC_PLAN_FIELDS = {
     "go_allowance",

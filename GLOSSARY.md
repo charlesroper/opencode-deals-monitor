@@ -56,6 +56,18 @@ _Avoid_: Unavailable filter, row filter
 The selectable anonymous AI search behind the status page research links. Its values are Brave Ask and Google AI Mode.
 _Avoid_: Anonymous AI search, AI search provider, search engine
 
+**Provider listing**:
+A model entry under one provider in `models.dev`, identified by its provider model ID. A Console row joins to a Provider listing.
+_Avoid_: Provider entry, model slot
+
+**Model identity**:
+A tracked model's Provider listing together with its canonical model version. A change of canonical model version ends the previous tracked model and starts a new one; a display-name change updates the same tracked model.
+_Avoid_: Versioned ID
+
+**Tracked field**:
+A model attribute compared between snapshots: Go allowance, Go Plus allowance, **Estimated requests**, input and output prices, free tier, deprecation, badges, display name and canonical model identifier.
+_Avoid_: Watched field, changed field
+
 **Model started**:
 A tracked model appearing for the first time in a snapshot, whether a **Go model** or **Not in Go**.
 _Avoid_: New model (reserved for the `New` **Disclosure**)
@@ -69,7 +81,7 @@ The reverse-chronological log of **Change entries** published on the status page
 _Avoid_: Changelog, history log
 
 **Change entry**:
-A timestamped record of **Model started** events, **Model ended** events and tracked-field updates between two snapshots, published in **Recent changes** and the Atom feed.
+A timestamped record of **Model started** events, **Model ended** events and **Tracked field** updates between two snapshots, published in **Recent changes** and the Atom feed.
 _Avoid_: Changelog entry, diff entry, history item
 
 **Go order**:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
+from opencode_monitor.differ import diff_snapshots
 from opencode_monitor.merger import is_console_degraded, merge_snapshot
 from opencode_monitor.models import ApiModel, ConsoleModel, Snapshot
 
@@ -14,6 +15,8 @@ TODAY = "2026-11-23"
 def _api(
     key: str,
     *,
+    name: str | None = None,
+    canonical_model_id: str | None = None,
     is_free: bool = False,
     is_deprecated: bool = False,
     providers: tuple[str, ...] = ("opencode-go",),
@@ -21,8 +24,8 @@ def _api(
     return ApiModel(
         key=key,
         id=key,
-        name=key.upper(),
-        canonical_model_id=None,
+        name=name or key.upper(),
+        canonical_model_id=canonical_model_id,
         providers=providers,
         context_limit=1000,
         output_limit=100,
@@ -40,10 +43,11 @@ def _console(
     go_requests: str = "600",
     go_plus_requests: str = "1,200",
     badges: tuple[str, ...] = (),
+    name: str | None = None,
 ) -> ConsoleModel:
     return ConsoleModel(
         key=key,
-        name=key.upper(),
+        name=name or key.upper(),
         go_allowance=go,
         go_plus_allowance=go_plus,
         go_estimated_requests_per_5h=go_requests,
@@ -123,6 +127,205 @@ def test_unmatched_entries_retained() -> None:
     assert beta["go_allowance"] == "$60"
     assert beta["providers"] == []
     assert beta["first_seen"] == TODAY
+
+
+def test_canonical_change_records_model_ended_and_started() -> None:
+    previous = _snapshot(
+        {
+            "deepseekv41flash": _previous_entry(
+                key="deepseekv41flash",
+                id="deepseek-v4.1-flash",
+                name="DeepSeek V4.1 Flash 1017",
+                canonical_model_id="deepseek/deepseek-v4.1-flash-1017",
+                info_url="https://example.test/1017",
+                info_checked="2026-11-01",
+                pydantic_ai_score=80.1,
+            )
+        }
+    )
+    api = _api(
+        "deepseekv41flash",
+        name="DeepSeek V4.1 Flash 1214",
+        canonical_model_id="deepseek/deepseek-v4.1-flash-1214",
+    )
+    console = _console("deepseekv41flash", "$100", "$200")
+    snapshot = merge_snapshot(
+        {"deepseekv41flash": api},
+        {"deepseekv41flash": console},
+        previous,
+        now=NOW,
+    )
+
+    started_key = "deepseekv41flash--1214"
+    assert set(snapshot["models"]) == {started_key}
+    entry = snapshot["models"][started_key]
+    assert entry["name"] == "DeepSeek V4.1 Flash 1214"
+    assert entry["go_allowance"] == "$100"
+    assert entry["first_seen"] == TODAY
+    assert entry["allowance_since"] == TODAY
+    assert entry["info_url"] is None
+    assert entry["pydantic_ai_score"] is None
+    diff = diff_snapshots(previous, snapshot)
+    assert diff.added == [started_key]
+    assert diff.removed == ["deepseekv41flash"]
+    assert diff.changed == []
+
+    next_snapshot = merge_snapshot(
+        {"deepseekv41flash": api},
+        {"deepseekv41flash": console},
+        snapshot,
+        now=datetime(2026, 11, 24, 8, 23, tzinfo=UTC),
+    )
+    assert set(next_snapshot["models"]) == {started_key}
+    assert next_snapshot["models"][started_key]["first_seen"] == TODAY
+    assert diff_snapshots(snapshot, next_snapshot).is_empty()
+
+    api_v2 = _api(
+        "deepseekv41flash",
+        name="DeepSeek V4.1 Flash 1315",
+        canonical_model_id="deepseek/deepseek-v4.1-flash-1315",
+    )
+    later_snapshot = merge_snapshot(
+        {"deepseekv41flash": api_v2},
+        {"deepseekv41flash": console},
+        next_snapshot,
+        now=datetime(2026, 11, 25, 8, 23, tzinfo=UTC),
+    )
+    second_started_key = "deepseekv41flash--1315"
+    assert set(later_snapshot["models"]) == {second_started_key}
+    bump_diff = diff_snapshots(next_snapshot, later_snapshot)
+    assert bump_diff.added == [second_started_key]
+    assert bump_diff.removed == [started_key]
+
+
+def test_name_change_keeps_identity_and_invalidates_links() -> None:
+    previous = _snapshot(
+        {
+            "alpha": _previous_entry(
+                canonical_model_id="org/alpha-1",
+                go_estimated_requests_per_5h="600",
+                go_plus_estimated_requests_per_5h="1,200",
+                info_url="https://example.test/aa",
+                info_checked="2026-11-01",
+                epoch_url="https://example.test/epoch",
+                epoch_checked="2026-11-01",
+                opencode_url="https://example.test/opencode",
+                opencode_checked="2026-11-01",
+            )
+        }
+    )
+    api = _api("alpha", name="Alpha Renamed", canonical_model_id="org/alpha-1")
+    snapshot = merge_snapshot(
+        {"alpha": api},
+        {"alpha": _console("alpha")},
+        previous,
+        now=NOW,
+    )
+
+    assert set(snapshot["models"]) == {"alpha"}
+    entry = snapshot["models"]["alpha"]
+    assert entry["name"] == "Alpha Renamed"
+    assert entry["info_url"] is None
+    assert entry["info_checked"] is None
+    assert entry["epoch_url"] is None
+    assert entry["opencode_url"] is None
+    diff = diff_snapshots(previous, snapshot)
+    assert [(change.key, change.field) for change in diff.changed] == [("alpha", "name")]
+
+
+def test_canonical_missing_id_changes_identity() -> None:
+    previous = _snapshot({"alpha": _previous_entry()})
+    console = _console("alpha")
+    api = _api("alpha", canonical_model_id="org/alpha-1")
+    snapshot = merge_snapshot({"alpha": api}, {"alpha": console}, previous, now=NOW)
+
+    started_key = "alpha--1"
+    assert set(snapshot["models"]) == {started_key}
+    assert snapshot["models"][started_key]["first_seen"] == TODAY
+    diff = diff_snapshots(previous, snapshot)
+    assert diff.added == [started_key]
+    assert diff.removed == ["alpha"]
+    assert diff.changed == []
+
+    api_without_canonical = _api("alpha", canonical_model_id=None)
+    later_snapshot = merge_snapshot(
+        {"alpha": api_without_canonical},
+        {"alpha": console},
+        snapshot,
+        now=datetime(2026, 11, 24, 8, 23, tzinfo=UTC),
+    )
+    unversioned_key = "alpha--unversioned"
+    assert set(later_snapshot["models"]) == {unversioned_key}
+    later_diff = diff_snapshots(snapshot, later_snapshot)
+    assert later_diff.added == [unversioned_key]
+    assert later_diff.removed == [started_key]
+
+
+def test_console_only_name_change_invalidates_links() -> None:
+    previous = _snapshot(
+        {
+            "alpha": _previous_entry(
+                key="alpha",
+                id="Alpha",
+                name="Alpha",
+                input_cost_per_m=None,
+                output_cost_per_m=None,
+                go_estimated_requests_per_5h="600",
+                go_plus_estimated_requests_per_5h="1,200",
+                info_url="https://example.test/aa",
+                info_checked="2026-11-01",
+                epoch_url="https://example.test/epoch",
+                epoch_checked="2026-11-01",
+                opencode_url="https://example.test/opencode",
+                opencode_checked="2026-11-01",
+            )
+        }
+    )
+    console = _console("alpha", name="Alpha Renamed")
+    snapshot = merge_snapshot({}, {"alpha": console}, previous, now=NOW)
+
+    entry = snapshot["models"]["alpha"]
+    assert entry["first_seen"] == "2026-11-01"
+    assert entry["info_url"] is None
+    assert entry["info_checked"] is None
+    assert entry["epoch_url"] is None
+    assert entry["opencode_url"] is None
+    diff = diff_snapshots(previous, snapshot)
+    assert [(change.key, change.field) for change in diff.changed] == [("alpha", "name")]
+
+
+def test_console_only_entry_keeps_identity_when_api_appears() -> None:
+    previous = _snapshot(
+        {
+            "alphakey": _previous_entry(
+                key="alphakey",
+                id="Alpha Model",
+                name="Alpha Model",
+                go_estimated_requests_per_5h="600",
+                go_plus_estimated_requests_per_5h="1,200",
+                info_url="https://example.test/aa",
+                info_checked="2026-11-01",
+                epoch_url="https://example.test/epoch",
+                epoch_checked="2026-11-01",
+                opencode_url="https://example.test/opencode",
+                opencode_checked="2026-11-01",
+            )
+        }
+    )
+    api = _api("alphakey", name="Alpha Model")
+    console = _console("alphakey", name="Alpha Model")
+    snapshot = merge_snapshot(
+        {"alphakey": api},
+        {"alphakey": console},
+        previous,
+        now=NOW,
+    )
+
+    assert set(snapshot["models"]) == {"alphakey"}
+    entry = snapshot["models"]["alphakey"]
+    assert entry["first_seen"] == "2026-11-01"
+    assert entry["info_url"] == "https://example.test/aa"
+    assert diff_snapshots(previous, snapshot).is_empty()
 
 
 def test_first_seen_preserved_and_allowance_since_resets() -> None:

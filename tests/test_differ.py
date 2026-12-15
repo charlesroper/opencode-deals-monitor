@@ -127,10 +127,26 @@ def test_badge_reorder_is_not_a_change() -> None:
     assert diff_snapshots(previous, current).is_empty()
 
 
+def test_name_and_canonical_changes_tracked() -> None:
+    previous = _snapshot({"alpha": _entry()})
+    current = _snapshot({"alpha": _entry(name="Alpha 2", canonical_model_id="org/alpha-2")})
+    changes = diff_snapshots(previous, current).changed
+    assert [(c.field, c.old, c.new) for c in changes] == [
+        ("name", "Alpha", "Alpha 2"),
+        ("canonical_model_id", None, "org/alpha-2"),
+    ]
+
+
 def test_untracked_fields_ignored() -> None:
     previous = _snapshot({"alpha": _entry()})
     current = _snapshot(
-        {"alpha": _entry(first_seen="2026-11-23", name="Alpha 2", last_changed="2026-11-23")}
+        {
+            "alpha": _entry(
+                first_seen="2026-11-23",
+                context_limit=2000,
+                last_changed="2026-11-23",
+            )
+        }
     )
     assert diff_snapshots(previous, current).is_empty()
 

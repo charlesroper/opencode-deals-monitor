@@ -26,6 +26,8 @@ FIELD_LABELS = {
     "output_cost_per_m": "Output price",
     "is_free": "Free tier",
     "badges": "Badges",
+    "name": "Name",
+    "canonical_model_id": "Canonical model ID",
 }
 
 

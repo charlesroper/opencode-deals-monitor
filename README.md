@@ -240,6 +240,13 @@ Entries join on a normalised key: the name or ID is lowercased, with
 punctuation and spaces removed. `GLM-5.3-Flash` and `glm-5.3-flash` both become
 `glm53flash`. A model found in only one source is kept.
 
+A tracked model is its provider listing plus its `canonical_model_id`. When
+that canonical version changes under the same provider listing, the previous
+model ends and the new version starts as a separate tracked model, while still
+inheriting the Console allowance from that listing. A display-name-only change
+is a tracked-field update, and invalidates cached review and OpenCode links so
+they are re-checked.
+
 Pydantic AI registry entries match on exact signals only: the model part of
 `canonical_model_id` first, then the local `id` with any `-free` or
 `-contributor` suffixes removed, then a normalised name when exactly one
