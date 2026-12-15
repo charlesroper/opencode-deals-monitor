@@ -793,18 +793,23 @@
     }
   },
   {
-    "id": "urn:opencode-deals:2026-12-15:8a39bdec92",
+    "id": "urn:opencode-deals:2026-12-15:74c6c5c485",
     "timestamp": "2026-12-15T05:18:20Z",
-    "title": "1 model started",
+    "title": "2 models started, 1 model ended",
     "added": [
+      "deepseekv41flash--1214",
       "deepseekv41flashfast"
     ],
     "changed": [],
-    "removed": [],
+    "removed": [
+      "deepseekv41flash"
+    ],
     "degraded": false,
     "note": "",
     "names": {
-      "deepseekv41flashfast": "DeepSeek V4.1 Flash Fast"
+      "deepseekv41flash--1214": "DeepSeek V4.1 Flash 1214",
+      "deepseekv41flashfast": "DeepSeek V4.1 Flash Fast",
+      "deepseekv41flash": "DeepSeek V4.1 Flash 1017"
     }
   }
 ]
