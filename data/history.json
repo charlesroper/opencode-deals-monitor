@@ -791,5 +791,20 @@
     "names": {
       "seaglassalphafree": "Seaglass Alpha Free"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-15:8a39bdec92",
+    "timestamp": "2026-12-15T05:18:20Z",
+    "title": "1 model started",
+    "added": [
+      "deepseekv41flashfast"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "deepseekv41flashfast": "DeepSeek V4.1 Flash Fast"
+    }
   }
 ]

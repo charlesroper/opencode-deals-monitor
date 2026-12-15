@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T16:59:38Z",
-  "console_html_verified_at": "2026-12-12T16:59:38Z",
+  "updated_at": "2026-12-15T05:18:20Z",
+  "console_html_verified_at": "2026-12-15T05:18:20Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -830,8 +830,8 @@
     "deepseekv41flash": {
       "key": "deepseekv41flash",
       "id": "deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
       "providers": [
         "opencode-go",
         "opencode"
@@ -857,10 +857,44 @@
       "epoch_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1017",
       "opencode_checked": "2026-11-22",
-      "pydantic_ai_score": 80.1,
-      "pydantic_ai_combined_score": 67.0,
-      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1017/",
-      "pydantic_ai_checked": "2026-12-12"
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 76.3,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1214/",
+      "pydantic_ai_checked": "2026-12-15"
+    },
+    "deepseekv41flashfast": {
+      "key": "deepseekv41flashfast",
+      "id": "deepseek-v4.1-flash-fast",
+      "name": "DeepSeek V4.1 Flash Fast",
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 384000,
+      "input_cost_per_m": 0.6,
+      "output_cost_per_m": 2.4,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-15",
+      "allowance_since": null,
+      "last_changed": "2026-12-15",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-15",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-15",
+      "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-1-flash-1214",
+      "opencode_checked": "2026-12-15",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 76.3,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1214/",
+      "pydantic_ai_checked": "2026-12-15"
     },
     "deepseekv41flashfree": {
       "key": "deepseekv41flashfree",
