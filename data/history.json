@@ -910,5 +910,76 @@
     "names": {
       "deepseekv41flashfast": "DeepSeek V4.1 Flash 1214 Fast"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-16:2d739365aa",
+    "timestamp": "2026-12-16T18:58:47Z",
+    "title": "1 model started, 8 changes",
+    "added": [
+      "museember11"
+    ],
+    "changed": [
+      {
+        "key": "museember11free",
+        "field": "go_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "museember11free",
+        "field": "go_plus_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "museember11free",
+        "field": "go_estimated_requests_per_5h",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "museember11free",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "museember11free",
+        "field": "is_deprecated",
+        "old": false,
+        "new": true
+      },
+      {
+        "key": "museember11free",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited regions",
+          "Limited time"
+        ],
+        "new": []
+      },
+      {
+        "key": "musespark12contributor",
+        "field": "is_deprecated",
+        "old": false,
+        "new": true
+      },
+      {
+        "key": "musespark13contributor",
+        "field": "is_deprecated",
+        "old": false,
+        "new": true
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "museember11": "Muse Ember 1.1",
+      "museember11free": "Muse Ember 1.1 Free",
+      "musespark12contributor": "Muse Spark 1.2 Contributor",
+      "musespark13contributor": "Muse Spark 1.3 Contributor"
+    }
   }
 ]
