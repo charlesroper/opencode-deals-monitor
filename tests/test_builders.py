@@ -275,9 +275,10 @@ def test_page_structure_and_accessibility() -> None:
     page = build_page(_snapshot(alpha=_entry()), [_history()], settings)
     assert '<link rel="alternate" type="application/atom+xml"' in page
     assert (
-        '<span class="linkIcon linkIcon--feed"\n'
-        'aria-hidden="true"></span><a href="feed.xml">Atom feed</a>'
+        '<a href="feed.xml"><span\n'
+        'class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a>'
     ) in page
+    assert "Atom feed</a>" not in page
     assert "__ICON_FEED__" not in page
     assert '<a class="skipLink" href="#main-content">Skip to main content</a>' in page
     assert '<main id="main-content" class="page-main">' in page
@@ -2446,7 +2447,9 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     assert "pageHeader-meta--version" in header_meta[1].get("class", [])
     assert f"Version {pkg_ver}+abcdef1" in header_meta[1].get_text(" ", strip=True)
     assert "pageHeader-meta--subscribe" in header_meta[2].get("class", [])
-    assert "Subscribe:" in header_meta[2].get_text()
+    subscribe_link = header_meta[2].find("a", href="feed.xml")
+    assert subscribe_link is not None
+    assert subscribe_link.get_text(strip=True) == "Subscribe"
     assert f"{pkg_ver}+abcdef1" not in footer.get_text()
 
     scores_link = footer.find("a", href=_PAGESPEED_URL)

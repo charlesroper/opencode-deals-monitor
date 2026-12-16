@@ -2756,9 +2756,8 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <time datetime="{_esc(updated)}">{_esc(updated_human)}</time></p>
 <p class="pageHeader-meta pageHeader-meta--version">Version
 <span>{_esc(_source_version())}</span></p>
-<p class="pageHeader-meta pageHeader-meta--subscribe">Subscribe:
-<span class="linkIcon linkIcon--feed"
-aria-hidden="true"></span><a href="feed.xml">Atom feed</a></p>
+<p class="pageHeader-meta pageHeader-meta--subscribe"><a href="feed.xml"><span
+class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a></p>
 </header>
 <main id="main-content" class="page-main">
 {_banner(snapshot)}
