@@ -1,6 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+staged=$(git diff --cached --name-only)
+has_data=false
+has_other=false
+while IFS= read -r path; do
+  if [ -z "$path" ]; then
+    continue
+  fi
+  case "$path" in
+    data/*) has_data=true ;;
+    *) has_other=true ;;
+  esac
+done <<< "$staged"
+if [ "$has_data" = true ] && [ "$has_other" = true ]; then
+  echo "error: commit data/ changes separately from code, docs, and tests" >&2
+  exit 1
+fi
+
 uv run ruff check .
 uv run ruff format --check .
 uv run ty check
