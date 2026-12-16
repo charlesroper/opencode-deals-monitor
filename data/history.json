@@ -884,5 +884,31 @@
       "deepseekv41flashfree": "DeepSeek V4.1 Flash Free",
       "deepseekv41flashultrafast": "DeepSeek V4.1 Flash Ultra Fast"
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-16:5a992671b2",
+    "timestamp": "2026-12-16T00:29:50Z",
+    "title": "2 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "deepseekv41flashfast",
+        "field": "input_cost_per_m",
+        "old": 0.6,
+        "new": 0.3
+      },
+      {
+        "key": "deepseekv41flashfast",
+        "field": "output_cost_per_m",
+        "old": 2.4,
+        "new": 1.2
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "deepseekv41flashfast": "DeepSeek V4.1 Flash 1214 Fast"
+    }
   }
 ]
