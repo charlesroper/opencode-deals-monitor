@@ -12,7 +12,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-from .atom_builder import build_feed, entry_id, format_diff_title
+from .atom_builder import build_feed, entry_id, format_diff_title, starting_values_for_model
 from .config import Settings
 from .console_html import parse_console_html
 from .differ import diff_snapshots, has_missing_tracked_fields, trend_for_changes
@@ -91,6 +91,7 @@ def _history_entry(
             degraded=snapshot["console_html_degraded"],
             note=f"Baseline snapshot: {promo_count} models have an active promo or free tier.",
             names={},
+            starting_values={},
         )
     return HistoryEntry(
         id=entry_id(timestamp, diff.added, [asdict(c) for c in diff.changed], diff.removed),
@@ -102,6 +103,11 @@ def _history_entry(
         degraded=snapshot["console_html_degraded"],
         note="",
         names=dict(names or {}),
+        starting_values={
+            key: starting_values_for_model(snapshot["models"][key])
+            for key in diff.added
+            if key in snapshot["models"]
+        },
     )
 
 
@@ -253,7 +259,7 @@ def _sitemap_xml(snapshot: Snapshot, settings: Settings) -> str:
 
 def _publish_outputs(snapshot: Snapshot, history: list[HistoryEntry], settings: Settings) -> None:
     """Write all static public outputs atomically."""
-    write_text_atomic(settings.feed_path, build_feed(history, settings))
+    write_text_atomic(settings.feed_path, build_feed(history, settings, snapshot["models"]))
     write_text_atomic(settings.html_path, build_page(snapshot, history, settings))
     settings.icon_path.write_bytes(SITE_ICON_PNG)
     for name in FONT_FILES:

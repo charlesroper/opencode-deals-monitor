@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 from urllib.parse import quote_plus
 
 ESTIMATED_REQUEST_FIELDS = (
@@ -207,3 +207,6 @@ class HistoryEntry(TypedDict):
     degraded: bool
     note: str
     names: dict[str, str]
+    # Starting tracked-field values per started model key. Absent on entries
+    # recorded before this was stored; renderers fall back to current values.
+    starting_values: NotRequired[dict[str, dict[str, Any]]]

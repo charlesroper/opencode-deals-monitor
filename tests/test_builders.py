@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id, format_diff_title
-from opencode_monitor.cli import main
+from opencode_monitor.cli import _history_entry, main
 from opencode_monitor.config import Settings
 from opencode_monitor.html_builder import (
     _PAGESPEED_URL,
@@ -20,7 +20,7 @@ from opencode_monitor.html_builder import (
     FONT_FILES,
     build_page,
 )
-from opencode_monitor.models import HistoryEntry, ModelEntry, Snapshot
+from opencode_monitor.models import DiffResult, HistoryEntry, ModelEntry, Snapshot
 from opencode_monitor.pydantic_ai_registry import PydanticAIError, PydanticAIModel
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -175,6 +175,88 @@ def test_estimated_request_change_is_readable_in_feed_and_page() -> None:
     text = soup.select_one(".changesLog").get_text(" ", strip=True)
     assert "Go estimated requests / 5 hr from 600 to 900" in text
     assert "Go Plus estimated requests / 5 hr from 1,200 to 1,000" in text
+
+
+def test_started_model_shows_stored_starting_values_in_feed_and_page() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-starting-stored"))
+    history = [
+        _history(
+            added=["alpha"],
+            names={"alpha": "Alpha"},
+            starting_values={
+                "alpha": {
+                    "go_allowance": "$99",
+                    "go_plus_allowance": "$198",
+                    "go_estimated_requests_per_5h": "900",
+                    "go_plus_estimated_requests_per_5h": "1,800",
+                    "input_cost_per_m": 1.5,
+                    "output_cost_per_m": 2.5,
+                    "is_free": False,
+                    "is_deprecated": False,
+                    "badges": ["New"],
+                }
+            },
+        )
+    ]
+    # Stored values win over the snapshot's current values ($60 here).
+    root = ET.fromstring(build_feed(history, settings))
+    content = root.find(f"{ATOM}entry/{ATOM}content")
+    assert content is not None
+    assert "Go allowance: $99" in (content.text or "")
+    assert "Badges: New" in (content.text or "")
+
+    soup = BeautifulSoup(build_page(_snapshot(alpha=_entry()), history, settings), "html.parser")
+    text = soup.select_one(".changesLog").get_text(" ", strip=True)
+    assert "Go allowance: $99" in text
+    assert "Go Plus allowance: $198" in text
+    assert "Go estimated requests / 5 hr: 900" in text
+    assert "Go Plus estimated requests / 5 hr: 1,800" in text
+    assert "Input price: $1.50/M" in text
+    assert "Output price: $2.50/M" in text
+    assert "Free tier: no" in text
+    assert "Deprecated: no" in text
+    assert "False" not in text
+    assert "Deprecated: no" in (content.text or "")
+
+
+def test_started_model_falls_back_to_current_values() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-starting-fallback"))
+    history = [_history(added=["alpha"], names={"alpha": "Alpha"})]
+    alpha = _entry()
+    soup = BeautifulSoup(build_page(_snapshot(alpha=alpha), history, settings), "html.parser")
+    text = soup.select_one(".changesLog").get_text(" ", strip=True)
+    assert "Go allowance: $60" in text
+
+    root = ET.fromstring(build_feed(history, settings, {"alpha": alpha}))
+    content = root.find(f"{ATOM}entry/{ATOM}content")
+    assert content is not None
+    assert "Go allowance: $60" in (content.text or "")
+
+    # No stored values and the model is no longer tracked: name only.
+    soup = BeautifulSoup(build_page(_snapshot(), history, settings), "html.parser")
+    text = soup.select_one(".changesLog").get_text(" ", strip=True)
+    assert "Alpha" in text
+    assert "Go allowance: $60" not in text
+
+
+def test_history_entry_stores_starting_values_for_started_models() -> None:
+    entry = _history_entry(
+        _snapshot(alpha=_entry()),
+        DiffResult(added=["alpha"]),
+        "2026-11-23T08:23:00Z",
+        first_run=False,
+        names={"alpha": "Alpha"},
+    )
+    starting = entry["starting_values"]["alpha"]
+    assert starting["go_allowance"] == "$60"
+    assert starting["go_plus_allowance"] == "$120"
+    assert starting["badges"] == ["New"]
+    assert "name" not in starting
+    assert "canonical_model_id" not in starting
 
 
 def test_degraded_feed_note_names_refresh_failure() -> None:
@@ -1686,6 +1768,8 @@ def test_recent_changes_is_readable_anchored_and_newest_first() -> None:
     recent_changes_text = soup.select_one(".changesLog").get_text(" ", strip=True)
     assert "go_allowance" not in recent_changes_text
     assert "['" not in recent_changes_text
+    assert "False" not in recent_changes_text
+    assert "True" not in recent_changes_text
     # Each entry is linkable, and the permalink points at itself.
     permalink = newest.select_one(".changesLog-permalink")
     assert permalink["href"] == "#chg-2026-11-23-abc123"
@@ -1817,10 +1901,12 @@ def test_feed_groups_changed_models_with_coloured_markers() -> None:
     soup = BeautifulSoup(content, "html.parser")
     headings = soup.find_all("h4")
     assert [h.get_text(" ", strip=True) for h in headings] == [
+        "▲ Newbie",
         "▲ Up Model",
         "▼ Down Model",
         "Mixed Model",
     ]
+    headings = headings[1:]  # Changed groups; Newbie has no values to list.
     assert headings[0].find("span", style="color:#009e73") is not None
     assert headings[1].find("span", style="color:#d55e00") is not None
     assert headings[2].find("span") is None
@@ -1833,7 +1919,7 @@ def test_feed_groups_changed_models_with_coloured_markers() -> None:
         "Input price from $1.00/M to $2.00/M",
     ]
     all_uls = soup.find_all("ul")
-    assert all_uls[0].find("span", style="color:#009e73").get_text() == "▲"
+    assert headings[0].find("span", style="color:#009e73").get_text() == "▲"
     assert all_uls[-1].find("span", style="color:#d55e00").get_text() == "▼"
 
 
@@ -1926,7 +2012,11 @@ def test_recent_changes_started_and_ended_markers() -> None:
     page = build_page(_snapshot(), history, settings)
     soup = BeautifulSoup(page, "html.parser")
     items = soup.select(".changesLog-items li")
-    started = next(item for item in items if "Newbie" in item.get_text())
+    started = next(
+        item
+        for item in soup.select(".changesLog-modelGroup .changesLog-model")
+        if "Newbie" in item.get_text()
+    )
     ended = next(item for item in items if "Leaver" in item.get_text())
     assert "▲" in started.get_text() and "Better:" in started.get_text()
     assert "▼" in ended.get_text() and "Worse:" in ended.get_text()

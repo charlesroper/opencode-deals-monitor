@@ -39,8 +39,10 @@ from .atom_builder import (
     degraded_refresh_sentence,
     entry_anchor,
     format_change_text,
+    format_starting_lines,
     format_timestamp,
     group_changes_by_model,
+    resolve_starting_values,
 )
 from .config import Settings
 from .models import (
@@ -2608,15 +2610,26 @@ def _changes_log(history: list[HistoryEntry], models: dict[str, ModelEntry]) -> 
         if entry.get("note"):
             details.append(f'<p class="changesLog-note">{_esc(entry["note"])}</p>')
         if entry["added"]:
-            starting = "".join(
-                f'<li class="changesLog-item">{_change_marker(1)}'
-                f'<span class="changesLog-text">{_esc(label(key))}</span></li>'
-                for key in entry["added"]
-            )
-            details.append(
-                f'<p class="changesLog-label">Starting</p>'
-                f'<ul class="changesLog-items">{starting}</ul>'
-            )
+            groups: list[str] = []
+            for key in entry["added"]:
+                values = resolve_starting_values(entry, key, models)
+                items_html = (
+                    '<ul class="changesLog-modelItems">'
+                    + "".join(
+                        f'<li class="changesLog-modelItem">{_esc(line)}</li>'
+                        for line in format_starting_lines(values)
+                    )
+                    + "</ul>"
+                    if values
+                    else ""
+                )
+                groups.append(
+                    f'<div class="changesLog-modelGroup">'
+                    f'<h4 class="changesLog-model">{_change_marker(1)}'
+                    f'<span class="changesLog-text">{_esc(label(key))}</span></h4>'
+                    f"{items_html}</div>"
+                )
+            details.append(f'<p class="changesLog-label">Starting</p>{"".join(groups)}')
         if entry["changed"]:
             groups: list[str] = []
             for key, trend, group in group_changes_by_model(entry["changed"]):

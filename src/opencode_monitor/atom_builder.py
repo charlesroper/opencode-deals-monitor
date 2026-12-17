@@ -10,7 +10,7 @@ from typing import Any
 
 from .config import Settings
 from .differ import trend_for_changes
-from .models import Change, HistoryEntry, brave_ai_url
+from .models import ESTIMATED_REQUEST_FIELDS, Change, HistoryEntry, ModelEntry, brave_ai_url
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 
@@ -25,10 +25,24 @@ FIELD_LABELS = {
     "input_cost_per_m": "Input price",
     "output_cost_per_m": "Output price",
     "is_free": "Free tier",
+    "is_deprecated": "Deprecated",
     "badges": "Badges",
     "name": "Name",
     "canonical_model_id": "Canonical model ID",
 }
+
+# User-facing tracked fields shown when a model starts. Name is the heading
+# and canonical model ID is not a deal fact, so both are excluded.
+STARTING_FIELDS = (
+    "go_allowance",
+    "go_plus_allowance",
+    *ESTIMATED_REQUEST_FIELDS,
+    "input_cost_per_m",
+    "output_cost_per_m",
+    "is_free",
+    "is_deprecated",
+    "badges",
+)
 
 
 def entry_id(timestamp: str, added: list[str], changed: list[Any], removed: list[str]) -> str:
@@ -68,7 +82,7 @@ def format_value(field: str, value: Any) -> str:
     if field == "badges":
         items = [str(item) for item in value] if isinstance(value, list) else [str(value)]
         return ", ".join(items) if items else "none"
-    if field == "is_free":
+    if field in {"is_free", "is_deprecated"}:
         return "yes" if value else "no"
     if field in {"input_cost_per_m", "output_cost_per_m"}:
         return f"${value:.2f}/M" if isinstance(value, (int, float)) else str(value)
@@ -143,6 +157,38 @@ def format_change_text(change: dict[str, Any]) -> str:
     )
 
 
+def starting_values_for_model(model: ModelEntry) -> dict[str, Any]:
+    """Starting tracked-field values for one model, badges copied."""
+    values: dict[str, Any] = {}
+    for field in STARTING_FIELDS:
+        if field in model:
+            value = model[field]
+            values[field] = list(value) if isinstance(value, list) else value
+    return values
+
+
+def resolve_starting_values(
+    entry: HistoryEntry,
+    key: str,
+    models: dict[str, ModelEntry] | None = None,
+) -> dict[str, Any] | None:
+    """Stored starting values, else current snapshot values, else ``None``."""
+    stored = (entry.get("starting_values") or {}).get(key)
+    if stored is not None:
+        return {field: stored[field] for field in STARTING_FIELDS if field in stored}
+    model = (models or {}).get(key)
+    return starting_values_for_model(model) if model is not None else None
+
+
+def format_starting_lines(values: dict[str, Any]) -> list[str]:
+    """One ``Label: value`` line per starting field present."""
+    return [
+        f"{field_label(field)}: {format_value(field, values[field])}"
+        for field in STARTING_FIELDS
+        if field in values
+    ]
+
+
 def group_changes_by_model(
     changed: list[dict[str, Any]],
 ) -> list[tuple[str, str | None, list[dict[str, Any]]]]:
@@ -172,7 +218,7 @@ def _atom_marker(trend: str | None) -> str:
     return ""
 
 
-def _entry_content_html(entry: HistoryEntry) -> str:
+def _entry_content_html(entry: HistoryEntry, models: dict[str, ModelEntry] | None = None) -> str:
     names = entry.get("names") or {}
     affected_keys = list(
         dict.fromkeys(
@@ -188,12 +234,13 @@ def _entry_content_html(entry: HistoryEntry) -> str:
         lines.append(f"<p>{_escape(entry['note'])}</p>")
     if entry["added"]:
         lines.append("<p>Starting:</p>")
-        lines.append("<ul>")
-        lines.extend(
-            f"<li>{_atom_marker('up')}{_escape(_model_name(names, key))}</li>"
-            for key in entry["added"]
-        )
-        lines.append("</ul>")
+        for key in entry["added"]:
+            lines.append(f"<h4>{_atom_marker('up')}{_escape(_model_name(names, key))}</h4>")
+            values = resolve_starting_values(entry, key, models)
+            if values:
+                lines.append("<ul>")
+                lines.extend(f"<li>{_escape(line)}</li>" for line in format_starting_lines(values))
+                lines.append("</ul>")
     if entry["changed"]:
         lines.append("<p>Changed:</p>")
         for key, trend, group in group_changes_by_model(entry["changed"]):
@@ -225,7 +272,11 @@ def _entry_content_html(entry: HistoryEntry) -> str:
     return "\n".join(lines) or "<p>No changes.</p>"
 
 
-def build_feed(entries: list[HistoryEntry], settings: Settings) -> str:
+def build_feed(
+    entries: list[HistoryEntry],
+    settings: Settings,
+    models: dict[str, ModelEntry] | None = None,
+) -> str:
     """Render up to the latest history entries as an Atom 1.0 document."""
     feed = ET.Element("feed", {"xmlns": ATOM_NS})
     base = settings.base_url
@@ -263,7 +314,7 @@ def build_feed(entries: list[HistoryEntry], settings: Settings) -> str:
             },
         )
         content = ET.SubElement(element, "content", {"type": "html"})
-        content.text = _entry_content_html(entry)
+        content.text = _entry_content_html(entry, models)
 
     ET.indent(feed)
     return ET.tostring(feed, encoding="utf-8", xml_declaration=True).decode("utf-8")
