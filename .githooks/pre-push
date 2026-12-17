@@ -5,4 +5,6 @@ uv run pytest -q
 
 if command -v node >/dev/null 2>&1 && [ -f "$HOME/.config/agent/browsers.json" ]; then
   node tests/browser_ui_check.mjs
+else
+  echo "warning: tests/browser_ui_check.mjs skipped (needs node and ~/.config/agent/browsers.json); run it manually before pushing HTML/CSS/JS changes." >&2
 fi
