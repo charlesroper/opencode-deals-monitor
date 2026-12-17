@@ -195,15 +195,19 @@ try {
     const logScale = await allDisclosure.locator('.modelTable').evaluate((table) => {
       const max = Number.parseFloat(getComputedStyle(table).getPropertyValue('--request-max'));
       const min = Number.parseFloat(getComputedStyle(table).getPropertyValue('--request-min'));
+      // Hidden rows (e.g. Not in Go while the Go filter is unchecked) have
+      // no rendered width; only measure bars that are actually laid out.
       const deviations = Array.from(
         table.querySelectorAll('.requestBars-fill:not(.requestBars-fill--unlimited)'),
-      ).map((fill) => {
-        const value = Number.parseFloat(fill.style.getPropertyValue('--request-value'));
-        const track = fill.parentElement.clientWidth;
-        const actual = fill.getBoundingClientRect().width / track;
-        const expected = Math.log(1 + value / min) / Math.log(1 + max / min);
-        return Math.abs(actual - expected);
-      });
+      )
+        .filter((fill) => fill.parentElement.clientWidth > 0)
+        .map((fill) => {
+          const value = Number.parseFloat(fill.style.getPropertyValue('--request-value'));
+          const track = fill.parentElement.clientWidth;
+          const actual = fill.getBoundingClientRect().width / track;
+          const expected = Math.log(1 + value / min) / Math.log(1 + max / min);
+          return Math.abs(actual - expected);
+        });
       return { min, max, count: deviations.length, worst: Math.max(...deviations) };
     });
     assert.ok(logScale.count > 0 && Number.isFinite(logScale.min) && Number.isFinite(logScale.max), `Request bar scale metadata missing: ${JSON.stringify(logScale)}`);
@@ -814,10 +818,12 @@ try {
         requestAnimationFrame(() => requestAnimationFrame(resolve));
       }));
       const metrics = await page.evaluate(() => {
+        // Hidden rows (Not in Go while the Go filter is unchecked) measure
+        // 0px wide; only laid-out tracks count toward the shared width.
         const widths = Array.from(
           document.querySelectorAll('.requestBars-track'),
           (track) => track.getBoundingClientRect().width,
-        );
+        ).filter((width) => width > 0);
         const th = document.querySelector('th[data-sort-id="estimated-requests"]');
         const center = (element) => {
           const rect = element.getBoundingClientRect();
