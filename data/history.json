@@ -1,15 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-22:df8e31284b",
-    "timestamp": "2026-11-22T15:18:16Z",
-    "title": "Monitoring started: 162 models tracked",
-    "added": [],
-    "changed": [],
-    "removed": [],
-    "degraded": false,
-    "note": "Baseline snapshot: 58 models have an active promo or free tier."
-  },
-  {
     "id": "urn:opencode-deals:2026-11-22:b31f33a6fa",
     "timestamp": "2026-11-22T15:37:44Z",
     "title": "1 model started",
@@ -1002,5 +992,33 @@
       "tidepoolalphafree": "Tidepool Alpha Free"
     },
     "starting_values": {}
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-18:02462e0fa5",
+    "timestamp": "2026-12-18T23:45:10Z",
+    "title": "1 model started",
+    "added": [
+      "geminihelium"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "geminihelium": "Gemini Helium"
+    },
+    "starting_values": {
+      "geminihelium": {
+        "go_allowance": null,
+        "go_plus_allowance": null,
+        "go_estimated_requests_per_5h": null,
+        "go_plus_estimated_requests_per_5h": null,
+        "input_cost_per_m": 1.5,
+        "output_cost_per_m": 7.5,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": []
+      }
+    }
   }
 ]

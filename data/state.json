@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T08:25:23Z",
-  "console_html_verified_at": "2026-12-18T08:25:23Z",
+  "updated_at": "2026-12-18T23:45:10Z",
+  "console_html_verified_at": "2026-12-18T23:45:10Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -1682,6 +1682,40 @@
       "pydantic_ai_combined_score": 89.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-neon/",
       "pydantic_ai_checked": "2026-12-10"
+    },
+    "geminihelium": {
+      "key": "geminihelium",
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "canonical_model_id": "google/gemini-helium",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1048576,
+      "output_limit": 65536,
+      "input_cost_per_m": 1.5,
+      "output_cost_per_m": 7.5,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-18",
+      "allowance_since": null,
+      "last_changed": "2026-12-18",
+      "last_trend": "up",
+      "info_url": "https://artificialanalysis.ai/models/gemini-helium",
+      "info_checked": "2026-12-18",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-18",
+      "opencode_url": "https://opencode.ai/data/google/gemini-helium",
+      "opencode_checked": "2026-12-18",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": null,
+      "pydantic_ai_url": null,
+      "pydantic_ai_checked": null
     },
     "glm46": {
       "key": "glm46",
@@ -4904,7 +4938,8 @@
       "name": "Muse Ember 1.1",
       "canonical_model_id": "meta/muse-ember-1.1",
       "providers": [
-        "opencode-go"
+        "opencode-go",
+        "opencode"
       ],
       "context_limit": 1048576,
       "output_limit": 270000,
