@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T18:58:47Z",
-  "console_html_verified_at": "2026-12-16T18:58:47Z",
+  "updated_at": "2026-12-18T08:25:23Z",
+  "console_html_verified_at": "2026-12-18T08:25:23Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -3433,7 +3433,7 @@
       "providers": [
         "opencode-go"
       ],
-      "context_limit": 262144,
+      "context_limit": 1048576,
       "output_limit": 131072,
       "input_cost_per_m": 0,
       "output_cost_per_m": 0,
@@ -6057,11 +6057,11 @@
       "go_plus_estimated_requests_per_5h": null,
       "badges": [],
       "is_free": true,
-      "is_deprecated": false,
+      "is_deprecated": true,
       "first_seen": "2026-11-22",
       "allowance_since": null,
-      "last_changed": "2026-11-22",
-      "last_trend": null,
+      "last_changed": "2026-12-18",
+      "last_trend": "down",
       "info_url": null,
       "info_checked": "2026-11-22",
       "epoch_url": null,
