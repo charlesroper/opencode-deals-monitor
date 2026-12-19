@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T23:45:10Z",
-  "console_html_verified_at": "2026-12-18T23:45:10Z",
+  "updated_at": "2026-12-19T08:01:47Z",
+  "console_html_verified_at": "2026-12-19T08:01:47Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -1957,6 +1957,40 @@
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3/",
       "pydantic_ai_checked": "2026-12-10"
     },
+    "glm53fast": {
+      "key": "glm53fast",
+      "id": "glm-5.3-fast",
+      "name": "GLM-5.3 Fast",
+      "canonical_model_id": "zhipuai/glm-5.3",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 131072,
+      "input_cost_per_m": 2.8,
+      "output_cost_per_m": 8.8,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-19",
+      "allowance_since": null,
+      "last_changed": "2026-12-19",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-19",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-19",
+      "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3",
+      "opencode_checked": "2026-12-19",
+      "pydantic_ai_score": 74.5,
+      "pydantic_ai_combined_score": 56.5,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3/",
+      "pydantic_ai_checked": "2026-12-19"
+    },
     "glm53flash": {
       "key": "glm53flash",
       "id": "glm-5.3-flash",
@@ -3802,6 +3836,40 @@
       "pydantic_ai_combined_score": 76.2,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3.1-pro/",
       "pydantic_ai_checked": "2026-12-10"
+    },
+    "kimik31profast": {
+      "key": "kimik31profast",
+      "id": "kimi-k3.1-pro-fast",
+      "name": "Kimi K3.1 Pro Fast",
+      "canonical_model_id": "moonshotai/kimi-k3.1-pro",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1048576,
+      "output_limit": 1048576,
+      "input_cost_per_m": 4,
+      "output_cost_per_m": 20,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-19",
+      "allowance_since": null,
+      "last_changed": "2026-12-19",
+      "last_trend": "up",
+      "info_url": null,
+      "info_checked": "2026-12-19",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-19",
+      "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k3-1-pro",
+      "opencode_checked": "2026-12-19",
+      "pydantic_ai_score": 78.5,
+      "pydantic_ai_combined_score": 76.2,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3.1-pro/",
+      "pydantic_ai_checked": "2026-12-19"
     },
     "lagunas21free": {
       "key": "lagunas21free",

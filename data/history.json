@@ -1,17 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-22:b31f33a6fa",
-    "timestamp": "2026-11-22T15:37:44Z",
-    "title": "1 model started",
-    "added": [
-      "longcat25"
-    ],
-    "changed": [],
-    "removed": [],
-    "degraded": false,
-    "note": ""
-  },
-  {
     "id": "urn:opencode-deals:2026-11-22:66b69fdeb0",
     "timestamp": "2026-11-22T15:56:59Z",
     "title": "8 changes",
@@ -1015,6 +1003,47 @@
         "go_plus_estimated_requests_per_5h": null,
         "input_cost_per_m": 1.5,
         "output_cost_per_m": 7.5,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": []
+      }
+    }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-19:8401e9cd82",
+    "timestamp": "2026-12-19T08:01:47Z",
+    "title": "2 models started",
+    "added": [
+      "glm53fast",
+      "kimik31profast"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "glm53fast": "GLM-5.3 Fast",
+      "kimik31profast": "Kimi K3.1 Pro Fast"
+    },
+    "starting_values": {
+      "glm53fast": {
+        "go_allowance": null,
+        "go_plus_allowance": null,
+        "go_estimated_requests_per_5h": null,
+        "go_plus_estimated_requests_per_5h": null,
+        "input_cost_per_m": 2.8,
+        "output_cost_per_m": 8.8,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": []
+      },
+      "kimik31profast": {
+        "go_allowance": null,
+        "go_plus_allowance": null,
+        "go_estimated_requests_per_5h": null,
+        "go_plus_estimated_requests_per_5h": null,
+        "input_cost_per_m": 4,
+        "output_cost_per_m": 20,
         "is_free": false,
         "is_deprecated": false,
         "badges": []
