@@ -157,6 +157,9 @@ class ModelEntry(TypedDict):
     pydantic_ai_combined_score: float | None
     pydantic_ai_url: str | None
     pydantic_ai_checked: str | None
+    arena_rating: float | None
+    arena_url: str | None
+    arena_checked: str | None
 
 
 def is_go_provider_model(entry: ModelEntry) -> bool:

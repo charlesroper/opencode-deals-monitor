@@ -12,6 +12,13 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from .arena import (
+    ArenaError,
+    arena_score_collapse,
+    enrich_arena_snapshot,
+    fetch_arena_models,
+    fetch_arena_sitemap,
+)
 from .atom_builder import build_feed, entry_id, format_diff_title, starting_values_for_model
 from .config import Settings
 from .console_html import parse_console_html
@@ -123,6 +130,7 @@ def _append_step_summary(
     first_run: bool,
     settings: Settings,
     pydantic_ai_changed: bool = False,
+    arena_changed: bool = False,
 ) -> None:
     path = _step_summary_path()
     if path is None:
@@ -148,6 +156,8 @@ def _append_step_summary(
     ]
     if pydantic_ai_changed:
         lines.append("- Pydantic AI registry scores refreshed")
+    if arena_changed:
+        lines.append("- Arena ratings refreshed")
     if not diff.is_empty():
         lines.append(f"- {_diff_title(diff)}")
         for label, items in (("Starting", diff.added), ("Ended", diff.removed)):
@@ -352,6 +362,9 @@ def main(argv: list[str] | None = None) -> int:
     pydantic_ai_schema_gap = previous is not None and any(
         "pydantic_ai_score" not in entry for entry in previous["models"].values()
     )
+    arena_schema_gap = previous is not None and any(
+        "arena_rating" not in entry for entry in previous["models"].values()
+    )
 
     snapshot = merge_snapshot(
         api_models,
@@ -389,6 +402,33 @@ def main(argv: list[str] | None = None) -> int:
                     snapshot, pydantic_ai_models, today
                 )
 
+    # Arena scores and links are independently cache-safe: failure keeps the
+    # previous snapshot values, and a sitemap failure only drops per-model links.
+    arena_changed = False
+    if not args.dry_run:
+        try:
+            with make_client() as client:
+                arena_models = fetch_arena_models(
+                    client=client,
+                    tree_url=settings.arena_dataset_tree_url,
+                    resolve_url=settings.arena_dataset_resolve_url,
+                )
+                try:
+                    arena_sitemap = fetch_arena_sitemap(
+                        client=client, url=settings.arena_sitemap_url
+                    )
+                except (FetchError, ArenaError) as exc:
+                    print(f"warning: Arena sitemap fetch failed: {exc}", file=sys.stderr)
+                    arena_sitemap = []
+        except (FetchError, ArenaError) as exc:
+            print(f"warning: Arena fetch failed: {exc}", file=sys.stderr)
+        else:
+            warning = arena_score_collapse(snapshot, arena_models)
+            if warning is not None:
+                print(f"warning: {warning}", file=sys.stderr)
+            else:
+                arena_changed = enrich_arena_snapshot(snapshot, arena_models, arena_sitemap, today)
+
     diff = DiffResult() if first_run else diff_snapshots(previous, snapshot)
     tracked_field_gap = previous is not None and has_missing_tracked_fields(previous)
 
@@ -423,6 +463,8 @@ def main(argv: list[str] | None = None) -> int:
         and not degraded_flip
         and not pydantic_ai_changed
         and not pydantic_ai_schema_gap
+        and not arena_changed
+        and not arena_schema_gap
     )
     if quiet and not args.force:
         if args.dry_run:
@@ -446,6 +488,8 @@ def main(argv: list[str] | None = None) -> int:
         or degraded_flip
         or pydantic_ai_changed
         or pydantic_ai_schema_gap
+        or arena_changed
+        or arena_schema_gap
     )
     should_check_links = not args.no_link_check and (write_state or args.force)
     if should_check_links and _refresh_model_links(snapshot, today):
@@ -476,6 +520,7 @@ def main(argv: list[str] | None = None) -> int:
         first_run=first_run,
         settings=settings,
         pydantic_ai_changed=pydantic_ai_changed,
+        arena_changed=arena_changed,
     )
 
     if first_run:
@@ -485,8 +530,13 @@ def main(argv: list[str] | None = None) -> int:
             f"{promo_count} with an active promo or free tier."
         )
     elif diff.is_empty():
+        refreshed = []
         if pydantic_ai_changed:
-            print("Rebuilt public outputs; Pydantic AI registry scores refreshed.")
+            refreshed.append("Pydantic AI registry scores")
+        if arena_changed:
+            refreshed.append("Arena ratings")
+        if refreshed:
+            print(f"Rebuilt public outputs; {' and '.join(refreshed)} refreshed.")
         else:
             print("Rebuilt public outputs; no model changes.")
     else:

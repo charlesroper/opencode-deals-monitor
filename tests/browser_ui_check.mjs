@@ -269,6 +269,14 @@ try {
     assert.equal(headerStats.buttons, headerStats.sortable, 'Every sortable th must get a sort button');
     assert.equal(headerStats.icons, headerStats.sortable, 'Every sort button must get an inline SVG indicator');
     assert.equal(headerStats.linksPlain, true, 'Links header must stay a plain non-sortable th');
+    assert.ok(
+      await page.locator('.pageFooter a[href="https://arena.ai/leaderboard/code/webdev"]').count() > 0,
+      'Footer must credit Arena.ai with its Code Arena link',
+    );
+    assert.ok(
+      (await page.locator('.pageFooter').innerText()).includes('CC BY 4.0'),
+      'Footer must credit Arena.ai under CC BY 4.0',
+    );
     assert.equal(headerStats.estReqThHasAriaLabel, false, 'JS enhancement must move aria-label off th onto button');
     assert.equal(headerStats.estReqBtnAriaLabel, 'Estimated requests per five hours');
     assert.equal(headerStats.inactiveHaveAriaSort, false, 'Inactive headers must omit aria-sort');
@@ -586,6 +594,61 @@ try {
     assert.ok(
       pydanticValues.every((value, index) => index === 0 || pydanticValues[index - 1] >= value),
       `Pydantic AI descending sort must use raw data-values, got ${JSON.stringify(pydanticValues)}`,
+    );
+
+    // Arena column: every row has a link, ratings sort numerically and unscored rows stay last in Go order.
+    assert.equal(
+      await modelsTable.locator('thead th[data-sort-id="arena-rating"]').getAttribute('data-sort-type'),
+      'num',
+    );
+    assert.equal(
+      await modelsTable.locator('thead th[data-sort-id="arena-rating"] button').getAttribute('aria-label'),
+      'Arena Code Arena rating',
+    );
+    const arenaLinks = modelsTable.locator('tbody .arenaCell-link');
+    assert.equal(
+      await arenaLinks.count(),
+      await modelsTable.locator('tbody tr').count(),
+      'Every row must have an Arena cell link',
+    );
+    assert.ok(
+      (await arenaLinks.first().getAttribute('href'))?.startsWith('https://arena.ai/leaderboard/code/webdev'),
+      'Arena link must fall back to the Code Arena leaderboard',
+    );
+    await modelsTable.evaluate((table) => {
+      const cells = table.querySelectorAll('tbody td .arenaCell-link');
+      ['10', '90', '50', '70', '30'].forEach((value, index) => {
+        if (cells[index]) cells[index].closest('td').dataset.value = value;
+      });
+    });
+    await modelsTable.locator('thead button', { hasText: /^Arena$/ }).click();
+    assert.equal(
+      await modelsTable.locator('thead th', { hasText: /^Arena$/ }).getAttribute('aria-sort'),
+      'descending',
+    );
+    assert.equal(
+      await sortAnnouncement(page),
+      'Sorted by Arena Code Arena rating, descending.',
+    );
+    const arenaRows = await modelsTable.locator('tbody tr').evaluateAll((rows) => {
+      const headers = Array.from(rows[0].closest('table').tHead.rows[0].cells);
+      const arenaIndex = headers.findIndex((cell) => cell.textContent.trim() === 'Arena');
+      const goIndex = headers.findIndex((cell) => cell.textContent.trim() === 'Go monthly');
+      return rows.map((row) => ({
+        arena: Number.parseFloat(row.cells[arenaIndex].dataset.value),
+        go: Number.parseFloat(row.cells[goIndex].dataset.value),
+      }));
+    });
+    assert.ok(arenaRows.some((row) => Number.isFinite(row.arena)), 'Arena sort test needs real rating keys');
+    assert.ok(
+      arenaRows.every((row, index) => index === 0 || arenaRows[index - 1].arena >= row.arena),
+      `Arena descending sort must use raw data-values, got ${JSON.stringify(arenaRows)}`,
+    );
+    const unscoredArena = arenaRows.filter((row) => row.arena === -Infinity);
+    assert.ok(unscoredArena.length > 0, 'Arena sort test needs unscored rows');
+    assert.ok(
+      unscoredArena.every((row, index) => index === 0 || unscoredArena[index - 1].go >= row.go),
+      `Unscored Arena rows must stay in Go order, got ${JSON.stringify(unscoredArena)}`,
     );
 
     // Click Model twice (unsorted -> ascending -> descending) then verify saved descending sort & rows

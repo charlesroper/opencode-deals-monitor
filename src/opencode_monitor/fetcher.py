@@ -70,16 +70,13 @@ def _is_transient(exc: httpx.HTTPError) -> bool:
     )
 
 
-def fetch_text(
+def _fetch_response(
     url: str,
     *,
     client: httpx.Client | None = None,
     sleep: Callable[[float], None] = time.sleep,
-) -> str:
-    """Fetch a URL as text, retrying transient failures up to 2 times.
-
-    ``4xx`` responses are never retried. Raises FetchError on final failure.
-    """
+) -> httpx.Response:
+    """Fetch a URL, retrying transient failures up to 2 times."""
     owned_client = client is None
     if client is None:
         client = httpx.Client(
@@ -104,9 +101,32 @@ def fetch_text(
                 continue
             if response.status_code >= 400:
                 raise FetchError(url, response.status_code, "client error")
-            return response.text
+            return response
         assert last_error is not None  # pragma: no cover - loop always sets it
         raise FetchError(url, None, repr(last_error))
     finally:
         if owned_client:
             client.close()
+
+
+def fetch_text(
+    url: str,
+    *,
+    client: httpx.Client | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> str:
+    """Fetch a URL as text, retrying transient failures up to 2 times.
+
+    ``4xx`` responses are never retried. Raises FetchError on final failure.
+    """
+    return _fetch_response(url, client=client, sleep=sleep).text
+
+
+def fetch_bytes(
+    url: str,
+    *,
+    client: httpx.Client | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> bytes:
+    """Fetch a URL as bytes, retrying transient failures up to 2 times."""
+    return _fetch_response(url, client=client, sleep=sleep).content

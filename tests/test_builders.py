@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from opencode_monitor.arena import ArenaError, ArenaModel
 from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id, format_diff_title
 from opencode_monitor.cli import _history_entry, main
 from opencode_monitor.config import Settings
@@ -39,6 +40,12 @@ def _no_link_network(monkeypatch: pytest.MonkeyPatch) -> None:
         raise PydanticAIError("offline")
 
     monkeypatch.setattr("opencode_monitor.cli.fetch_pydantic_ai_models", offline)
+
+    def arena_offline(**_: object) -> list[ArenaModel]:
+        raise ArenaError("offline")
+
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_models", arena_offline)
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_sitemap", arena_offline)
 
 
 def _settings(tmp_path: Path) -> Settings:
@@ -83,6 +90,9 @@ def _entry(**overrides) -> ModelEntry:
         pydantic_ai_combined_score=None,
         pydantic_ai_url=None,
         pydantic_ai_checked=None,
+        arena_rating=None,
+        arena_url=None,
+        arena_checked=None,
     )
     base.update(overrides)  # type: ignore[union-attr]
     return base
@@ -274,6 +284,9 @@ def test_feed_limits_entries_to_history_limit() -> None:
     settings = Settings(
         models_api_url=settings.models_api_url,
         pydantic_ai_api_url=settings.pydantic_ai_api_url,
+        arena_dataset_tree_url=settings.arena_dataset_tree_url,
+        arena_dataset_resolve_url=settings.arena_dataset_resolve_url,
+        arena_sitemap_url=settings.arena_sitemap_url,
         console_go_url=settings.console_go_url,
         public_base_url=settings.public_base_url,
         feed_title=settings.feed_title,
@@ -454,8 +467,8 @@ def test_page_head_includes_seo_and_social_metadata() -> None:
     expected_url = "https://owner.github.io/opencode-deals-monitor/"
     expected_desc = (
         "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-        "promotional badges, free models, pricing changes and Pydantic AI registry scores, "
-        "with an Atom feed and JSON snapshot."
+        "promotional badges, free models, pricing changes, Pydantic AI registry scores "
+        "and Arena ratings, with an Atom feed and JSON snapshot."
     )
 
     canonical = soup.select_one('link[rel="canonical"]')
@@ -623,6 +636,7 @@ def test_sortable_columns_and_non_sortable_links() -> None:
     assert tables, "page should render tables"
     descending_first = {
         "trend",
+        "arena-rating",
         "pydantic-ai-score",
         "estimated-requests",
         "go-monthly",
@@ -715,22 +729,23 @@ def test_sort_values_are_machine_readable() -> None:
     # Column order matches the deal tables, then the models-only columns.
     assert cells[0]["data-value"] == ""  # trend: no recorded change
     assert cells[1].select_one(".linksCell") is not None  # links: no sort value
-    assert cells[2]["data-value"] == "-Infinity"  # Pydantic AI: no score
-    assert cells[3]["data-value"] == "600"  # Estimated requests: Go estimate
-    assert cells[4]["data-value"] == "60"  # Go monthly: $60
-    assert cells[5]["data-value"] == "120"  # Go Plus monthly: $120
-    assert cells[6]["data-value"] == "New"  # badges sort as text
-    assert cells[7]["data-value"] == "1.0"  # In $/M
-    assert cells[8]["data-value"] == "2.0"  # Out $/M
-    assert cells[9].get("data-value") is None  # ID: plain text
-    assert cells[10].get("data-value") is None  # providers: matches cell text
-    assert cells[11]["data-value"] == "1000"  # context
-    assert cells[12]["data-value"] == "100"  # output cap
-    assert cells[13].get("data-value") is None  # first seen: matches cell text
-    assert cells[14].get("data-value") is None  # last changed: matches cell text
+    assert cells[2]["data-value"] == "-Infinity"  # Arena: no rating
+    assert cells[3]["data-value"] == "-Infinity"  # Pydantic AI: no score
+    assert cells[4]["data-value"] == "600"  # Estimated requests: Go estimate
+    assert cells[5]["data-value"] == "60"  # Go monthly: $60
+    assert cells[6]["data-value"] == "120"  # Go Plus monthly: $120
+    assert cells[7]["data-value"] == "New"  # badges sort as text
+    assert cells[8]["data-value"] == "1.0"  # In $/M
+    assert cells[9]["data-value"] == "2.0"  # Out $/M
+    assert cells[10].get("data-value") is None  # ID: plain text
+    assert cells[11].get("data-value") is None  # providers: matches cell text
+    assert cells[12]["data-value"] == "1000"  # context
+    assert cells[13]["data-value"] == "100"  # output cap
+    assert cells[14].get("data-value") is None  # first seen: matches cell text
+    assert cells[15].get("data-value") is None  # last changed: matches cell text
     # Single badge skips the flex wrapper span; missing text fields keep empty sort keys.
-    assert cells[6].select_one(".badges") is None
-    assert cells[6].select_one(".badges-item").get_text() == "New"
+    assert cells[7].select_one(".badges") is None
+    assert cells[7].select_one(".badges-item").get_text() == "New"
 
     bare = build_page(
         _snapshot(
@@ -751,13 +766,13 @@ def test_sort_values_are_machine_readable() -> None:
     bare_cells = bare_soup.select_one(
         '[aria-labelledby="all-models-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert bare_cells[6].select_one(".badges") is not None
-    assert bare_cells[10]["data-value"] == ""
-    assert bare_cells[14]["data-value"] == ""
+    assert bare_cells[7].select_one(".badges") is not None
+    assert bare_cells[11]["data-value"] == ""
+    assert bare_cells[15]["data-value"] == ""
     new_cells = bare_soup.select_one(
         '[aria-labelledby="new-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert new_cells[9]["data-value"] == ""
+    assert new_cells[10]["data-value"] == ""
 
 
 def test_estimated_requests_request_bar_pair_markup() -> None:
@@ -853,6 +868,7 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "Model",
         "Trend",
         "Links",
+        "Arena",
         "Pydantic AI",
         "Est. req. / 5 hr",
         "Go monthly",
@@ -865,6 +881,7 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "model",
         "trend",
         None,
+        "arena-rating",
         "pydantic-ai-score",
         "estimated-requests",
         "go-monthly",
@@ -940,6 +957,69 @@ def test_pydantic_ai_missing_index_still_links_and_shows_combined() -> None:
     assert link["href"] == "https://pydantic.dev/models/list/alpha/"
     assert link.get_text(strip=True) == "—"
     assert "Combined 70.9" in cell.get_text(" ", strip=True)
+
+
+def test_arena_cell_rounds_and_links_per_model_or_fallback() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-tmp-arena"))
+    page = build_page(
+        _snapshot(
+            scored=_entry(
+                key="scored",
+                id="scored",
+                name="Scored",
+                arena_rating=1620.6,
+                arena_url="https://arena.ai/leaderboard/code/webdev/models/scored-abcd",
+                arena_checked="2026-12-20",
+            ),
+            unscored=_entry(key="unscored", id="unscored", name="Unscored"),
+        ),
+        [],
+        settings,
+    )
+    soup = BeautifulSoup(page, "html.parser")
+    header = next(
+        th
+        for th in soup.select('[aria-labelledby="new-heading"] thead th')
+        if th.get_text() == "Arena"
+    )
+    assert header["data-sort-type"] == "num"
+    assert header["data-sort-id"] == "arena-rating"
+    assert header["data-sort-default"] == "descending"
+    assert header["aria-label"] == "Arena Code Arena rating"
+    rows = {
+        row.select_one("th").get_text(strip=True): row
+        for row in soup.select('[aria-labelledby="new-heading"] tbody tr')
+    }
+    scored_cell = rows["Scored"].select_one(".arenaCell-link").parent
+    assert scored_cell["data-value"] == "1620.6"
+    scored_link = scored_cell.select_one(".arenaCell-link")
+    assert scored_link["href"] == "https://arena.ai/leaderboard/code/webdev/models/scored-abcd"
+    assert scored_link.get_text(strip=True) == "1621"
+    assert scored_link["target"] == "_blank"
+    assert scored_link["rel"] == ["noopener", "noreferrer"]
+    assert scored_link["aria-label"] == "Arena Code Arena rating for Scored: 1621"
+    unscored_cell = rows["Unscored"].select_one(".arenaCell-link").parent
+    assert unscored_cell["data-value"] == "-Infinity"
+    unscored_link = unscored_cell.select_one(".arenaCell-link")
+    assert unscored_link["href"] == "https://arena.ai/leaderboard/code/webdev"
+    assert unscored_link.get_text(strip=True) == "—"
+    assert unscored_link["aria-label"] == "Arena Code Arena rating for Unscored: not available"
+
+
+def test_arena_attribution_in_footer() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-tmp-arena-footer"))
+    page = build_page(_snapshot(alpha=_entry()), [], settings)
+    soup = BeautifulSoup(page, "html.parser")
+    footer = soup.find("footer")
+    assert footer is not None
+    link = footer.find("a", href="https://arena.ai/leaderboard/code/webdev")
+    assert link is not None
+    assert link.get_text(strip=True) == "Arena.ai"
+    assert "CC BY 4.0" in footer.get_text(" ", strip=True)
 
 
 def test_all_models_default_sorted_by_go_descending() -> None:
@@ -1722,6 +1802,197 @@ def test_pydantic_ai_quiet_recheck_does_not_rewrite_state(
     before = settings.state_path.read_text(encoding="utf-8")
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     assert settings.state_path.read_text(encoding="utf-8") == before
+
+
+def test_arena_enrichment_sets_rating_url_and_page_link(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: [
+            ArenaModel("Kimi K3", 1550.6),
+            ArenaModel("GLM-5.3", 1420.6),
+        ],
+    )
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_sitemap",
+        lambda **_: ["https://arena.ai/leaderboard/code/webdev/models/kimi-k3-k1m2"],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    kimi = state["models"]["kimik3"]
+    assert kimi["arena_rating"] == 1550.6
+    assert kimi["arena_url"] == "https://arena.ai/leaderboard/code/webdev/models/kimi-k3-k1m2"
+    assert kimi["arena_checked"] == datetime.now(UTC).strftime("%Y-%m-%d")
+    glm = state["models"]["glm53"]
+    assert glm["arena_rating"] == 1420.6
+    assert glm["arena_url"] == "https://arena.ai/leaderboard/code/webdev"
+    page = settings.html_path.read_text(encoding="utf-8")
+    assert 'href="https://arena.ai/leaderboard/code/webdev/models/kimi-k3-k1m2"' in page
+    assert ">1551</a>" in page
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    assert deals["models"]["kimik3"]["arena_rating"] == 1550.6
+    assert deals["models"]["kimik3"]["arena_checked"] == kimi["arena_checked"]
+
+
+def test_arena_score_change_publishes_without_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    scores = iter([70.0, 71.0])
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: [ArenaModel("Kimi K3", next(scores))],
+    )
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_sitemap",
+        lambda **_: ["https://arena.ai/leaderboard/code/webdev/models/kimi-k3-k1m2"],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    state["models"]["kimik3"]["last_changed"] = "2026-12-19"
+    state["models"]["kimik3"]["last_trend"] = None
+    state["models"]["kimik3"]["arena_checked"] = "2026-12-19"
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+    history = json.loads(settings.history_path.read_text(encoding="utf-8"))
+    assert len(history) == 1
+
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    kimi = state["models"]["kimik3"]
+    assert kimi["arena_rating"] == 71.0
+    assert kimi["arena_checked"] == datetime.now(UTC).strftime("%Y-%m-%d")
+    assert kimi["last_changed"] == "2026-12-19"
+    assert kimi["last_trend"] is None
+    history = json.loads(settings.history_path.read_text(encoding="utf-8"))
+    assert len(history) == 1
+
+
+def test_arena_quiet_recheck_does_not_rewrite_state(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: [ArenaModel("Kimi K3", 1550.6)],
+    )
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_sitemap", lambda **_: [])
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    before = settings.state_path.read_text(encoding="utf-8")
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    assert settings.state_path.read_text(encoding="utf-8") == before
+
+
+def test_arena_failure_keeps_previous_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: [ArenaModel("Kimi K3", 70.0)],
+    )
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_sitemap",
+        lambda **_: ["https://arena.ai/leaderboard/code/webdev/models/kimi-k3-k1m2"],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    before = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]["kimik3"]
+
+    def fail(**_: object) -> list[ArenaModel]:
+        raise ArenaError("dataset down")
+
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_models", fail)
+    assert main(["--force", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    after = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]["kimik3"]
+    assert after["arena_rating"] == before["arena_rating"]
+    assert after["arena_url"] == before["arena_url"]
+    assert after["arena_checked"] == before["arena_checked"]
+    page = settings.html_path.read_text(encoding="utf-8")
+    assert 'href="https://arena.ai/leaderboard/code/webdev/models/kimi-k3-k1m2"' in page
+
+
+def test_arena_sitemap_failure_keeps_scores_and_falls_back_links(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capsys
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    scores = iter([1500.0, 1600.0])
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: [ArenaModel("Kimi K3", next(scores))],
+    )
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_sitemap",
+        lambda **_: ["https://arena.ai/leaderboard/code/webdev/models/kimi-k3-k1m2"],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+
+    def fail(**_: object) -> list[str]:
+        raise ArenaError("sitemap down")
+
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_sitemap", fail)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    kimi = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]["kimik3"]
+    assert kimi["arena_rating"] == 1600.0
+    assert kimi["arena_url"] == "https://arena.ai/leaderboard/code/webdev"
+    assert "Arena sitemap fetch failed" in capsys.readouterr().err
+    page = settings.html_path.read_text(encoding="utf-8")
+    assert 'href="https://arena.ai/leaderboard/code/webdev"' in page
+
+
+def test_arena_score_collapse_keeps_previous_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capsys
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    first_models = [
+        ArenaModel("Kimi K3", 1550.0),
+        ArenaModel("GLM-5.3", 1420.0),
+        ArenaModel("GPT-6 Luna", 1500.0),
+    ]
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_models", lambda **_: first_models)
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_sitemap", lambda **_: [])
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    before = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]
+
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: [ArenaModel("Kimi K3", 1550.0)],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    after = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]
+    for key in ("gpt6luna", "glm53", "kimik3"):
+        assert after[key]["arena_rating"] == before[key]["arena_rating"]
+        assert after[key]["arena_url"] == before[key]["arena_url"]
+        assert after[key]["arena_checked"] == before[key]["arena_checked"]
+    assert "down from 3" in capsys.readouterr().err
+
+
+def test_arena_schema_gap_writes_null_fields_on_failed_fetch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: [ArenaModel("Kimi K3", 1550.0)],
+    )
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_sitemap", lambda **_: [])
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    for entry in state["models"].values():
+        for key in ("arena_rating", "arena_url", "arena_checked"):
+            entry.pop(key, None)
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_arena_models",
+        lambda **_: (_ for _ in ()).throw(ArenaError("dataset down")),
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    for payload in (deals, state):
+        assert all("arena_rating" in entry for entry in payload["models"].values())
+        assert all(entry["arena_rating"] is None for entry in payload["models"].values())
 
 
 def test_recent_changes_is_readable_anchored_and_newest_first() -> None:
@@ -2571,8 +2842,11 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     assert len(meta_values) == 2
     assert meta_values[0].find("a", href="deals.json") is not None
     assert meta_values[1].get_text(" ", strip=True) == (
-        "models.dev, the OpenCode\u00a0Go console and the Pydantic AI Model Registry"
+        "models.dev, the OpenCode\u00a0Go console, the Pydantic AI Model Registry "
+        "and Arena.ai (CC BY 4.0)"
     )
+    arena_link = meta_values[1].find("a", href="https://arena.ai/leaderboard/code/webdev")
+    assert arena_link is not None
     footer_text = footer.select_one(".pageFooter-text")
     assert footer_text is not None
     assert "Model names link to the OpenCode model page" in footer_text.get_text()
@@ -2997,11 +3271,11 @@ def test_disclosure_tables_stay_within_dom_and_containment_budget() -> None:
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
-    assert len(by_name["Standard"].find_all(True)) <= 34
-    assert len(by_name["Full"].find_all(True)) <= 41
+    assert len(by_name["Standard"].find_all(True)) <= 36
+    assert len(by_name["Full"].find_all(True)) <= 43
     deal_by_name = {
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="new-heading"] .modelTable tbody th')
     }
-    assert len(deal_by_name["Standard"].find_all(True)) <= 28
-    assert len(deal_by_name["Full"].find_all(True)) <= 35
+    assert len(deal_by_name["Standard"].find_all(True)) <= 30
+    assert len(deal_by_name["Full"].find_all(True)) <= 37

@@ -102,6 +102,21 @@ def _carried_pydantic_ai(previous_entry: ModelEntry | None) -> _CarriedPydanticA
     )
 
 
+class _CarriedArena(TypedDict):
+    arena_rating: float | None
+    arena_url: str | None
+    arena_checked: str | None
+
+
+def _carried_arena(previous_entry: ModelEntry | None) -> _CarriedArena:
+    """Arena fields kept when Arena cannot be refreshed."""
+    return _CarriedArena(
+        arena_rating=previous_entry.get("arena_rating") if previous_entry else None,
+        arena_url=previous_entry.get("arena_url") if previous_entry else None,
+        arena_checked=previous_entry.get("arena_checked") if previous_entry else None,
+    )
+
+
 class _LinkFields(TypedDict):
     info_url: str | None
     info_checked: str | None
@@ -256,6 +271,7 @@ def merge_snapshot(
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
             **_carried_links(previous_entry, keep_links),
             **_carried_pydantic_ai(previous_entry),
+            **_carried_arena(previous_entry),
         )
         console = console_models.get(listing_key)
         if console is not None:
@@ -301,6 +317,7 @@ def merge_snapshot(
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
             **_carried_links(previous_entry, keep_links),
             **_carried_pydantic_ai(previous_entry),
+            **_carried_arena(previous_entry),
         )
         entries[tracked_key] = entry
 

@@ -35,6 +35,7 @@ from math import isfinite
 from pathlib import Path
 from typing import Any
 
+from .arena import ARENA_LEADERBOARD_URL
 from .atom_builder import (
     degraded_refresh_sentence,
     entry_anchor,
@@ -81,8 +82,8 @@ _PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
 )
 _PAGE_DESCRIPTION = (
     "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-    "promotional badges, free models, pricing changes and Pydantic AI registry scores, "
-    "with an Atom feed and JSON snapshot."
+    "promotional badges, free models, pricing changes, Pydantic AI registry scores "
+    "and Arena ratings, with an Atom feed and JSON snapshot."
 )
 _GITHUB_ICON = (
     '<svg class="pageFooter-sourceIcon" viewBox="0 0 16 16" width="22" height="22" '
@@ -1109,6 +1110,12 @@ __FONT_FACE_CSS__
     background-image: url("__FAVICON_PYDANTIC_AI__");
     background-size: contain;
     background-repeat: no-repeat;
+  }
+
+  .arenaCell-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
   }
 
   .scoreCell-combined {
@@ -2183,6 +2190,20 @@ def _links_cell(entry: ModelEntry) -> str:
     return f'<td class="modelTable-cell"><div class="linksCell">{links}</div></td>'
 
 
+def _arena_cell(entry: ModelEntry) -> str:
+    """Code Arena rating rounded to a whole number, linked to its source page."""
+    rating = entry.get("arena_rating")
+    url = entry.get("arena_url") or ARENA_LEADERBOARD_URL
+    label = f"Arena Code Arena rating for {entry['name']}"
+    label += f": {rating:.0f}" if rating is not None else ": not available"
+    primary = "—" if rating is None else f"{rating:.0f}"
+    link = (
+        f'<a class="arenaCell-link" href="{_esc(url)}" target="_blank" '
+        f'rel="noopener noreferrer" aria-label="{_esc(label)}">{primary}</a>'
+    )
+    return _td(link, value=_number_sort_value(rating))
+
+
 def _score_cell(entry: ModelEntry) -> str:
     """Pydantic AI registry score, with the Pydantic AI Combined score beneath."""
     score = entry.get("pydantic_ai_score")
@@ -2323,6 +2344,7 @@ def _deal_row(entry: ModelEntry) -> str:
         f"{_model_heading_cell(entry)}"
         f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
+        f"{_arena_cell(entry)}"
         f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
@@ -2373,6 +2395,7 @@ def _model_row(
         f"{_model_heading_cell(entry)}"
         f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
+        f"{_arena_cell(entry)}"
         f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
@@ -2412,10 +2435,18 @@ def _shared_head_cells() -> str:
         first_dir="descending",
         aria_label="Pydantic AI registry score",
     )
+    arena_header = _th(
+        "Arena",
+        "num",
+        "arena-rating",
+        first_dir="descending",
+        aria_label="Arena Code Arena rating",
+    )
     return (
         f"{_th('Model', 'text', 'model', extra_class='modelTable-headCell--first')}"
         f"{_th('Trend', 'text', 'trend', first_dir='descending')}"
         f"{_th('Links')}"
+        f"{arena_header}"
         f"{score_header}"
         f"{request_header}"
         f"{go_header}"
@@ -2479,6 +2510,7 @@ def _all_models_table(
         f"{_request_scale_style(request_scale)}>"
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
+        f"Arena ratings come from Arena.ai's Code Arena. "
         f"Pydantic AI registry scores come from the Pydantic AI Model Registry. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
         f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
@@ -2786,16 +2818,21 @@ class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a></p>
 <dt class="pageFooter-metaLabel">Data:</dt>
 <dd class="pageFooter-metaValue"><a href="deals.json">deals.json</a></dd>
 <dt class="pageFooter-metaLabel">Sources:</dt>
-<dd class="pageFooter-metaValue">models.dev, the OpenCode&nbsp;Go console and the
+<dd class="pageFooter-metaValue">models.dev, the OpenCode&nbsp;Go console, the
 <a href="https://pydantic.dev/models/"
-target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a></dd>
+target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a> and
+<a href="https://arena.ai/leaderboard/code/webdev"
+target="_blank" rel="noopener noreferrer">Arena.ai</a> (CC BY 4.0)</dd>
 </dl>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
 Analysis or a Research search (Brave Ask or Google AI Mode) where no page exists. The Links
 column lists the Research search, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. The Pydantic AI column links each Pydantic AI
 registry score to its registry page; Pydantic AI is the AI model registry,
-not the Pydantic Python validation library. External links open in a new tab.</p>
+not the Pydantic Python validation library. The Arena column shows Code Arena
+ratings from Arena.ai under CC BY 4.0, rounded to whole numbers, and links to
+each model's Code Arena page or the Code Arena leaderboard. External links open
+in a new tab.</p>
 <hr class="pageFooter-divider">
 <p class="pageFooter-scores">
 <span class="pageFooter-scoresLabel"><a class="pageFooter-scoresLink"

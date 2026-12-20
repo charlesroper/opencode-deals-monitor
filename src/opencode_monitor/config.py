@@ -13,6 +13,9 @@ class Settings:
 
     models_api_url: str
     pydantic_ai_api_url: str
+    arena_dataset_tree_url: str
+    arena_dataset_resolve_url: str
+    arena_sitemap_url: str
     console_go_url: str
     public_base_url: str
     feed_title: str
@@ -29,6 +32,16 @@ class Settings:
             pydantic_ai_api_url=e.get(
                 "PYDANTIC_AI_API_URL", "https://pydantic.dev/models/api/models"
             ),
+            arena_dataset_tree_url=e.get(
+                "ARENA_DATASET_TREE_URL",
+                "https://huggingface.co/api/datasets/lmarena-ai/"
+                "leaderboard-dataset/tree/main/webdev",
+            ),
+            arena_dataset_resolve_url=e.get(
+                "ARENA_DATASET_RESOLVE_URL",
+                "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main",
+            ),
+            arena_sitemap_url=e.get("ARENA_SITEMAP_URL", "https://arena.ai/sitemap-models.xml"),
             console_go_url=e.get("CONSOLE_GO_URL", "https://opencode.ai/console/go"),
             public_base_url=e.get(
                 "PUBLIC_BASE_URL", "https://example.github.io/opencode-deals-monitor"

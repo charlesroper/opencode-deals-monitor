@@ -60,6 +60,28 @@ def test_pydantic_ai_scores_are_not_deal_events() -> None:
     assert diff_snapshots(previous, current).is_empty()
 
 
+def test_arena_scores_and_links_are_not_deal_events() -> None:
+    previous = _snapshot(
+        {
+            "alpha": _entry(
+                arena_rating=1500.0,
+                arena_url="https://arena.ai/leaderboard/code/webdev/models/alpha-abcd",
+                arena_checked="2026-12-19",
+            )
+        }
+    )
+    current = _snapshot(
+        {
+            "alpha": _entry(
+                arena_rating=1600.0,
+                arena_url="https://arena.ai/leaderboard/code/webdev/models/alpha-efgh",
+                arena_checked="2026-12-20",
+            )
+        }
+    )
+    assert diff_snapshots(previous, current).is_empty()
+
+
 def test_added_and_removed() -> None:
     previous = _snapshot({"alpha": _entry()})
     current = _snapshot({"alpha": _entry(), "beta": _entry(key="beta", id="beta", name="Beta")})
