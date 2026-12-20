@@ -41,7 +41,7 @@ The largest finite **Estimated requests** value across all models and both plans
 _Avoid_: Chart maximum, page maximum
 
 **Disclosure**:
-A collapsible section on the status page that holds a model table (`New`, `Free models`, `Limited time` or `All tracked models`) or **Recent changes**.
+A collapsible section on the status page that holds a model table (`New models`, `Free models`, `Limited time` or `All tracked models`) or **Recent changes**.
 _Avoid_: Panel, accordion, drawer
 
 **Table key**:
@@ -70,7 +70,7 @@ _Avoid_: Watched field, changed field
 
 **Model started**:
 A tracked model appearing for the first time in a snapshot, whether a **Go model** or **Not in Go**. Its **Change entry** shows its starting **Tracked field** values.
-_Avoid_: New model (reserved for the `New` **Disclosure**)
+_Avoid_: New model (reserved for the `New models` **Disclosure**)
 
 **Model ended**:
 A tracked model that is no longer present in the latest snapshot.

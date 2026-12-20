@@ -526,7 +526,7 @@ def test_page_head_includes_hashed_csp() -> None:
 def test_tables_are_collapsible_and_closed() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp9"))
     page = build_page(_snapshot(alpha=_entry()), [], settings)
-    assert page.count("<details") == 5  # new, free, limited time, all models, recent changes
+    assert page.count("<details") == 5  # recent changes, new, free, limited time, all models
     assert page.count("<summary") == 5
     assert "<details open" not in page  # collapsed by default
     assert '<details class="disclosure">' in page
@@ -536,11 +536,12 @@ def test_tables_are_collapsible_and_closed() -> None:
     assert "max-height: 75dvh;" in page
     assert "overflow: auto;" in page
     assert "modelTable-headCell--first" in page
-    assert '<h2 class="disclosure-title" id="new-heading">New</h2>' in page
+    assert '<h2 class="disclosure-title" id="new-heading">New models</h2>' in page
     assert '<h2 class="disclosure-title" id="free-heading">Free models</h2>' in page
     assert '<h2 class="disclosure-title" id="limited-heading">Limited time</h2>' in page
     assert '<h2 class="disclosure-title" id="all-models-heading">All tracked models</h2>' in page
     assert '<h2 class="disclosure-title" id="changes-heading">Recent changes</h2>' in page
+    assert page.index('id="changes-heading"') < page.index('id="new-heading"')
 
 
 def test_row_colour_key_appears_above_tables() -> None:

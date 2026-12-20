@@ -2775,11 +2775,11 @@ class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a></p>
 <main id="main-content" class="page-main">
 {_banner(snapshot)}
 {_ROW_CONTROLS}
-{_disclosure("new-heading", "New", news)}
+{_disclosure("changes-heading", "Recent changes", _changes_log(history, models))}
+{_disclosure("new-heading", "New models", news)}
 {_disclosure("free-heading", "Free models", frees)}
 {_disclosure("limited-heading", "Limited time", limiteds)}
 {_disclosure("all-models-heading", "All tracked models", all_models)}
-{_disclosure("changes-heading", "Recent changes", _changes_log(history, models))}
 </main>
 <footer class="pageFooter">
 <dl class="pageFooter-meta">

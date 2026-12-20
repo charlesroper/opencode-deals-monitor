@@ -36,8 +36,8 @@ live site stays untouched.
 The page loads no third-party assets, works with JavaScript disabled and uses
 inline JavaScript for sorting, session state and a light/dark theme toggle.
 
-- **Disclosures.** New, Free models, Limited time, All tracked models and
-  **Recent changes** start collapsed. Following a `#chg-...` fragment link
+- **Disclosures.** **Recent changes**, New models, Free models, Limited time and
+  All tracked models start collapsed. Following a `#chg-...` fragment link
   auto-opens **Recent changes** and scrolls to that entry.
 - **Sticky controls and table heads.** The **Table key** and **Go filter** stick
   to the top of the viewport. Tables scroll inside bounded regions with sticky
