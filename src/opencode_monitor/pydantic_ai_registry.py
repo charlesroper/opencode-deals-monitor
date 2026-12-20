@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import math
-import re
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlencode
@@ -16,7 +15,7 @@ from urllib.parse import urlencode
 import httpx
 
 from .fetcher import fetch_text
-from .models import ModelEntry, Snapshot, normalise_key
+from .models import ModelEntry, Snapshot, normalise_key, strip_model_suffixes
 
 PAGE_LIMIT = 200
 API_PARAMS = {
@@ -24,7 +23,6 @@ API_PARAMS = {
     "stack": "python,httpx",
     "harness": "opencode-deals-monitor CLI",
 }
-_SUFFIXES = re.compile(r"(?:-(?:free|contributor))+$")
 
 
 class PydanticAIError(Exception):
@@ -136,7 +134,7 @@ class PydanticAIIndex:
             hit = self.by_slug.get(canonical.split("/", 1)[-1])
             if hit is not None:
                 return hit
-        local_id = _SUFFIXES.sub("", entry["id"])
+        local_id = strip_model_suffixes(entry["id"])
         hit = self.by_slug.get(local_id)
         if hit is not None:
             return hit

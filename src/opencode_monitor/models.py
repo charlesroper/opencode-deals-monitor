@@ -24,6 +24,14 @@ def normalise_key(value: str) -> str:
     return stripped
 
 
+_MODEL_SUFFIXES = re.compile(r"(?:-(?:free|contributor))+$")
+
+
+def strip_model_suffixes(value: str) -> str:
+    """Drop trailing ``-free``/``-contributor`` suffixes from a local model ID."""
+    return _MODEL_SUFFIXES.sub("", value)
+
+
 def numeric_plan_value(value: str | None) -> float:
     """Numeric value for a monthly allowance or request estimate; ``∞`` is infinite."""
     if value is None:

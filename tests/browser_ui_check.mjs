@@ -603,7 +603,7 @@ try {
     );
     assert.equal(
       await modelsTable.locator('thead th[data-sort-id="arena-rating"] button').getAttribute('aria-label'),
-      'Arena Code Arena rating',
+      'Arena score',
     );
     const arenaLinks = modelsTable.locator('tbody .arenaCell-link');
     assert.equal(
@@ -611,9 +611,25 @@ try {
       await modelsTable.locator('tbody tr').count(),
       'Every row must have an Arena cell link',
     );
+    const arenaLinksInfo = await arenaLinks.evaluateAll((links) => links.map((link) => ({
+      href: link.getAttribute('href'),
+      text: link.textContent.trim(),
+      label: link.getAttribute('aria-label') || '',
+    })));
     assert.ok(
-      (await arenaLinks.first().getAttribute('href'))?.startsWith('https://arena.ai/leaderboard/code/webdev'),
-      'Arena link must fall back to the Code Arena leaderboard',
+      arenaLinksInfo.every((link) => link.label.startsWith('Arena score for ')),
+      `Arena links must carry descriptive labels, got ${JSON.stringify(arenaLinksInfo.slice(0, 3))}`,
+    );
+    assert.ok(
+      arenaLinksInfo.every((link) => link.href === 'https://arena.ai/leaderboard/code/webdev'
+        || /^https:\/\/arena\.ai\/leaderboard\/code\/webdev\/models\/.+-[a-z0-9]{4}$/.test(link.href)),
+      `Arena links must point to a model page or fallback, got ${JSON.stringify(arenaLinksInfo.slice(0, 3))}`,
+    );
+    const unscoredArenaLinks = arenaLinksInfo.filter((link) => link.text === '—');
+    assert.ok(unscoredArenaLinks.length > 0, 'Arena fallback check needs an unscored row');
+    assert.ok(
+      unscoredArenaLinks.every((link) => link.href === 'https://arena.ai/leaderboard/code/webdev'),
+      `Unscored Arena cells must use the leaderboard fallback, got ${JSON.stringify(unscoredArenaLinks.slice(0, 3))}`,
     );
     await modelsTable.evaluate((table) => {
       const cells = table.querySelectorAll('tbody td .arenaCell-link');
@@ -628,7 +644,7 @@ try {
     );
     assert.equal(
       await sortAnnouncement(page),
-      'Sorted by Arena Code Arena rating, descending.',
+      'Sorted by Arena score, descending.',
     );
     const arenaRows = await modelsTable.locator('tbody tr').evaluateAll((rows) => {
       const headers = Array.from(rows[0].closest('table').tHead.rows[0].cells);

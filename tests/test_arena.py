@@ -83,8 +83,6 @@ def _fake_fetch(
     *,
     listing: object,
     parquet: bytes,
-    text_url: str = "https://example.test/tree",
-    file_url: str = "https://example.test/resolve/webdev/latest.parquet",
 ) -> tuple[list[str], list[str]]:
     text_urls: list[str] = []
     file_urls: list[str] = []
@@ -112,7 +110,6 @@ def test_fetch_reads_latest_parquet_from_listing(monkeypatch: pytest.MonkeyPatch
         monkeypatch,
         listing=listing,
         parquet=PARQUET_FIXTURE.read_bytes(),
-        file_url="https://example.test/resolve/webdev/latest-00000-of-00001.parquet",
     )
     models = fetch_arena_models(
         tree_url="https://example.test/tree",

@@ -467,8 +467,8 @@ def test_page_head_includes_seo_and_social_metadata() -> None:
     expected_url = "https://owner.github.io/opencode-deals-monitor/"
     expected_desc = (
         "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-        "promotional badges, free models, pricing changes, Pydantic AI registry scores "
-        "and Arena ratings, with an Atom feed and JSON snapshot."
+        "promotional badges, free models, pricing changes and Pydantic AI registry scores, "
+        "with an Atom feed and JSON snapshot."
     )
 
     canonical = soup.select_one('link[rel="canonical"]')
@@ -987,7 +987,7 @@ def test_arena_cell_rounds_and_links_per_model_or_fallback() -> None:
     assert header["data-sort-type"] == "num"
     assert header["data-sort-id"] == "arena-rating"
     assert header["data-sort-default"] == "descending"
-    assert header["aria-label"] == "Arena Code Arena rating"
+    assert header["aria-label"] == "Arena score"
     rows = {
         row.select_one("th").get_text(strip=True): row
         for row in soup.select('[aria-labelledby="new-heading"] tbody tr')
@@ -999,13 +999,13 @@ def test_arena_cell_rounds_and_links_per_model_or_fallback() -> None:
     assert scored_link.get_text(strip=True) == "1621"
     assert scored_link["target"] == "_blank"
     assert scored_link["rel"] == ["noopener", "noreferrer"]
-    assert scored_link["aria-label"] == "Arena Code Arena rating for Scored: 1621"
+    assert scored_link["aria-label"] == "Arena score for Scored: 1621"
     unscored_cell = rows["Unscored"].select_one(".arenaCell-link").parent
     assert unscored_cell["data-value"] == "-Infinity"
     unscored_link = unscored_cell.select_one(".arenaCell-link")
     assert unscored_link["href"] == "https://arena.ai/leaderboard/code/webdev"
     assert unscored_link.get_text(strip=True) == "—"
-    assert unscored_link["aria-label"] == "Arena Code Arena rating for Unscored: not available"
+    assert unscored_link["aria-label"] == "Arena score for Unscored: no Arena score"
 
 
 def test_arena_attribution_in_footer() -> None:
@@ -1965,6 +1965,25 @@ def test_arena_score_collapse_keeps_previous_values(
         assert after[key]["arena_url"] == before[key]["arena_url"]
         assert after[key]["arena_checked"] == before[key]["arena_checked"]
     assert "down from 3" in capsys.readouterr().err
+
+
+def test_arena_sitemap_is_fetched_even_when_dataset_fetch_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _configure_cli_env(tmp_path, monkeypatch)
+    sitemap_calls: list[str] = []
+
+    def fail(**_: object) -> list[ArenaModel]:
+        raise ArenaError("dataset down")
+
+    def sitemap(**_: object) -> list[str]:
+        sitemap_calls.append("called")
+        return []
+
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_models", fail)
+    monkeypatch.setattr("opencode_monitor.cli.fetch_arena_sitemap", sitemap)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    assert sitemap_calls == ["called"]
 
 
 def test_arena_schema_gap_writes_null_fields_on_failed_fetch(

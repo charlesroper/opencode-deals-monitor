@@ -82,8 +82,8 @@ _PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
 )
 _PAGE_DESCRIPTION = (
     "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-    "promotional badges, free models, pricing changes, Pydantic AI registry scores "
-    "and Arena ratings, with an Atom feed and JSON snapshot."
+    "promotional badges, free models, pricing changes and Pydantic AI registry scores, "
+    "with an Atom feed and JSON snapshot."
 )
 _GITHUB_ICON = (
     '<svg class="pageFooter-sourceIcon" viewBox="0 0 16 16" width="22" height="22" '
@@ -2191,11 +2191,11 @@ def _links_cell(entry: ModelEntry) -> str:
 
 
 def _arena_cell(entry: ModelEntry) -> str:
-    """Code Arena rating rounded to a whole number, linked to its source page."""
+    """Arena score rounded to a whole number, linked to its source page."""
     rating = entry.get("arena_rating")
     url = entry.get("arena_url") or ARENA_LEADERBOARD_URL
-    label = f"Arena Code Arena rating for {entry['name']}"
-    label += f": {rating:.0f}" if rating is not None else ": not available"
+    label = f"Arena score for {entry['name']}"
+    label += f": {rating:.0f}" if rating is not None else ": no Arena score"
     primary = "—" if rating is None else f"{rating:.0f}"
     link = (
         f'<a class="arenaCell-link" href="{_esc(url)}" target="_blank" '
@@ -2440,7 +2440,7 @@ def _shared_head_cells() -> str:
         "num",
         "arena-rating",
         first_dir="descending",
-        aria_label="Arena Code Arena rating",
+        aria_label="Arena score",
     )
     return (
         f"{_th('Model', 'text', 'model', extra_class='modelTable-headCell--first')}"
@@ -2510,7 +2510,7 @@ def _all_models_table(
         f"{_request_scale_style(request_scale)}>"
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
-        f"Arena ratings come from Arena.ai's Code Arena. "
+        f"Arena scores come from Arena.ai's Code Arena. "
         f"Pydantic AI registry scores come from the Pydantic AI Model Registry. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
         f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
@@ -2829,8 +2829,8 @@ Analysis or a Research search (Brave Ask or Google AI Mode) where no page exists
 column lists the Research search, OpenCode, Artificial Analysis and Epoch AI
 destinations where they exist. The Pydantic AI column links each Pydantic AI
 registry score to its registry page; Pydantic AI is the AI model registry,
-not the Pydantic Python validation library. The Arena column shows Code Arena
-ratings from Arena.ai under CC BY 4.0, rounded to whole numbers, and links to
+not the Pydantic Python validation library. The Arena column shows Arena
+scores from Arena.ai under CC BY 4.0, rounded to whole numbers, and links to
 each model's Code Arena page or the Code Arena leaderboard. External links open
 in a new tab.</p>
 <hr class="pageFooter-divider">

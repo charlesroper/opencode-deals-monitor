@@ -1,4 +1,4 @@
-"""Arena.ai Code Arena score enrichment."""
+"""Arena score enrichment from Arena.ai's Code Arena leaderboard."""
 
 from __future__ import annotations
 
@@ -14,11 +14,10 @@ import duckdb
 import httpx
 
 from .fetcher import fetch_bytes, fetch_text
-from .models import ModelEntry, Snapshot
+from .models import ModelEntry, Snapshot, strip_model_suffixes
 
 ARENA_LEADERBOARD_URL = "https://arena.ai/leaderboard/code/webdev"
 SITEMAP_MODEL_PREFIX = "https://arena.ai/leaderboard/code/webdev/models/"
-_SUFFIXES = re.compile(r"(?:-(?:free|contributor))+$")
 _QUALIFIER = re.compile(r"\([^()]*\)")
 _SITEMAP_ID = re.compile(r"-[a-z0-9]{4}$")
 _BUILD_VERSION = re.compile(r"^(?P<base>.+?)-(?P<version>\d{4})$")
@@ -164,28 +163,28 @@ class ArenaIndex:
     def match(self, entry: ModelEntry) -> ArenaModel | None:
         keys = {
             normalise_arena_name(entry["name"]),
-            normalise_arena_name(_SUFFIXES.sub("", entry["id"])),
+            normalise_arena_name(strip_model_suffixes(entry["id"])),
         }
         canonical = entry.get("canonical_model_id")
-        dated: tuple[str, str] | None = None
+        base_and_version: tuple[str, str] | None = None
         if canonical:
             model_part = canonical.split("/", 1)[-1]
             keys.add(normalise_arena_name(model_part))
             version = _BUILD_VERSION.match(model_part)
             if version:
-                dated = (normalise_arena_name(version["base"]), version["version"])
+                base_and_version = (normalise_arena_name(version["base"]), version["version"])
         keys.discard("")
 
         candidates = [model for model in self.models if normalise_arena_name(model.name) in keys]
-        if not candidates and dated is not None:
-            base_key, version_digits = dated
+        if not candidates and base_and_version is not None:
+            base_key, version_digits = base_and_version
             for model in self.models:
-                dated_name = _ARENA_DATE.match(strip_qualifiers(model.name))
-                if dated_name is None:
+                arena_date = _ARENA_DATE.match(strip_qualifiers(model.name))
+                if arena_date is None:
                     continue
-                if normalise_arena_name(dated_name["base"]) != base_key:
+                if normalise_arena_name(arena_date["base"]) != base_key:
                     continue
-                if dated_name["date"].endswith(version_digits):
+                if arena_date["date"].endswith(version_digits):
                     candidates.append(model)
         if not candidates:
             return None

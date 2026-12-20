@@ -16,6 +16,10 @@ _Avoid_: Unlisted model, uncurated model
 A tracked model marked `deprecated` in `models.dev`. A **Deprecated model** is not selectable in OpenCode, whatever provider lists it.
 _Avoid_: Removed model, unavailable model
 
+**Arena score**:
+A tracked model's Code Arena (`webdev`, `overall`) rating from Arena.ai's leaderboard dataset, stored as `arena_rating` and shown rounded to a whole number. A tracked model with no Arena match has no Arena score.
+_Avoid_: Arena ELO, benchmark score
+
 **Pydantic AI**:
 The AI model registry and benchmark suite. It is not the Pydantic Python validation library.
 _Avoid_: Pydantic without AI, Pydantic library

@@ -157,7 +157,7 @@ def _append_step_summary(
     if pydantic_ai_changed:
         lines.append("- Pydantic AI registry scores refreshed")
     if arena_changed:
-        lines.append("- Arena ratings refreshed")
+        lines.append("- Arena scores refreshed")
     if not diff.is_empty():
         lines.append(f"- {_diff_title(diff)}")
         for label, items in (("Starting", diff.added), ("Ended", diff.removed)):
@@ -406,28 +406,28 @@ def main(argv: list[str] | None = None) -> int:
     # previous snapshot values, and a sitemap failure only drops per-model links.
     arena_changed = False
     if not args.dry_run:
-        try:
-            with make_client() as client:
+        with make_client() as client:
+            arena_sitemap: list[str] = []
+            try:
+                arena_sitemap = fetch_arena_sitemap(client=client, url=settings.arena_sitemap_url)
+            except (FetchError, ArenaError) as exc:
+                print(f"warning: Arena sitemap fetch failed: {exc}", file=sys.stderr)
+            try:
                 arena_models = fetch_arena_models(
                     client=client,
                     tree_url=settings.arena_dataset_tree_url,
                     resolve_url=settings.arena_dataset_resolve_url,
                 )
-                try:
-                    arena_sitemap = fetch_arena_sitemap(
-                        client=client, url=settings.arena_sitemap_url
-                    )
-                except (FetchError, ArenaError) as exc:
-                    print(f"warning: Arena sitemap fetch failed: {exc}", file=sys.stderr)
-                    arena_sitemap = []
-        except (FetchError, ArenaError) as exc:
-            print(f"warning: Arena fetch failed: {exc}", file=sys.stderr)
-        else:
-            warning = arena_score_collapse(snapshot, arena_models)
-            if warning is not None:
-                print(f"warning: {warning}", file=sys.stderr)
+            except (FetchError, ArenaError) as exc:
+                print(f"warning: Arena fetch failed: {exc}", file=sys.stderr)
             else:
-                arena_changed = enrich_arena_snapshot(snapshot, arena_models, arena_sitemap, today)
+                warning = arena_score_collapse(snapshot, arena_models)
+                if warning is not None:
+                    print(f"warning: {warning}", file=sys.stderr)
+                else:
+                    arena_changed = enrich_arena_snapshot(
+                        snapshot, arena_models, arena_sitemap, today
+                    )
 
     diff = DiffResult() if first_run else diff_snapshots(previous, snapshot)
     tracked_field_gap = previous is not None and has_missing_tracked_fields(previous)
@@ -534,7 +534,7 @@ def main(argv: list[str] | None = None) -> int:
         if pydantic_ai_changed:
             refreshed.append("Pydantic AI registry scores")
         if arena_changed:
-            refreshed.append("Arena ratings")
+            refreshed.append("Arena scores")
         if refreshed:
             print(f"Rebuilt public outputs; {' and '.join(refreshed)} refreshed.")
         else:
