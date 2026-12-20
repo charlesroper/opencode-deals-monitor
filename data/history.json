@@ -1,69 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-22:66b69fdeb0",
-    "timestamp": "2026-11-22T15:56:59Z",
-    "title": "8 changes",
-    "added": [],
-    "changed": [
-      {
-        "key": "longcat20",
-        "field": "go_allowance",
-        "old": "$60",
-        "new": null
-      },
-      {
-        "key": "longcat20",
-        "field": "go_plus_allowance",
-        "old": "$240",
-        "new": null
-      },
-      {
-        "key": "longcat25",
-        "field": "go_allowance",
-        "old": null,
-        "new": "$60"
-      },
-      {
-        "key": "longcat25",
-        "field": "go_plus_allowance",
-        "old": null,
-        "new": "$240"
-      },
-      {
-        "key": "longcat25",
-        "field": "badges",
-        "old": [],
-        "new": [
-          "New",
-          "Limited regions"
-        ]
-      },
-      {
-        "key": "longcat25free",
-        "field": "go_allowance",
-        "old": "∞",
-        "new": null
-      },
-      {
-        "key": "longcat25free",
-        "field": "go_plus_allowance",
-        "old": "∞",
-        "new": null
-      },
-      {
-        "key": "longcat25free",
-        "field": "badges",
-        "old": [
-          "Limited time"
-        ],
-        "new": []
-      }
-    ],
-    "removed": [],
-    "degraded": false,
-    "note": ""
-  },
-  {
     "id": "urn:opencode-deals:2026-11-22:f19b36ddfe",
     "timestamp": "2026-11-22T16:13:30Z",
     "title": "2 changes",
@@ -1044,6 +980,34 @@
         "go_plus_estimated_requests_per_5h": null,
         "input_cost_per_m": 4,
         "output_cost_per_m": 20,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": []
+      }
+    }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-20:96aa39aabb",
+    "timestamp": "2026-12-20T12:36:52Z",
+    "title": "1 model started",
+    "added": [
+      "nemotron35supervl"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "nemotron35supervl": "Nemotron 3.5 Super VL"
+    },
+    "starting_values": {
+      "nemotron35supervl": {
+        "go_allowance": null,
+        "go_plus_allowance": null,
+        "go_estimated_requests_per_5h": null,
+        "go_plus_estimated_requests_per_5h": null,
+        "input_cost_per_m": 0.15,
+        "output_cost_per_m": 0.5,
         "is_free": false,
         "is_deprecated": false,
         "badges": []

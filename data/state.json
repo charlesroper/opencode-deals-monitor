@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T08:01:47Z",
-  "console_html_verified_at": "2026-12-19T08:01:47Z",
+  "updated_at": "2026-12-20T12:36:52Z",
+  "console_html_verified_at": "2026-12-20T12:36:52Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -1963,6 +1963,7 @@
       "name": "GLM-5.3 Fast",
       "canonical_model_id": "zhipuai/glm-5.3",
       "providers": [
+        "opencode-go",
         "opencode"
       ],
       "context_limit": 1000000,
@@ -3363,7 +3364,8 @@
       "name": "Hy4",
       "canonical_model_id": "tencent/hy4",
       "providers": [
-        "opencode-go"
+        "opencode-go",
+        "opencode"
       ],
       "context_limit": 1048576,
       "output_limit": 65536,
@@ -3843,6 +3845,7 @@
       "name": "Kimi K3.1 Pro Fast",
       "canonical_model_id": "moonshotai/kimi-k3.1-pro",
       "providers": [
+        "opencode-go",
         "opencode"
       ],
       "context_limit": 1048576,
@@ -4799,7 +4802,8 @@
       "name": "MiniMax M3.1 Flash",
       "canonical_model_id": "minimax/MiniMax-M3.1-Flash",
       "providers": [
-        "opencode-go"
+        "opencode-go",
+        "opencode"
       ],
       "context_limit": 1000000,
       "output_limit": 524288,
@@ -5348,6 +5352,40 @@
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3.5-lightning/",
       "pydantic_ai_checked": "2026-12-08"
+    },
+    "nemotron35supervl": {
+      "key": "nemotron35supervl",
+      "id": "nemotron-3.5-super-vl",
+      "name": "Nemotron 3.5 Super VL",
+      "canonical_model_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 262144,
+      "output_limit": 262144,
+      "input_cost_per_m": 0.15,
+      "output_cost_per_m": 0.5,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-20",
+      "allowance_since": null,
+      "last_changed": "2026-12-20",
+      "last_trend": "up",
+      "info_url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
+      "info_checked": "2026-12-20",
+      "epoch_url": null,
+      "epoch_checked": "2026-12-20",
+      "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-5-super-vl-120b-a12b",
+      "opencode_checked": "2026-12-20",
+      "pydantic_ai_score": null,
+      "pydantic_ai_combined_score": 30.1,
+      "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3.5-super-vl/",
+      "pydantic_ai_checked": "2026-12-20"
     },
     "nemotron35supervlfree": {
       "key": "nemotron35supervlfree",
