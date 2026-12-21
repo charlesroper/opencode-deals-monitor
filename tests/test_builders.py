@@ -1064,6 +1064,54 @@ def test_epoch_ai_attribution_in_footer() -> None:
     )
 
 
+def test_arena_and_epoch_icons_are_transparent_and_theme_aware() -> None:
+    import base64
+    import struct
+    import zlib
+
+    from opencode_monitor.html_builder import (
+        _FAVICON_ARENA,
+        _FAVICON_ARENA_DARK,
+        _FAVICON_EPOCH,
+        _STYLESHEET,
+    )
+
+    def png_corner_alpha(uri: str) -> int:
+        raw = base64.b64decode(uri.split(",", 1)[1], validate=True)
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+        width, height, bit_depth, color_type = struct.unpack(">IIBB", raw[16:26])
+        assert (width, height, bit_depth, color_type) == (32, 32, 8, 6)
+        idat = b""
+        pos = 8
+        while pos < len(raw):
+            length, kind = struct.unpack(">I4s", raw[pos : pos + 8])
+            if kind == b"IDAT":
+                idat += raw[pos + 8 : pos + 8 + length]
+            pos += 12 + length
+        rows = zlib.decompress(idat)
+        # Every PNG filter predicts 0 for the first pixel on the first row,
+        # so rows[1:5] are its literal RGBA bytes and rows[4] is corner alpha.
+        return rows[4]
+
+    assert png_corner_alpha(_FAVICON_ARENA) == 0
+    assert png_corner_alpha(_FAVICON_ARENA_DARK) == 0
+
+    epoch_svg = base64.b64decode(_FAVICON_EPOCH.split(",", 1)[1], validate=True)
+    epoch_root = ET.fromstring(epoch_svg)
+    assert epoch_root.tag == "{http://www.w3.org/2000/svg}svg"
+    assert epoch_root.get("viewBox") == "0 0 32 32"
+    assert not [el for el in epoch_root.iter() if el.tag.endswith("rect")]
+
+    # The light glyph serves the base and explicit light styles; the dark
+    # glyph serves the OS dark media query and the explicit dark style.
+    assert _STYLESHEET.count(f'url("{_FAVICON_ARENA}")') >= 2
+    assert _STYLESHEET.count(f'url("{_FAVICON_ARENA_DARK}")') >= 2
+    assert "@media (prefers-color-scheme: dark)" in _STYLESHEET
+    assert ':root[data-theme="dark"]' in _STYLESHEET
+    assert "background-image: var(--favicon-arena)" in _STYLESHEET
+    assert f'url("{_FAVICON_EPOCH}")' in _STYLESHEET
+
+
 def test_all_models_default_sorted_by_go_descending() -> None:
     from bs4 import BeautifulSoup
 

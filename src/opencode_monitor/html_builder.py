@@ -138,12 +138,11 @@ _BYLINE_ICON = (
 #
 # Raster destination icons are 32x32 PNGs, except Brave and Google at 64x64
 # so the 18px toggle icons stay sharp on DPR-3 phone screens. To replace one,
-# save the source favicon as a PNG, then:
-#   pngquant --force --strip --quality=0-100 --speed 1 16 --output icon.png icon-source.png
-#   oxipng -o max --strip safe --alpha icon.png
-# Base64-encode the optimised PNG into the matching constant. SVG icons can be
+# save the source favicon as a PNG and optimise it with the picrunch skill,
+# then base64-encode the output into the matching constant. SVG icons can be
 # base64-encoded directly; no raster optimisation is needed. Record the source
-# URL above the constant when it is known.
+# URL above the constant when it is known, and check the source alpha channel
+# survives: flattening services composite transparent glyphs onto white.
 _FAVICON_SITE = (
     "data:image/svg+xml;base64,"
     "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2"
