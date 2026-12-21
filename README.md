@@ -3,6 +3,7 @@
 [![Monitor](https://img.shields.io/github/actions/workflow/status/charlesroper/opencode-deals-monitor/monitor.yml?label=monitor)](https://github.com/charlesroper/opencode-deals-monitor/actions/workflows/monitor.yml)
 [![CI](https://img.shields.io/github/actions/workflow/status/charlesroper/opencode-deals-monitor/ci.yml?label=ci)](https://github.com/charlesroper/opencode-deals-monitor/actions/workflows/ci.yml)
 [![Site](https://img.shields.io/website?url=https%3A%2F%2Fcharlesroper.github.io%2Fopencode-deals-monitor%2F&label=site)](https://charlesroper.github.io/opencode-deals-monitor/)
+[![PageSpeed Insights](https://img.shields.io/badge/PageSpeed_Insights-100-brightgreen)](https://pagespeed.web.dev/analysis/https-charlesroper-github-io-opencode-deals-monitor/q1wgj69it2if7s2tb3q8ul?form_factor=mobile)
 [![Python](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/)
 [![Licence](https://img.shields.io/github/license/charlesroper/opencode-deals-monitor?label=licence)](https://github.com/charlesroper/opencode-deals-monitor/blob/main/LICENSE)
 [![Feed](https://img.shields.io/badge/feed-Atom-orange)](https://charlesroper.github.io/opencode-deals-monitor/feed.xml)
