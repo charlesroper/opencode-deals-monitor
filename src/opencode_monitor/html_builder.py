@@ -283,6 +283,29 @@ _FAVICON_OPENCODE = (
     "HYHgndXaOh/2QYyhL8YapH93esCkh1x60CaGfWLiXNc/BA8P0wSsq9EAAAAASUVORK5CYII="
 )
 
+# Source: https://www.google.com/s2/favicons?domain=arena.ai&sz=32
+# (32x32), optimised with picrunch (pngquant+oxipng+ect-3).
+_FAVICON_ARENA = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAANlBMVEX////v7+/f397Qz88pJCGW"
+    "lZRQTUvFxMS5uLje3d3p6elBPjxcWViGhYSOjIxvbWylpKPZ2dlltu81AAAAkElEQVR42u3K1YED"
+    "MQxFUT0zSFq7/2Y3nBj+g2fGfOnnAcwG6M46v3CWHoS4CPTIJBcHLmUaFBcGDtN7BVBuANSx8JnF"
+    "qaqcfnXCxo+BqQiUQNYSEgXUPAaoNv0lH8CM6g9bW0GD4sW3zNn7w9QOB9CsaOvnoDcttDKPgXlS"
+    "IK2HYxB6k12A2JFgLRJ6BH2ZfxHNCMCyWEMVAAAAAElFTkSuQmCC"
+)
+
+# Source: https://www.google.com/s2/favicons?domain=epoch.ai&sz=32
+# (32x32), optimised with picrunch (pngquant-nofs+oxipng).
+_FAVICON_EPOCH = (
+    "data:image/png;base64,"
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAKlBMVEX////D6uuF1NWg3t4PqqsA"
+    "paYos7RGvr9cxcY5ubpvzM3Z8vLs+fn5/f2Pd/j7AAAAx0lEQVR42n2TWxKFIAxDobSAUPa/3euI"
+    "ufLOlzNHGxKqaaS2mIM0sXDe4nzjW2GHo1T5biYFekxtEIh6S5F040sgptFS2LgGF2Ab5e/JeHLA"
+    "rSXn94XLGci1lmoei2BBi/MCYaalDxN3eJACY+bcNBTzqkqIU4vnXKRrPJeh8EZslIG0uBfwrox6"
+    "3jqDcfA5bf0i4uBTWl/e9gLpIq1EPaaduuoXJ2mHkAuYlvh8iydsgFHlqLTbAYh3OwB57MBOlpFr"
+    "p3L+6X9Dwwqg+t1o5gAAAABJRU5ErkJggg=="
+)
+
 _ICON_FEED = (
     "data:image/svg+xml;base64,"
     "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2"
@@ -1069,10 +1092,32 @@ __FONT_FACE_CSS__
     min-height: 24px;
   }
 
+  .arenaCell-link::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: var(--space-xs);
+    background-image: url("__FAVICON_ARENA__");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
   .epochEciCell-link {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
+  }
+
+  .epochEciCell-link::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: var(--space-xs);
+    background-image: url("__FAVICON_EPOCH__");
+    background-size: contain;
+    background-repeat: no-repeat;
   }
 
   .visuallyHidden {
@@ -1303,6 +1348,8 @@ _STYLESHEET = (
     .replace("__FAVICON_GOOGLE__", _FAVICON_GOOGLE)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
+    .replace("__FAVICON_ARENA__", _FAVICON_ARENA)
+    .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__FONT_FACE_CSS__", _FONT_FACE_CSS)
 )
 
