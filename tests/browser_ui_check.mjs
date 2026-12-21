@@ -540,66 +540,6 @@ try {
       `Estimated requests ascending sort must use raw data-values, got ${JSON.stringify(requestSort)}`,
     );
 
-    // Give a few rows real score keys so the numeric sorter has something to order.
-    await modelsTable.evaluate((table) => {
-      const cells = table.querySelectorAll('tbody td .scoreCell');
-      ['10', '90', '50', '70', '30'].forEach((value, index) => {
-        if (cells[index]) cells[index].closest('td').dataset.value = value;
-      });
-    });
-
-    // Pydantic AI registry score sorts numerically; missing scores stay at the bottom descending.
-    await modelsTable.locator('thead button', { hasText: /^Pydantic AI$/ }).click();
-    assert.equal(
-      await modelsTable.locator('thead th', { hasText: /^Pydantic AI$/ }).getAttribute('aria-sort'),
-      'descending',
-    );
-    assert.equal(
-      await sortAnnouncement(page),
-      'Sorted by Pydantic AI registry score, descending.',
-    );
-    const pydanticValues = await modelsTable.locator('tbody td .scoreCell').evaluateAll(
-      (cells) => cells.map((cell) => Number.parseFloat(cell.closest('td').dataset.value)),
-    );
-    assert.equal(
-      pydanticValues.length,
-      await modelsTable.locator('tbody tr').count(),
-      'Every row must have a Pydantic AI registry score cell',
-    );
-    const scoreIcon = await modelsTable.evaluate((table) => {
-      let link = table.querySelector('tbody a.scoreCell-link');
-      const temporary = !link;
-      if (!link) {
-        const row = table.tBodies[0] && table.tBodies[0].rows[0];
-        if (!row) { return null; }
-        link = document.createElement('a');
-        link.className = 'scoreCell-link';
-        link.href = '#';
-        link.textContent = '0.0';
-        row.cells[0].appendChild(link);
-      }
-      const style = getComputedStyle(link, '::before');
-      const result = {
-        backgroundImage: style.backgroundImage,
-        width: style.width,
-        height: style.height,
-      };
-      if (temporary) { link.remove(); }
-      return result;
-    });
-    assert.ok(scoreIcon, 'Pydantic AI icon check needs a table row');
-    assert.ok(
-      scoreIcon.backgroundImage.includes('data:image/png;base64,'),
-      `Pydantic AI score link must render its icon, got ${JSON.stringify(scoreIcon)}`,
-    );
-    assert.equal(scoreIcon.width, '12px');
-    assert.equal(scoreIcon.height, '12px');
-    assert.ok(pydanticValues.some(Number.isFinite), 'Pydantic AI sort test needs real score keys');
-    assert.ok(
-      pydanticValues.every((value, index) => index === 0 || pydanticValues[index - 1] >= value),
-      `Pydantic AI descending sort must use raw data-values, got ${JSON.stringify(pydanticValues)}`,
-    );
-
     // Arena column: every row has a link, ratings sort numerically and unscored rows stay last in Go order.
     assert.equal(
       await modelsTable.locator('thead th[data-sort-id="arena-rating"]').getAttribute('data-sort-type'),

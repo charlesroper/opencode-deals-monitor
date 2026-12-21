@@ -12,7 +12,6 @@ class Settings:
     """Run settings. Every field can be overridden by an environment variable."""
 
     models_api_url: str
-    pydantic_ai_api_url: str
     epoch_eci_csv_url: str
     arena_dataset_tree_url: str
     arena_dataset_resolve_url: str
@@ -30,9 +29,6 @@ class Settings:
         e = os.environ if env is None else env
         return cls(
             models_api_url=e.get("MODELS_API_URL", "https://models.dev/api.json"),
-            pydantic_ai_api_url=e.get(
-                "PYDANTIC_AI_API_URL", "https://pydantic.dev/models/api/models"
-            ),
             epoch_eci_csv_url=e.get("EPOCH_ECI_CSV_URL", "https://epoch.ai/data/eci_scores.csv"),
             arena_dataset_tree_url=e.get(
                 "ARENA_DATASET_TREE_URL",

@@ -45,12 +45,6 @@ from .models import (
     opencode_model_url,
 )
 from .models_api import parse_models_api
-from .pydantic_ai_registry import (
-    PydanticAIError,
-    enrich_pydantic_ai_snapshot,
-    fetch_pydantic_ai_models,
-    pydantic_ai_score_collapse,
-)
 from .state_store import load_json, write_bytes_atomic, write_json_atomic, write_text_atomic
 
 # Models without a verified info link are rechecked this often.
@@ -135,7 +129,6 @@ def _append_step_summary(
     *,
     first_run: bool,
     settings: Settings,
-    pydantic_ai_changed: bool = False,
     arena_changed: bool = False,
     epoch_changed: bool = False,
 ) -> None:
@@ -161,8 +154,6 @@ def _append_step_summary(
             else f"healthy, verified {snapshot['console_html_verified_at']}"
         ),
     ]
-    if pydantic_ai_changed:
-        lines.append("- Pydantic AI registry scores refreshed")
     if arena_changed:
         lines.append("- Arena scores refreshed")
     if epoch_changed:
@@ -368,9 +359,6 @@ def main(argv: list[str] | None = None) -> int:
     previous = _to_snapshot(load_json(settings.state_path))
     history: list[HistoryEntry] = load_json(settings.history_path) or []
     first_run = previous is None
-    pydantic_ai_schema_gap = previous is not None and any(
-        "pydantic_ai_score" not in entry for entry in previous["models"].values()
-    )
     arena_schema_gap = previous is not None and any(
         "arena_rating" not in entry for entry in previous["models"].values()
     )
@@ -394,27 +382,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
 
-    # Pydantic AI registry scores are cache-safe enrichment: a failed fetch keeps
-    # the previous snapshot values and never blocks publishing deal changes.
     today = now.strftime("%Y-%m-%d")
-    pydantic_ai_changed = False
-    if not args.dry_run:
-        try:
-            with make_client() as client:
-                pydantic_ai_models = fetch_pydantic_ai_models(
-                    client=client, base_url=settings.pydantic_ai_api_url
-                )
-        except (FetchError, PydanticAIError) as exc:
-            print(f"warning: Pydantic AI registry fetch failed: {exc}", file=sys.stderr)
-        else:
-            warning = pydantic_ai_score_collapse(snapshot, pydantic_ai_models)
-            if warning is not None:
-                print(f"warning: {warning}", file=sys.stderr)
-            else:
-                pydantic_ai_changed = enrich_pydantic_ai_snapshot(
-                    snapshot, pydantic_ai_models, today
-                )
-
     # Arena scores and links are independently cache-safe: failure keeps the
     # previous snapshot values, and a sitemap failure only drops per-model links.
     arena_changed = False
@@ -490,8 +458,6 @@ def main(argv: list[str] | None = None) -> int:
         and not tracked_field_gap
         and not snapshot["console_html_degraded"]
         and not degraded_flip
-        and not pydantic_ai_changed
-        and not pydantic_ai_schema_gap
         and not arena_changed
         and not arena_schema_gap
         and not epoch_changed
@@ -517,8 +483,6 @@ def main(argv: list[str] | None = None) -> int:
         or tracked_field_gap
         or snapshot["console_html_degraded"]
         or degraded_flip
-        or pydantic_ai_changed
-        or pydantic_ai_schema_gap
         or arena_changed
         or arena_schema_gap
         or epoch_changed
@@ -552,7 +516,6 @@ def main(argv: list[str] | None = None) -> int:
         diff,
         first_run=first_run,
         settings=settings,
-        pydantic_ai_changed=pydantic_ai_changed,
         arena_changed=arena_changed,
         epoch_changed=epoch_changed,
     )
@@ -565,8 +528,6 @@ def main(argv: list[str] | None = None) -> int:
         )
     elif diff.is_empty():
         refreshed = []
-        if pydantic_ai_changed:
-            refreshed.append("Pydantic AI registry scores")
         if arena_changed:
             refreshed.append("Arena scores")
         if epoch_changed:

@@ -115,7 +115,6 @@ def test_canonical_change_records_model_ended_and_started() -> None:
                 canonical_model_id="deepseek/deepseek-v4.1-flash-1017",
                 info_url="https://example.test/1017",
                 info_checked="2026-11-01",
-                pydantic_ai_score=80.1,
             )
         }
     )
@@ -140,7 +139,6 @@ def test_canonical_change_records_model_ended_and_started() -> None:
     assert entry["first_seen"] == TODAY
     assert entry["allowance_since"] == TODAY
     assert entry["info_url"] is None
-    assert entry["pydantic_ai_score"] is None
     diff = diff_snapshots(previous, snapshot)
     assert diff.added == [started_key]
     assert diff.removed == ["deepseekv41flash"]
@@ -321,14 +319,16 @@ def test_first_seen_preserved_and_allowance_since_resets() -> None:
     assert snapshot["models"]["alpha"]["allowance_since"] == TODAY
 
 
-def test_pydantic_ai_fields_carry_forward() -> None:
+def test_legacy_pydantic_ai_fields_are_ignored() -> None:
     previous = _snapshot(
         {
             "alpha": _previous_entry(
-                pydantic_ai_score=84.6,
-                pydantic_ai_combined_score=89.3,
-                pydantic_ai_url="https://pydantic.dev/models/list/alpha/",
-                pydantic_ai_checked="2026-11-22",
+                **{
+                    "pydantic_ai_score": 84.6,
+                    "pydantic_ai_combined_score": 89.3,
+                    "pydantic_ai_url": "https://pydantic.dev/models/list/alpha/",
+                    "pydantic_ai_checked": "2026-11-22",
+                }
             )
         }
     )
@@ -336,10 +336,7 @@ def test_pydantic_ai_fields_carry_forward() -> None:
         {"alpha": _api("alpha")}, {"alpha": _console("alpha")}, previous, now=NOW
     )
     entry = snapshot["models"]["alpha"]
-    assert entry["pydantic_ai_score"] == 84.6
-    assert entry["pydantic_ai_combined_score"] == 89.3
-    assert entry["pydantic_ai_url"] == "https://pydantic.dev/models/list/alpha/"
-    assert entry["pydantic_ai_checked"] == "2026-11-22"
+    assert not any(key.startswith("pydantic_ai_") for key in entry)
 
 
 def test_epoch_eci_fields_carry_forward() -> None:

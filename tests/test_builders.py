@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -24,7 +23,6 @@ from opencode_monitor.html_builder import (
     build_page,
 )
 from opencode_monitor.models import DiffResult, HistoryEntry, ModelEntry, Snapshot
-from opencode_monitor.pydantic_ai_registry import PydanticAIError, PydanticAIModel
 
 FIXTURES = Path(__file__).parent / "fixtures"
 ATOM = f"{{{ATOM_NS}}}"
@@ -35,13 +33,8 @@ HTML_FIXTURE = str(FIXTURES / "console-go.html")
 
 @pytest.fixture(autouse=True)
 def _no_link_network(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Keep CLI tests offline: link checks miss and the registry cannot be reached."""
+    """Keep CLI tests offline: link checks miss and enrichment sources cannot be reached."""
     monkeypatch.setattr("opencode_monitor.cli.url_exists", lambda url, **_: False)
-
-    def offline(**_: object) -> list[PydanticAIModel]:
-        raise PydanticAIError("offline")
-
-    monkeypatch.setattr("opencode_monitor.cli.fetch_pydantic_ai_models", offline)
 
     def arena_offline(**_: object) -> list[ArenaModel]:
         raise ArenaError("offline")
@@ -256,7 +249,6 @@ def test_feed_limits_entries_to_history_limit() -> None:
     settings = _settings(Path("/tmp/opencode/test-tmp2"))
     settings = Settings(
         models_api_url=settings.models_api_url,
-        pydantic_ai_api_url=settings.pydantic_ai_api_url,
         epoch_eci_csv_url=settings.epoch_eci_csv_url,
         arena_dataset_tree_url=settings.arena_dataset_tree_url,
         arena_dataset_resolve_url=settings.arena_dataset_resolve_url,
@@ -441,7 +433,7 @@ def test_page_head_includes_seo_and_social_metadata() -> None:
     expected_url = "https://owner.github.io/opencode-deals-monitor/"
     expected_desc = (
         "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-        "promotional badges, free models, pricing changes and Pydantic AI registry scores, "
+        "promotional badges, free models, pricing changes, Arena scores and Epoch ECI scores, "
         "with an Atom feed and JSON snapshot."
     )
 
@@ -612,7 +604,6 @@ def test_sortable_columns_and_non_sortable_links() -> None:
         "trend",
         "arena-rating",
         "epoch-eci",
-        "pydantic-ai-score",
         "estimated-requests",
         "go-monthly",
         "go-plus-monthly",
@@ -706,22 +697,21 @@ def test_sort_values_are_machine_readable() -> None:
     assert cells[1].select_one(".linksCell") is not None  # links: no sort value
     assert cells[2]["data-value"] == "-Infinity"  # Arena: no rating
     assert cells[3]["data-value"] == "-Infinity"  # Epoch ECI: no score
-    assert cells[4]["data-value"] == "-Infinity"  # Pydantic AI: no score
-    assert cells[5]["data-value"] == "600"  # Estimated requests: Go estimate
-    assert cells[6]["data-value"] == "60"  # Go monthly: $60
-    assert cells[7]["data-value"] == "120"  # Go Plus monthly: $120
-    assert cells[8]["data-value"] == "New"  # badges sort as text
-    assert cells[9]["data-value"] == "1.0"  # In $/M
-    assert cells[10]["data-value"] == "2.0"  # Out $/M
-    assert cells[11].get("data-value") is None  # ID: plain text
-    assert cells[12].get("data-value") is None  # providers: matches cell text
-    assert cells[13]["data-value"] == "1000"  # context
-    assert cells[14]["data-value"] == "100"  # output cap
-    assert cells[15].get("data-value") is None  # first seen: matches cell text
-    assert cells[16].get("data-value") is None  # last changed: matches cell text
+    assert cells[4]["data-value"] == "600"  # Estimated requests: Go estimate
+    assert cells[5]["data-value"] == "60"  # Go monthly: $60
+    assert cells[6]["data-value"] == "120"  # Go Plus monthly: $120
+    assert cells[7]["data-value"] == "New"  # badges sort as text
+    assert cells[8]["data-value"] == "1.0"  # In $/M
+    assert cells[9]["data-value"] == "2.0"  # Out $/M
+    assert cells[10].get("data-value") is None  # ID: plain text
+    assert cells[11].get("data-value") is None  # providers: matches cell text
+    assert cells[12]["data-value"] == "1000"  # context
+    assert cells[13]["data-value"] == "100"  # output cap
+    assert cells[14].get("data-value") is None  # first seen: matches cell text
+    assert cells[15].get("data-value") is None  # last changed: matches cell text
     # Single badge skips the flex wrapper span; missing text fields keep empty sort keys.
-    assert cells[8].select_one(".badges") is None
-    assert cells[8].select_one(".badges-item").get_text() == "New"
+    assert cells[7].select_one(".badges") is None
+    assert cells[7].select_one(".badges-item").get_text() == "New"
 
     bare = build_page(
         _snapshot(
@@ -742,13 +732,13 @@ def test_sort_values_are_machine_readable() -> None:
     bare_cells = bare_soup.select_one(
         '[aria-labelledby="all-models-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert bare_cells[8].select_one(".badges") is not None
-    assert bare_cells[12]["data-value"] == ""
-    assert bare_cells[16]["data-value"] == ""
+    assert bare_cells[7].select_one(".badges") is not None
+    assert bare_cells[11]["data-value"] == ""
+    assert bare_cells[15]["data-value"] == ""
     new_cells = bare_soup.select_one(
         '[aria-labelledby="new-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert new_cells[11]["data-value"] == ""
+    assert new_cells[10]["data-value"] == ""
 
 
 def test_estimated_requests_request_bar_pair_markup() -> None:
@@ -846,7 +836,6 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "Links",
         "Arena",
         "Epoch ECI",
-        "Pydantic AI",
         "Est. req. / 5 hr",
         "Go monthly",
         "Go Plus monthly",
@@ -860,7 +849,6 @@ def test_all_models_columns_match_deal_table_order() -> None:
         None,
         "arena-rating",
         "epoch-eci",
-        "pydantic-ai-score",
         "estimated-requests",
         "go-monthly",
         "go-plus-monthly",
@@ -872,69 +860,6 @@ def test_all_models_columns_match_deal_table_order() -> None:
     assert deals_head[: len(shared)] == shared
     assert [th.get("data-sort-id") for th in model_headers[: len(shared)]] == shared_ids
     assert [th.get("data-sort-id") for th in deal_headers[: len(shared)]] == shared_ids
-
-
-def test_pydantic_ai_score_cell_links_and_sorts_numerically() -> None:
-    from bs4 import BeautifulSoup
-
-    settings = _settings(Path("/tmp/opencode/test-tmp16"))
-    page = build_page(
-        _snapshot(
-            alpha=_entry(
-                pydantic_ai_score=84.6,
-                pydantic_ai_combined_score=89.3,
-                pydantic_ai_url="https://pydantic.dev/models/list/alpha/",
-                pydantic_ai_checked="2026-12-08",
-            )
-        ),
-        [],
-        settings,
-    )
-    soup = BeautifulSoup(page, "html.parser")
-    header = next(
-        th
-        for th in soup.select('[aria-labelledby="new-heading"] thead th')
-        if th.get_text() == "Pydantic AI"
-    )
-    assert header["data-sort-type"] == "num"
-    assert header["data-sort-id"] == "pydantic-ai-score"
-    assert header["aria-label"] == "Pydantic AI registry score"
-    cell = soup.select_one('[aria-labelledby="new-heading"] tbody td .scoreCell').parent
-    assert cell["data-value"] == "84.6"
-    link = cell.select_one("a.scoreCell-link")
-    assert link["href"] == "https://pydantic.dev/models/list/alpha/"
-    assert link.get_text(strip=True) == "84.6"
-    assert "Combined 89.3" in cell.get_text(" ", strip=True)
-    style_text = "\n".join(tag.string or "" for tag in soup.select("style"))
-    icon_rule = re.search(r"\.scoreCell-link::before\s*\{([^}]*)\}", style_text)
-    assert icon_rule is not None
-    assert 'background-image: url("data:image/png;base64,' in icon_rule.group(1)
-    assert "width: 12px" in icon_rule.group(1)
-
-
-def test_pydantic_ai_missing_index_still_links_and_shows_combined() -> None:
-    from bs4 import BeautifulSoup
-
-    settings = _settings(Path("/tmp/opencode/test-tmp17"))
-    page = build_page(
-        _snapshot(
-            alpha=_entry(
-                pydantic_ai_score=None,
-                pydantic_ai_combined_score=70.9,
-                pydantic_ai_url="https://pydantic.dev/models/list/alpha/",
-                pydantic_ai_checked="2026-12-08",
-            )
-        ),
-        [],
-        settings,
-    )
-    soup = BeautifulSoup(page, "html.parser")
-    cell = soup.select_one('[aria-labelledby="new-heading"] tbody td .scoreCell').parent
-    assert cell["data-value"] == "-Infinity"
-    link = cell.select_one("a.scoreCell-link")
-    assert link["href"] == "https://pydantic.dev/models/list/alpha/"
-    assert link.get_text(strip=True) == "—"
-    assert "Combined 70.9" in cell.get_text(" ", strip=True)
 
 
 def test_arena_cell_rounds_and_links_per_model_or_fallback() -> None:
@@ -1442,6 +1367,31 @@ def test_second_run_is_quiet(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     assert before == after
 
 
+def test_legacy_pydantic_ai_state_loads_and_drops_retired_keys(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    for entry in state["models"].values():
+        entry["pydantic_ai_score"] = 77.7
+        entry["pydantic_ai_combined_score"] = 81.1
+        entry["pydantic_ai_url"] = "https://pydantic.dev/models/list/legacy/"
+        entry["pydantic_ai_checked"] = "2026-12-08"
+    state["models"]["kimik3"]["go_allowance"] = "$1"
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    for payload in (
+        json.loads(settings.state_path.read_text(encoding="utf-8")),
+        json.loads(settings.deals_path.read_text(encoding="utf-8")),
+    ):
+        for entry in payload["models"].values():
+            assert not any(key.startswith("pydantic_ai_") for key in entry)
+    page = settings.html_path.read_text(encoding="utf-8")
+    assert "Pydantic AI" not in page
+
+
 def test_estimated_requests_seed_without_change_entry(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1729,157 +1679,6 @@ def test_no_link_check_flag_skips_verification(
     assert code == 0
     state = json.loads(settings.state_path.read_text(encoding="utf-8"))
     assert state["models"]["glm53"]["info_url"] is None
-
-
-def test_pydantic_ai_enrichment_sets_scores_and_page_link(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    settings = _configure_cli_env(tmp_path, monkeypatch)
-    monkeypatch.setattr(
-        "opencode_monitor.cli.fetch_pydantic_ai_models",
-        lambda **_: [
-            PydanticAIModel(
-                slug="kimi-k3",
-                name="Kimi K3",
-                score=77.7,
-                combined_score=81.1,
-            )
-        ],
-    )
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
-    kimi = state["models"]["kimik3"]
-    assert kimi["pydantic_ai_score"] == 77.7
-    assert kimi["pydantic_ai_combined_score"] == 81.1
-    assert kimi["pydantic_ai_url"] == "https://pydantic.dev/models/list/kimi-k3/"
-    assert kimi["pydantic_ai_checked"] == datetime.now(UTC).strftime("%Y-%m-%d")
-    page = settings.html_path.read_text(encoding="utf-8")
-    assert 'href="https://pydantic.dev/models/list/kimi-k3/"' in page
-    assert "Combined 81.1" in page
-    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
-    assert deals["models"]["kimik3"]["pydantic_ai_score"] == 77.7
-    assert deals["models"]["kimik3"]["pydantic_ai_checked"] == kimi["pydantic_ai_checked"]
-
-
-def test_pydantic_ai_score_change_publishes_without_history(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    settings = _configure_cli_env(tmp_path, monkeypatch)
-    scores = iter([70.0, 71.0])
-
-    def fetch(**_: object) -> list[PydanticAIModel]:
-        return [PydanticAIModel("kimi-k3", "Kimi K3", next(scores), 80.0)]
-
-    monkeypatch.setattr("opencode_monitor.cli.fetch_pydantic_ai_models", fetch)
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    history = json.loads(settings.history_path.read_text(encoding="utf-8"))
-    assert len(history) == 1
-
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
-    assert state["models"]["kimik3"]["pydantic_ai_score"] == 71.0
-    history = json.loads(settings.history_path.read_text(encoding="utf-8"))
-    assert len(history) == 1
-
-
-def test_pydantic_ai_failure_keeps_previous_scores(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    settings = _configure_cli_env(tmp_path, monkeypatch)
-    monkeypatch.setattr(
-        "opencode_monitor.cli.fetch_pydantic_ai_models",
-        lambda **_: [PydanticAIModel("kimi-k3", "Kimi K3", 70.0, 80.0)],
-    )
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    before = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]["kimik3"]
-
-    def fail(**_: object) -> list[PydanticAIModel]:
-        raise PydanticAIError("registry down")
-
-    monkeypatch.setattr("opencode_monitor.cli.fetch_pydantic_ai_models", fail)
-    assert main(["--force", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    after = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]["kimik3"]
-    assert after["pydantic_ai_score"] == before["pydantic_ai_score"]
-    assert after["pydantic_ai_combined_score"] == before["pydantic_ai_combined_score"]
-    assert after["pydantic_ai_url"] == before["pydantic_ai_url"]
-    assert after["pydantic_ai_checked"] == before["pydantic_ai_checked"]
-    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", after["pydantic_ai_checked"])
-    page = settings.html_path.read_text(encoding="utf-8")
-    assert 'href="https://pydantic.dev/models/list/kimi-k3/"' in page
-
-
-def test_pydantic_ai_score_collapse_keeps_previous_scores(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capsys
-) -> None:
-    settings = _configure_cli_env(tmp_path, monkeypatch)
-    first_models = [
-        PydanticAIModel("kimi-k3", "Kimi K3", 70.0, 80.0),
-        PydanticAIModel("glm-5.3", "GLM-5.3", 65.0, 55.0),
-        PydanticAIModel("gpt-6-luna", "GPT-6 Luna", 57.9, 58.4),
-    ]
-    monkeypatch.setattr("opencode_monitor.cli.fetch_pydantic_ai_models", lambda **_: first_models)
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    before = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]
-
-    collapsed = [
-        PydanticAIModel("kimi-k3", "Kimi K3", None, 80.0),
-        PydanticAIModel("glm-5.3", "GLM-5.3", None, 55.0),
-        PydanticAIModel("gpt-6-luna", "GPT-6 Luna", None, 58.4),
-    ]
-    monkeypatch.setattr("opencode_monitor.cli.fetch_pydantic_ai_models", lambda **_: collapsed)
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    after = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]
-    for key in ("gpt6luna", "glm53", "kimik3"):
-        assert after[key]["pydantic_ai_score"] == before[key]["pydantic_ai_score"]
-        assert after[key]["pydantic_ai_combined_score"] == before[key]["pydantic_ai_combined_score"]
-        assert after[key]["pydantic_ai_url"] == before[key]["pydantic_ai_url"]
-    assert "down from 3" in capsys.readouterr().err
-
-
-def test_pydantic_ai_schema_gap_writes_null_fields_on_failed_fetch(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    settings = _configure_cli_env(tmp_path, monkeypatch)
-    monkeypatch.setattr(
-        "opencode_monitor.cli.fetch_pydantic_ai_models",
-        lambda **_: [PydanticAIModel("kimi-k3", "Kimi K3", 70.0, 80.0)],
-    )
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
-    for entry in state["models"].values():
-        for key in (
-            "pydantic_ai_score",
-            "pydantic_ai_combined_score",
-            "pydantic_ai_url",
-            "pydantic_ai_checked",
-        ):
-            entry.pop(key, None)
-    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
-
-    def fail(**_: object) -> list[PydanticAIModel]:
-        raise PydanticAIError("registry down")
-
-    monkeypatch.setattr("opencode_monitor.cli.fetch_pydantic_ai_models", fail)
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
-    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
-    for payload in (deals, state):
-        assert all("pydantic_ai_score" in entry for entry in payload["models"].values())
-        assert all(entry["pydantic_ai_score"] is None for entry in payload["models"].values())
-
-
-def test_pydantic_ai_quiet_recheck_does_not_rewrite_state(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    settings = _configure_cli_env(tmp_path, monkeypatch)
-    monkeypatch.setattr(
-        "opencode_monitor.cli.fetch_pydantic_ai_models",
-        lambda **_: [PydanticAIModel("kimi-k3", "Kimi K3", 70.0, 80.0)],
-    )
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    before = settings.state_path.read_text(encoding="utf-8")
-    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
-    assert settings.state_path.read_text(encoding="utf-8") == before
 
 
 def test_arena_enrichment_sets_rating_url_and_page_link(
@@ -3106,8 +2905,7 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     assert len(meta_values) == 2
     assert meta_values[0].find("a", href="deals.json") is not None
     assert " ".join(meta_values[1].get_text().split()) == (
-        "models.dev, the OpenCode Go console, the Pydantic AI Model Registry, "
-        "Arena.ai (CC BY 4.0) and Epoch AI (CC BY 4.0)"
+        "models.dev, the OpenCode Go console, Arena.ai (CC BY 4.0) and Epoch AI (CC BY 4.0)"
     )
     arena_link = meta_values[1].find("a", href="https://arena.ai/leaderboard/code/webdev")
     assert arena_link is not None
@@ -3253,10 +3051,6 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
             info_url="https://artificialanalysis.ai/models/u",
             epoch_url="https://epoch.ai/models/u",
             epoch_eci=158.48,
-            pydantic_ai_score=84.6,
-            pydantic_ai_combined_score=89.3,
-            pydantic_ai_url="https://pydantic.dev/models/list/u/",
-            pydantic_ai_checked="2026-11-23",
         ),
         top=_entry(
             key="t",
@@ -3409,9 +3203,6 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
         *sorted((project_root / "src").rglob("*.py")),
         *sorted((project_root / "tests").glob("test_*.py")),
     ]
-    # The canonical Pydantic AI namespace may contain an avoided prose phrase;
-    # those identifiers are the vocabulary, not drift.
-    canonical_prefixes = ("pydantic_ai_", "test_pydantic_ai_")
     for source_file in source_files:
         text = source_file.read_text(encoding="utf-8")
         tree = ast.parse(text)
@@ -3441,8 +3232,6 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
             elif isinstance(node, ast.Attribute):
                 identifiers.append(node.attr)
             for identifier in identifiers:
-                if identifier.startswith(canonical_prefixes):
-                    continue
                 drifted = identifier_drift(identifier)
                 assert drifted is None, (
                     f"{source_file}:{node.lineno} identifier {identifier!r} "

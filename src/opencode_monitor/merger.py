@@ -83,25 +83,6 @@ def _carry_forward(entry: ModelEntry, previous_entry: ModelEntry | None) -> None
     # degraded day would hide a genuine deal signal.
 
 
-class _CarriedPydanticAI(TypedDict):
-    pydantic_ai_score: float | None
-    pydantic_ai_combined_score: float | None
-    pydantic_ai_url: str | None
-    pydantic_ai_checked: str | None
-
-
-def _carried_pydantic_ai(previous_entry: ModelEntry | None) -> _CarriedPydanticAI:
-    """Pydantic AI fields kept when the registry cannot be refreshed."""
-    return _CarriedPydanticAI(
-        pydantic_ai_score=previous_entry.get("pydantic_ai_score") if previous_entry else None,
-        pydantic_ai_combined_score=(
-            previous_entry.get("pydantic_ai_combined_score") if previous_entry else None
-        ),
-        pydantic_ai_url=previous_entry.get("pydantic_ai_url") if previous_entry else None,
-        pydantic_ai_checked=previous_entry.get("pydantic_ai_checked") if previous_entry else None,
-    )
-
-
 class _CarriedArena(TypedDict):
     arena_rating: float | None
     arena_url: str | None
@@ -298,7 +279,6 @@ def merge_snapshot(
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
             **_carried_links(previous_entry, keep_links),
             **_carried_epoch_eci(previous_entry),
-            **_carried_pydantic_ai(previous_entry),
             **_carried_arena(previous_entry),
         )
         console = console_models.get(listing_key)
@@ -345,7 +325,6 @@ def merge_snapshot(
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
             **_carried_links(previous_entry, keep_links),
             **_carried_epoch_eci(previous_entry),
-            **_carried_pydantic_ai(previous_entry),
             **_carried_arena(previous_entry),
         )
         entries[tracked_key] = entry

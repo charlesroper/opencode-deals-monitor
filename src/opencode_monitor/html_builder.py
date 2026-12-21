@@ -83,7 +83,7 @@ _PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
 )
 _PAGE_DESCRIPTION = (
     "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-    "promotional badges, free models, pricing changes and Pydantic AI registry scores, "
+    "promotional badges, free models, pricing changes, Arena scores and Epoch ECI scores, "
     "with an Atom feed and JSON snapshot."
 )
 _GITHUB_ICON = (
@@ -281,18 +281,6 @@ _FAVICON_OPENCODE = (
     "/gZ7ePJ3YWDVBsBVmwsgtgiB5WH4fFBOxzh9PCFYAHQni+5oDWi8RdJXr9INwPVuTNtwTfEOIPj1"
     "ZHXPV72+C+jz84bw/XnSI8AgaNbZIfiCqg58j4CSoqwTUh0Ba4o8L4w9BNrkWZYb/UOQfAZXmrrS"
     "HYHgndXaOh/2QYyhL8YapH93esCkh1x60CaGfWLiXNc/BA8P0wSsq9EAAAAASUVORK5CYII="
-)
-
-# Source: https://ai.pydantic.dev/docs/favicon.png
-_FAVICON_PYDANTIC_AI = (
-    "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAMFBMVEVHcEzlH+nmH+nmH+nmH+nm"
-    "H+nnIevmH+nmH+nmH+nqG+rlIOnmH+nnH+jnH+nmIOlsIaCYAAAAD3RSTlMAOfDftYsRy3JcBUme"
-    "Kx7vamKTAAAA4UlEQVR42q2TSXLEIBAE2ZtFKP//W9uA3YEHzWm46JBJqKo7MJ8+SSS9FQKEdzwD"
-    "5GfeHSK4/sSrQP+R6oNwQR6/uc68QVhB24nfDpdGVY+7D4JetJxiZIjG1Na+Udy66q3ULgculCRg"
-    "d548iGMdJ+DT3nCRAGF6e9cy6NWqBVtt9ABlbxjtijK/0aFd68ykwt5VW6mgvdV9EeqYnE5WBU02"
-    "uwbNq4JuT7erwr5/mcN9FVIJDsQUD8BwprAoAL4YU3ucjuR7CEpj+2u3nBAh/tJ/++zLOVF15Imq"
-    "k3P/9HP+ApJjDo1ypsbxAAAAAElFTkSuQmCC"
 )
 
 _ICON_FEED = (
@@ -1075,29 +1063,6 @@ __FONT_FACE_CSS__
   .linksCell-link--google::before { background-image: url("__FAVICON_GOOGLE__"); }
   .linksCell-link--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
-  .scoreCell {
-    display: inline-grid;
-    gap: 0.125rem;
-    justify-items: start;
-  }
-
-  .scoreCell-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 24px;
-  }
-
-  .scoreCell-link::before {
-    content: "";
-    flex: none;
-    width: 12px;
-    height: 12px;
-    margin-right: var(--space-xs);
-    background-image: url("__FAVICON_PYDANTIC_AI__");
-    background-size: contain;
-    background-repeat: no-repeat;
-  }
-
   .arenaCell-link {
     display: inline-flex;
     align-items: center;
@@ -1108,11 +1073,6 @@ __FONT_FACE_CSS__
     display: inline-flex;
     align-items: center;
     min-height: 24px;
-  }
-
-  .scoreCell-combined {
-    color: var(--color-text-muted);
-    font-size: 0.8125rem;
   }
 
   .visuallyHidden {
@@ -1343,7 +1303,6 @@ _STYLESHEET = (
     .replace("__FAVICON_GOOGLE__", _FAVICON_GOOGLE)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
-    .replace("__FAVICON_PYDANTIC_AI__", _FAVICON_PYDANTIC_AI)
     .replace("__FONT_FACE_CSS__", _FONT_FACE_CSS)
 )
 
@@ -2207,32 +2166,6 @@ def _epoch_eci_cell(entry: ModelEntry) -> str:
     return _td(link, value=_number_sort_value(eci))
 
 
-def _score_cell(entry: ModelEntry) -> str:
-    """Pydantic AI registry score, with the Pydantic AI Combined score beneath."""
-    score = entry.get("pydantic_ai_score")
-    combined_score = entry.get("pydantic_ai_combined_score")
-    url = entry.get("pydantic_ai_url")
-    label = f"Pydantic AI registry score for {entry['name']}"
-    label += f": {score:.1f}" if score is not None else ": not available"
-    primary = _fmt_score(score)
-    if url:
-        primary = (
-            f'<a class="scoreCell-link" href="{_esc(url)}" target="_blank" '
-            f'rel="noopener noreferrer" aria-label="{_esc(label)}">{primary}</a>'
-        )
-    secondary = ""
-    if combined_score is not None:
-        secondary = (
-            '<span class="scoreCell-combined">'
-            '<span class="visuallyHidden">Pydantic AI Combined score: </span>'
-            f"Combined {combined_score:.1f}</span>"
-        )
-    return _td(
-        f'<div class="scoreCell">{primary}{secondary}</div>',
-        value=_number_sort_value(score),
-    )
-
-
 def _trend_cell(entry: ModelEntry) -> str:
     trend = entry.get("last_trend")
     if trend == "up":
@@ -2349,7 +2282,6 @@ def _deal_row(entry: ModelEntry) -> str:
         f"{_links_cell(entry)}"
         f"{_arena_cell(entry)}"
         f"{_epoch_eci_cell(entry)}"
-        f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
         f"{_td(go_plus, value=go_plus_value)}"
@@ -2401,7 +2333,6 @@ def _model_row(
         f"{_links_cell(entry)}"
         f"{_arena_cell(entry)}"
         f"{_epoch_eci_cell(entry)}"
-        f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
         f"{_td(go_plus, value=go_plus_value)}"
@@ -2433,13 +2364,6 @@ def _shared_head_cells() -> str:
         initial_sort="descending",
         first_dir="descending",
     )
-    score_header = _th(
-        "Pydantic AI",
-        "num",
-        "pydantic-ai-score",
-        first_dir="descending",
-        aria_label="Pydantic AI registry score",
-    )
     arena_header = _th(
         "Arena",
         "num",
@@ -2460,7 +2384,6 @@ def _shared_head_cells() -> str:
         f"{_th('Links')}"
         f"{arena_header}"
         f"{epoch_header}"
-        f"{score_header}"
         f"{request_header}"
         f"{go_header}"
         f"{_th('Go Plus monthly', 'num', 'go-plus-monthly', first_dir='descending')}"
@@ -2525,7 +2448,6 @@ def _all_models_table(
         f"All tracked models from models.dev and the Go console. "
         f"Arena scores come from Arena.ai's Code Arena. "
         f"Epoch ECI scores come from Epoch AI. "
-        f"Pydantic AI registry scores come from the Pydantic AI Model Registry. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
         f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
         f"<thead>{head}</thead>"
@@ -2832,9 +2754,7 @@ class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a></p>
 <dt class="pageFooter-metaLabel">Data:</dt>
 <dd class="pageFooter-metaValue"><a href="deals.json">deals.json</a></dd>
 <dt class="pageFooter-metaLabel">Sources:</dt>
-<dd class="pageFooter-metaValue">models.dev, the OpenCode&nbsp;Go console, the
-<a href="https://pydantic.dev/models/"
-target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a>,
+<dd class="pageFooter-metaValue">models.dev, the OpenCode&nbsp;Go console,
 <a href="https://arena.ai/leaderboard/code/webdev"
 target="_blank" rel="noopener noreferrer">Arena.ai</a> (CC BY 4.0) and
 <a href="https://epoch.ai/eci"
@@ -2843,9 +2763,7 @@ target="_blank" rel="noopener noreferrer">Epoch AI</a> (CC BY 4.0)</dd>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
 Analysis or a Research search (Brave Ask or Google AI Mode) where no page exists. The Links
 column lists the Research search, OpenCode and Artificial Analysis destinations where
-they exist. The Pydantic AI column links each Pydantic AI registry score to its
-registry page; Pydantic AI is the AI model registry, not the Pydantic Python
-validation library. The Arena column shows Arena scores from Arena.ai under
+they exist. The Arena column shows Arena scores from Arena.ai under
 CC BY 4.0, rounded to whole numbers, and links to each model's Code Arena page
 or the Code Arena leaderboard. The Epoch ECI column shows Epoch ECI scores from
 Epoch AI under CC BY 4.0 to one decimal place, and links to each model's Epoch AI
