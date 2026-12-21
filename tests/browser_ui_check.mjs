@@ -480,6 +480,15 @@ try {
     assert.equal(await isNotInGoVisible(page), true);
 
     const modelsTable = allDisclosure.locator('table');
+    assert.deepEqual(
+      (await modelsTable.locator('thead th').allTextContents()).map((text) => text.trim()),
+      [
+        'Model', 'Trend', 'Links', 'Arena', 'Epoch ECI', 'Est. req. / 5 hr',
+        'Go monthly', 'Go Plus monthly', 'Badges', 'In $/M', 'Out $/M',
+        'ID', 'Providers', 'Context', 'Output cap', 'First seen', 'Last changed',
+      ],
+      'All tracked models must render the final Arena and Epoch ECI column layout',
+    );
     // Column widths stay aligned top-to-bottom (no size-contained table-row collapse)
     const widthParity = await modelsTable.evaluate((table) => {
       const head = Array.from(table.tHead.rows[0].cells, (c) => Math.round(c.getBoundingClientRect().width));

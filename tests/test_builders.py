@@ -1381,6 +1381,11 @@ def test_legacy_pydantic_ai_state_loads_and_drops_retired_keys(
     state["models"]["kimik3"]["go_allowance"] = "$1"
     settings.state_path.write_text(json.dumps(state), encoding="utf-8")
 
+    assert main(["--render-only"]) == 0
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    for entry in deals["models"].values():
+        assert not any(key.startswith("pydantic_ai_") for key in entry)
+
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     for payload in (
         json.loads(settings.state_path.read_text(encoding="utf-8")),

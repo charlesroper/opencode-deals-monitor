@@ -188,12 +188,17 @@ def _print_diff(diff: DiffResult, snapshot: Snapshot, *, first_run: bool) -> Non
 
 
 def _to_snapshot(payload: Any) -> Snapshot | None:
-    """Validate a loaded state.json payload before trusting it."""
+    """Validate a loaded state.json payload and drop retired metadata keys."""
     if payload is None:
         return None
     if not isinstance(payload, dict) or not isinstance(payload.get("models"), dict):
         msg = "data/state.json is not a valid snapshot"
         raise ValueError(msg)
+    for entry in payload["models"].values():
+        if isinstance(entry, dict):
+            for key in list(entry):
+                if isinstance(key, str) and key.startswith("pydantic_ai_"):
+                    del entry[key]
     return payload  # type: ignore[return-value]
 
 
