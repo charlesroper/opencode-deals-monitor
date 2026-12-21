@@ -9,6 +9,7 @@ Judgement-call standards for code review (`/code-review`). Mechanical formatting
 ## Field provenance
 
 - When a later stage synthesizes a field (e.g. allowance inference in `merger.py`), gate on the source-of-record value from the raw source, fill per-field only where empty, and apply exclusion states (e.g. **Deprecated model**) across every provider or source that carries the field.
+- **Snapshot metadata:** before adding or renaming a `ModelEntry` key, check every writer and carry-forward site; migrate legacy values under their old meaning and add a legacy-state merge test. Never reuse an existing key with new semantics.
 
 ## Renames
 
