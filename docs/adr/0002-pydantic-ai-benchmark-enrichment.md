@@ -1,3 +1,5 @@
+> Superseded by [ADR 0004](0004-arena-and-epoch-eci-benchmark-enrichment.md).
+
 # Pydantic AI benchmark enrichment
 
 ## Context

@@ -4,6 +4,19 @@ This changelog records notable changes to OpenCode Go Deals Monitor. Versions us
 
 `README.md` documents current behaviour; `GLOSSARY.md` defines domain terms.
 
+## 2026.12.21
+
+### Changed
+
+- Replaced the Pydantic AI benchmark columns with **Arena** and **Epoch ECI** columns. **Arena score** comes from Arena.ai's Code Arena leaderboard under CC BY 4.0, and **Epoch ECI** comes from Epoch AI's ECI CSV under CC BY 4.0. Both columns sort numerically, link to each source, and show `—` when unscored.
+- Recorded benchmark matching and failure handling in ADR 0004, covering deterministic matching, variant tie-breaking, independent per-source guards and the non-tracked display-metadata boundary. Updated `GLOSSARY.md`, `README.md` and `AGENTS.md`.
+- Moved Epoch AI model page links into the **Epoch ECI** column and removed the Epoch chip from the Links column. The page footer credits Arena.ai and Epoch AI under CC BY 4.0.
+- Replaced the Pydantic AI match report with `scripts/benchmark_report.py` and `docs/agents/benchmark-match-report.md`, covering **Arena score** and **Epoch ECI** coverage and unmatched models.
+
+### Removed
+
+- Removed the Pydantic AI benchmark enrichment, configuration, column, tests and match report tooling. Existing state files with retired fields load cleanly.
+
 ## 2026.12.17
 
 ### Added

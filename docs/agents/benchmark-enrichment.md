@@ -1,6 +1,6 @@
 # Benchmark enrichment fields
 
-Snapshot metadata for **Arena score**, **Epoch ECI** and (until retired) Pydantic AI registry scores. These fields are display metadata, not **Tracked fields**.
+Snapshot metadata for **Arena score** and **Epoch ECI**. These fields are display metadata, not **Tracked fields**.
 
 ## Field ownership
 
@@ -10,10 +10,9 @@ Snapshot metadata for **Arena score**, **Epoch ECI** and (until retired) Pydanti
 | Carry-forward and legacy migration | `src/opencode_monitor/merger.py` (`_carried_*`, `_carried_links`) |
 | Source fetch, collapse guards and publish flags | `src/opencode_monitor/cli.py` |
 | Epoch page verification timestamp | `src/opencode_monitor/cli.py` (`_refresh_model_links`) |
-| Rendering | `src/opencode_monitor/html_builder.py` (`_arena_cell`, `_epoch_eci_cell`, `_score_cell`, `_links_cell`) |
+| Rendering | `src/opencode_monitor/html_builder.py` (`_arena_cell`, `_epoch_eci_cell`, `_links_cell`) |
 | Arena matching and guards | `src/opencode_monitor/arena.py` |
 | Epoch ECI matching and guards | `src/opencode_monitor/epoch_eci.py` |
-| Pydantic AI registry matching and guards | `src/opencode_monitor/pydantic_ai_registry.py` |
 
 ## Field meanings
 
@@ -22,7 +21,6 @@ Snapshot metadata for **Arena score**, **Epoch ECI** and (until retired) Pydanti
 - `epoch_url`, `epoch_url_checked`: verified Epoch AI model page and the date that page link was last verified by `_refresh_model_links`.
 - `info_url`, `info_checked`: verified Artificial Analysis page and its check date.
 - `opencode_url`, `opencode_checked`: verified OpenCode model page and its check date.
-- `pydantic_ai_score`, `pydantic_ai_combined_score`, `pydantic_ai_url`, `pydantic_ai_checked`: Pydantic AI registry score metadata; removed by issue #12.
 
 ## Non-tracked boundary
 

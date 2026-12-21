@@ -6,7 +6,7 @@
 [![Python](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/)
 [![Licence](https://img.shields.io/github/license/charlesroper/opencode-deals-monitor?label=licence)](https://github.com/charlesroper/opencode-deals-monitor/blob/main/LICENSE)
 [![Feed](https://img.shields.io/badge/feed-Atom-orange)](https://charlesroper.github.io/opencode-deals-monitor/feed.xml)
-[![Runtime deps](https://img.shields.io/badge/runtime_deps-2-brightgreen)](https://github.com/charlesroper/opencode-deals-monitor/blob/main/pyproject.toml)
+[![Runtime deps](https://img.shields.io/badge/runtime_deps-3-brightgreen)](https://github.com/charlesroper/opencode-deals-monitor/blob/main/pyproject.toml)
 
 **Live site:** https://charlesroper.github.io/opencode-deals-monitor/
 
@@ -14,10 +14,10 @@ A Python CLI that checks OpenCode Go model deals every 6 hours and publishes wha
 changed. It runs on GitHub Actions in a public repository, needs no secrets,
 and costs nothing to run.
 
-Three live sources feed it: models.dev for model data and prices, the
-OpenCode Go console for monthly allowances, Estimated requests and promotional
-badges, and the Pydantic AI Model Registry for Pydantic AI registry scores.
-Pydantic AI is the AI model registry, not the Pydantic Python validation library.
+Four live sources feed it: models.dev for model data and prices, the OpenCode
+Go console for monthly allowances, Estimated requests and promotional badges,
+Arena.ai's Code Arena leaderboard for Arena scores, and Epoch AI's ECI CSV for
+Epoch ECI. Arena.ai and Epoch AI data are used under CC BY 4.0.
 
 ## What gets published
 
@@ -28,8 +28,8 @@ Each publishing run writes static files to `public/` and deploys them to GitHub 
 - **`deals.json`** is a JSON snapshot for scripts and dashboards.
 - **`icon.png`**, **`robots.txt`** and **`sitemap.xml`** provide the site icon and crawler metadata.
 
-Quiet days with no deal or Pydantic AI registry score changes write nothing and exit `0`, so the
-live site stays untouched.
+Quiet days with no deal, **Arena score**, Arena link or **Epoch ECI** change write
+nothing and exit `0`, so the live site stays untouched.
 
 ## The status page
 
@@ -49,14 +49,17 @@ inline JavaScript for sorting, session state and a light/dark theme toggle.
 - **Sorting.** Every table opens sorted by Go monthly allowance, largest first.
   Click any column to re-sort; ties fall back to Go order. The paired
   **Estimated requests** column sorts by its Go estimate, then its Go Plus
-  estimate. The **Pydantic AI** column sorts numerically; its first click is
-  highest first, so missing scores fall last.
-- **Pydantic AI registry scores.** The **Pydantic AI** column shows the registry's 0–100
-  Intelligence Index, linked to the model's registry page. The Pydantic AI
-  Combined score appears beneath it as `Combined n`. A model with no registry match
-  or no index shows `—`; a matched model with only a combined score still
-  links its page. Pydantic AI registry score refreshes are not **Change entries**, so they
-  do not appear in **Recent changes** or the Atom feed.
+  estimate. The **Arena** and **Epoch ECI** columns sort numerically; their
+  first clicks are highest first, so unscored rows fall last.
+- **Arena and Epoch ECI.** The **Arena** column shows the model's **Arena score**
+  rounded to a whole number, linked to its Code Arena model page or the Code
+  Arena leaderboard. The **Epoch ECI** column shows each model's **Epoch ECI** to
+  one decimal place, linked to its verified Epoch AI page or the Epoch
+  Capabilities Index page. An unscored cell shows `—`; an unscored **Epoch ECI**
+  cell still links to a verified Epoch AI page when one exists. Refreshes are
+  display metadata, not **Change entries**, so they do not appear in **Recent changes**
+  or the Atom feed, and do not move **Last changed** or **Trend** markers. The
+  page footer credits Arena.ai and Epoch AI under CC BY 4.0.
 - **Estimated requests.** A **Request bar pair** compares Go and Go Plus
   estimates in a five-hour window. Bars share one logarithmic scale across
   the page, normalised from the smallest finite estimate to the largest,
@@ -65,9 +68,9 @@ inline JavaScript for sorting, session state and a light/dark theme toggle.
 - **Trend.** `▲` marks a change in your favour and `▼` one against. The Trend
   column and each Recent changes item carry the same marker.
 - **Links.** A Links column follows each model name: Brave Ask research
-  first, then the OpenCode model page, Artificial Analysis and Epoch AI
-  pages where they exist. Model names link to the OpenCode page when
-  there is one. External model links open in a new tab.
+  first, then the OpenCode model page and Artificial Analysis where they exist.
+  Model names link to the OpenCode page when there is one. External model links
+  open in a new tab.
 - **Heat tiers.** Rows are tinted in five tiers by Go monthly allowance using
   the colourblind-safe Okabe-Ito palette: unlimited, $100 and up, $50 and up,
   $20 and up, then lower paid tiers.
@@ -117,14 +120,15 @@ schedule starts it every 6 hours at 02:23, 08:23, 14:23 and 20:23 UTC. To start 
 input rebuilds the site even when nothing changed.
 
 The runner installs Python 3.14 with `uv` and runs the `opencode-monitor`
-command. One run follows six steps:
+command. One run follows seven steps:
 
 1. **Fetch.** Get `models.dev/api.json` and the Go console page. Both requests retry transient failures twice.
 2. **Parse.** Read the JSON directly. Read the console table with BeautifulSoup; the table ships complete in the HTML.
 3. **Merge.** Join on a normalised key, keep models found in only one source, and carry forward allowances and badges when the console scrape degrades.
-4. **Diff.** Compare with the last snapshot. Sort the result into models that started, changed or ended, and stamp each change with its date and trend.
-5. **Publish.** Stop on a quiet day and write nothing. Otherwise write state and history, run the link check, then write the Atom feed, status page, JSON snapshot, site icon and crawler metadata.
-6. **Deploy.** The workflow commits state changes. When a deploy happens and `pyproject.toml` is not already at today's UTC date, it bumps the CalVer version (`YYYY.M.D`) in `pyproject.toml` and `uv.lock`, commits it and re-renders the page. It then uploads the site and deploys it from a second job. On failure GitHub sends an email.
+4. **Enrich.** Refresh **Arena score** and its sitemap links, then **Epoch ECI**, from their sources. Each source keeps its previous values and check dates if it fails, returns malformed or empty data, or loses more than half its scored models.
+5. **Diff.** Compare with the last snapshot. Sort the result into models that started, changed or ended, and stamp each change with its date and trend.
+6. **Publish.** Stop on a quiet day and write nothing. Otherwise write state and history, run the link check, then write the Atom feed, status page, JSON snapshot, site icon and crawler metadata.
+7. **Deploy.** The workflow commits state changes. When a deploy happens and `pyproject.toml` is not already at today's UTC date, it bumps the CalVer version (`YYYY.M.D`) in `pyproject.toml` and `uv.lock`, commits it and re-renders the page. It then uploads the site and deploys it from a second job. On failure GitHub sends an email.
 
 ## Set up the repository
 
@@ -171,10 +175,13 @@ uv run opencode-monitor --dry-run
 - `--html-fixture=<path>`: read the console page from a local file.
 - `--no-link-check`: skip the link check against the review sites.
 
-Every normal monitor run refreshes Pydantic AI registry scores from the Pydantic AI Model Registry. The
-first publishing run also checks every model against OpenCode, Artificial
-Analysis and Epoch AI, which adds about 75 seconds for 49 models. Later runs
-check only new models, and misses are rechecked monthly.
+Every normal monitor run refreshes Arena scores, Arena model links and Epoch ECI
+scores. The first publishing run also checks every model against OpenCode,
+Artificial Analysis and Epoch AI, which adds about 75 seconds for 49 models.
+Later runs check only new models, and misses are rechecked monthly. Failed
+Epoch ECI refreshes keep previous values and check dates. A failed Arena
+sitemap fetch falls back to the Code Arena leaderboard without stopping Arena
+score updates.
 
 ### Check and preview
 
@@ -216,7 +223,10 @@ All settings have defaults and can be overridden with environment variables:
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
 | `MODELS_API_URL` | `https://models.dev/api.json` | Structured models JSON endpoint |
-| `PYDANTIC_AI_API_URL` | `https://pydantic.dev/models/api/models` | Pydantic AI Model Registry endpoint |
+| `ARENA_DATASET_TREE_URL` | `https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/main/webdev` | Arena Code Arena latest split file listing |
+| `ARENA_DATASET_RESOLVE_URL` | `https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main` | Base URL for Arena Parquet downloads |
+| `ARENA_SITEMAP_URL` | `https://arena.ai/sitemap-models.xml` | Arena model page sitemap |
+| `EPOCH_ECI_CSV_URL` | `https://epoch.ai/data/eci_scores.csv` | Epoch ECI CSV endpoint |
 | `CONSOLE_GO_URL` | `https://opencode.ai/console/go` | OpenCode Go console page |
 | `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links, canonical/OG tags, robots.txt and sitemap |
 | `FEED_TITLE` | `OpenCode Go Deals Monitor` | Page and feed title |
@@ -231,10 +241,15 @@ All settings have defaults and can be overridden with environment variables:
 - **`opencode.ai/console/go`**: monthly Go and Go Plus allowances, Estimated
   requests for the next five hours, plus badges such as `New` or
   `Limited time`.
-- **`pydantic.dev/models/api/models`**: the Pydantic AI Model Registry's 0–100
-  Intelligence Index and the Pydantic AI Combined score. This is the AI model
-  registry, not the Pydantic Python validation library. The endpoint needs no
-  key and pages with `limit` and `offset`; the monitor reads every page.
+- **Arena.ai**: the Code Arena (`webdev`, `overall`) `latest` Parquet split from
+  the Hugging Face `lmarena-ai/leaderboard-dataset` dataset, located through the
+  dataset tree listing, for **Arena score**. `arena.ai/sitemap-models.xml`
+  supplies per-model Code Arena links. Arena.ai data is published under CC BY
+  4.0.
+- **`epoch.ai/data/eci_scores.csv`**: Epoch AI's Epoch Capabilities Index CSV,
+  read from the `Model` and `eci` columns under CC BY 4.0. Verified
+  `epoch.ai/models/...` pages supply per-model links, with `epoch.ai/eci` as the
+  fallback.
 
 Entries join on a normalised key: the name or ID is lowercased, with
 punctuation and spaces removed. `GLM-5.3-Flash` and `glm-5.3-flash` both become
@@ -247,11 +262,24 @@ inheriting the Console allowance from that listing. A display-name-only change
 is a tracked-field update, and invalidates cached review and OpenCode links so
 they are re-checked.
 
-Pydantic AI registry entries match on exact signals only: the model part of
-`canonical_model_id` first, then the local `id` with any `-free` or
-`-contributor` suffixes removed, then a normalised name when exactly one
-registry model has it. Ambiguous names and missing signals leave the model
-unmatched rather than guessed. No alias map is applied.
+**Arena score** matching tries the model's display name, local `id` with
+`-free` and `-contributor` suffixes removed, or the model part of
+`canonical_model_id`, after lowercasing, stripping parenthesised qualifiers and
+collapsing punctuation to spaces. If the canonical model id ends with a
+four-digit build version, an Arena row dated with an eight-digit date ending in
+those digits may match when the base names agree. When several rows match, an
+unqualified row wins; otherwise the highest rating wins. Arena links join the
+selected model name to the sitemap by slug against slugs with trailing
+four-character ids removed. One unique match wins; ambiguous matches and
+sitemap failures fall back to the Code Arena leaderboard. No alias map is
+applied.
+
+**Epoch ECI** matching tries exact normalised names across the display name,
+local `id` with suffixes removed, and `canonical_model_id`. Two extra rules
+apply: drop a leading vendor word from Epoch's model name when the remainder
+matches, and drop a trailing parameter specification such as `-501b-a23b` from
+our canonical model id when the remainder matches. When several rows match, an
+unqualified row wins, then the highest **Epoch ECI**. No alias map is applied.
 
 The console page is server-rendered, so the parser reads the static DOM:
 
@@ -266,16 +294,21 @@ The console page is server-rendered, so the parser reads the static DOM:
 The table ships complete in the HTML, so no hydration payload is parsed.
 `deals.json` stores each estimate in `go_estimated_requests_per_5h` and
 `go_plus_estimated_requests_per_5h`; values keep the console format.
-Pydantic AI registry scores are stored in `pydantic_ai_score` and
-`pydantic_ai_combined_score`, rounded to one decimal place, with the registry page
-in `pydantic_ai_url` and the date of the last Pydantic AI registry score change in
-`pydantic_ai_checked`. The scores and URL are `null` when no exact match exists.
-`pydantic_ai_checked` is `null` until a model first gets a score, combined score or
-registry URL; a quiet recheck that changes nothing does not move the date.
 
-The unmatched-model report lives in
-[`docs/agents/pydantic-ai-match-report.md`](docs/agents/pydantic-ai-match-report.md);
-regenerate it with `uv run python scripts/pydantic_ai_report.py`.
+**Arena score** and **Epoch ECI** fields are display metadata. `arena_rating`
+holds the rating from Arena.ai, `arena_url` holds the resolved Code Arena page
+or leaderboard fallback, and `arena_checked` holds the date the rating or URL
+last changed. `epoch_eci` holds the Epoch ECI value and `epoch_checked` holds
+the date it last changed. The verified Epoch AI page stays in `epoch_url` with
+its check date in `epoch_url_checked`. `arena_rating`, `epoch_eci` and
+`arena_url` are `null` when no match exists; the status page still links an
+unscored cell to the leaderboard, the Epoch ECI index or a verified Epoch AI
+page. `epoch_url` may exist without an Epoch ECI score. Check dates stay `null`
+until a value first changes on that model, and quiet rechecks do not move them.
+
+The unified match report lives in
+[`docs/agents/benchmark-match-report.md`](docs/agents/benchmark-match-report.md);
+regenerate it with `uv run python scripts/benchmark_report.py`.
 
 Fault tolerance differs by source:
 
@@ -285,10 +318,16 @@ Fault tolerance differs by source:
   half, the run carries forward the previous allowances, Estimated requests,
   and badges. It shows a stale-data notice, publishes what it has and exits
   `2`.
-- If the Pydantic AI registry fails, returns malformed data, returns no models, or
-  its scored count collapses by more than half, the run keeps the previous
-  Pydantic AI values and their `pydantic_ai_checked` date, then publishes the deal
-  data normally. A partial set of registry pages is never applied.
+- If the **Arena score** dataset fetch fails, returns malformed or empty data,
+  or its scored model count drops by more than half, the run keeps the previous
+  `arena_rating`, `arena_url` and `arena_checked` values, then publishes deal
+  and **Epoch ECI** data normally. If the Arena sitemap fails, scores still
+  refresh and Arena links fall back to the Code Arena leaderboard.
+- If the **Epoch ECI** CSV fetch fails, returns malformed or empty data, or its
+  scored model count drops by more than half, the run keeps the previous
+  `epoch_eci` and `epoch_checked` values, then publishes deal and **Arena score**
+  data normally. Epoch AI page links are verified separately and keep their
+  previous metadata when verification fails.
 
 ## Exit codes
 
@@ -312,13 +351,14 @@ Fault tolerance differs by source:
 
 ## Dependencies
 
-The monitor has two runtime dependencies. Everything else comes from the
+The monitor has three runtime dependencies. Everything else comes from the
 Python standard library. Exact versions are pinned in `uv.lock`.
 
 | Package | Role |
 | :--- | :--- |
-| `httpx` | HTTP client for both source fetches and the link check |
+| `httpx` | HTTP client for source fetches and the link check |
 | `beautifulsoup4` | HTML parser for the Go console table |
+| `duckdb` | Parquet reader for Arena's Code Arena dataset |
 
 `httpx` was chosen over `requests` for three reasons:
 
@@ -330,8 +370,8 @@ The link check reuses one client for all HEAD requests, so connections stay
 open. The first full check takes about 75 seconds. A new connection for each
 request took over three minutes.
 
-Those two packages bring their own short chain: `httpcore` and `h11` for
-transport, `anyio` for the async backend, `certifi` for CA certificates,
+`httpx` and `beautifulsoup4` bring their own short chain: `httpcore` and `h11`
+for transport, `anyio` for the async backend, `certifi` for CA certificates,
 `idna` for hostnames, `soupsieve` for CSS selectors and `typing-extensions`.
 
 Development tools:
@@ -357,9 +397,10 @@ or a test double library. The tests use `httpx.MockTransport` instead.
 
 ## Licence
 
-The code is released under the MIT licence. The destination icons for
-OpenCode, Brave, Artificial Analysis and Epoch AI remain the trademarks
-of their owners. They appear only as link markers.
+The code is released under the MIT licence. Arena.ai's Code Arena data and
+Epoch AI's ECI data are used under CC BY 4.0 and credited in the page footer.
+The destination icons for OpenCode, Brave, Artificial Analysis and Epoch AI
+remain the trademarks of their owners. They appear only as link markers.
 
 The status page ships a two-face subset of Iosevka Charon Mono from
 `src/opencode_monitor/fonts/` (published to `/fonts/` with `OFL.txt`). It is

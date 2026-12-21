@@ -1,6 +1,6 @@
 # OpenCode Go Deals Monitor
 
-Tracks OpenCode Go model allowances, Estimated requests, promotional badges, pricing changes and Pydantic AI registry scores from `models.dev`, the OpenCode Go console and the Pydantic AI Model Registry, and publishes a static status page, Atom feed and JSON snapshot.
+Tracks OpenCode Go model allowances, Estimated requests, promotional badges, pricing changes, Arena scores and Epoch ECI from `models.dev`, the OpenCode Go console, Arena.ai's Code Arena leaderboard and Epoch AI, and publishes a static status page, Atom feed and JSON snapshot.
 
 ## Language
 
@@ -17,20 +17,12 @@ A tracked model marked `deprecated` in `models.dev`. A **Deprecated model** is n
 _Avoid_: Removed model, unavailable model
 
 **Arena score**:
-A tracked model's Code Arena (`webdev`, `overall`) rating from Arena.ai's leaderboard dataset, stored as `arena_rating` and shown rounded to a whole number. A tracked model with no Arena match has no Arena score.
+A tracked model's Code Arena rating from Arena.ai, used to compare coding capability. A tracked model with no Code Arena entry has no Arena score.
 _Avoid_: Arena ELO, benchmark score
 
-**Pydantic AI**:
-The AI model registry and benchmark suite. It is not the Pydantic Python validation library.
-_Avoid_: Pydantic without AI, Pydantic library
-
-**Pydantic AI registry score**:
-The Pydantic AI Model Registry's 0–100 Intelligence Index for a tracked model, shown to one decimal place. A tracked model with no registry match or no index has no Pydantic AI registry score.
-_Avoid_: Benchmark score, AI score, model score, Pydantic score
-
-**Pydantic AI Combined score**:
-The Pydantic AI Model Registry's mean of its six Pydantic AI benchmarks, shown beneath the **Pydantic AI registry score** as a secondary figure. It is not part of the Intelligence Index.
-_Avoid_: Pydantic AI score, combined benchmark
+**Epoch ECI**:
+A tracked model's Epoch Capabilities Index from Epoch AI, used as a second independent capability comparison. A tracked model with no Epoch AI entry has no Epoch ECI.
+_Avoid_: Epoch score, Epoch rating
 
 **Estimated requests**:
 The estimated number of requests included with Go or Go Plus for a **Go model** in a five-hour window, rather than observed usage or requests remaining.
