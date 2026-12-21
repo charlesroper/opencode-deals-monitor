@@ -1,28 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-22:f19b36ddfe",
-    "timestamp": "2026-11-22T16:13:30Z",
-    "title": "2 changes",
-    "added": [],
-    "changed": [
-      {
-        "key": "glm53",
-        "field": "go_allowance",
-        "old": "$500",
-        "new": "$200"
-      },
-      {
-        "key": "glm53",
-        "field": "go_plus_allowance",
-        "old": "$1,000",
-        "new": "$400"
-      }
-    ],
-    "removed": [],
-    "degraded": false,
-    "note": ""
-  },
-  {
     "id": "urn:opencode-deals:2026-11-23:5869ea82b7",
     "timestamp": "2026-11-23T20:19:11Z",
     "title": "1 model started",
@@ -1013,5 +990,55 @@
         "badges": []
       }
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-21:3b134d0436",
+    "timestamp": "2026-12-21T17:27:05Z",
+    "title": "5 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "step5",
+        "field": "go_allowance",
+        "old": "$60",
+        "new": "$15"
+      },
+      {
+        "key": "step5",
+        "field": "go_plus_allowance",
+        "old": "$180",
+        "new": "$60"
+      },
+      {
+        "key": "step5",
+        "field": "go_estimated_requests_per_5h",
+        "old": "1,700",
+        "new": "426"
+      },
+      {
+        "key": "step5",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "5,110",
+        "new": "1,700"
+      },
+      {
+        "key": "step5",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited time"
+        ],
+        "new": [
+          "New"
+        ]
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "step5": "Step 5"
+    },
+    "starting_values": {}
   }
 ]
