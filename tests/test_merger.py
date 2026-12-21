@@ -389,6 +389,27 @@ def test_epoch_eci_fields_carry_forward() -> None:
     assert entry["epoch_checked"] == "2026-11-22"
 
 
+def test_legacy_epoch_checked_is_not_carried_as_eci_check_date() -> None:
+    previous = _snapshot(
+        {
+            "alpha": _previous_entry(
+                epoch_url="https://epoch.ai/models/alpha",
+                epoch_checked="2026-11-01",
+            )
+        }
+    )
+    previous_entry = previous["models"]["alpha"]
+    previous_entry.pop("epoch_eci")
+    previous_entry.pop("epoch_url_checked")
+    snapshot = merge_snapshot(
+        {"alpha": _api("alpha")}, {"alpha": _console("alpha")}, previous, now=NOW
+    )
+    entry = snapshot["models"]["alpha"]
+    assert entry["epoch_eci"] is None
+    assert entry["epoch_checked"] is None
+    assert entry["epoch_url_checked"] == "2026-11-01"
+
+
 def test_degraded_scrape_carries_fields_forward() -> None:
     previous = _snapshot(
         {

@@ -124,9 +124,14 @@ class _CarriedEpochEci(TypedDict):
 
 def _carried_epoch_eci(previous_entry: ModelEntry | None) -> _CarriedEpochEci:
     """Epoch ECI fields kept when the CSV cannot be refreshed."""
+    if previous_entry is None:
+        return _CarriedEpochEci(epoch_eci=None, epoch_checked=None)
+    # Legacy epoch_checked tracked Epoch page verification, not ECI scores.
     return _CarriedEpochEci(
-        epoch_eci=previous_entry.get("epoch_eci") if previous_entry else None,
-        epoch_checked=previous_entry.get("epoch_checked") if previous_entry else None,
+        epoch_eci=previous_entry.get("epoch_eci"),
+        epoch_checked=(
+            previous_entry.get("epoch_checked") if "epoch_eci" in previous_entry else None
+        ),
     )
 
 
@@ -137,6 +142,15 @@ class _LinkFields(TypedDict):
     epoch_url_checked: str | None
     opencode_url: str | None
     opencode_checked: str | None
+
+
+def _carried_epoch_url_checked(previous_entry: ModelEntry) -> str | None:
+    """Epoch page verification date, migrating the legacy epoch_checked value."""
+    if "epoch_url_checked" in previous_entry:
+        return previous_entry.get("epoch_url_checked")
+    if "epoch_eci" not in previous_entry:
+        return previous_entry.get("epoch_checked")
+    return None
 
 
 def _carried_links(
@@ -157,7 +171,7 @@ def _carried_links(
         info_url=previous_entry.get("info_url"),
         info_checked=previous_entry.get("info_checked"),
         epoch_url=previous_entry.get("epoch_url"),
-        epoch_url_checked=previous_entry.get("epoch_url_checked"),
+        epoch_url_checked=_carried_epoch_url_checked(previous_entry),
         opencode_url=previous_entry.get("opencode_url"),
         opencode_checked=previous_entry.get("opencode_checked"),
     )

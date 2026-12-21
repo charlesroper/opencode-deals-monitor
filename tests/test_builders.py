@@ -2273,7 +2273,6 @@ def test_epoch_eci_schema_gap_writes_null_fields_on_failed_fetch(
     state = json.loads(settings.state_path.read_text(encoding="utf-8"))
     for entry in state["models"].values():
         entry.pop("epoch_eci", None)
-        entry.pop("epoch_checked", None)
     settings.state_path.write_text(json.dumps(state), encoding="utf-8")
 
     monkeypatch.setattr(
@@ -2287,6 +2286,7 @@ def test_epoch_eci_schema_gap_writes_null_fields_on_failed_fetch(
         assert all("epoch_eci" in entry for entry in payload["models"].values())
         assert all("epoch_checked" in entry for entry in payload["models"].values())
         assert all(entry["epoch_eci"] is None for entry in payload["models"].values())
+        assert all(entry["epoch_checked"] is None for entry in payload["models"].values())
 
 
 def test_recent_changes_is_readable_anchored_and_newest_first() -> None:
