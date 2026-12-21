@@ -7,7 +7,6 @@
 [![Python](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/)
 [![Licence](https://img.shields.io/github/license/charlesroper/opencode-deals-monitor?label=licence)](https://github.com/charlesroper/opencode-deals-monitor/blob/main/LICENSE)
 [![Feed](https://img.shields.io/badge/feed-Atom-orange)](https://charlesroper.github.io/opencode-deals-monitor/feed.xml)
-[![Runtime deps](https://img.shields.io/badge/runtime_deps-3-brightgreen)](https://github.com/charlesroper/opencode-deals-monitor/blob/main/pyproject.toml)
 
 **Live site:** https://charlesroper.github.io/opencode-deals-monitor/
 
