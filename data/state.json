@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T23:40:23Z",
-  "console_html_verified_at": "2026-12-20T23:40:23Z",
+  "updated_at": "2026-12-21T09:04:56Z",
+  "console_html_verified_at": "2026-12-21T09:04:56Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -35,7 +35,10 @@
       "pydantic_ai_score": 77.8,
       "pydantic_ai_combined_score": 60.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/ergo-1.0/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "beamcontributor": {
       "key": "beamcontributor",
@@ -73,7 +76,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/beam-1.0-501b-a23b/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1437.8593293501017,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/beam-1.0-501b-a23b-1c5g",
+      "arena_checked": "2026-12-21"
     },
     "beamfree": {
       "key": "beamfree",
@@ -108,7 +114,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/beam-1.0-501b-a23b/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1437.8593293501017,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/beam-1.0-501b-a23b-1c5g",
+      "arena_checked": "2026-12-21"
     },
     "bigpickle": {
       "key": "bigpickle",
@@ -142,7 +151,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "catjamfree": {
       "key": "catjamfree",
@@ -177,7 +189,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "claude35haiku": {
       "key": "claude35haiku",
@@ -211,7 +226,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "claudefable5": {
       "key": "claudefable5",
@@ -245,7 +263,10 @@
       "pydantic_ai_score": 82.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1625.5121787947298,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5-high-91iq",
+      "arena_checked": "2026-12-21"
     },
     "claudefable51": {
       "key": "claudefable51",
@@ -279,7 +300,10 @@
       "pydantic_ai_score": 87.1,
       "pydantic_ai_combined_score": 92.2,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5.1/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1743.1814176300418,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5.1-max-qczo",
+      "arena_checked": "2026-12-21"
     },
     "claudefable52": {
       "key": "claudefable52",
@@ -313,7 +337,10 @@
       "pydantic_ai_score": 86.4,
       "pydantic_ai_combined_score": 89.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-fable-5.2/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1817.6566177170055,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5.2-xhigh-dum1",
+      "arena_checked": "2026-12-21"
     },
     "claudehaiku45": {
       "key": "claudehaiku45",
@@ -347,7 +374,10 @@
       "pydantic_ai_score": 53.1,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-haiku-4.5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1330.0948249634607,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-haiku-4.5-20251001-xnjx",
+      "arena_checked": "2026-12-21"
     },
     "claudehaiku55": {
       "key": "claudehaiku55",
@@ -382,7 +412,10 @@
       "pydantic_ai_score": 66.2,
       "pydantic_ai_combined_score": 60.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-haiku-5.5/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1594.9806873990983,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-haiku-5.5-high-ffz5",
+      "arena_checked": "2026-12-21"
     },
     "claudeopus41": {
       "key": "claudeopus41",
@@ -416,7 +449,10 @@
       "pydantic_ai_score": 54.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.1/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1391.0213965590638,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.1-20250805-uref",
+      "arena_checked": "2026-12-21"
     },
     "claudeopus45": {
       "key": "claudeopus45",
@@ -450,7 +486,10 @@
       "pydantic_ai_score": 66.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1493.8787329253278,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.5-high-32k-20251101-035v",
+      "arena_checked": "2026-12-21"
     },
     "claudeopus46": {
       "key": "claudeopus46",
@@ -484,7 +523,10 @@
       "pydantic_ai_score": 77.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.6/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1536.7214373572037,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.6-eqod",
+      "arena_checked": "2026-12-21"
     },
     "claudeopus47": {
       "key": "claudeopus47",
@@ -518,7 +560,10 @@
       "pydantic_ai_score": 78.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.7/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1555.7105095397906,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.7-1d8o",
+      "arena_checked": "2026-12-21"
     },
     "claudeopus48": {
       "key": "claudeopus48",
@@ -552,7 +597,10 @@
       "pydantic_ai_score": 77.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-4.8/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1536.6367608312348,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.8-ho1v",
+      "arena_checked": "2026-12-21"
     },
     "claudeopus5": {
       "key": "claudeopus5",
@@ -586,7 +634,10 @@
       "pydantic_ai_score": 83.7,
       "pydantic_ai_combined_score": 82.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-5/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1692.0763585792847,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5-max-lx8w",
+      "arena_checked": "2026-12-21"
     },
     "claudeopus55": {
       "key": "claudeopus55",
@@ -620,7 +671,10 @@
       "pydantic_ai_score": 86.3,
       "pydantic_ai_combined_score": 84.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-opus-5.5/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1818.6813753976987,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5.5-max-7pga",
+      "arena_checked": "2026-12-21"
     },
     "claudesonnet4": {
       "key": "claudesonnet4",
@@ -654,7 +708,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "claudesonnet45": {
       "key": "claudesonnet45",
@@ -688,7 +745,10 @@
       "pydantic_ai_score": 60.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-4.5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1393.7159157434596,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-4.5-high-32k-20250929-990u",
+      "arena_checked": "2026-12-21"
     },
     "claudesonnet46": {
       "key": "claudesonnet46",
@@ -722,7 +782,10 @@
       "pydantic_ai_score": 69.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-4.6/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1522.138458539237,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-4.6-1n0d",
+      "arena_checked": "2026-12-21"
     },
     "claudesonnet5": {
       "key": "claudesonnet5",
@@ -756,7 +819,10 @@
       "pydantic_ai_score": 70.2,
       "pydantic_ai_combined_score": 68.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-5/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1540.138620568169,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-5-high-m5c9",
+      "arena_checked": "2026-12-21"
     },
     "claudesonnet55": {
       "key": "claudesonnet55",
@@ -790,7 +856,10 @@
       "pydantic_ai_score": 79.2,
       "pydantic_ai_combined_score": 66.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/claude-sonnet-5.5/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1771.0854180847302,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-5.5-xhigh-2uqu",
+      "arena_checked": "2026-12-21"
     },
     "croutonalphafree": {
       "key": "croutonalphafree",
@@ -825,7 +894,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "deepseekv41flash--1214": {
       "key": "deepseekv41flash--1214",
@@ -862,7 +934,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 77.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1214/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1709.6424989360905,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
+      "arena_checked": "2026-12-21"
     },
     "deepseekv41flashfast": {
       "key": "deepseekv41flashfast",
@@ -897,7 +972,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 77.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1214/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1709.6424989360905,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
+      "arena_checked": "2026-12-21"
     },
     "deepseekv41flashfree--deepseekv41flash1214": {
       "key": "deepseekv41flashfree--deepseekv41flash1214",
@@ -931,7 +1009,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 77.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1214/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1709.6424989360905,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
+      "arena_checked": "2026-12-21"
     },
     "deepseekv41flashultrafast--deepseekv41flash1214": {
       "key": "deepseekv41flashultrafast--deepseekv41flash1214",
@@ -965,7 +1046,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 77.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4.1-flash-1214/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1709.6424989360905,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
+      "arena_checked": "2026-12-21"
     },
     "deepseekv4flash": {
       "key": "deepseekv4flash",
@@ -999,7 +1083,10 @@
       "pydantic_ai_score": 72.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-0731/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1582.1752581808141,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-flash-high-kfrz",
+      "arena_checked": "2026-12-21"
     },
     "deepseekv4flashfree": {
       "key": "deepseekv4flashfree",
@@ -1033,7 +1120,10 @@
       "pydantic_ai_score": 72.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-0731/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1582.1752581808141,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-flash-high-kfrz",
+      "arena_checked": "2026-12-21"
     },
     "deepseekv4flashvisionexp": {
       "key": "deepseekv4flashvisionexp",
@@ -1067,7 +1157,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-flash-vision-exp/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "deepseekv4pro": {
       "key": "deepseekv4pro",
@@ -1102,7 +1195,10 @@
       "pydantic_ai_score": 70.5,
       "pydantic_ai_combined_score": 69.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/deepseek-v4-pro/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1448.698841971054,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-pro-r4yv",
+      "arena_checked": "2026-12-21"
     },
     "exofree": {
       "key": "exofree",
@@ -1136,7 +1232,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "fledgealphafree": {
       "key": "fledgealphafree",
@@ -1170,7 +1269,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "flint40bfree": {
       "key": "flint40bfree",
@@ -1204,7 +1306,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "flintv11free": {
       "key": "flintv11free",
@@ -1238,7 +1343,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gemini31pro": {
       "key": "gemini31pro",
@@ -1272,7 +1380,10 @@
       "pydantic_ai_score": 79.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.1-pro-preview/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1446.7476085206697,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.1-pro-preview-zvbq",
+      "arena_checked": "2026-12-21"
     },
     "gemini35flash": {
       "key": "gemini35flash",
@@ -1306,7 +1417,10 @@
       "pydantic_ai_score": 78.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.5-flash/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1499.7753802078016,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.5-flash-high-jnvx",
+      "arena_checked": "2026-12-21"
     },
     "gemini35flashlite": {
       "key": "gemini35flashlite",
@@ -1340,7 +1454,10 @@
       "pydantic_ai_score": 60.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.5-flash-lite/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1434.8119257376602,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.5-flash-lite-4n6d",
+      "arena_checked": "2026-12-21"
     },
     "gemini36flash": {
       "key": "gemini36flash",
@@ -1374,7 +1491,10 @@
       "pydantic_ai_score": 77.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.6-flash/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1537.855317172966,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.6-flash-high-4rs7",
+      "arena_checked": "2026-12-21"
     },
     "gemini37flash": {
       "key": "gemini37flash",
@@ -1408,7 +1528,10 @@
       "pydantic_ai_score": 81.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.7-flash/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1589.1191990120244,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.7-flash-high-b4rm",
+      "arena_checked": "2026-12-21"
     },
     "gemini38flash": {
       "key": "gemini38flash",
@@ -1442,7 +1565,10 @@
       "pydantic_ai_score": 82.4,
       "pydantic_ai_combined_score": 80.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3.8-flash/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1583.7120804096971,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.8-flash-high-7fs6",
+      "arena_checked": "2026-12-21"
     },
     "gemini3flash": {
       "key": "gemini3flash",
@@ -1476,7 +1602,10 @@
       "pydantic_ai_score": 78.6,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-3-flash-preview/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1440.432358739681,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3-flash-ty5n",
+      "arena_checked": "2026-12-21"
     },
     "gemini3pro": {
       "key": "gemini3pro",
@@ -1510,7 +1639,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1441.3523917283915,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3-pro-u3ne",
+      "arena_checked": "2026-12-21"
     },
     "gemini4argon": {
       "key": "gemini4argon",
@@ -1545,7 +1677,10 @@
       "pydantic_ai_score": 88.5,
       "pydantic_ai_combined_score": 90.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-argon/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1683.81197977732,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-argon-high-r8ir",
+      "arena_checked": "2026-12-21"
     },
     "gemini4argoncontributor": {
       "key": "gemini4argoncontributor",
@@ -1579,7 +1714,10 @@
       "pydantic_ai_score": 88.5,
       "pydantic_ai_combined_score": 90.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-argon/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1683.81197977732,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-argon-high-r8ir",
+      "arena_checked": "2026-12-21"
     },
     "gemini4carbon": {
       "key": "gemini4carbon",
@@ -1613,7 +1751,10 @@
       "pydantic_ai_score": 90.4,
       "pydantic_ai_combined_score": 84.2,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-carbon/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1757.1012802693272,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-carbon-high-pzpi",
+      "arena_checked": "2026-12-21"
     },
     "gemini4hydrogen": {
       "key": "gemini4hydrogen",
@@ -1647,7 +1788,10 @@
       "pydantic_ai_score": 85.6,
       "pydantic_ai_combined_score": 86.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-hydrogen/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1698.4726343030263,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-hydrogen-xhigh-wwg2",
+      "arena_checked": "2026-12-21"
     },
     "gemini4neon": {
       "key": "gemini4neon",
@@ -1681,7 +1825,10 @@
       "pydantic_ai_score": 88.6,
       "pydantic_ai_combined_score": 92.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gemini-4-neon/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1759.1248272802593,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-neon-xhigh-m0ck",
+      "arena_checked": "2026-12-21"
     },
     "geminihelium": {
       "key": "geminihelium",
@@ -1715,7 +1862,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1755.2035303201676,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-helium-xhigh-u26j",
+      "arena_checked": "2026-12-21"
     },
     "glm46": {
       "key": "glm46",
@@ -1749,7 +1899,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.6/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1341.9130674895807,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.6-9q52",
+      "arena_checked": "2026-12-21"
     },
     "glm47": {
       "key": "glm47",
@@ -1783,7 +1936,10 @@
       "pydantic_ai_score": 65.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.7/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1435.7946801040396,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.7-9bu1",
+      "arena_checked": "2026-12-21"
     },
     "glm47free": {
       "key": "glm47free",
@@ -1817,7 +1973,10 @@
       "pydantic_ai_score": 65.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-4.7/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1435.7946801040396,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.7-9bu1",
+      "arena_checked": "2026-12-21"
     },
     "glm5": {
       "key": "glm5",
@@ -1851,7 +2010,10 @@
       "pydantic_ai_score": 68.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1435.1271325784726,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5-37n9",
+      "arena_checked": "2026-12-21"
     },
     "glm51": {
       "key": "glm51",
@@ -1885,7 +2047,10 @@
       "pydantic_ai_score": 68.3,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.1/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1508.567831155611,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.1-6wbq",
+      "arena_checked": "2026-12-21"
     },
     "glm52": {
       "key": "glm52",
@@ -1920,7 +2085,10 @@
       "pydantic_ai_score": 71.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.2/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1608.0454264970817,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.2-max-q66h",
+      "arena_checked": "2026-12-21"
     },
     "glm53": {
       "key": "glm53",
@@ -1955,7 +2123,10 @@
       "pydantic_ai_score": 74.5,
       "pydantic_ai_combined_score": 58.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1621.482000024296,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-max-5rxy",
+      "arena_checked": "2026-12-21"
     },
     "glm53fast": {
       "key": "glm53fast",
@@ -1990,7 +2161,10 @@
       "pydantic_ai_score": 74.5,
       "pydantic_ai_combined_score": 58.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1621.482000024296,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-max-5rxy",
+      "arena_checked": "2026-12-21"
     },
     "glm53flash": {
       "key": "glm53flash",
@@ -2025,7 +2199,10 @@
       "pydantic_ai_score": 73.5,
       "pydantic_ai_combined_score": 57.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3-flash/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1612.114141442537,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-flash-oya5",
+      "arena_checked": "2026-12-21"
     },
     "glm53flashfree": {
       "key": "glm53flashfree",
@@ -2059,7 +2236,10 @@
       "pydantic_ai_score": 73.5,
       "pydantic_ai_combined_score": 57.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.3-flash/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1612.114141442537,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-flash-oya5",
+      "arena_checked": "2026-12-21"
     },
     "glm54": {
       "key": "glm54",
@@ -2095,7 +2275,10 @@
       "pydantic_ai_score": 76.2,
       "pydantic_ai_combined_score": 65.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5.4/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1690.8847206683788,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.4-max-19ae",
+      "arena_checked": "2026-12-21"
     },
     "glm5free": {
       "key": "glm5free",
@@ -2129,7 +2312,10 @@
       "pydantic_ai_score": 68.0,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/glm-5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1435.1271325784726,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5-37n9",
+      "arena_checked": "2026-12-21"
     },
     "gpt5": {
       "key": "gpt5",
@@ -2163,7 +2349,10 @@
       "pydantic_ai_score": 66.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1417.6178995355733,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5-medium-s70e",
+      "arena_checked": "2026-12-21"
     },
     "gpt51": {
       "key": "gpt51",
@@ -2197,7 +2386,10 @@
       "pydantic_ai_score": 69.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.1/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1342.540670615529,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-4sgf",
+      "arena_checked": "2026-12-21"
     },
     "gpt51codex": {
       "key": "gpt51codex",
@@ -2231,7 +2423,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1338.4500455730965,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-codex-ewux",
+      "arena_checked": "2026-12-21"
     },
     "gpt51codexmax": {
       "key": "gpt51codexmax",
@@ -2265,7 +2460,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gpt51codexmini": {
       "key": "gpt51codexmini",
@@ -2299,7 +2497,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.1-codex-mini/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1243.9615735653413,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-codex-mini-vv8b",
+      "arena_checked": "2026-12-21"
     },
     "gpt52": {
       "key": "gpt52",
@@ -2333,7 +2534,10 @@
       "pydantic_ai_score": 68.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.2/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1418.9392907762729,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.2-q5ss",
+      "arena_checked": "2026-12-21"
     },
     "gpt52codex": {
       "key": "gpt52codex",
@@ -2367,7 +2571,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1339.0672546007936,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.2-codex-0njg",
+      "arena_checked": "2026-12-21"
     },
     "gpt53codex": {
       "key": "gpt53codex",
@@ -2401,7 +2608,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.3-codex/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1406.438408025643,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev",
+      "arena_checked": "2026-12-21"
     },
     "gpt53codexspark": {
       "key": "gpt53codexspark",
@@ -2435,7 +2645,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gpt54": {
       "key": "gpt54",
@@ -2469,7 +2682,10 @@
       "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1398.7175118809655,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.4-w35p",
+      "arena_checked": "2026-12-21"
     },
     "gpt54mini": {
       "key": "gpt54mini",
@@ -2503,7 +2719,10 @@
       "pydantic_ai_score": 63.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-mini/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1398.032153191902,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.4-mini-high-8geb",
+      "arena_checked": "2026-12-21"
     },
     "gpt54nano": {
       "key": "gpt54nano",
@@ -2537,7 +2756,10 @@
       "pydantic_ai_score": 54.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-nano/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gpt54pro": {
       "key": "gpt54pro",
@@ -2571,7 +2793,10 @@
       "pydantic_ai_score": 83.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.4-pro/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gpt55": {
       "key": "gpt55",
@@ -2605,7 +2830,10 @@
       "pydantic_ai_score": 78.2,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1512.6144610819485,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.5-xhigh-codex-harness-y5xo",
+      "arena_checked": "2026-12-21"
     },
     "gpt55pro": {
       "key": "gpt55pro",
@@ -2639,7 +2867,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.5-pro/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gpt56luna": {
       "key": "gpt56luna",
@@ -2674,7 +2905,10 @@
       "pydantic_ai_score": 72.9,
       "pydantic_ai_combined_score": 46.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-luna/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1519.5928140751896,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-luna-xhigh-codex-harness-zngb",
+      "arena_checked": "2026-12-21"
     },
     "gpt56sol": {
       "key": "gpt56sol",
@@ -2708,7 +2942,10 @@
       "pydantic_ai_score": 80.6,
       "pydantic_ai_combined_score": 67.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-sol/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1615.5335980475984,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-sol-xhigh-codex-harness-t545",
+      "arena_checked": "2026-12-21"
     },
     "gpt56terra": {
       "key": "gpt56terra",
@@ -2742,7 +2979,10 @@
       "pydantic_ai_score": 75.9,
       "pydantic_ai_combined_score": 56.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5.6-terra/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1520.5594444230564,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-terra-xhigh-codex-harness-2681",
+      "arena_checked": "2026-12-21"
     },
     "gpt5codex": {
       "key": "gpt5codex",
@@ -2776,7 +3016,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gpt5nano": {
       "key": "gpt5nano",
@@ -2810,7 +3053,10 @@
       "pydantic_ai_score": 43.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-5-nano/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "gpt61sol": {
       "key": "gpt61sol",
@@ -2844,7 +3090,10 @@
       "pydantic_ai_score": 80.9,
       "pydantic_ai_combined_score": 75.7,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.1-sol/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1750.736084245378,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.1-sol-max-0unn",
+      "arena_checked": "2026-12-21"
     },
     "gpt62astra": {
       "key": "gpt62astra",
@@ -2878,7 +3127,10 @@
       "pydantic_ai_score": 78.3,
       "pydantic_ai_combined_score": 74.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.2-astra/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1776.8928274003706,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.2-astra-max-fvbt",
+      "arena_checked": "2026-12-21"
     },
     "gpt62sol": {
       "key": "gpt62sol",
@@ -2912,7 +3164,10 @@
       "pydantic_ai_score": 77.3,
       "pydantic_ai_combined_score": 69.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.2-sol/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1754.8361849468447,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.2-sol-max-wxno",
+      "arena_checked": "2026-12-21"
     },
     "gpt63astra": {
       "key": "gpt63astra",
@@ -2946,7 +3201,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 79.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6.3-astra/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1942.3626908070667,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.3-astra-max-4tlc",
+      "arena_checked": "2026-12-21"
     },
     "gpt6astra": {
       "key": "gpt6astra",
@@ -2980,7 +3238,10 @@
       "pydantic_ai_score": 80.7,
       "pydantic_ai_combined_score": 78.3,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-astra/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1766.1277307431324,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-astra-max-5wbp",
+      "arena_checked": "2026-12-21"
     },
     "gpt6luna": {
       "key": "gpt6luna",
@@ -3015,7 +3276,10 @@
       "pydantic_ai_score": 68.4,
       "pydantic_ai_combined_score": 59.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-luna/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1580.0551266971731,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-luna-max-frhk",
+      "arena_checked": "2026-12-21"
     },
     "gpt6sol": {
       "key": "gpt6sol",
@@ -3049,7 +3313,10 @@
       "pydantic_ai_score": 73.7,
       "pydantic_ai_combined_score": 68.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/gpt-6-sol/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1673.3765708861201,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-sol-max-gpig",
+      "arena_checked": "2026-12-21"
     },
     "grok45": {
       "key": "grok45",
@@ -3083,7 +3350,10 @@
       "pydantic_ai_score": 72.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1552.6049454244899,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.5-vrie",
+      "arena_checked": "2026-12-21"
     },
     "grok46": {
       "key": "grok46",
@@ -3117,7 +3387,10 @@
       "pydantic_ai_score": 72.2,
       "pydantic_ai_combined_score": 76.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.6/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1618.7190331171535,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.6-high-908g",
+      "arena_checked": "2026-12-21"
     },
     "grok47": {
       "key": "grok47",
@@ -3152,7 +3425,10 @@
       "pydantic_ai_score": 68.0,
       "pydantic_ai_combined_score": 76.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/grok-4.7/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1640.4779651072183,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.7-xhigh-5vjb",
+      "arena_checked": "2026-12-21"
     },
     "grokbuild01": {
       "key": "grokbuild01",
@@ -3186,7 +3462,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "grokcode": {
       "key": "grokcode",
@@ -3220,7 +3499,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1165.9360228608605,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-code-fast-1-cseh",
+      "arena_checked": "2026-12-21"
     },
     "hungergfree": {
       "key": "hungergfree",
@@ -3254,7 +3536,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "hy3": {
       "key": "hy3",
@@ -3288,7 +3573,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/hy3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1506.8810164826843,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-bjm5",
+      "arena_checked": "2026-12-21"
     },
     "hy3free": {
       "key": "hy3free",
@@ -3322,7 +3610,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/hy3/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1506.8810164826843,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-bjm5",
+      "arena_checked": "2026-12-21"
     },
     "hy3previewfree": {
       "key": "hy3previewfree",
@@ -3356,7 +3647,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1359.1046869764932,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-preview-lvtn",
+      "arena_checked": "2026-12-21"
     },
     "hy4": {
       "key": "hy4",
@@ -3391,7 +3685,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/hy4/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1651.7501007738815,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-hebv",
+      "arena_checked": "2026-12-21"
     },
     "hy4flash": {
       "key": "hy4flash",
@@ -3425,7 +3722,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/hy4-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1575.6269791549455,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-flash-prm8",
+      "arena_checked": "2026-12-21"
     },
     "hy4flashfree": {
       "key": "hy4flashfree",
@@ -3459,7 +3759,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/hy4-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1575.6269791549455,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-flash-prm8",
+      "arena_checked": "2026-12-21"
     },
     "hy4preview": {
       "key": "hy4preview",
@@ -3493,7 +3796,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/hy4-preview/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1631.1073748854517,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-preview-yeke",
+      "arena_checked": "2026-12-21"
     },
     "icemancontributorfree": {
       "key": "icemancontributorfree",
@@ -3529,7 +3835,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "icemanfree": {
       "key": "icemanfree",
@@ -3563,7 +3872,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "inkling2smallfree": {
       "key": "inkling2smallfree",
@@ -3597,7 +3909,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/inkling-2-small/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1638.5989640297225,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/inkling-2-small-6u86",
+      "arena_checked": "2026-12-21"
     },
     "kimik2": {
       "key": "kimik2",
@@ -3631,7 +3946,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2-0905/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "kimik25": {
       "key": "kimik25",
@@ -3665,7 +3983,10 @@
       "pydantic_ai_score": 65.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1436.2692767888195,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.5-thinking-j8tq",
+      "arena_checked": "2026-12-21"
     },
     "kimik25free": {
       "key": "kimik25free",
@@ -3699,7 +4020,10 @@
       "pydantic_ai_score": 65.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.5/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1436.2692767888195,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.5-thinking-j8tq",
+      "arena_checked": "2026-12-21"
     },
     "kimik26": {
       "key": "kimik26",
@@ -3733,7 +4057,10 @@
       "pydantic_ai_score": 70.9,
       "pydantic_ai_combined_score": 56.6,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2.6/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1508.9969464503902,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.6-hhw1",
+      "arena_checked": "2026-12-21"
     },
     "kimik2thinking": {
       "key": "kimik2thinking",
@@ -3767,7 +4094,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k2-thinking/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "kimik3": {
       "key": "kimik3",
@@ -3802,7 +4132,10 @@
       "pydantic_ai_score": 77.3,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1659.6403882033114,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3-max-3cti",
+      "arena_checked": "2026-12-21"
     },
     "kimik31pro": {
       "key": "kimik31pro",
@@ -3837,7 +4170,10 @@
       "pydantic_ai_score": 78.5,
       "pydantic_ai_combined_score": 78.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3.1-pro/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1681.7060071480512,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3.1-pro-max-0s1y",
+      "arena_checked": "2026-12-21"
     },
     "kimik31profast": {
       "key": "kimik31profast",
@@ -3872,7 +4208,10 @@
       "pydantic_ai_score": 78.5,
       "pydantic_ai_combined_score": 78.5,
       "pydantic_ai_url": "https://pydantic.dev/models/list/kimi-k3.1-pro/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1681.7060071480512,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3.1-pro-max-0s1y",
+      "arena_checked": "2026-12-21"
     },
     "lagunas21free": {
       "key": "lagunas21free",
@@ -3906,7 +4245,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "ling26flashfree": {
       "key": "ling26flashfree",
@@ -3940,7 +4282,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "ling30flashfinfree": {
       "key": "ling30flashfinfree",
@@ -3974,7 +4319,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "ling30flashfree": {
       "key": "ling30flashfree",
@@ -4008,7 +4356,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "ling30tinyfree": {
       "key": "ling30tinyfree",
@@ -4042,7 +4393,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "ling31flashfree": {
       "key": "ling31flashfree",
@@ -4076,7 +4430,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "llalphafree": {
       "key": "llalphafree",
@@ -4110,7 +4467,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "longcat20": {
       "key": "longcat20",
@@ -4144,7 +4504,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "longcat20free": {
       "key": "longcat20free",
@@ -4178,7 +4541,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "longcat25": {
       "key": "longcat25",
@@ -4212,7 +4578,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "longcat25free": {
       "key": "longcat25free",
@@ -4247,7 +4616,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "longcat25previewfree": {
       "key": "longcat25previewfree",
@@ -4282,7 +4654,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "mimov25": {
       "key": "mimov25",
@@ -4316,7 +4691,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1438.1882348378517,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-f8xh",
+      "arena_checked": "2026-12-21"
     },
     "mimov25free": {
       "key": "mimov25free",
@@ -4350,7 +4728,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1438.1882348378517,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-f8xh",
+      "arena_checked": "2026-12-21"
     },
     "mimov25pro": {
       "key": "mimov25pro",
@@ -4384,7 +4765,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.5-pro/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1479.5538370057936,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-pro-kdrn",
+      "arena_checked": "2026-12-21"
     },
     "mimov26flash": {
       "key": "mimov26flash",
@@ -4418,7 +4802,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.6-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1635.9326498511575,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-flash-rvz2",
+      "arena_checked": "2026-12-21"
     },
     "mimov26flashfree": {
       "key": "mimov26flashfree",
@@ -4452,7 +4839,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.6-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1635.9326498511575,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-flash-rvz2",
+      "arena_checked": "2026-12-21"
     },
     "mimov26pro": {
       "key": "mimov26pro",
@@ -4486,7 +4876,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 71.7,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mimo-v2.6-pro/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1625.6481473025442,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-pro-qjjx",
+      "arena_checked": "2026-12-21"
     },
     "mimov2flashfree": {
       "key": "mimov2flashfree",
@@ -4520,7 +4913,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1331.69185543074,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2-flash-non-thinking-mbkv",
+      "arena_checked": "2026-12-21"
     },
     "mimov2omnifree": {
       "key": "mimov2omnifree",
@@ -4554,7 +4950,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "mimov2profree": {
       "key": "mimov2profree",
@@ -4588,7 +4987,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1434.5508287108796,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2-pro-rgue",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm21": {
       "key": "minimaxm21",
@@ -4622,7 +5024,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "minimaxm21free": {
       "key": "minimaxm21free",
@@ -4656,7 +5061,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "minimaxm25": {
       "key": "minimaxm25",
@@ -4690,7 +5098,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m2.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1386.0924532705874,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.5-p8c3",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm25free": {
       "key": "minimaxm25free",
@@ -4724,7 +5135,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m2.5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1386.0924532705874,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.5-p8c3",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm27": {
       "key": "minimaxm27",
@@ -4759,7 +5173,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m2.7/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1398.3628325513325,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.7-0bmr",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm3": {
       "key": "minimaxm3",
@@ -4794,7 +5211,10 @@
       "pydantic_ai_score": 64.6,
       "pydantic_ai_combined_score": 52.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1484.0572897714926,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3-k7d1",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm31flash": {
       "key": "minimaxm31flash",
@@ -4829,7 +5249,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 68.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3.1-flash/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1581.4396186028605,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3.1-flash-vyg8",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm31flashfree": {
       "key": "minimaxm31flashfree",
@@ -4864,7 +5287,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 68.4,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3.1-flash/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1581.4396186028605,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3.1-flash-vyg8",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm3free": {
       "key": "minimaxm3free",
@@ -4898,7 +5324,10 @@
       "pydantic_ai_score": 64.6,
       "pydantic_ai_combined_score": 52.0,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m3/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1484.0572897714926,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3-k7d1",
+      "arena_checked": "2026-12-21"
     },
     "minimaxm4": {
       "key": "minimaxm4",
@@ -4934,7 +5363,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 73.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/minimax-m4/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1732.3936369218866,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m4-mzi8",
+      "arena_checked": "2026-12-21"
     },
     "mistrallarge4": {
       "key": "mistrallarge4",
@@ -4968,7 +5400,10 @@
       "pydantic_ai_score": 64.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/mistral-large-4-0/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1571.4003022918102,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mistral-large-4-rfrl",
+      "arena_checked": "2026-12-21"
     },
     "museember10": {
       "key": "museember10",
@@ -5002,7 +5437,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1582.4761703690313,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.0-max-x70x",
+      "arena_checked": "2026-12-21"
     },
     "museember11": {
       "key": "museember11",
@@ -5040,7 +5478,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 72.7,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-ember-1.1/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1651.6110350076603,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.1-max-bglv",
+      "arena_checked": "2026-12-21"
     },
     "museember11free": {
       "key": "museember11free",
@@ -5075,7 +5516,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 72.7,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-ember-1.1/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1651.6110350076603,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.1-max-bglv",
+      "arena_checked": "2026-12-21"
     },
     "musespark12": {
       "key": "musespark12",
@@ -5109,7 +5553,10 @@
       "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1533.7209518845589,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
+      "arena_checked": "2026-12-21"
     },
     "musespark12contributor": {
       "key": "musespark12contributor",
@@ -5145,7 +5592,10 @@
       "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1533.7209518845589,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
+      "arena_checked": "2026-12-21"
     },
     "musespark12contributorfree": {
       "key": "musespark12contributorfree",
@@ -5179,7 +5629,10 @@
       "pydantic_ai_score": 76.9,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.2/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1533.7209518845589,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
+      "arena_checked": "2026-12-21"
     },
     "musespark13": {
       "key": "musespark13",
@@ -5213,7 +5666,10 @@
       "pydantic_ai_score": 80.0,
       "pydantic_ai_combined_score": 65.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1651.351314929466,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
+      "arena_checked": "2026-12-21"
     },
     "musespark13contributor": {
       "key": "musespark13contributor",
@@ -5249,7 +5705,10 @@
       "pydantic_ai_score": 80.0,
       "pydantic_ai_combined_score": 65.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1651.351314929466,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
+      "arena_checked": "2026-12-21"
     },
     "musespark13contributorfree": {
       "key": "musespark13contributorfree",
@@ -5283,7 +5742,10 @@
       "pydantic_ai_score": 80.0,
       "pydantic_ai_combined_score": 65.9,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-spark-1.3/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1651.351314929466,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
+      "arena_checked": "2026-12-21"
     },
     "musewonder10": {
       "key": "musewonder10",
@@ -5317,7 +5779,10 @@
       "pydantic_ai_score": 82.8,
       "pydantic_ai_combined_score": 73.1,
       "pydantic_ai_url": "https://pydantic.dev/models/list/muse-wonder/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": 1642.5350416890694,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-wonder-max-j0hb",
+      "arena_checked": "2026-12-21"
     },
     "nemotron35lightningfree": {
       "key": "nemotron35lightningfree",
@@ -5351,7 +5816,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3.5-lightning/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "nemotron35supervl": {
       "key": "nemotron35supervl",
@@ -5385,7 +5853,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 32.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3.5-super-vl/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "nemotron35supervlfree": {
       "key": "nemotron35supervlfree",
@@ -5419,7 +5890,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": 32.8,
       "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3.5-super-vl/",
-      "pydantic_ai_checked": "2026-12-20"
+      "pydantic_ai_checked": "2026-12-20",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "nemotron3superfree": {
       "key": "nemotron3superfree",
@@ -5453,7 +5927,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3-super-120b-a12b/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "nemotron3ultrafree": {
       "key": "nemotron3ultrafree",
@@ -5487,7 +5964,10 @@
       "pydantic_ai_score": 68.5,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/nemotron-3-ultra-550b-a55b/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "northminicodefree": {
       "key": "northminicodefree",
@@ -5521,7 +6001,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "pulsealphafree": {
       "key": "pulsealphafree",
@@ -5555,7 +6038,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "qwen35plus": {
       "key": "qwen35plus",
@@ -5589,7 +6075,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "qwen36plus": {
       "key": "qwen36plus",
@@ -5623,7 +6112,10 @@
       "pydantic_ai_score": 66.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.6-plus/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1462.2567545627717,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.6-plus-22tk",
+      "arena_checked": "2026-12-21"
     },
     "qwen36plusfree": {
       "key": "qwen36plusfree",
@@ -5657,7 +6149,10 @@
       "pydantic_ai_score": 66.8,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.6-plus/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1462.2567545627717,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.6-plus-22tk",
+      "arena_checked": "2026-12-21"
     },
     "qwen37plus": {
       "key": "qwen37plus",
@@ -5691,7 +6186,10 @@
       "pydantic_ai_score": 67.7,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.7-plus/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "qwen38flash": {
       "key": "qwen38flash",
@@ -5726,7 +6224,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.8-flash/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "qwen38max": {
       "key": "qwen38max",
@@ -5761,7 +6262,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": 1671.166139693221,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.8-max-nre6",
+      "arena_checked": "2026-12-21"
     },
     "qwen38omniflash": {
       "key": "qwen38omniflash",
@@ -5795,7 +6299,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3.8-omni-flash/",
-      "pydantic_ai_checked": "2026-12-09"
+      "pydantic_ai_checked": "2026-12-09",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "qwen3coder": {
       "key": "qwen3coder",
@@ -5829,7 +6336,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen3-coder/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1274.4813942035537,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3-coder-480b-a35b-instruct-u57f",
+      "arena_checked": "2026-12-21"
     },
     "qwen4max": {
       "key": "qwen4max",
@@ -5863,7 +6373,10 @@
       "pydantic_ai_score": 85.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen4-max/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1738.1130139335396,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen4-max-xhigh-lm5r",
+      "arena_checked": "2026-12-21"
     },
     "qwen4maxfree": {
       "key": "qwen4maxfree",
@@ -5897,7 +6410,10 @@
       "pydantic_ai_score": 85.4,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/qwen4-max/",
-      "pydantic_ai_checked": "2026-12-10"
+      "pydantic_ai_checked": "2026-12-10",
+      "arena_rating": 1738.1130139335396,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen4-max-xhigh-lm5r",
+      "arena_checked": "2026-12-21"
     },
     "ring261tfree": {
       "key": "ring261tfree",
@@ -5931,7 +6447,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "seaglassalphafree": {
       "key": "seaglassalphafree",
@@ -5965,7 +6484,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "spacebunny": {
       "key": "spacebunny",
@@ -5999,7 +6521,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "spacebunnyfree": {
       "key": "spacebunnyfree",
@@ -6033,7 +6558,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "step5": {
       "key": "step5",
@@ -6070,7 +6598,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/step-5/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "step5preview": {
       "key": "step5preview",
@@ -6104,7 +6635,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/step-5-preview/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1580.32256459504,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/step-5-preview-high-wmq8",
+      "arena_checked": "2026-12-21"
     },
     "step5previewfree": {
       "key": "step5previewfree",
@@ -6139,7 +6673,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": "https://pydantic.dev/models/list/step-5-preview/",
-      "pydantic_ai_checked": "2026-12-08"
+      "pydantic_ai_checked": "2026-12-08",
+      "arena_rating": 1580.32256459504,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/step-5-preview-high-wmq8",
+      "arena_checked": "2026-12-21"
     },
     "subqsavant14free": {
       "key": "subqsavant14free",
@@ -6178,7 +6715,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "tidepoolalphafree": {
       "key": "tidepoolalphafree",
@@ -6212,7 +6752,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "tinselalphafree": {
       "key": "tinselalphafree",
@@ -6246,7 +6789,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "trinitylargepreviewfree": {
       "key": "trinitylargepreviewfree",
@@ -6280,7 +6826,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "xpreviewffree": {
       "key": "xpreviewffree",
@@ -6314,7 +6863,10 @@
       "pydantic_ai_score": null,
       "pydantic_ai_combined_score": null,
       "pydantic_ai_url": null,
-      "pydantic_ai_checked": null
+      "pydantic_ai_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     }
   }
 }
