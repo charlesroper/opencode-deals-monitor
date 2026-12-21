@@ -12,6 +12,7 @@ This changelog records notable changes to OpenCode Go Deals Monitor. Versions us
 - Recorded benchmark matching and failure handling in ADR 0004, covering deterministic matching, variant tie-breaking, independent per-source guards and the non-tracked display-metadata boundary. Updated `GLOSSARY.md`, `README.md` and `AGENTS.md`.
 - Moved Epoch AI model page links into the **Epoch ECI** column and removed the Epoch chip from the Links column. The page footer credits Arena.ai and Epoch AI under CC BY 4.0.
 - Replaced the Pydantic AI match report with `scripts/benchmark_report.py` and `docs/agents/benchmark-match-report.md`, covering **Arena score** and **Epoch ECI** coverage and unmatched models.
+- Trimmed **Model started** **Change entries** in **Recent changes** and the Atom feed. An entry now lists only the starting **Tracked field** values that are set, and shows `No allowances or Estimated requests` in place of four `none` lines when a model has no **Go allowance**, **Go Plus allowance** or **Estimated requests**.
 
 ### Removed
 

@@ -191,10 +191,49 @@ def test_started_model_shows_stored_starting_values_in_feed_and_page() -> None:
     assert "Go Plus estimated requests / 5 hr: 1,800" in text
     assert "Input price: $1.50/M" in text
     assert "Output price: $2.50/M" in text
-    assert "Free tier: no" in text
-    assert "Deprecated: no" in text
+    # Negative defaults are noise: only the values the model has are listed.
+    assert "Free tier" not in text
+    assert "Deprecated" not in text
     assert "False" not in text
-    assert "Deprecated: no" in (content.text or "")
+    assert "Free tier" not in (content.text or "")
+
+
+def test_started_model_without_go_figures_shows_one_summary_line() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-no-go-figures"))
+    history = [
+        _history(
+            added=["alpha"],
+            names={"alpha": "Alpha"},
+            starting_values={
+                "alpha": {
+                    "go_allowance": None,
+                    "go_plus_allowance": None,
+                    "go_estimated_requests_per_5h": None,
+                    "go_plus_estimated_requests_per_5h": None,
+                    "input_cost_per_m": 1.5,
+                    "output_cost_per_m": 2.5,
+                    "is_free": False,
+                    "is_deprecated": False,
+                    "badges": [],
+                }
+            },
+        )
+    ]
+    root = ET.fromstring(build_feed(history, settings))
+    content = root.find(f"{ATOM}entry/{ATOM}content")
+    assert content is not None
+    assert "No allowances or Estimated requests" in (content.text or "")
+    assert "none" not in (content.text or "")
+
+    soup = BeautifulSoup(build_page(_snapshot(), history, settings), "html.parser")
+    items = [item.get_text() for item in soup.select(".changesLog-modelItem")]
+    assert items == [
+        "No allowances or Estimated requests",
+        "Input price: $1.50/M",
+        "Output price: $2.50/M",
+    ]
 
 
 def test_started_model_falls_back_to_current_values() -> None:

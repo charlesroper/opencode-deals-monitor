@@ -31,12 +31,12 @@ FIELD_LABELS = {
     "canonical_model_id": "Canonical model ID",
 }
 
+_GO_FIELDS = ("go_allowance", "go_plus_allowance", *ESTIMATED_REQUEST_FIELDS)
+
 # User-facing tracked fields shown when a model starts. Name is the heading
 # and canonical model ID is not a deal fact, so both are excluded.
 STARTING_FIELDS = (
-    "go_allowance",
-    "go_plus_allowance",
-    *ESTIMATED_REQUEST_FIELDS,
+    *_GO_FIELDS,
     "input_cost_per_m",
     "output_cost_per_m",
     "is_free",
@@ -181,12 +181,17 @@ def resolve_starting_values(
 
 
 def format_starting_lines(values: dict[str, Any]) -> list[str]:
-    """One ``Label: value`` line per starting field present."""
-    return [
-        f"{field_label(field)}: {format_value(field, values[field])}"
-        for field in STARTING_FIELDS
-        if field in values
-    ]
+    """One ``Label: value`` line per starting field set, with one line standing in
+    for four missing Go figures."""
+    lines: list[str] = []
+    for field in STARTING_FIELDS:
+        value = values.get(field)
+        if value is None or value is False or value == []:
+            continue
+        lines.append(f"{field_label(field)}: {format_value(field, value)}")
+    if all(values.get(field) is None for field in _GO_FIELDS):
+        lines.insert(0, "No allowances or Estimated requests")
+    return lines
 
 
 def group_changes_by_model(

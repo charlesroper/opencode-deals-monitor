@@ -65,7 +65,7 @@ A model attribute compared between snapshots: Go allowance, Go Plus allowance, *
 _Avoid_: Watched field, changed field
 
 **Model started**:
-A tracked model appearing for the first time in a snapshot, whether a **Go model** or **Not in Go**. Its **Change entry** shows its starting **Tracked field** values.
+A tracked model appearing for the first time in a snapshot, whether a **Go model** or **Not in Go**. Its **Change entry** shows the starting **Tracked field** values that are set.
 _Avoid_: New model (reserved for the `New models` **Disclosure**)
 
 **Model ended**:
