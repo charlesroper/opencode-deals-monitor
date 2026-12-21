@@ -1,20 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-23:5869ea82b7",
-    "timestamp": "2026-11-23T20:19:11Z",
-    "title": "1 model started",
-    "added": [
-      "qwen4maxfree"
-    ],
-    "changed": [],
-    "removed": [],
-    "degraded": false,
-    "note": "",
-    "names": {
-      "qwen4maxfree": "Qwen4 Max Free"
-    }
-  },
-  {
     "id": "urn:opencode-deals:2026-11-24:3869612eda",
     "timestamp": "2026-11-24T19:33:29Z",
     "title": "1 model started",
@@ -1040,5 +1025,46 @@
       "step5": "Step 5"
     },
     "starting_values": {}
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-21:52799df918",
+    "timestamp": "2026-12-21T22:02:36Z",
+    "title": "2 models started",
+    "added": [
+      "claudeopus56",
+      "claudesonnet56"
+    ],
+    "changed": [],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "claudeopus56": "Claude Opus 5.6",
+      "claudesonnet56": "Claude Sonnet 5.6"
+    },
+    "starting_values": {
+      "claudeopus56": {
+        "go_allowance": null,
+        "go_plus_allowance": null,
+        "go_estimated_requests_per_5h": null,
+        "go_plus_estimated_requests_per_5h": null,
+        "input_cost_per_m": 4,
+        "output_cost_per_m": 20,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": []
+      },
+      "claudesonnet56": {
+        "go_allowance": null,
+        "go_plus_allowance": null,
+        "go_estimated_requests_per_5h": null,
+        "go_plus_estimated_requests_per_5h": null,
+        "input_cost_per_m": 2,
+        "output_cost_per_m": 10,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": []
+      }
+    }
   }
 ]

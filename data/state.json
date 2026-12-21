@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T19:43:51Z",
-  "console_html_verified_at": "2026-12-21T19:43:51Z",
+  "updated_at": "2026-12-21T22:02:36Z",
+  "console_html_verified_at": "2026-12-21T22:02:36Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -640,6 +640,41 @@
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5.5-max-7pga",
       "arena_checked": "2026-12-21"
     },
+    "claudeopus56": {
+      "key": "claudeopus56",
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "canonical_model_id": "anthropic/claude-opus-5-6",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 128000,
+      "input_cost_per_m": 4,
+      "output_cost_per_m": 20,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-21",
+      "allowance_since": null,
+      "last_changed": "2026-12-21",
+      "last_trend": "up",
+      "info_url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "info_checked": "2026-12-21",
+      "epoch_url": null,
+      "epoch_url_checked": "2026-12-21",
+      "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-5-6",
+      "opencode_checked": "2026-12-21",
+      "epoch_eci": null,
+      "epoch_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
+    },
     "claudesonnet4": {
       "key": "claudesonnet4",
       "id": "claude-sonnet-4",
@@ -814,6 +849,41 @@
       "arena_rating": 1771.0854180847302,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-5.5-xhigh-2uqu",
       "arena_checked": "2026-12-21"
+    },
+    "claudesonnet56": {
+      "key": "claudesonnet56",
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "canonical_model_id": "anthropic/claude-sonnet-5-6",
+      "providers": [
+        "opencode"
+      ],
+      "context_limit": 1000000,
+      "output_limit": 128000,
+      "input_cost_per_m": 2,
+      "output_cost_per_m": 10,
+      "go_allowance": null,
+      "go_plus_allowance": null,
+      "go_estimated_requests_per_5h": null,
+      "go_plus_estimated_requests_per_5h": null,
+      "badges": [],
+      "is_free": false,
+      "is_deprecated": false,
+      "first_seen": "2026-12-21",
+      "allowance_since": null,
+      "last_changed": "2026-12-21",
+      "last_trend": "up",
+      "info_url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "info_checked": "2026-12-21",
+      "epoch_url": null,
+      "epoch_url_checked": "2026-12-21",
+      "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-5-6",
+      "opencode_checked": "2026-12-21",
+      "epoch_eci": null,
+      "epoch_checked": null,
+      "arena_rating": null,
+      "arena_url": null,
+      "arena_checked": null
     },
     "croutonalphafree": {
       "key": "croutonalphafree",
