@@ -31,6 +31,8 @@ def _entry(**overrides) -> dict:
         "info_url": None,
         "info_checked": None,
         "epoch_url": None,
+        "epoch_url_checked": None,
+        "epoch_eci": None,
         "epoch_checked": None,
         "opencode_url": None,
         "opencode_checked": None,
@@ -79,6 +81,12 @@ def test_arena_scores_and_links_are_not_deal_events() -> None:
             )
         }
     )
+    assert diff_snapshots(previous, current).is_empty()
+
+
+def test_epoch_eci_scores_and_checks_are_not_deal_events() -> None:
+    previous = _snapshot({"alpha": _entry(epoch_eci=150.0, epoch_checked="2026-12-19")})
+    current = _snapshot({"alpha": _entry(epoch_eci=158.5, epoch_checked="2026-12-20")})
     assert diff_snapshots(previous, current).is_empty()
 
 

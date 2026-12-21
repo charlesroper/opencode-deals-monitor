@@ -274,8 +274,12 @@ try {
       'Footer must credit Arena.ai with its Code Arena link',
     );
     assert.ok(
+      await page.locator('.pageFooter a[href="https://epoch.ai/eci"]').count() > 0,
+      'Footer must credit Epoch AI with its ECI link',
+    );
+    assert.ok(
       (await page.locator('.pageFooter').innerText()).includes('CC BY 4.0'),
-      'Footer must credit Arena.ai under CC BY 4.0',
+      'Footer must credit Arena.ai and Epoch AI under CC BY 4.0',
     );
     assert.equal(headerStats.estReqThHasAriaLabel, false, 'JS enhancement must move aria-label off th onto button');
     assert.equal(headerStats.estReqBtnAriaLabel, 'Estimated requests per five hours');
@@ -665,6 +669,91 @@ try {
     assert.ok(
       unscoredArena.every((row, index) => index === 0 || unscoredArena[index - 1].go >= row.go),
       `Unscored Arena rows must stay in Go order, got ${JSON.stringify(unscoredArena)}`,
+    );
+
+    // Epoch ECI column: every row has a link, unscored rows keep epoch_url or fall back to epoch.ai/eci,
+    // scores sort numerically and unscored rows stay last in Go order.
+    assert.equal(
+      await modelsTable.locator('thead th[data-sort-id="epoch-eci"]').getAttribute('data-sort-type'),
+      'num',
+    );
+    assert.equal(
+      await modelsTable.locator('thead th[data-sort-id="epoch-eci"] button').getAttribute('aria-label'),
+      'Epoch ECI',
+    );
+    const epochLinks = modelsTable.locator('tbody .epochEciCell-link');
+    assert.equal(
+      await epochLinks.count(),
+      await modelsTable.locator('tbody tr').count(),
+      'Every row must have an Epoch ECI cell link',
+    );
+    const epochLinksInfo = await epochLinks.evaluateAll((links) => links.map((link) => ({
+      href: link.getAttribute('href'),
+      text: link.textContent.trim(),
+      label: link.getAttribute('aria-label') || '',
+    })));
+    assert.ok(
+      epochLinksInfo.every((link) => link.label.startsWith('Epoch ECI for ')),
+      `Epoch ECI links must carry descriptive labels, got ${JSON.stringify(epochLinksInfo.slice(0, 3))}`,
+    );
+    assert.ok(
+      epochLinksInfo.every((link) => link.href === 'https://epoch.ai/eci'
+        || link.href.startsWith('https://epoch.ai/models/')),
+      `Epoch ECI links must point to an Epoch AI model page or index, got ${JSON.stringify(epochLinksInfo.slice(0, 3))}`,
+    );
+    assert.ok(
+      epochLinksInfo.every((link) => link.text === '—' || /^\d+\.\d$/.test(link.text)),
+      `Epoch ECI cells must show one decimal place or an em dash, got ${JSON.stringify(epochLinksInfo.slice(0, 3))}`,
+    );
+    const unscoredEpochLinks = epochLinksInfo.filter((link) => link.text === '—');
+    assert.ok(unscoredEpochLinks.length > 0, 'Epoch ECI link check needs an unscored row');
+    assert.ok(
+      unscoredEpochLinks.some((link) => link.href.startsWith('https://epoch.ai/models/')),
+      'Unscored Epoch ECI cells must link to the verified Epoch AI model page when present',
+    );
+    assert.ok(
+      unscoredEpochLinks.some((link) => link.href === 'https://epoch.ai/eci'),
+      'Unscored Epoch ECI cells must fall back to epoch.ai/eci when no model page exists',
+    );
+    assert.equal(
+      await modelsTable.locator('tbody .linksCell a[href*="epoch.ai"]').count(),
+      0,
+      'Epoch chip must be removed from the Links column',
+    );
+    await modelsTable.evaluate((table) => {
+      const cells = table.querySelectorAll('tbody td .epochEciCell-link');
+      ['10', '90', '50', '70', '30'].forEach((value, index) => {
+        if (cells[index]) cells[index].closest('td').dataset.value = value;
+      });
+    });
+    await modelsTable.locator('thead button', { hasText: /^Epoch ECI$/ }).click();
+    assert.equal(
+      await modelsTable.locator('thead th', { hasText: /^Epoch ECI$/ }).getAttribute('aria-sort'),
+      'descending',
+    );
+    assert.equal(
+      await sortAnnouncement(page),
+      'Sorted by Epoch ECI, descending.',
+    );
+    const epochRows = await modelsTable.locator('tbody tr').evaluateAll((rows) => {
+      const headers = Array.from(rows[0].closest('table').tHead.rows[0].cells);
+      const epochIndex = headers.findIndex((cell) => cell.textContent.trim() === 'Epoch ECI');
+      const goIndex = headers.findIndex((cell) => cell.textContent.trim() === 'Go monthly');
+      return rows.map((row) => ({
+        epoch: Number.parseFloat(row.cells[epochIndex].dataset.value),
+        go: Number.parseFloat(row.cells[goIndex].dataset.value),
+      }));
+    });
+    assert.ok(epochRows.some((row) => Number.isFinite(row.epoch)), 'Epoch ECI sort test needs real score keys');
+    assert.ok(
+      epochRows.every((row, index) => index === 0 || epochRows[index - 1].epoch >= row.epoch),
+      `Epoch ECI descending sort must use raw data-values, got ${JSON.stringify(epochRows)}`,
+    );
+    const unscoredEpoch = epochRows.filter((row) => row.epoch === -Infinity);
+    assert.ok(unscoredEpoch.length > 0, 'Epoch ECI sort test needs unscored rows');
+    assert.ok(
+      unscoredEpoch.every((row, index) => index === 0 || unscoredEpoch[index - 1].go >= row.go),
+      `Unscored Epoch ECI rows must stay in Go order, got ${JSON.stringify(unscoredEpoch)}`,
     );
 
     // Click Model twice (unsorted -> ascending -> descending) then verify saved descending sort & rows

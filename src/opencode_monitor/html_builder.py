@@ -46,6 +46,7 @@ from .atom_builder import (
     resolve_starting_values,
 )
 from .config import Settings
+from .epoch_eci import EPOCH_ECI_URL
 from .models import (
     BRAVE_AI_URL_PREFIX,
     ESTIMATED_REQUEST_FIELDS,
@@ -269,20 +270,6 @@ _FAVICON_GOOGLE = (
     "k8tXNyQQq60VTZBbPQITbO6vHRY/e9kSveTghgQ4iJIDwGhj9w0nH+q5qaAJFMHLswFOouCJSwIT"
     "QAytR0o55dSqGQAdCPXjDjLwto38Bh04PxJ14LyBQ8uAHBbjch78eHAkpJxbtVDOruMH4I9/zxe4"
     "xU3ufNiiIwAAAABJRU5ErkJggg=="
-)
-
-
-_FAVICON_EPOCH = (
-    "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEVHcEwApaYApaYApaYApaYA"
-    "paYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYApaYA"
-    "paYApaYApaYApaYApaYApaYApaYApabq9sfWAAAAH3RSTlMA1PbfJe7m/AIGCS/HFKN5ihwPWGNB"
-    "tZW/N65IboNRZY2fCwAAARpJREFUeNp9kgWyAzEMQ8PLzHz/W/6fruP1uKCBwouckWJB1JpC/FDR"
-    "jzrfvuJmz6PruvLPM2JTSY+vyxlq6qfKeJzV+gLNLTPlIl4mF7AaM8DedM8UPWK7buBPHlMkwnRX"
-    "DumN06G0aKrFfVTXWQJlnOuDyyERh7oieZgYyuhmFbCbFm9Ku7pvaBlw9//M+FMZgGVlKMZcgPO9"
-    "YVUmtIy5KyjjudazZZjlgjISYyB3NvJc3rSVWh/32RlzHSFX271M6l4Oi7lwcUJXu/AaIRd2hWXY"
-    "QXiZUq4hV2wO+ZTRwY1JkcAXsjhq7j+UQRbnvYyNlrGlHHcfyqDLmyPGRybunT8y08QfmcvyXFyS"
-    "5+LqpMKN54J6u+UHFn+KBSw9jSanrwAAAABJRU5ErkJggg=="
 )
 
 
@@ -1086,7 +1073,6 @@ __FONT_FACE_CSS__
   .linksCell-link--aa::before { background-image: url("__FAVICON_AA__"); }
   .linksCell-link--brave::before { background-image: url("__FAVICON_BRAVE__"); }
   .linksCell-link--google::before { background-image: url("__FAVICON_GOOGLE__"); }
-  .linksCell-link--epoch::before { background-image: url("__FAVICON_EPOCH__"); }
   .linksCell-link--opencode::before { background-image: url("__FAVICON_OPENCODE__"); }
 
   .scoreCell {
@@ -1113,6 +1099,12 @@ __FONT_FACE_CSS__
   }
 
   .arenaCell-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  .epochEciCell-link {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -1349,7 +1341,6 @@ _STYLESHEET = (
     _STYLESHEET.replace("__FAVICON_AA__", _FAVICON_AA)
     .replace("__FAVICON_BRAVE__", _FAVICON_BRAVE)
     .replace("__FAVICON_GOOGLE__", _FAVICON_GOOGLE)
-    .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
     .replace("__FAVICON_PYDANTIC_AI__", _FAVICON_PYDANTIC_AI)
@@ -2163,7 +2154,7 @@ def _model_heading_cell(entry: ModelEntry) -> str:
 
 
 def _links_cell(entry: ModelEntry) -> str:
-    """Destinations in a fixed order: Brave Ask, OpenCode, AA, then Epoch."""
+    """Destinations in a fixed order: Brave Ask, OpenCode, then AA."""
     name = entry["name"]
     destinations = [
         (
@@ -2179,8 +2170,6 @@ def _links_cell(entry: ModelEntry) -> str:
         )
     if entry.get("info_url"):
         destinations.append(("aa", entry["info_url"], "AA", f"Artificial Analysis page for {name}"))
-    if entry.get("epoch_url"):
-        destinations.append(("epoch", entry["epoch_url"], "Epoch", f"Epoch AI page for {name}"))
     links = "".join(
         f'<a class="linksCell-link linksCell-link--{variant}" href="{_esc(href)}" '
         f'target="_blank" rel="noopener noreferrer" '
@@ -2202,6 +2191,20 @@ def _arena_cell(entry: ModelEntry) -> str:
         f'rel="noopener noreferrer" aria-label="{_esc(label)}">{primary}</a>'
     )
     return _td(link, value=_number_sort_value(rating))
+
+
+def _epoch_eci_cell(entry: ModelEntry) -> str:
+    """Epoch ECI to one decimal place, linked to its Epoch AI page or index."""
+    eci = entry.get("epoch_eci")
+    url = entry.get("epoch_url") or EPOCH_ECI_URL
+    label = f"Epoch ECI for {entry['name']}"
+    label += f": {eci:.1f}" if eci is not None else ": no Epoch ECI score"
+    primary = _fmt_score(eci)
+    link = (
+        f'<a class="epochEciCell-link" href="{_esc(url)}" target="_blank" '
+        f'rel="noopener noreferrer" aria-label="{_esc(label)}">{primary}</a>'
+    )
+    return _td(link, value=_number_sort_value(eci))
 
 
 def _score_cell(entry: ModelEntry) -> str:
@@ -2345,6 +2348,7 @@ def _deal_row(entry: ModelEntry) -> str:
         f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
         f"{_arena_cell(entry)}"
+        f"{_epoch_eci_cell(entry)}"
         f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
@@ -2396,6 +2400,7 @@ def _model_row(
         f"{_trend_cell(entry)}"
         f"{_links_cell(entry)}"
         f"{_arena_cell(entry)}"
+        f"{_epoch_eci_cell(entry)}"
         f"{_score_cell(entry)}"
         f"{_request_bars_cell(entry)}"
         f"{_td(go, value=go_value)}"
@@ -2442,11 +2447,19 @@ def _shared_head_cells() -> str:
         first_dir="descending",
         aria_label="Arena score",
     )
+    epoch_header = _th(
+        "Epoch ECI",
+        "num",
+        "epoch-eci",
+        first_dir="descending",
+        aria_label="Epoch ECI",
+    )
     return (
         f"{_th('Model', 'text', 'model', extra_class='modelTable-headCell--first')}"
         f"{_th('Trend', 'text', 'trend', first_dir='descending')}"
         f"{_th('Links')}"
         f"{arena_header}"
+        f"{epoch_header}"
         f"{score_header}"
         f"{request_header}"
         f"{go_header}"
@@ -2511,6 +2524,7 @@ def _all_models_table(
         f'<caption class="modelTable-caption">'
         f"All tracked models from models.dev and the Go console. "
         f"Arena scores come from Arena.ai's Code Arena. "
+        f"Epoch ECI scores come from Epoch AI. "
         f"Pydantic AI registry scores come from the Pydantic AI Model Registry. "
         f"Sorted by Go monthly allowance, with ties broken in Go order. "
         f"Models not in Go are untinted. {_REQUEST_CAPTION}</caption>"
@@ -2820,19 +2834,22 @@ class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a></p>
 <dt class="pageFooter-metaLabel">Sources:</dt>
 <dd class="pageFooter-metaValue">models.dev, the OpenCode&nbsp;Go console, the
 <a href="https://pydantic.dev/models/"
-target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a> and
+target="_blank" rel="noopener noreferrer">Pydantic AI Model Registry</a>,
 <a href="https://arena.ai/leaderboard/code/webdev"
-target="_blank" rel="noopener noreferrer">Arena.ai</a> (CC BY 4.0)</dd>
+target="_blank" rel="noopener noreferrer">Arena.ai</a> (CC BY 4.0) and
+<a href="https://epoch.ai/eci"
+target="_blank" rel="noopener noreferrer">Epoch AI</a> (CC BY 4.0)</dd>
 </dl>
 <p class="pageFooter-text">Model names link to the OpenCode model page, or to Artificial
 Analysis or a Research search (Brave Ask or Google AI Mode) where no page exists. The Links
-column lists the Research search, OpenCode, Artificial Analysis and Epoch AI
-destinations where they exist. The Pydantic AI column links each Pydantic AI
-registry score to its registry page; Pydantic AI is the AI model registry,
-not the Pydantic Python validation library. The Arena column shows Arena
-scores from Arena.ai under CC BY 4.0, rounded to whole numbers, and links to
-each model's Code Arena page or the Code Arena leaderboard. External links open
-in a new tab.</p>
+column lists the Research search, OpenCode and Artificial Analysis destinations where
+they exist. The Pydantic AI column links each Pydantic AI registry score to its
+registry page; Pydantic AI is the AI model registry, not the Pydantic Python
+validation library. The Arena column shows Arena scores from Arena.ai under
+CC BY 4.0, rounded to whole numbers, and links to each model's Code Arena page
+or the Code Arena leaderboard. The Epoch ECI column shows Epoch ECI scores from
+Epoch AI under CC BY 4.0 to one decimal place, and links to each model's Epoch AI
+page or the Epoch Capabilities Index. External links open in a new tab.</p>
 <hr class="pageFooter-divider">
 <p class="pageFooter-scores">
 <span class="pageFooter-scoresLabel"><a class="pageFooter-scoresLink"

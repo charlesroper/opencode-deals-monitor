@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -15,6 +15,7 @@ from opencode_monitor.arena import ArenaError, ArenaModel
 from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id, format_diff_title
 from opencode_monitor.cli import _history_entry, main
 from opencode_monitor.config import Settings
+from opencode_monitor.epoch_eci import EpochECIError, EpochModel
 from opencode_monitor.html_builder import (
     _PAGESPEED_URL,
     FONT_DIR,
@@ -46,6 +47,11 @@ def _no_link_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr("opencode_monitor.cli.fetch_arena_models", arena_offline)
     monkeypatch.setattr("opencode_monitor.cli.fetch_arena_sitemap", arena_offline)
+
+    def epoch_offline(**_: object) -> list[EpochModel]:
+        raise EpochECIError("offline")
+
+    monkeypatch.setattr("opencode_monitor.cli.fetch_epoch_models", epoch_offline)
 
 
 def _settings(tmp_path: Path) -> Settings:
@@ -83,6 +89,8 @@ def _entry(**overrides) -> ModelEntry:
         info_url=None,
         info_checked=None,
         epoch_url=None,
+        epoch_url_checked=None,
+        epoch_eci=None,
         epoch_checked=None,
         opencode_url=None,
         opencode_checked=None,
@@ -284,6 +292,7 @@ def test_feed_limits_entries_to_history_limit() -> None:
     settings = Settings(
         models_api_url=settings.models_api_url,
         pydantic_ai_api_url=settings.pydantic_ai_api_url,
+        epoch_eci_csv_url=settings.epoch_eci_csv_url,
         arena_dataset_tree_url=settings.arena_dataset_tree_url,
         arena_dataset_resolve_url=settings.arena_dataset_resolve_url,
         arena_sitemap_url=settings.arena_sitemap_url,
@@ -637,6 +646,7 @@ def test_sortable_columns_and_non_sortable_links() -> None:
     descending_first = {
         "trend",
         "arena-rating",
+        "epoch-eci",
         "pydantic-ai-score",
         "estimated-requests",
         "go-monthly",
@@ -730,22 +740,23 @@ def test_sort_values_are_machine_readable() -> None:
     assert cells[0]["data-value"] == ""  # trend: no recorded change
     assert cells[1].select_one(".linksCell") is not None  # links: no sort value
     assert cells[2]["data-value"] == "-Infinity"  # Arena: no rating
-    assert cells[3]["data-value"] == "-Infinity"  # Pydantic AI: no score
-    assert cells[4]["data-value"] == "600"  # Estimated requests: Go estimate
-    assert cells[5]["data-value"] == "60"  # Go monthly: $60
-    assert cells[6]["data-value"] == "120"  # Go Plus monthly: $120
-    assert cells[7]["data-value"] == "New"  # badges sort as text
-    assert cells[8]["data-value"] == "1.0"  # In $/M
-    assert cells[9]["data-value"] == "2.0"  # Out $/M
-    assert cells[10].get("data-value") is None  # ID: plain text
-    assert cells[11].get("data-value") is None  # providers: matches cell text
-    assert cells[12]["data-value"] == "1000"  # context
-    assert cells[13]["data-value"] == "100"  # output cap
-    assert cells[14].get("data-value") is None  # first seen: matches cell text
-    assert cells[15].get("data-value") is None  # last changed: matches cell text
+    assert cells[3]["data-value"] == "-Infinity"  # Epoch ECI: no score
+    assert cells[4]["data-value"] == "-Infinity"  # Pydantic AI: no score
+    assert cells[5]["data-value"] == "600"  # Estimated requests: Go estimate
+    assert cells[6]["data-value"] == "60"  # Go monthly: $60
+    assert cells[7]["data-value"] == "120"  # Go Plus monthly: $120
+    assert cells[8]["data-value"] == "New"  # badges sort as text
+    assert cells[9]["data-value"] == "1.0"  # In $/M
+    assert cells[10]["data-value"] == "2.0"  # Out $/M
+    assert cells[11].get("data-value") is None  # ID: plain text
+    assert cells[12].get("data-value") is None  # providers: matches cell text
+    assert cells[13]["data-value"] == "1000"  # context
+    assert cells[14]["data-value"] == "100"  # output cap
+    assert cells[15].get("data-value") is None  # first seen: matches cell text
+    assert cells[16].get("data-value") is None  # last changed: matches cell text
     # Single badge skips the flex wrapper span; missing text fields keep empty sort keys.
-    assert cells[7].select_one(".badges") is None
-    assert cells[7].select_one(".badges-item").get_text() == "New"
+    assert cells[8].select_one(".badges") is None
+    assert cells[8].select_one(".badges-item").get_text() == "New"
 
     bare = build_page(
         _snapshot(
@@ -766,13 +777,13 @@ def test_sort_values_are_machine_readable() -> None:
     bare_cells = bare_soup.select_one(
         '[aria-labelledby="all-models-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert bare_cells[7].select_one(".badges") is not None
-    assert bare_cells[11]["data-value"] == ""
-    assert bare_cells[15]["data-value"] == ""
+    assert bare_cells[8].select_one(".badges") is not None
+    assert bare_cells[12]["data-value"] == ""
+    assert bare_cells[16]["data-value"] == ""
     new_cells = bare_soup.select_one(
         '[aria-labelledby="new-heading"] .modelTable tbody tr'
     ).find_all("td")
-    assert new_cells[10]["data-value"] == ""
+    assert new_cells[11]["data-value"] == ""
 
 
 def test_estimated_requests_request_bar_pair_markup() -> None:
@@ -869,6 +880,7 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "Trend",
         "Links",
         "Arena",
+        "Epoch ECI",
         "Pydantic AI",
         "Est. req. / 5 hr",
         "Go monthly",
@@ -882,6 +894,7 @@ def test_all_models_columns_match_deal_table_order() -> None:
         "trend",
         None,
         "arena-rating",
+        "epoch-eci",
         "pydantic-ai-score",
         "estimated-requests",
         "go-monthly",
@@ -1020,6 +1033,106 @@ def test_arena_attribution_in_footer() -> None:
     assert link is not None
     assert link.get_text(strip=True) == "Arena.ai"
     assert "CC BY 4.0" in footer.get_text(" ", strip=True)
+
+
+def test_epoch_eci_cell_formats_links_and_falls_back() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-tmp-epoch-cell"))
+    page = build_page(
+        _snapshot(
+            scored_url=_entry(
+                key="scored_url",
+                id="scored-url",
+                name="Scored Url",
+                epoch_eci=158.48,
+                epoch_url="https://epoch.ai/models/scored-url",
+                epoch_checked="2026-12-20",
+            ),
+            scored_fallback=_entry(
+                key="scored_fallback",
+                id="scored-fallback",
+                name="Scored Fallback",
+                epoch_eci=150.0,
+            ),
+            unscored_url=_entry(
+                key="unscored_url",
+                id="unscored-url",
+                name="Unscored Url",
+                epoch_url="https://epoch.ai/models/unscored-url",
+                epoch_checked="2026-12-20",
+            ),
+            unscored_fallback=_entry(
+                key="unscored_fallback",
+                id="unscored-fallback",
+                name="Unscored Fallback",
+            ),
+        ),
+        [],
+        settings,
+    )
+    soup = BeautifulSoup(page, "html.parser")
+    header = next(
+        th
+        for th in soup.select('[aria-labelledby="new-heading"] thead th')
+        if th.get_text() == "Epoch ECI"
+    )
+    assert header["data-sort-type"] == "num"
+    assert header["data-sort-id"] == "epoch-eci"
+    assert header["data-sort-default"] == "descending"
+    assert header["aria-label"] == "Epoch ECI"
+    rows = {
+        row.select_one("th").get_text(strip=True): row
+        for row in soup.select('[aria-labelledby="new-heading"] tbody tr')
+    }
+    scored = rows["Scored Url"].select_one(".epochEciCell-link")
+    assert scored is not None
+    scored_cell = scored.parent
+    assert scored_cell["data-value"] == "158.48"
+    assert scored["href"] == "https://epoch.ai/models/scored-url"
+    assert scored.get_text(strip=True) == "158.5"
+    assert scored["target"] == "_blank"
+    assert scored["rel"] == ["noopener", "noreferrer"]
+    assert scored["aria-label"] == "Epoch ECI for Scored Url: 158.5"
+    assert rows["Scored Url"].select_one(".linksCell a[href*='epoch.ai']") is None
+
+    fallback = rows["Scored Fallback"].select_one(".epochEciCell-link")
+    assert fallback is not None
+    assert fallback["href"] == "https://epoch.ai/eci"
+    assert fallback.get_text(strip=True) == "150.0"
+    assert fallback["aria-label"] == "Epoch ECI for Scored Fallback: 150.0"
+
+    unscored_linked = rows["Unscored Url"].select_one(".epochEciCell-link")
+    assert unscored_linked is not None
+    assert unscored_linked.parent["data-value"] == "-Infinity"
+    assert unscored_linked["href"] == "https://epoch.ai/models/unscored-url"
+    assert unscored_linked.get_text(strip=True) == "—"
+    assert unscored_linked["aria-label"] == "Epoch ECI for Unscored Url: no Epoch ECI score"
+
+    unscored_fallback = rows["Unscored Fallback"].select_one(".epochEciCell-link")
+    assert unscored_fallback is not None
+    assert unscored_fallback["href"] == "https://epoch.ai/eci"
+    assert unscored_fallback.get_text(strip=True) == "—"
+    assert rows["Unscored Url"].select_one(".linksCell a[href*='epoch.ai']") is None
+
+
+def test_epoch_ai_attribution_in_footer() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-tmp-epoch-footer"))
+    page = build_page(_snapshot(alpha=_entry()), [], settings)
+    soup = BeautifulSoup(page, "html.parser")
+    footer = soup.find("footer")
+    assert footer is not None
+    link = footer.find("a", href="https://epoch.ai/eci")
+    assert link is not None
+    assert link.get_text(strip=True) == "Epoch AI"
+    footer_text = " ".join(footer.get_text().split())
+    assert "CC BY 4.0" in footer_text
+    assert "Epoch ECI column shows Epoch ECI scores" in footer_text
+    assert "Links column lists the Research search, OpenCode and Artificial Analysis" in (
+        footer_text
+    )
 
 
 def test_all_models_default_sorted_by_go_descending() -> None:
@@ -1622,14 +1735,14 @@ def test_link_check_records_verified_urls(tmp_path: Path, monkeypatch: pytest.Mo
     assert glm["info_url"] == "https://artificialanalysis.ai/models/glm-5-3"
     assert glm["info_checked"] is not None
     assert glm["epoch_url"] == "https://epoch.ai/models/glm-5-3"
-    assert glm["epoch_checked"] is not None
+    assert glm["epoch_url_checked"] is not None
     assert glm["opencode_url"] == "https://opencode.ai/data/zhipuai/glm-5-3"
     assert glm["opencode_checked"] is not None
     beam = state["models"]["beamfree"]
     assert beam["info_url"] is None
     assert beam["info_checked"] is not None
     assert beam["epoch_url"] is None
-    assert beam["epoch_checked"] is not None
+    assert beam["epoch_url_checked"] is not None
     assert beam["opencode_url"] is None
     assert beam["opencode_checked"] is not None
     page = settings.html_path.read_text(encoding="utf-8")
@@ -2012,6 +2125,168 @@ def test_arena_schema_gap_writes_null_fields_on_failed_fetch(
     for payload in (deals, state):
         assert all("arena_rating" in entry for entry in payload["models"].values())
         assert all(entry["arena_rating"] is None for entry in payload["models"].values())
+
+
+def test_epoch_eci_enrichment_sets_score_checked_and_page_link(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_epoch_models",
+        lambda **_: [
+            EpochModel("Kimi K3", 158.48),
+            EpochModel("GLM-5.3", 157.06),
+        ],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    kimi = state["models"]["kimik3"]
+    assert kimi["epoch_eci"] == pytest.approx(158.48)
+    assert kimi["epoch_checked"] == datetime.now(UTC).strftime("%Y-%m-%d")
+    glm = state["models"]["glm53"]
+    assert glm["epoch_eci"] == pytest.approx(157.06)
+    page = settings.html_path.read_text(encoding="utf-8")
+    assert ">158.5</a>" in page
+    assert "https://epoch.ai/eci" in page
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    assert deals["models"]["kimik3"]["epoch_eci"] == pytest.approx(158.48)
+    assert deals["models"]["kimik3"]["epoch_checked"] == kimi["epoch_checked"]
+
+
+def test_epoch_eci_score_change_publishes_without_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    scores = iter([150.0, 151.5])
+
+    def fetch(**_: object) -> list[EpochModel]:
+        return [EpochModel("Kimi K3", next(scores))]
+
+    monkeypatch.setattr("opencode_monitor.cli.fetch_epoch_models", fetch)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    yesterday = (datetime.now(UTC) - timedelta(days=1)).strftime("%Y-%m-%d")
+    state["models"]["kimik3"]["last_changed"] = "2026-11-01"
+    state["models"]["kimik3"]["last_trend"] = None
+    state["models"]["kimik3"]["epoch_checked"] = yesterday
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+    history = json.loads(settings.history_path.read_text(encoding="utf-8"))
+    assert len(history) == 1
+
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    kimi = state["models"]["kimik3"]
+    assert kimi["epoch_eci"] == pytest.approx(151.5)
+    assert kimi["epoch_checked"] == datetime.now(UTC).strftime("%Y-%m-%d")
+    assert kimi["last_changed"] == "2026-11-01"
+    assert kimi["last_trend"] is None
+    history = json.loads(settings.history_path.read_text(encoding="utf-8"))
+    assert len(history) == 1
+    page = settings.html_path.read_text(encoding="utf-8")
+    assert ">151.5</a>" in page
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    assert deals["models"]["kimik3"]["epoch_eci"] == pytest.approx(151.5)
+
+
+def test_epoch_eci_quiet_recheck_does_not_rewrite_state(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_epoch_models",
+        lambda **_: [EpochModel("Kimi K3", 158.48)],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    before = settings.state_path.read_text(encoding="utf-8")
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    assert settings.state_path.read_text(encoding="utf-8") == before
+
+
+def test_epoch_eci_failure_keeps_previous_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capsys
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_epoch_models",
+        lambda **_: [EpochModel("Kimi K3", 158.48)],
+    )
+    monkeypatch.setattr(
+        "opencode_monitor.cli.url_exists",
+        lambda url, **_: url == "https://epoch.ai/models/kimi-k3",
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    yesterday = (datetime.now(UTC) - timedelta(days=1)).strftime("%Y-%m-%d")
+    state["models"]["kimik3"]["epoch_checked"] = yesterday
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+    before = state["models"]["kimik3"]
+
+    def fail(**_: object) -> list[EpochModel]:
+        raise EpochECIError("CSV down")
+
+    monkeypatch.setattr("opencode_monitor.cli.fetch_epoch_models", fail)
+    assert main(["--force", "--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    after = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]["kimik3"]
+    assert after["epoch_eci"] == before["epoch_eci"]
+    assert after["epoch_checked"] == yesterday
+    assert after["epoch_url"] == "https://epoch.ai/models/kimi-k3"
+    assert "Epoch ECI fetch failed" in capsys.readouterr().err
+    page = settings.html_path.read_text(encoding="utf-8")
+    assert 'href="https://epoch.ai/models/kimi-k3"' in page
+    assert ">158.5</a>" in page
+
+
+def test_epoch_eci_score_collapse_keeps_previous_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Capsys
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    first_models = [
+        EpochModel("Kimi K3", 158.0),
+        EpochModel("GLM-5.3", 157.0),
+        EpochModel("GPT-6 Luna", 156.0),
+    ]
+    monkeypatch.setattr("opencode_monitor.cli.fetch_epoch_models", lambda **_: first_models)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    before = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]
+
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_epoch_models",
+        lambda **_: [EpochModel("Kimi K3", 158.0)],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    after = json.loads(settings.state_path.read_text(encoding="utf-8"))["models"]
+    for key in ("gpt6luna", "glm53", "kimik3"):
+        assert after[key]["epoch_eci"] == before[key]["epoch_eci"]
+        assert after[key]["epoch_checked"] == before[key]["epoch_checked"]
+    assert "down from 3" in capsys.readouterr().err
+
+
+def test_epoch_eci_schema_gap_writes_null_fields_on_failed_fetch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_epoch_models",
+        lambda **_: [EpochModel("Kimi K3", 158.48)],
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    for entry in state["models"].values():
+        entry.pop("epoch_eci", None)
+        entry.pop("epoch_checked", None)
+    settings.state_path.write_text(json.dumps(state), encoding="utf-8")
+
+    monkeypatch.setattr(
+        "opencode_monitor.cli.fetch_epoch_models",
+        lambda **_: (_ for _ in ()).throw(EpochECIError("CSV down")),
+    )
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    for payload in (deals, state):
+        assert all("epoch_eci" in entry for entry in payload["models"].values())
+        assert all("epoch_checked" in entry for entry in payload["models"].values())
+        assert all(entry["epoch_eci"] is None for entry in payload["models"].values())
 
 
 def test_recent_changes_is_readable_anchored_and_newest_first() -> None:
@@ -2464,7 +2739,7 @@ def test_links_column_order_and_presence() -> None:
         for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
     full_links = [a.get_text() for a in cells["Full Model"].select("a")]
-    assert full_links == ["Brave Ask", "OpenCode", "AA", "Epoch"]
+    assert full_links == ["Brave Ask", "OpenCode", "AA"]
     aa_links = [a.get_text() for a in cells["AA Only"].select("a")]
     assert aa_links == ["Brave Ask", "AA"]
     bare_links = [a.get_text() for a in cells["Bare"].select("a")]
@@ -2476,12 +2751,12 @@ def test_links_column_order_and_presence() -> None:
     labels = [a["aria-label"] for a in cells["Full Model"].select("a")]
     assert labels[1] == "OpenCode page for Full Model"
     assert labels[2] == "Artificial Analysis page for Full Model"
-    assert labels[3] == "Epoch AI page for Full Model"
     for cell in cells.values():
         for link in cell.select("a"):
             assert link["target"] == "_blank"
             assert link["rel"] == ["noopener", "noreferrer"]
             assert link.find("span") is None
+        assert "epoch_url" not in str(cell)
     full_classes = [link.get("class", []) for link in cells["Full Model"].select("a")]
     assert [
         cls
@@ -2492,8 +2767,13 @@ def test_links_column_order_and_presence() -> None:
         "linksCell-link--brave",
         "linksCell-link--opencode",
         "linksCell-link--aa",
-        "linksCell-link--epoch",
     ]
+    epoch_cell = next(
+        th.find_parent("tr").select_one(".epochEciCell-link")
+        for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
+        if th.get_text(strip=True) == "Full Model"
+    )
+    assert epoch_cell["href"] == "https://epoch.ai/models/full-model"
     for heading in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th'):
         link = heading.find("a")
         assert link is not None
@@ -2860,12 +3140,15 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     meta_values = meta.select(".pageFooter-metaValue")
     assert len(meta_values) == 2
     assert meta_values[0].find("a", href="deals.json") is not None
-    assert meta_values[1].get_text(" ", strip=True) == (
-        "models.dev, the OpenCode\u00a0Go console, the Pydantic AI Model Registry "
-        "and Arena.ai (CC BY 4.0)"
+    assert " ".join(meta_values[1].get_text().split()) == (
+        "models.dev, the OpenCode Go console, the Pydantic AI Model Registry, "
+        "Arena.ai (CC BY 4.0) and Epoch AI (CC BY 4.0)"
     )
     arena_link = meta_values[1].find("a", href="https://arena.ai/leaderboard/code/webdev")
     assert arena_link is not None
+    epoch_link = meta_values[1].find("a", href="https://epoch.ai/eci")
+    assert epoch_link is not None
+    assert epoch_link.get_text(strip=True) == "Epoch AI"
     footer_text = footer.select_one(".pageFooter-text")
     assert footer_text is not None
     assert "Model names link to the OpenCode model page" in footer_text.get_text()
@@ -3004,6 +3287,7 @@ def test_stylesheet_has_no_unused_css_classes() -> None:
             opencode_url="https://opencode.ai/data/u",
             info_url="https://artificialanalysis.ai/models/u",
             epoch_url="https://epoch.ai/models/u",
+            epoch_eci=158.48,
             pydantic_ai_score=84.6,
             pydantic_ai_combined_score=89.3,
             pydantic_ai_url="https://pydantic.dev/models/list/u/",
@@ -3290,11 +3574,11 @@ def test_disclosure_tables_stay_within_dom_and_containment_budget() -> None:
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="all-models-heading"] .modelTable tbody th')
     }
-    assert len(by_name["Standard"].find_all(True)) <= 36
-    assert len(by_name["Full"].find_all(True)) <= 43
+    assert len(by_name["Standard"].find_all(True)) <= 38
+    assert len(by_name["Full"].find_all(True)) <= 45
     deal_by_name = {
         th.get_text(): th.find_parent("tr")
         for th in soup.select('[aria-labelledby="new-heading"] .modelTable tbody th')
     }
-    assert len(deal_by_name["Standard"].find_all(True)) <= 30
-    assert len(deal_by_name["Full"].find_all(True)) <= 37
+    assert len(deal_by_name["Standard"].find_all(True)) <= 32
+    assert len(deal_by_name["Full"].find_all(True)) <= 39

@@ -91,6 +91,8 @@ def _previous_entry(**overrides: object) -> dict:
         "info_url": None,
         "info_checked": None,
         "epoch_url": None,
+        "epoch_url_checked": None,
+        "epoch_eci": None,
         "epoch_checked": None,
         "opencode_url": None,
         "opencode_checked": None,
@@ -366,6 +368,27 @@ def test_pydantic_ai_fields_carry_forward() -> None:
     assert entry["pydantic_ai_checked"] == "2026-11-22"
 
 
+def test_epoch_eci_fields_carry_forward() -> None:
+    previous = _snapshot(
+        {
+            "alpha": _previous_entry(
+                epoch_url="https://epoch.ai/models/alpha",
+                epoch_url_checked="2026-11-21",
+                epoch_eci=158.48,
+                epoch_checked="2026-11-22",
+            )
+        }
+    )
+    snapshot = merge_snapshot(
+        {"alpha": _api("alpha")}, {"alpha": _console("alpha")}, previous, now=NOW
+    )
+    entry = snapshot["models"]["alpha"]
+    assert entry["epoch_url"] == "https://epoch.ai/models/alpha"
+    assert entry["epoch_url_checked"] == "2026-11-21"
+    assert entry["epoch_eci"] == 158.48
+    assert entry["epoch_checked"] == "2026-11-22"
+
+
 def test_degraded_scrape_carries_fields_forward() -> None:
     previous = _snapshot(
         {
@@ -422,6 +445,8 @@ def test_drop_over_half_is_degraded() -> None:
             "info_url": None,
             "info_checked": None,
             "epoch_url": None,
+            "epoch_url_checked": None,
+            "epoch_eci": None,
             "epoch_checked": None,
             "opencode_url": None,
             "opencode_checked": None,

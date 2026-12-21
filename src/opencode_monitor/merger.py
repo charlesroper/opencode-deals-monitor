@@ -117,11 +117,24 @@ def _carried_arena(previous_entry: ModelEntry | None) -> _CarriedArena:
     )
 
 
+class _CarriedEpochEci(TypedDict):
+    epoch_eci: float | None
+    epoch_checked: str | None
+
+
+def _carried_epoch_eci(previous_entry: ModelEntry | None) -> _CarriedEpochEci:
+    """Epoch ECI fields kept when the CSV cannot be refreshed."""
+    return _CarriedEpochEci(
+        epoch_eci=previous_entry.get("epoch_eci") if previous_entry else None,
+        epoch_checked=previous_entry.get("epoch_checked") if previous_entry else None,
+    )
+
+
 class _LinkFields(TypedDict):
     info_url: str | None
     info_checked: str | None
     epoch_url: str | None
-    epoch_checked: str | None
+    epoch_url_checked: str | None
     opencode_url: str | None
     opencode_checked: str | None
 
@@ -136,7 +149,7 @@ def _carried_links(
             info_url=None,
             info_checked=None,
             epoch_url=None,
-            epoch_checked=None,
+            epoch_url_checked=None,
             opencode_url=None,
             opencode_checked=None,
         )
@@ -144,7 +157,7 @@ def _carried_links(
         info_url=previous_entry.get("info_url"),
         info_checked=previous_entry.get("info_checked"),
         epoch_url=previous_entry.get("epoch_url"),
-        epoch_checked=previous_entry.get("epoch_checked"),
+        epoch_url_checked=previous_entry.get("epoch_url_checked"),
         opencode_url=previous_entry.get("opencode_url"),
         opencode_checked=previous_entry.get("opencode_checked"),
     )
@@ -270,6 +283,7 @@ def merge_snapshot(
             last_changed=_backfill_last_changed(previous_entry) or today,
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
             **_carried_links(previous_entry, keep_links),
+            **_carried_epoch_eci(previous_entry),
             **_carried_pydantic_ai(previous_entry),
             **_carried_arena(previous_entry),
         )
@@ -316,6 +330,7 @@ def merge_snapshot(
             last_changed=_backfill_last_changed(previous_entry) or today,
             last_trend=previous_entry.get("last_trend") if previous_entry else None,
             **_carried_links(previous_entry, keep_links),
+            **_carried_epoch_eci(previous_entry),
             **_carried_pydantic_ai(previous_entry),
             **_carried_arena(previous_entry),
         )

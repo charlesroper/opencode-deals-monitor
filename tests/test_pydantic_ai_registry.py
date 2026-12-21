@@ -60,6 +60,8 @@ def _entry(**overrides: object) -> ModelEntry:
         info_url=None,
         info_checked=None,
         epoch_url=None,
+        epoch_url_checked=None,
+        epoch_eci=None,
         epoch_checked=None,
         opencode_url=None,
         opencode_checked=None,

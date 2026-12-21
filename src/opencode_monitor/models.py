@@ -158,6 +158,8 @@ class ModelEntry(TypedDict):
     info_url: str | None
     info_checked: str | None
     epoch_url: str | None
+    epoch_url_checked: str | None
+    epoch_eci: float | None
     epoch_checked: str | None
     opencode_url: str | None
     opencode_checked: str | None

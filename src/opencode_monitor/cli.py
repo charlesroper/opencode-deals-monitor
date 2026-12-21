@@ -23,6 +23,12 @@ from .atom_builder import build_feed, entry_id, format_diff_title, starting_valu
 from .config import Settings
 from .console_html import parse_console_html
 from .differ import diff_snapshots, has_missing_tracked_fields, trend_for_changes
+from .epoch_eci import (
+    EpochECIError,
+    enrich_epoch_snapshot,
+    epoch_eci_collapse,
+    fetch_epoch_models,
+)
 from .fetcher import FetchError, fetch_text, make_client, url_exists
 from .html_builder import FONT_DIR, FONT_FILES, SITE_ICON_PNG, build_page
 from .merger import merge_snapshot
@@ -131,6 +137,7 @@ def _append_step_summary(
     settings: Settings,
     pydantic_ai_changed: bool = False,
     arena_changed: bool = False,
+    epoch_changed: bool = False,
 ) -> None:
     path = _step_summary_path()
     if path is None:
@@ -158,6 +165,8 @@ def _append_step_summary(
         lines.append("- Pydantic AI registry scores refreshed")
     if arena_changed:
         lines.append("- Arena scores refreshed")
+    if epoch_changed:
+        lines.append("- Epoch ECI scores refreshed")
     if not diff.is_empty():
         lines.append(f"- {_diff_title(diff)}")
         for label, items in (("Starting", diff.added), ("Ended", diff.removed)):
@@ -220,7 +229,7 @@ def _refresh_model_links(snapshot: Snapshot, today: str) -> bool:
     """
     checks = (
         ("info_url", "info_checked", lambda entry: artificial_analysis_url(entry["name"])),
-        ("epoch_url", "epoch_checked", lambda entry: epoch_ai_url(entry["name"])),
+        ("epoch_url", "epoch_url_checked", lambda entry: epoch_ai_url(entry["name"])),
         (
             "opencode_url",
             "opencode_checked",
@@ -365,6 +374,10 @@ def main(argv: list[str] | None = None) -> int:
     arena_schema_gap = previous is not None and any(
         "arena_rating" not in entry for entry in previous["models"].values()
     )
+    epoch_schema_gap = previous is not None and any(
+        "epoch_eci" not in entry or "epoch_checked" not in entry
+        for entry in previous["models"].values()
+    )
 
     snapshot = merge_snapshot(
         api_models,
@@ -429,6 +442,22 @@ def main(argv: list[str] | None = None) -> int:
                         snapshot, arena_models, arena_sitemap, today
                     )
 
+    # Epoch ECI scores are independently cache-safe: failure keeps the
+    # previous snapshot values and never blocks deal or Arena updates.
+    epoch_changed = False
+    if not args.dry_run:
+        try:
+            with make_client() as client:
+                epoch_models = fetch_epoch_models(client=client, url=settings.epoch_eci_csv_url)
+        except (FetchError, EpochECIError) as exc:
+            print(f"warning: Epoch ECI fetch failed: {exc}", file=sys.stderr)
+        else:
+            warning = epoch_eci_collapse(snapshot, epoch_models)
+            if warning is not None:
+                print(f"warning: {warning}", file=sys.stderr)
+            else:
+                epoch_changed = enrich_epoch_snapshot(snapshot, epoch_models, today)
+
     diff = DiffResult() if first_run else diff_snapshots(previous, snapshot)
     tracked_field_gap = previous is not None and has_missing_tracked_fields(previous)
 
@@ -465,6 +494,8 @@ def main(argv: list[str] | None = None) -> int:
         and not pydantic_ai_schema_gap
         and not arena_changed
         and not arena_schema_gap
+        and not epoch_changed
+        and not epoch_schema_gap
     )
     if quiet and not args.force:
         if args.dry_run:
@@ -490,6 +521,8 @@ def main(argv: list[str] | None = None) -> int:
         or pydantic_ai_schema_gap
         or arena_changed
         or arena_schema_gap
+        or epoch_changed
+        or epoch_schema_gap
     )
     should_check_links = not args.no_link_check and (write_state or args.force)
     if should_check_links and _refresh_model_links(snapshot, today):
@@ -521,6 +554,7 @@ def main(argv: list[str] | None = None) -> int:
         settings=settings,
         pydantic_ai_changed=pydantic_ai_changed,
         arena_changed=arena_changed,
+        epoch_changed=epoch_changed,
     )
 
     if first_run:
@@ -535,6 +569,8 @@ def main(argv: list[str] | None = None) -> int:
             refreshed.append("Pydantic AI registry scores")
         if arena_changed:
             refreshed.append("Arena scores")
+        if epoch_changed:
+            refreshed.append("Epoch ECI scores")
         if refreshed:
             print(f"Rebuilt public outputs; {' and '.join(refreshed)} refreshed.")
         else:
