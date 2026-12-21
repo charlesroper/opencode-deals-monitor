@@ -283,27 +283,58 @@ _FAVICON_OPENCODE = (
     "HYHgndXaOh/2QYyhL8YapH93esCkh1x60CaGfWLiXNc/BA8P0wSsq9EAAAAASUVORK5CYII="
 )
 
-# Source: https://www.google.com/s2/favicons?domain=arena.ai&sz=32
-# (32x32), optimised with picrunch (pngquant+oxipng+ect-3).
+# Source: https://arena.ai/favicon.ico (32x32 frame, transparent),
+# optimised losslessly with picrunch (oxipng+ect-9). The dark variant is
+# the same frame with RGB inverted so the near-black glyph stays visible
+# on dark row tints; alpha is unchanged.
 _FAVICON_ARENA = (
     "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAANlBMVEX////v7+/f397Qz88pJCGW"
-    "lZRQTUvFxMS5uLje3d3p6elBPjxcWViGhYSOjIxvbWylpKPZ2dlltu81AAAAkElEQVR42u3K1YED"
-    "MQxFUT0zSFq7/2Y3nBj+g2fGfOnnAcwG6M46v3CWHoS4CPTIJBcHLmUaFBcGDtN7BVBuANSx8JnF"
-    "qaqcfnXCxo+BqQiUQNYSEgXUPAaoNv0lH8CM6g9bW0GD4sW3zNn7w9QOB9CsaOvnoDcttDKPgXlS"
-    "IK2HYxB6k12A2JFgLRJ6BH2ZfxHNCMCyWEMVAAAAAElFTkSuQmCC"
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACWUlEQVR42u1WA6xkQRCcs601Hvbt"
+    "2bZtMzwh1tm245Pis23btm2rKumzjT+d1KD6TXcNd5U2baZpzDXN8LE/hGkKRTvgtmma9S0rXPc3"
+    "oTFyPkLdRFmWlZwCSNq2bfwOWJbRGvkuIXeCV9swFuSL34ze6pVlypQpfiAQSGUYRmE4nqIuxf7P"
+    "BGLW5LLbdjAH+7lz546n3jfH8XuwGgcg4gKWaOvPBJJfRr0lGo2mUR8zOMsi+V1gFT7uhEPZ4mcC"
+    "k+qK2JsQ+ypWI49624LBYEo6gA7oxuZW/OyTb9vhfIgdCzkGQsiJ1weQBoXNSPIDfDwTah9wv3hY"
+    "yH/vPcf4U4zxKh4wrnjx4nER8xryVHlr+Y0ufJCgyscBqDNBlJ/XE6tRWn2nIUkdxLsYiUTSygF/"
+    "5jhOMvDr+P68LaARBBx3u92JRflubgW4g/RlyuRLLUs3FIHSK1g4HM4AbhgwgKeaHEXj+1FAbyZi"
+    "EozZIHGPgt/l8/kSoX0F31ZQYvIYGefgGE612K+iUFkV/ceOEwzxyYR/B7AJmCOzm4f2RmAnMEUm"
+    "soaHGDgAjLXtUHYuPepiSFgCedKhPx6+/bz66m1jUi4Xl13UPuf1oY8D+FJy3+A7K9w59smD20cO"
+    "9R0R34YzJyexnoE7gvoe6r3cYvUx41JhiSty2TGwF+rNkuwAXtCG8FViYuHOs0+eAoW7K3vdiqsj"
+    "K3UY/faMyavOmX/lr2So+c8SANRR32pagBagBWgB8i95hgRezN8GvuevnljW7JOnX5LtBZdbXr3p"
+    "wi3j66q0afuEvQRTHwrY+2iHIwAAAABJRU5ErkJggg=="
 )
 
-# Source: https://www.google.com/s2/favicons?domain=epoch.ai&sz=32
-# (32x32), optimised with picrunch (pngquant-nofs+oxipng).
-_FAVICON_EPOCH = (
+_FAVICON_ARENA_DARK = (
     "data:image/png;base64,"
-    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAKlBMVEX////D6uuF1NWg3t4PqqsA"
-    "paYos7RGvr9cxcY5ubpvzM3Z8vLs+fn5/f2Pd/j7AAAAx0lEQVR42n2TWxKFIAxDobSAUPa/3euI"
-    "ufLOlzNHGxKqaaS2mIM0sXDe4nzjW2GHo1T5biYFekxtEIh6S5F040sgptFS2LgGF2Ab5e/JeHLA"
-    "rSXn94XLGci1lmoei2BBi/MCYaalDxN3eJACY+bcNBTzqkqIU4vnXKRrPJeh8EZslIG0uBfwrox6"
-    "3jqDcfA5bf0i4uBTWl/e9gLpIq1EPaaduuoXJ2mHkAuYlvh8iydsgFHlqLTbAYh3OwB57MBOlpFr"
-    "p3L+6X9Dwwqg+t1o5gAAAABJRU5ErkJggg=="
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACV0lEQVR42u1WA8xeQRC82rYR17Zt"
+    "W2GFWLVtx5Xi2ral9+HhPqG2hZl0a1tvk8n+N3tvd24P369cc822nbW2rZ3fhGUQoPsBN23bbm9Z"
+    "uu0vQmfUfADfRVmWlZYCSJqmWfBXwLKc3qh3AbWTvdyGuSCf/WKMVi/NMIykoVAog+M4lRF4DF+L"
+    "4x8J5GzJtptmsATHR48eTaLeNZ8vnBPd8ELEObTo6I8Eil+EP+L1ejOpDxmCdVH8NrALkwfhUPb4"
+    "kcCihiL3IeS+jG6Ueat4MBhMzwAw4NmzZwm5FT/65JumLofcCVBjIoQEXh1AGhR2I8kJmLwSau9x"
+    "v+Cfkf/We47vQ8zxMh8wb+fOnYmR8wrqNHmj/c4QkGuhKjc/gC8EUXl4PdGN2uobDUXaIN95v9+f"
+    "WQ74E5/Plwb8Pr4/bwroBAE6Ho+nFOWnuRXgfIwZRiSjtG4qEmVVMK11NnDTgAk81eQoGvNnAaNZ"
+    "iEXwzQHJa4M/FYlEUuDvS5jbQInJY+TEEJhOtdivqlDZFOOHPl8wP59MxE8Ah4A1srp1+PsgcBJY"
+    "IgvZw0MMeIG5phkoztbDV0PBGqiTBeP5iHl49dWbxqJsF9suap/y+jDGD/hSAk0QiwoX45g8OIMc"
+    "/C0R34crF85m68FZ8Hfgz3KL1YeMrUKLG77YEj0K/rAU85qm0xGxRiwsXJxj8hQo3G3Z617sjnTK"
+    "xLg/c/Kqc+Vf+CsZ6P7jBOg26mvNFeAKcAW4AuS/5BWSeDN/G/iev3xi6Tkmz7gUOwuutLx6y4Xb"
+    "xtf1Y3Vcc+05UrO0nLloGWAAAAAASUVORK5CYII="
+)
+
+# Source: https://epoch.ai/favicon.svg (transparent), optimised with
+# picrunch (svgo).
+_FAVICON_EPOCH = (
+    "data:image/svg+xml;base64,"
+    "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0"
+    "PSIzMiIgZmlsbD0ibm9uZSIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBmaWxsPSIjZTZmZWYz"
+    "IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zLjQ0MiAyMC41NDMgMzAuNiA3Ljg4QTIuNDIgMi40"
+    "MiAwIDAgMCAzMiA1LjY4MmMwLTEuNzc0LTEuODQzLTIuOTQ4LTMuNDUtMi4xOTdMMS4zOTYgMTYu"
+    "MTU4QTIuNDIgMi40MiAwIDAgMCAwIDE4LjM1MWMwIDEuNzcgMS44MzggMi45NCAzLjQ0MiAyLjE5"
+    "Mm0yMC40LTQuNDk3TDEuMzk3IDI2LjUxM0EyLjQyIDIuNDIgMCAwIDAgMCAyOC43MDVjMCAxLjc3"
+    "IDEuODM4IDIuOTQgMy40NDEgMi4xOTNMMjUuODg3IDIwLjQzYTIuNDIgMi40MiAwIDAgMCAxLjM5"
+    "Ni0yLjE5MmMwLTEuNzctMS44MzctMi45NC0zLjQ0MS0yLjE5M00xMS40OCAxLjEwMiAxLjM5NyA1"
+    "LjgwNUEyLjQyIDIuNDIgMCAwIDAgMCA3Ljk5N2MwIDEuNzcgMS44MzggMi45NCAzLjQ0MSAyLjE5"
+    "M2wxMC4wODQtNC43MDNhMi40MiAyLjQyIDAgMCAwIDEuMzk3LTIuMTkyYzAtMS43Ny0xLjgzOC0y"
+    "Ljk0LTMuNDQxLTIuMTkzIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIHN0eWxlPSJmaWxsOiMwMGE1YTY7"
+    "ZmlsbC1vcGFjaXR5OjEiLz48L3N2Zz4="
 )
 
 _ICON_FEED = (
@@ -407,10 +438,23 @@ _STYLESHEET = """
     --radius-s: 4px;
     --request-track-width: 7rem;
     --toggle-stack-clearance: 4.5rem;
+    /* Arena's favicon glyph is near-black, so dark schemes use an
+       RGB-inverted copy with the same alpha. */
+    --favicon-arena: url("__FAVICON_ARENA__");
   }
 
-  :root[data-theme="light"] { color-scheme: light; }
-  :root[data-theme="dark"] { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --favicon-arena: url("__FAVICON_ARENA_DARK__"); }
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --favicon-arena: url("__FAVICON_ARENA__");
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --favicon-arena: url("__FAVICON_ARENA_DARK__");
+  }
 }
 
 @layer base {
@@ -1098,7 +1142,7 @@ __FONT_FACE_CSS__
     width: 12px;
     height: 12px;
     margin-right: var(--space-xs);
-    background-image: url("__FAVICON_ARENA__");
+    background-image: var(--favicon-arena);
     background-size: contain;
     background-repeat: no-repeat;
   }
@@ -1348,6 +1392,7 @@ _STYLESHEET = (
     .replace("__FAVICON_GOOGLE__", _FAVICON_GOOGLE)
     .replace("__ICON_FEED__", _ICON_FEED)
     .replace("__FAVICON_OPENCODE__", _FAVICON_OPENCODE)
+    .replace("__FAVICON_ARENA_DARK__", _FAVICON_ARENA_DARK)
     .replace("__FAVICON_ARENA__", _FAVICON_ARENA)
     .replace("__FAVICON_EPOCH__", _FAVICON_EPOCH)
     .replace("__FONT_FACE_CSS__", _FONT_FACE_CSS)
