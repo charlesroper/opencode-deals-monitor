@@ -81,6 +81,13 @@ function trackPageErrors(page) {
   return errors;
 }
 
+async function waitForLayout(page) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  }));
+}
+
 async function assertClearsStickyBar(locator, msg) {
   const rect = await locator.evaluate((el) => {
     const r = el.getBoundingClientRect();
@@ -1380,7 +1387,7 @@ try {
     const page = await context.newPage();
     const errors = trackPageErrors(page);
     await page.goto(baseUrl, { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
+    await waitForLayout(page);
 
     const h1Lines = await page.locator('h1').evaluate((h1) => {
       const node = h1.firstChild;
@@ -1457,7 +1464,7 @@ try {
       for (const vp of viewports) {
         await page.setViewportSize(vp);
         await page.goto(baseUrl, { waitUntil: 'load' });
-        await page.evaluate(() => document.fonts.ready);
+        await waitForLayout(page);
         const overflow = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
