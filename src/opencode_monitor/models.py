@@ -173,6 +173,21 @@ def is_go_provider_model(entry: ModelEntry) -> bool:
     return not entry.get("is_deprecated") and "opencode-go" in entry["providers"]
 
 
+def is_go_model(entry: ModelEntry) -> bool:
+    """True for a Go model: in the opencode-go provider, or on the Go console with
+    an allowance, estimate, or badge. A Deprecated model is never a Go model."""
+    if entry.get("is_deprecated"):
+        return False
+    return bool(
+        is_go_provider_model(entry)
+        or entry["badges"]
+        or entry["go_allowance"] is not None
+        or entry["go_plus_allowance"] is not None
+        or entry.get("go_estimated_requests_per_5h") is not None
+        or entry.get("go_plus_estimated_requests_per_5h") is not None
+    )
+
+
 class Snapshot(TypedDict):
     """The merged snapshot written to data/state.json and public/deals.json."""
 

@@ -55,7 +55,7 @@ from .models import (
     ModelEntry,
     Snapshot,
     brave_ai_url,
-    is_go_provider_model,
+    is_go_model,
     numeric_plan_value,
 )
 
@@ -2052,7 +2052,7 @@ def _badges(entry: ModelEntry) -> str:
     badges = list(entry["badges"])
     if entry["is_free"] and "Free" not in badges:
         badges.append("Free")
-    if not _is_go_model(entry):
+    if not is_go_model(entry):
         badges.append("Not in Go")
     badges = list(dict.fromkeys(badges))
     if not badges:
@@ -2202,21 +2202,6 @@ def _has_badge(entry: ModelEntry, badge: str) -> bool:
     return badge in entry["badges"]
 
 
-def _is_go_model(entry: ModelEntry) -> bool:
-    """True for a Go model: in the opencode-go provider, or on the Go console with
-    an allowance, estimate, or badge. A Deprecated model is never a Go model."""
-    if entry.get("is_deprecated"):
-        return False
-    return bool(
-        is_go_provider_model(entry)
-        or entry["badges"]
-        or entry["go_allowance"] is not None
-        or entry["go_plus_allowance"] is not None
-        or entry.get("go_estimated_requests_per_5h") is not None
-        or entry.get("go_plus_estimated_requests_per_5h") is not None
-    )
-
-
 def _request_bar(label: str, modifier: str, value: str | None) -> str:
     text = _esc(value or "—")
     value_span = (
@@ -2273,7 +2258,7 @@ def _deal_row(entry: ModelEntry) -> str:
     since = _fmt_date(entry["allowance_since"])
     since_value = _empty_sort_value(entry["allowance_since"])
     row_classes = "modelTable-row" + _tier_class(entry)
-    if not _is_go_model(entry):
+    if not is_go_model(entry):
         row_classes += " modelTable-row-isNotInGo"
     return (
         f'<tr class="{row_classes}">'
@@ -2315,7 +2300,7 @@ def _model_row(
     badges = [*entry["badges"], *flags]
     if entry["is_free"]:
         badges.append("Free")
-    if not _is_go_model(entry):
+    if not is_go_model(entry):
         badges.append("Not in Go")
     badges = list(dict.fromkeys(badges))  # dedupe, preserve order
     row_classes = (
@@ -2323,7 +2308,7 @@ def _model_row(
         + _tier_class(entry)
         + (" modelTable-row-isNew" if "New" in flags else "")
         + (" modelTable-row-isChanged" if "Recently changed" in flags else "")
-        + ("" if _is_go_model(entry) else " modelTable-row-isNotInGo")
+        + ("" if is_go_model(entry) else " modelTable-row-isNotInGo")
     )
     badge_block = _badge_list(badges) if badges else "—"
     return (

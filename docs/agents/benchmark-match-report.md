@@ -6,7 +6,7 @@ Generated on 2026-12-21 from the enriched `public/deals.json`. Regenerate after 
 uv run python scripts/benchmark_report.py
 ```
 
-The script reads the `arena_*` and `epoch_eci` fields already written by the generator. It does not refetch or rematch either source, and no alias map is applied.
+The script reads the `arena_*`, `epoch_eci` and `epoch_url` fields already written by the generator. It does not refetch or rematch either source, and no alias map is applied.
 
 ## Output
 
@@ -21,7 +21,7 @@ Arena score matches
   console Go models: 29
     with Arena score: 23
   matched without a score: 0
-  unmatched opencode-go provider entries: 13
+  unmatched opencode-go provider models: 13
     cat-jam-free
     crouton-alpha-free
     hungerg-free
@@ -52,7 +52,7 @@ Epoch ECI matches
     with Epoch ECI: 19
   verified Epoch AI page without Epoch ECI: 1
     mimo-v2.6-pro
-  unmatched opencode-go provider entries: 26
+  unmatched opencode-go provider models: 26
     cat-jam-free
     crouton-alpha-free
     deepseek-v4.1-flash-fast

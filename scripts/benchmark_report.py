@@ -6,11 +6,12 @@ import json
 from typing import Any
 
 from opencode_monitor.config import Settings
+from opencode_monitor.models import ModelEntry, is_go_model
 
 REQUIRED_FIELDS = ("arena_rating", "arena_url", "epoch_eci", "epoch_url")
 
 
-def _is_console_go(entry: dict[str, Any]) -> bool:
+def _is_console_go(entry: ModelEntry) -> bool:
     return bool(
         entry.get("badges")
         or entry.get("go_allowance") is not None
@@ -20,10 +21,22 @@ def _is_console_go(entry: dict[str, Any]) -> bool:
     )
 
 
-def _is_go_model(entry: dict[str, Any]) -> bool:
-    if entry.get("is_deprecated"):
-        return False
-    return "opencode-go" in entry.get("providers", []) or _is_console_go(entry)
+def _coverage_lines(
+    entries: list[ModelEntry],
+    go_models: list[ModelEntry],
+    console_go: list[ModelEntry],
+    score_key: str,
+    score_label: str,
+) -> list[str]:
+    lines: list[str] = []
+    for label, group in (
+        ("all tracked models", entries),
+        ("Go models", go_models),
+        ("console Go models", console_go),
+    ):
+        scored = sum(1 for entry in group if entry.get(score_key) is not None)
+        lines.extend([f"  {label}: {len(group)}", f"    with {score_label}: {scored}"])
+    return lines
 
 
 def build_report(snapshot: dict[str, Any]) -> str:
@@ -34,20 +47,14 @@ def build_report(snapshot: dict[str, Any]) -> str:
             "public/deals.json is missing benchmark fields; "
             "run `uv run opencode-monitor --force` first"
         )
-    provider_entries = [entry for entry in entries if "opencode-go" in entry["providers"]]
-    go_models = [entry for entry in entries if _is_go_model(entry)]
+    provider_models = [entry for entry in entries if "opencode-go" in entry["providers"]]
+    go_models = [entry for entry in entries if is_go_model(entry)]
     console_go = [entry for entry in go_models if _is_console_go(entry)]
 
     lines = ["Benchmark matches in public/deals.json", ""]
 
     lines.append("Arena score matches")
-    for label, group in (
-        ("all tracked models", entries),
-        ("Go models", go_models),
-        ("console Go models", console_go),
-    ):
-        scored = sum(1 for entry in group if entry.get("arena_rating") is not None)
-        lines.extend([f"  {label}: {len(group)}", f"    with Arena score: {scored}"])
+    lines.extend(_coverage_lines(entries, go_models, console_go, "arena_rating", "Arena score"))
     arena_without_score = sorted(
         entry["id"]
         for entry in go_models
@@ -56,18 +63,12 @@ def build_report(snapshot: dict[str, Any]) -> str:
     lines.append(f"  matched without a score: {len(arena_without_score)}")
     lines.extend(f"    {model_id}" for model_id in arena_without_score)
     lines.extend(
-        _unmatched_lines("unmatched opencode-go provider entries", provider_entries, "arena_rating")
+        _unmatched_lines("unmatched opencode-go provider models", provider_models, "arena_rating")
     )
     lines.extend(_unmatched_lines("unmatched Go models", go_models, "arena_rating"))
 
     lines.extend(["", "Epoch ECI matches"])
-    for label, group in (
-        ("all tracked models", entries),
-        ("Go models", go_models),
-        ("console Go models", console_go),
-    ):
-        scored = sum(1 for entry in group if entry.get("epoch_eci") is not None)
-        lines.extend([f"  {label}: {len(group)}", f"    with Epoch ECI: {scored}"])
+    lines.extend(_coverage_lines(entries, go_models, console_go, "epoch_eci", "Epoch ECI"))
     epoch_without_score = sorted(
         entry["id"]
         for entry in go_models
@@ -76,13 +77,13 @@ def build_report(snapshot: dict[str, Any]) -> str:
     lines.append(f"  verified Epoch AI page without Epoch ECI: {len(epoch_without_score)}")
     lines.extend(f"    {model_id}" for model_id in epoch_without_score)
     lines.extend(
-        _unmatched_lines("unmatched opencode-go provider entries", provider_entries, "epoch_eci")
+        _unmatched_lines("unmatched opencode-go provider models", provider_models, "epoch_eci")
     )
     lines.extend(_unmatched_lines("unmatched Go models", go_models, "epoch_eci"))
     return "\n".join(lines)
 
 
-def _unmatched_lines(label: str, entries: list[dict[str, Any]], score_key: str) -> list[str]:
+def _unmatched_lines(label: str, entries: list[ModelEntry], score_key: str) -> list[str]:
     unmatched = sorted(entry["id"] for entry in entries if entry.get(score_key) is None)
     return [f"  {label}: {len(unmatched)}", *(f"    {model_id}" for model_id in unmatched)]
 

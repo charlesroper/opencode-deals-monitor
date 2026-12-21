@@ -11,6 +11,7 @@ REPO_PREFIXES = (
     "tests/",
     "scripts/",
     "docs/",
+    "data/",
     ".agents/",
     ".github/",
     ".githooks/",
