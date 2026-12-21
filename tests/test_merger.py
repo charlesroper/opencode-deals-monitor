@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
+from factories import make_entry
 from opencode_monitor.differ import diff_snapshots
 from opencode_monitor.merger import is_console_degraded, merge_snapshot
-from opencode_monitor.models import ApiModel, ConsoleModel, Snapshot
+from opencode_monitor.models import ApiModel, ConsoleModel, ModelEntry, Snapshot
 
 NOW = datetime(2026, 11, 23, 8, 23, tzinfo=UTC)
 TODAY = "2026-11-23"
@@ -66,43 +67,16 @@ def _snapshot(models: dict, *, verified_at: str | None = "2026-11-22T08:23:00Z")
     )
 
 
-def _previous_entry(**overrides: object) -> dict:
-    base = {
-        "key": "alpha",
-        "id": "alpha",
+def _previous_entry(**overrides: object) -> ModelEntry:
+    defaults: dict[str, object] = {
         "name": "ALPHA",
-        "canonical_model_id": None,
-        "providers": ["opencode-go"],
-        "context_limit": 1000,
-        "output_limit": 100,
-        "input_cost_per_m": 1.0,
-        "output_cost_per_m": 2.0,
-        "go_allowance": "$60",
-        "go_plus_allowance": "$120",
         "go_estimated_requests_per_5h": None,
         "go_plus_estimated_requests_per_5h": None,
-        "badges": [],
-        "is_free": False,
-        "is_deprecated": False,
-        "first_seen": "2026-11-01",
         "allowance_since": "2026-11-02",
         "last_changed": "2026-11-02",
-        "last_trend": None,
-        "info_url": None,
-        "info_checked": None,
-        "epoch_url": None,
-        "epoch_url_checked": None,
-        "epoch_eci": None,
-        "epoch_checked": None,
-        "opencode_url": None,
-        "opencode_checked": None,
-        "pydantic_ai_score": None,
-        "pydantic_ai_combined_score": None,
-        "pydantic_ai_url": None,
-        "pydantic_ai_checked": None,
     }
-    base.update(overrides)
-    return base
+    defaults.update(overrides)
+    return make_entry(**defaults)
 
 
 def test_join_by_normalised_key() -> None:

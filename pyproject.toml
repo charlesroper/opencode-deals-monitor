@@ -54,4 +54,4 @@ select = [
 testpaths = ["tests"]
 
 [tool.ty.src]
-include = ["src"]
+include = ["src", "tests/factories.py"]
