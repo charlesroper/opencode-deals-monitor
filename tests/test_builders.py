@@ -3206,6 +3206,7 @@ def test_html_classes_follow_maintainable_css_and_glossary() -> None:
 
     source_files = [
         *sorted((project_root / "src").rglob("*.py")),
+        *sorted((project_root / "scripts").rglob("*.py")),
         *sorted((project_root / "tests").glob("test_*.py")),
     ]
     for source_file in source_files:
