@@ -25,8 +25,13 @@ Each publishing run writes static files to `public/` and deploys them to GitHub 
 
 - **`feed.xml`** is an Atom 1.0 feed for readers and RSS-to-email services.
 - **`index.html`** is a static status page, described below.
-- **`deals.json`** is a JSON snapshot for scripts and dashboards.
-- **`icon.png`**, **`robots.txt`** and **`sitemap.xml`** provide the site icon and crawler metadata.
+- **`deals.json`** is a self-describing JSON snapshot for scripts and AI agents. It includes
+  a schema pointer, source links and attribution.
+- **`deals.schema.json`** defines every field in `deals.json`.
+- **`llms.txt`** is a short guide for AI agents that links to the status page, snapshot,
+  schema and feed.
+- **`icon.png`**, **`social-card.png`**, **`robots.txt`** and **`sitemap.xml`** provide the
+  site icon, link preview card and crawler metadata.
 
 Quiet days with no deal, **Arena score**, Arena link or **Epoch ECI** change write
 nothing and exit `0`, so the live site stays untouched.
@@ -86,6 +91,19 @@ inline JavaScript for sorting, session state and a light/dark theme toggle.
 - **Recent changes.** Lists every deal event, newest first. Each entry has a
   permalink and Brave Ask research links for its affected models. Atom entries
   link straight to their Recent changes entry and include the same research links.
+
+## Discovery
+
+The status page and data carry discovery metadata for people, crawlers and AI agents:
+
+- The page head includes a description, canonical URL, large-image link preview tags, Atom
+  and JSON alternate links, and factual website and dataset structured data.
+- The page lead states what is tracked, the six-hour check cadence and where the feed and
+  snapshot live. The footer links `deals.json`, `deals.schema.json` and `llms.txt`.
+- `deals.json` adds top-level metadata to the snapshot: description, source links,
+  documented CC BY 4.0 attribution for Arena.ai and Epoch AI, update cadence and a schema
+  pointer. Monitor code is MIT-licensed; the compiled snapshot claims no blanket licence.
+  Per-model entries match `data/state.json`.
 
 ## Accessibility
 
@@ -228,7 +246,7 @@ All settings have defaults and can be overridden with environment variables:
 | `ARENA_SITEMAP_URL` | `https://arena.ai/sitemap-models.xml` | Arena model page sitemap |
 | `EPOCH_ECI_CSV_URL` | `https://epoch.ai/data/eci_scores.csv` | Epoch ECI CSV endpoint |
 | `CONSOLE_GO_URL` | `https://opencode.ai/console/go` | OpenCode Go console page |
-| `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links, canonical/OG tags, robots.txt and sitemap |
+| `PUBLIC_BASE_URL` | `https://<owner>.github.io/<repo>` | Base URL for Atom links, page metadata, schema, `llms.txt`, robots.txt and sitemap |
 | `FEED_TITLE` | `OpenCode Go Deals Monitor` | Page and feed title |
 | `HISTORY_LIMIT` | `30` | Entries kept in `data/history.json` and `feed.xml` |
 | `DATA_DIR` | `data` | Directory for `state.json` and `history.json` |

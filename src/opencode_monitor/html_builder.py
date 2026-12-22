@@ -46,6 +46,16 @@ from .atom_builder import (
     resolve_starting_values,
 )
 from .config import Settings
+from .discovery import (
+    LLMS_FILENAME,
+    PAGE_DESCRIPTION,
+    REPO_URL,
+    SCHEMA_FILENAME,
+    SOCIAL_CARD_FILENAME,
+    SOCIAL_CARD_HEIGHT,
+    SOCIAL_CARD_WIDTH,
+    build_structured_data_json,
+)
 from .epoch_eci import EPOCH_ECI_URL
 from .models import (
     BRAVE_AI_URL_PREFIX,
@@ -65,7 +75,6 @@ RECENT_WINDOW_DAYS = 7
 # Shared by both model tables so screen readers get one Estimated requests label.
 _ESTIMATED_REQUESTS_ARIA_LABEL = "Estimated requests per five hours"
 
-_REPO_URL = "https://github.com/charlesroper/opencode-deals-monitor"
 # Mobile PageSpeed Insights snapshot: 100 in all four categories.
 _PAGESPEED_URL = (
     "https://pagespeed.web.dev/analysis/"
@@ -80,11 +89,6 @@ _PAGESPEED_SCORES = (
 )
 _PAGESPEED_LABEL = "PageSpeed Insights mobile report: " + ", ".join(
     f"{category} 100" for category in _PAGESPEED_CATEGORIES
-)
-_PAGE_DESCRIPTION = (
-    "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-    "promotional badges, free models, pricing changes, Arena scores and Epoch ECI scores, "
-    "with an Atom feed and JSON snapshot."
 )
 _GITHUB_ICON = (
     '<svg class="pageFooter-sourceIcon" viewBox="0 0 16 16" width="22" height="22" '
@@ -636,6 +640,8 @@ __FONT_FACE_CSS__
   .pageHeader-meta { color: var(--color-text-muted); font-size: 0.875rem; }
   .pageHeader-meta--version { margin-top: 0.125rem; font-size: 0.8125rem; }
   .pageHeader-meta--subscribe { margin-top: var(--space-s); }
+
+  .pageIntro { max-width: 68ch; }
 
   .statusBanner {
     padding: var(--space-m);
@@ -2775,11 +2781,17 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
     all_models = _all_models_table(list(models.values()), today, baseline_date, request_scale)
     base = settings.base_url
     canonical_url = f"{base}/"
-    icon_url = f"{base}/icon.png"
+    card_url = f"{base}/{SOCIAL_CARD_FILENAME}"
     escaped_title = _esc(settings.feed_title)
     heading_title = escaped_title.replace("OpenCode Go", "OpenCode&nbsp;Go")
-    escaped_desc = _esc(_PAGE_DESCRIPTION)
+    escaped_desc = _esc(PAGE_DESCRIPTION)
     escaped_url = _esc(canonical_url)
+    escaped_card = _esc(card_url)
+    og_image_alt = (
+        "OpenCode Go Deals Monitor: allowances, prices, Arena scores and Epoch ECI, "
+        "checked every 6 hours"
+    )
+    structured_data = build_structured_data_json(snapshot, settings)
 
     return f"""<!doctype html>
 <html lang="en">
@@ -2795,11 +2807,19 @@ def build_page(snapshot: Snapshot, history: list[HistoryEntry], settings: Settin
 <meta property="og:title" content="{escaped_title}">
 <meta property="og:description" content="{escaped_desc}">
 <meta property="og:url" content="{escaped_url}">
-<meta property="og:image" content="{_esc(icon_url)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{escaped_card}">
+<meta property="og:image:width" content="{SOCIAL_CARD_WIDTH}">
+<meta property="og:image:height" content="{SOCIAL_CARD_HEIGHT}">
+<meta property="og:image:alt" content="{og_image_alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{escaped_title}">
+<meta name="twitter:description" content="{escaped_desc}">
+<meta name="twitter:image" content="{escaped_card}">
 <link rel="icon" type="image/svg+xml" href="{_FAVICON_SITE}">
 <link rel="alternate" type="application/atom+xml" title="OpenCode Go Deals" href="feed.xml">
+<link rel="alternate" type="application/json" title="OpenCode Go Deals snapshot" href="deals.json">
 <style>{_STYLESHEET}</style>
+<script type="application/ld+json">{structured_data}</script>
 </head>
 <body>
 <a class="skipLink" href="#main-content">Skip to main content</a>
@@ -2818,6 +2838,10 @@ class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a></p>
 </header>
 <main id="main-content" class="page-main">
 {_banner(snapshot)}
+<p class="pageIntro">Tracks OpenCode Go monthly allowances, Estimated requests, prices,
+free models and promotional badges, plus Arena scores and Epoch ECI from Arena.ai and
+Epoch AI. It checks every 6 hours and publishes only when something changes. Use the
+<a href="feed.xml">Atom feed</a> or read the <a href="deals.json">JSON snapshot</a>.</p>
 {_ROW_CONTROLS}
 {_disclosure("changes-heading", "Recent changes", _changes_log(history, models))}
 {_disclosure("new-heading", "New models", news)}
@@ -2828,7 +2852,9 @@ class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a></p>
 <footer class="pageFooter">
 <dl class="pageFooter-meta">
 <dt class="pageFooter-metaLabel">Data:</dt>
-<dd class="pageFooter-metaValue"><a href="deals.json">deals.json</a></dd>
+<dd class="pageFooter-metaValue"><a href="deals.json">deals.json</a>,
+<a href="{SCHEMA_FILENAME}">field schema</a> and
+<a href="{LLMS_FILENAME}">guide for AI agents</a></dd>
 <dt class="pageFooter-metaLabel">Sources:</dt>
 <dd class="pageFooter-metaValue">models.dev, the OpenCode&nbsp;Go console,
 <a href="https://arena.ai/leaderboard/code/webdev"
@@ -2850,7 +2876,7 @@ page or the Epoch Capabilities Index. External links open in a new tab.</p>
 href="{_PAGESPEED_URL}" target="_blank" rel="noopener noreferrer"
 aria-label="{_PAGESPEED_LABEL}">PageSpeed Insights</a><span aria-hidden="true">:</span></span>
 {_PAGESPEED_SCORES}</p>
-<p class="pageFooter-source"><a class="pageFooter-link" href="{_REPO_URL}"
+<p class="pageFooter-source"><a class="pageFooter-link" href="{REPO_URL}"
 target="_blank" rel="noopener noreferrer">{_GITHUB_ICON}Source on GitHub</a></p>
 <p class="pageFooter-byline"><a class="pageFooter-link"
 href="{_BYLINE_URL}" target="_blank"

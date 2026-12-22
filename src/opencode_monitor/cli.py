@@ -23,6 +23,12 @@ from .atom_builder import build_feed, entry_id, format_diff_title, starting_valu
 from .config import Settings
 from .console_html import parse_console_html
 from .differ import diff_snapshots, has_missing_tracked_fields, trend_for_changes
+from .discovery import (
+    SOCIAL_CARD_PATH,
+    build_deals_document,
+    build_deals_schema,
+    build_llms_txt,
+)
 from .epoch_eci import (
     EpochECIError,
     enrich_epoch_snapshot,
@@ -279,7 +285,10 @@ def _publish_outputs(snapshot: Snapshot, history: list[HistoryEntry], settings: 
     settings.icon_path.write_bytes(SITE_ICON_PNG)
     for name in FONT_FILES:
         write_bytes_atomic(settings.fonts_dir / name, (FONT_DIR / name).read_bytes())
-    write_json_atomic(settings.deals_path, snapshot)
+    write_json_atomic(settings.deals_path, build_deals_document(snapshot, settings))
+    write_json_atomic(settings.schema_path, build_deals_schema(settings))
+    write_text_atomic(settings.llms_path, build_llms_txt(settings))
+    write_bytes_atomic(settings.social_card_path, SOCIAL_CARD_PATH.read_bytes())
     write_text_atomic(settings.robots_path, _robots_txt(settings))
     write_text_atomic(settings.sitemap_path, _sitemap_xml(snapshot, settings))
 

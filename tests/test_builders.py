@@ -15,6 +15,16 @@ from opencode_monitor.arena import ArenaError, ArenaModel
 from opencode_monitor.atom_builder import ATOM_NS, build_feed, entry_id, format_diff_title
 from opencode_monitor.cli import _history_entry, main
 from opencode_monitor.config import Settings
+from opencode_monitor.discovery import (
+    LLMS_FILENAME,
+    PAGE_DESCRIPTION,
+    SCHEMA_FILENAME,
+    SOCIAL_CARD_FILENAME,
+    SOCIAL_CARD_HEIGHT,
+    SOCIAL_CARD_PATH,
+    SOCIAL_CARD_WIDTH,
+    UPDATE_CADENCE,
+)
 from opencode_monitor.epoch_eci import EpochECIError, EpochModel
 from opencode_monitor.html_builder import (
     _PAGESPEED_URL,
@@ -378,7 +388,6 @@ def test_page_structure_and_accessibility() -> None:
         '<a href="feed.xml"><span\n'
         'class="linkIcon linkIcon--feed" aria-hidden="true"></span>Subscribe</a>'
     ) in page
-    assert "Atom feed</a>" not in page
     assert "__ICON_FEED__" not in page
     assert '<a class="skipLink" href="#main-content">Skip to main content</a>' in page
     assert '<main id="main-content" class="page-main">' in page
@@ -401,6 +410,21 @@ def test_page_structure_and_accessibility() -> None:
     assert "--font-mono" in page
     assert "tabular-nums" in page
     assert "all: unset" not in page
+
+
+def test_page_has_lead_and_links_to_data() -> None:
+    from bs4 import BeautifulSoup
+
+    page = build_page(
+        _snapshot(alpha=_entry()),
+        [],
+        _settings(Path("/tmp/opencode/test-lead")),
+    )
+    intro = BeautifulSoup(page, "html.parser").select_one("main > .pageIntro")
+    assert intro is not None
+    assert "checks every 6 hours" in " ".join(intro.get_text().split())
+    links = {link.get_text(strip=True): link["href"] for link in intro.find_all("a")}
+    assert links == {"Atom feed": "feed.xml", "JSON snapshot": "deals.json"}
 
 
 def test_self_hosted_font_faces_and_metric_matched_fallback() -> None:
@@ -470,11 +494,7 @@ def test_page_head_includes_seo_and_social_metadata() -> None:
     soup = BeautifulSoup(page, "html.parser")
 
     expected_url = "https://owner.github.io/opencode-deals-monitor/"
-    expected_desc = (
-        "Daily monitor of OpenCode Go monthly allowances, Estimated requests, "
-        "promotional badges, free models, pricing changes, Arena scores and Epoch ECI scores, "
-        "with an Atom feed and JSON snapshot."
-    )
+    expected_desc = PAGE_DESCRIPTION
 
     canonical = soup.select_one('link[rel="canonical"]')
     assert canonical is not None
@@ -490,12 +510,84 @@ def test_page_head_includes_seo_and_social_metadata() -> None:
         "og:title": "OpenCode & Go Deals",
         "og:description": expected_desc,
         "og:url": expected_url,
-        "og:image": f"{expected_url}icon.png",
+        "og:image": f"{expected_url}{SOCIAL_CARD_FILENAME}",
+        "og:image:width": str(SOCIAL_CARD_WIDTH),
+        "og:image:height": str(SOCIAL_CARD_HEIGHT),
+        "og:image:alt": (
+            "OpenCode Go Deals Monitor: allowances, prices, Arena scores and Epoch ECI, "
+            "checked every 6 hours"
+        ),
     }
 
-    twitter = soup.select_one('meta[name="twitter:card"]')
-    assert twitter is not None
-    assert twitter["content"] == "summary"
+    twitter = {tag["name"]: tag["content"] for tag in soup.select("meta[name^='twitter:']")}
+    assert twitter == {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "OpenCode & Go Deals",
+        "twitter:description": expected_desc,
+        "twitter:image": f"{expected_url}{SOCIAL_CARD_FILENAME}",
+    }
+
+    json_alternate = soup.select_one('link[rel="alternate"][type="application/json"]')
+    assert json_alternate is not None
+    assert json_alternate["href"] == "deals.json"
+
+
+def test_page_structured_data_is_factual() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = _settings(Path("/tmp/opencode/test-structured-data"))
+    snapshot = _snapshot(alpha=_entry())
+    page = build_page(snapshot, [], settings)
+    script = BeautifulSoup(page, "html.parser").select_one('script[type="application/ld+json"]')
+    assert script is not None and script.string is not None
+    data = json.loads(script.string)
+    assert data["@context"] == "https://schema.org"
+    graph = {item["@type"]: item for item in data["@graph"]}
+    base = settings.base_url
+    assert graph["WebSite"]["url"] == f"{base}/"
+    dataset = graph["Dataset"]
+    assert dataset["dateModified"] == snapshot["updated_at"]
+    assert dataset["isAccessibleForFree"] is True
+    assert "license" not in dataset
+    assert "offers" not in dataset
+    assert "rating" not in dataset
+    assert dataset["distribution"] == [
+        {
+            "@type": "DataDownload",
+            "name": "JSON snapshot",
+            "encodingFormat": "application/json",
+            "contentUrl": f"{base}/deals.json",
+        },
+        {
+            "@type": "DataDownload",
+            "name": "Atom feed",
+            "encodingFormat": "application/atom+xml",
+            "contentUrl": f"{base}/feed.xml",
+        },
+    ]
+    assert dataset["isBasedOn"] == [
+        "https://models.dev/api.json",
+        "https://opencode.ai/console/go",
+        "https://arena.ai/leaderboard/code/webdev",
+        "https://epoch.ai/eci",
+    ]
+
+
+def test_page_structured_data_escapes_script_breakout() -> None:
+    from bs4 import BeautifulSoup
+
+    settings = Settings.from_env(
+        {
+            "PUBLIC_BASE_URL": "https://owner.github.io/opencode-deals-monitor",
+            "FEED_TITLE": "</script><b>Deals</b>",
+        }
+    )
+    page = build_page(_snapshot(alpha=_entry()), [], settings)
+    script = BeautifulSoup(page, "html.parser").select_one('script[type="application/ld+json"]')
+    assert script is not None and script.string is not None
+    assert "</script><b>" not in script.string
+    data = json.loads(script.string)
+    assert data["@graph"][0]["name"] == "</script><b>Deals</b>"
 
 
 def test_page_head_includes_hashed_csp() -> None:
@@ -1399,6 +1491,9 @@ def _public_paths(settings: Settings) -> tuple[Path, ...]:
         settings.feed_path,
         settings.icon_path,
         settings.deals_path,
+        settings.schema_path,
+        settings.llms_path,
+        settings.social_card_path,
         settings.robots_path,
         settings.sitemap_path,
         *(settings.fonts_dir / name for name in FONT_FILES),
@@ -1549,6 +1644,60 @@ def test_publish_writes_font_assets(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
     for name in FONT_FILES:
         assert (settings.fonts_dir / name).read_bytes() == (FONT_DIR / name).read_bytes()
+
+
+def test_publish_writes_discovery_outputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import struct
+
+    settings = _configure_cli_env(tmp_path, monkeypatch)
+    assert main(["--json-fixture", JSON_FIXTURE, "--html-fixture", HTML_FIXTURE]) == 0
+    base = settings.base_url
+    state = json.loads(settings.state_path.read_text(encoding="utf-8"))
+    deals = json.loads(settings.deals_path.read_text(encoding="utf-8"))
+    schema = json.loads(settings.schema_path.read_text(encoding="utf-8"))
+
+    assert set(state) == {
+        "updated_at",
+        "console_html_verified_at",
+        "console_html_degraded",
+        "models",
+    }
+    assert deals["$schema"] == f"{base}/{SCHEMA_FILENAME}"
+    assert deals["description"] == PAGE_DESCRIPTION
+    assert deals["homepage"] == f"{base}/"
+    assert deals["update_cadence"] == UPDATE_CADENCE
+    assert "MIT-licensed" in deals["rights"]
+    assert "CC BY 4.0" in deals["rights"]
+    assert "license" not in deals
+    assert [source["name"] for source in deals["sources"]] == [
+        "models.dev",
+        "OpenCode Go console",
+        "Arena.ai Code Arena",
+        "Epoch AI ECI",
+    ]
+    assert deals["models"] == state["models"]
+
+    assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+    assert schema["$id"] == f"{base}/{SCHEMA_FILENAME}"
+    assert set(schema["properties"]) == set(schema["required"]) == set(deals)
+    model_schema = schema["$defs"]["model"]
+    assert set(model_schema["properties"]) == set(model_schema["required"])
+    assert set(model_schema["required"]) == set(ModelEntry.__required_keys__)
+    for entry in deals["models"].values():
+        assert set(entry) == set(model_schema["required"])
+
+    llms = settings.llms_path.read_text(encoding="utf-8")
+    assert PAGE_DESCRIPTION in llms
+    assert UPDATE_CADENCE in llms
+    assert "CC BY 4.0" in llms
+    for resource in ("", "deals.json", SCHEMA_FILENAME, "feed.xml"):
+        url = f"{base}/{resource}"
+        assert f"({url})" in llms
+
+    card = settings.social_card_path.read_bytes()
+    assert card == SOCIAL_CARD_PATH.read_bytes()
+    assert card.startswith(b"\x89PNG\r\n\x1a\n")
+    assert struct.unpack(">II", card[16:24]) == (SOCIAL_CARD_WIDTH, SOCIAL_CARD_HEIGHT)
 
 
 def test_force_rebuilds_public_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -2996,6 +3145,8 @@ def test_header_shows_version_and_footer_shows_github_and_pagespeed_links(
     meta_values = meta.select(".pageFooter-metaValue")
     assert len(meta_values) == 2
     assert meta_values[0].find("a", href="deals.json") is not None
+    assert meta_values[0].find("a", href=SCHEMA_FILENAME) is not None
+    assert meta_values[0].find("a", href=LLMS_FILENAME) is not None
     assert " ".join(meta_values[1].get_text().split()) == (
         "models.dev, the OpenCode Go console, Arena.ai (CC BY 4.0) and Epoch AI (CC BY 4.0)"
     )

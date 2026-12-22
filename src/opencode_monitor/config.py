@@ -83,6 +83,18 @@ class Settings:
         return self.public_dir / "deals.json"
 
     @property
+    def schema_path(self) -> Path:
+        return self.public_dir / "deals.schema.json"
+
+    @property
+    def llms_path(self) -> Path:
+        return self.public_dir / "llms.txt"
+
+    @property
+    def social_card_path(self) -> Path:
+        return self.public_dir / "social-card.png"
+
+    @property
     def robots_path(self) -> Path:
         return self.public_dir / "robots.txt"
 
