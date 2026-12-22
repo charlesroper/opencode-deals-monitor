@@ -1,20 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-24:3869612eda",
-    "timestamp": "2026-11-24T19:33:29Z",
-    "title": "1 model started",
-    "added": [
-      "hungergfree"
-    ],
-    "changed": [],
-    "removed": [],
-    "degraded": false,
-    "note": "",
-    "names": {
-      "hungergfree": "HungerG Free"
-    }
-  },
-  {
     "id": "urn:opencode-deals:2026-11-26:bd4db53951",
     "timestamp": "2026-11-26T18:28:52Z",
     "title": "1 model started",
@@ -1064,6 +1049,266 @@
         "is_free": false,
         "is_deprecated": false,
         "badges": []
+      }
+    }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-22:ba085f477a",
+    "timestamp": "2026-12-22T18:10:13Z",
+    "title": "1 model started, 31 changes",
+    "added": [
+      "kimik32flash"
+    ],
+    "changed": [
+      {
+        "key": "beamcontributor",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited regions",
+          "Limited time"
+        ],
+        "new": [
+          "Limited regions",
+          "Limited time"
+        ]
+      },
+      {
+        "key": "deepseekv41flashfast",
+        "field": "go_allowance",
+        "old": null,
+        "new": "$20"
+      },
+      {
+        "key": "deepseekv41flashfast",
+        "field": "go_plus_allowance",
+        "old": null,
+        "new": "$80"
+      },
+      {
+        "key": "deepseekv41flashfast",
+        "field": "go_estimated_requests_per_5h",
+        "old": null,
+        "new": "4,300"
+      },
+      {
+        "key": "deepseekv41flashfast",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": null,
+        "new": "17,200"
+      },
+      {
+        "key": "deepseekv41flashfast",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New"
+        ]
+      },
+      {
+        "key": "glm53fast",
+        "field": "go_allowance",
+        "old": null,
+        "new": "$20"
+      },
+      {
+        "key": "glm53fast",
+        "field": "go_plus_allowance",
+        "old": null,
+        "new": "$80"
+      },
+      {
+        "key": "glm53fast",
+        "field": "go_estimated_requests_per_5h",
+        "old": null,
+        "new": "105"
+      },
+      {
+        "key": "glm53fast",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": null,
+        "new": "418"
+      },
+      {
+        "key": "glm53fast",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New"
+        ]
+      },
+      {
+        "key": "glm54",
+        "field": "badges",
+        "old": [
+          "New"
+        ],
+        "new": []
+      },
+      {
+        "key": "grok47",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "Limited regions"
+        ]
+      },
+      {
+        "key": "kimik31profast",
+        "field": "go_allowance",
+        "old": null,
+        "new": "$20"
+      },
+      {
+        "key": "kimik31profast",
+        "field": "go_plus_allowance",
+        "old": null,
+        "new": "$80"
+      },
+      {
+        "key": "kimik31profast",
+        "field": "go_estimated_requests_per_5h",
+        "old": null,
+        "new": "117"
+      },
+      {
+        "key": "kimik31profast",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": null,
+        "new": "468"
+      },
+      {
+        "key": "kimik31profast",
+        "field": "badges",
+        "old": [],
+        "new": [
+          "New"
+        ]
+      },
+      {
+        "key": "minimaxm4",
+        "field": "badges",
+        "old": [
+          "New"
+        ],
+        "new": []
+      },
+      {
+        "key": "musespark12contributor",
+        "field": "go_allowance",
+        "old": "$60",
+        "new": null
+      },
+      {
+        "key": "musespark12contributor",
+        "field": "go_plus_allowance",
+        "old": "$120",
+        "new": null
+      },
+      {
+        "key": "musespark12contributor",
+        "field": "go_estimated_requests_per_5h",
+        "old": "45,300",
+        "new": null
+      },
+      {
+        "key": "musespark12contributor",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "90,600",
+        "new": null
+      },
+      {
+        "key": "musespark12contributor",
+        "field": "badges",
+        "old": [
+          "Limited regions"
+        ],
+        "new": []
+      },
+      {
+        "key": "musespark13contributor",
+        "field": "go_allowance",
+        "old": "$60",
+        "new": null
+      },
+      {
+        "key": "musespark13contributor",
+        "field": "go_plus_allowance",
+        "old": "$120",
+        "new": null
+      },
+      {
+        "key": "musespark13contributor",
+        "field": "go_estimated_requests_per_5h",
+        "old": "45,300",
+        "new": null
+      },
+      {
+        "key": "musespark13contributor",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "90,600",
+        "new": null
+      },
+      {
+        "key": "musespark13contributor",
+        "field": "badges",
+        "old": [
+          "Limited regions"
+        ],
+        "new": []
+      },
+      {
+        "key": "step5",
+        "field": "badges",
+        "old": [
+          "New"
+        ],
+        "new": []
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "badges",
+        "old": [
+          "New",
+          "Limited regions",
+          "Limited time"
+        ],
+        "new": [
+          "Limited regions",
+          "Limited time"
+        ]
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "kimik32flash": "Kimi K3.2 Flash",
+      "beamcontributor": "Beam Contributor",
+      "deepseekv41flashfast": "DeepSeek V4.1 Flash 1214 Fast",
+      "glm53fast": "GLM-5.3 Fast",
+      "glm54": "GLM-5.4",
+      "grok47": "Grok 4.7",
+      "kimik31profast": "Kimi K3.1 Pro Fast",
+      "minimaxm4": "MiniMax M4",
+      "musespark12contributor": "Muse Spark 1.2 Contributor",
+      "musespark13contributor": "Muse Spark 1.3 Contributor",
+      "step5": "Step 5",
+      "subqsavant14free": "SubQ Savant 1.4 Free"
+    },
+    "starting_values": {
+      "kimik32flash": {
+        "go_allowance": "$15",
+        "go_plus_allowance": "$60",
+        "go_estimated_requests_per_5h": "2,650",
+        "go_plus_estimated_requests_per_5h": "10,600",
+        "input_cost_per_m": 0.3,
+        "output_cost_per_m": 1.2,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": [
+          "New"
+        ]
       }
     }
   }
