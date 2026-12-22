@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T22:02:36Z",
-  "console_html_verified_at": "2026-12-21T22:02:36Z",
+  "updated_at": "2026-12-22T09:05:15Z",
+  "console_html_verified_at": "2026-12-22T09:05:15Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -73,9 +73,9 @@
       "opencode_checked": "2026-12-01",
       "epoch_eci": 150.91,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1437.8593293501017,
+      "arena_rating": 1437.9159227982902,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/beam-1.0-501b-a23b-1c5g",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "beamfree": {
       "key": "beamfree",
@@ -102,16 +102,16 @@
       "last_changed": "2026-12-01",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/reflection/beam-1-0-501b-a23b",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 150.91,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1437.8593293501017,
+      "arena_rating": 1437.9159227982902,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/beam-1.0-501b-a23b-1c5g",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "bigpickle": {
       "key": "bigpickle",
@@ -137,11 +137,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -173,11 +173,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -208,9 +208,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-3-5-haiku-20241022",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 124.65,
@@ -250,9 +250,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 163.64,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1625.5121787947298,
+      "arena_rating": 1625.5849014661399,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5-high-91iq",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudefable51": {
       "key": "claudefable51",
@@ -285,9 +285,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 166.24,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1743.1814176300418,
+      "arena_rating": 1743.6526753744224,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5.1-max-qczo",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudefable52": {
       "key": "claudefable52",
@@ -320,9 +320,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 172.11,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1817.6566177170055,
+      "arena_rating": 1817.2188773787552,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5.2-xhigh-dum1",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudehaiku45": {
       "key": "claudehaiku45",
@@ -348,16 +348,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": "https://epoch.ai/models/claude-haiku-4-5",
       "epoch_url_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-haiku-4-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 141.92,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1330.0948249634607,
+      "arena_rating": 1330.142448243464,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-haiku-4.5-20251001-xnjx",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudehaiku55": {
       "key": "claudehaiku55",
@@ -391,9 +391,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.05,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1594.9806873990983,
+      "arena_rating": 1595.1272721898945,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-haiku-5.5-high-ffz5",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus41": {
       "key": "claudeopus41",
@@ -419,16 +419,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": "https://epoch.ai/models/claude-opus-4-1",
       "epoch_url_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-opus-4-1",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 144.29,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1391.0213965590638,
+      "arena_rating": 1390.8839711363048,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.1-20250805-uref",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus45": {
       "key": "claudeopus45",
@@ -461,9 +461,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 151.14,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1493.8787329253278,
+      "arena_rating": 1494.0238944791067,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.5-high-32k-20251101-035v",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus46": {
       "key": "claudeopus46",
@@ -496,9 +496,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 155.99,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1536.7214373572037,
+      "arena_rating": 1536.836829877203,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.6-eqod",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus47": {
       "key": "claudeopus47",
@@ -531,9 +531,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.92,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1555.7105095397906,
+      "arena_rating": 1555.7640736061835,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.7-1d8o",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus48": {
       "key": "claudeopus48",
@@ -566,9 +566,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 159.58,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1536.6367608312348,
+      "arena_rating": 1536.6821429024108,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.8-ho1v",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus5": {
       "key": "claudeopus5",
@@ -601,9 +601,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 164.25,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1692.0763585792847,
+      "arena_rating": 1692.059746790495,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5-max-lx8w",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus55": {
       "key": "claudeopus55",
@@ -636,9 +636,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 168.29,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1818.6813753976987,
+      "arena_rating": 1819.8377505675621,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5.5-max-7pga",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudeopus56": {
       "key": "claudeopus56",
@@ -699,7 +699,7 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": "https://epoch.ai/models/claude-sonnet-4",
       "epoch_url_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-4-0",
@@ -734,16 +734,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": "https://epoch.ai/models/claude-sonnet-4-5",
       "epoch_url_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/anthropic/claude-sonnet-4-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 147.15,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1393.7159157434596,
+      "arena_rating": 1393.69416991163,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-4.5-high-32k-20250929-990u",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudesonnet46": {
       "key": "claudesonnet46",
@@ -776,9 +776,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 151.88,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1522.138458539237,
+      "arena_rating": 1522.0750735698155,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-4.6-1n0d",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudesonnet5": {
       "key": "claudesonnet5",
@@ -811,9 +811,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.73,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1540.138620568169,
+      "arena_rating": 1540.1749702718257,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-5-high-m5c9",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudesonnet55": {
       "key": "claudesonnet55",
@@ -846,9 +846,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 165.92,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1771.0854180847302,
+      "arena_rating": 1771.2960801777858,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-5.5-xhigh-2uqu",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "claudesonnet56": {
       "key": "claudesonnet56",
@@ -910,11 +910,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -955,9 +955,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": 156.68,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1709.6424989360905,
+      "arena_rating": 1705.3130267117804,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "deepseekv41flashfast": {
       "key": "deepseekv41flashfast",
@@ -991,9 +991,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1709.6424989360905,
+      "arena_rating": 1705.3130267117804,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "deepseekv41flashfree--deepseekv41flash1214": {
       "key": "deepseekv41flashfree--deepseekv41flash1214",
@@ -1026,9 +1026,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": 156.68,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1709.6424989360905,
+      "arena_rating": 1705.3130267117804,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "deepseekv41flashultrafast--deepseekv41flash1214": {
       "key": "deepseekv41flashultrafast--deepseekv41flash1214",
@@ -1061,9 +1061,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1709.6424989360905,
+      "arena_rating": 1705.3130267117804,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "deepseekv4flash": {
       "key": "deepseekv4flash",
@@ -1096,9 +1096,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.09,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1582.1752581808141,
+      "arena_rating": 1582.0935896554147,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-flash-high-kfrz",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "deepseekv4flashfree": {
       "key": "deepseekv4flashfree",
@@ -1124,16 +1124,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-flash-0731",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.09,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1582.1752581808141,
+      "arena_rating": 1582.0935896554147,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-flash-high-kfrz",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "deepseekv4flashvisionexp": {
       "key": "deepseekv4flashvisionexp",
@@ -1159,9 +1159,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/deepseek/deepseek-v4-flash-vision-exp",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -1202,9 +1202,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 149.95,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1448.698841971054,
+      "arena_rating": 1448.7287503421587,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-pro-r4yv",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "exofree": {
       "key": "exofree",
@@ -1230,11 +1230,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -1265,11 +1265,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -1300,9 +1300,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/recursive/flint",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -1372,14 +1372,14 @@
       "info_url": "https://artificialanalysis.ai/models/gemini-3-1-pro-preview",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-3-1-pro-preview",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 155.75,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1446.7476085206697,
+      "arena_rating": 1446.5619028207343,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.1-pro-preview-zvbq",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini35flash": {
       "key": "gemini35flash",
@@ -1412,9 +1412,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.98,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1499.7753802078016,
+      "arena_rating": 1499.5793482063132,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.5-flash-high-jnvx",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini35flashlite": {
       "key": "gemini35flashlite",
@@ -1447,9 +1447,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 145.57,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1434.8119257376602,
+      "arena_rating": 1435.2720037811723,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.5-flash-lite-4n6d",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini36flash": {
       "key": "gemini36flash",
@@ -1482,9 +1482,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.85,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1537.855317172966,
+      "arena_rating": 1537.946576842412,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.6-flash-high-4rs7",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini37flash": {
       "key": "gemini37flash",
@@ -1517,9 +1517,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.36,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1589.1191990120244,
+      "arena_rating": 1589.3018371016638,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.7-flash-high-b4rm",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini38flash": {
       "key": "gemini38flash",
@@ -1552,9 +1552,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.2,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1583.7120804096971,
+      "arena_rating": 1584.5880678324752,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.8-flash-high-7fs6",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini3flash": {
       "key": "gemini3flash",
@@ -1587,9 +1587,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 152.17,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1440.432358739681,
+      "arena_rating": 1440.2881440111287,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3-flash-ty5n",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini3pro": {
       "key": "gemini3pro",
@@ -1622,9 +1622,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 152.67,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1441.3523917283915,
+      "arena_rating": 1441.5120605830625,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3-pro-u3ne",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini4argon": {
       "key": "gemini4argon",
@@ -1658,9 +1658,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 166.49,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1683.81197977732,
+      "arena_rating": 1684.2325969726348,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-argon-high-r8ir",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini4argoncontributor": {
       "key": "gemini4argoncontributor",
@@ -1686,16 +1686,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/google/gemini-4-argon",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 166.49,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1683.81197977732,
+      "arena_rating": 1684.2325969726348,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-argon-high-r8ir",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini4carbon": {
       "key": "gemini4carbon",
@@ -1728,9 +1728,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 169.62,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1757.1012802693272,
+      "arena_rating": 1759.1992394572972,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-carbon-high-pzpi",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini4hydrogen": {
       "key": "gemini4hydrogen",
@@ -1763,9 +1763,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 165.64,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1698.4726343030263,
+      "arena_rating": 1697.7572430978921,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-hydrogen-xhigh-wwg2",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gemini4neon": {
       "key": "gemini4neon",
@@ -1798,9 +1798,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 170.9,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1759.1248272802593,
+      "arena_rating": 1761.2524209820704,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-neon-xhigh-m0ck",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "geminihelium": {
       "key": "geminihelium",
@@ -1833,9 +1833,9 @@
       "opencode_checked": "2026-12-18",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1755.2035303201676,
+      "arena_rating": 1756.1900550299056,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-helium-xhigh-u26j",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm46": {
       "key": "glm46",
@@ -1868,9 +1868,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1341.9130674895807,
+      "arena_rating": 1341.887705076273,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.6-9q52",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm47": {
       "key": "glm47",
@@ -1903,9 +1903,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 143.85,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1435.7946801040396,
+      "arena_rating": 1435.6958102495182,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.7-9bu1",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm47free": {
       "key": "glm47free",
@@ -1931,16 +1931,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-4-7",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 143.85,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1435.7946801040396,
+      "arena_rating": 1435.6958102495182,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.7-9bu1",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm5": {
       "key": "glm5",
@@ -1973,9 +1973,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 146.32,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1435.1271325784726,
+      "arena_rating": 1434.9849697703394,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5-37n9",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm51": {
       "key": "glm51",
@@ -2008,9 +2008,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 150.4,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1508.567831155611,
+      "arena_rating": 1508.6431024091235,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.1-6wbq",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm52": {
       "key": "glm52",
@@ -2044,9 +2044,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 152.97,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1608.0454264970817,
+      "arena_rating": 1608.0922426475522,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.2-max-q66h",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm53": {
       "key": "glm53",
@@ -2080,9 +2080,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.82,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1621.482000024296,
+      "arena_rating": 1620.701772325781,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-max-5rxy",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm53fast": {
       "key": "glm53fast",
@@ -2116,9 +2116,9 @@
       "opencode_checked": "2026-12-19",
       "epoch_eci": 156.82,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1621.482000024296,
+      "arena_rating": 1620.701772325781,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-max-5rxy",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm53flash": {
       "key": "glm53flash",
@@ -2152,9 +2152,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 153.45,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1612.114141442537,
+      "arena_rating": 1612.2163454547717,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-flash-oya5",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm53flashfree": {
       "key": "glm53flashfree",
@@ -2180,16 +2180,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5-3-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 153.45,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1612.114141442537,
+      "arena_rating": 1612.2163454547717,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-flash-oya5",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm54": {
       "key": "glm54",
@@ -2224,9 +2224,9 @@
       "opencode_checked": "2026-12-04",
       "epoch_eci": 157.54,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1690.8847206683788,
+      "arena_rating": 1692.2594000365584,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.4-max-19ae",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "glm5free": {
       "key": "glm5free",
@@ -2252,16 +2252,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/zhipuai/glm-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 146.32,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1435.1271325784726,
+      "arena_rating": 1434.9849697703394,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5-37n9",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt5": {
       "key": "gpt5",
@@ -2294,9 +2294,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 150.0,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1417.6178995355733,
+      "arena_rating": 1417.6946251257154,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5-medium-s70e",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt51": {
       "key": "gpt51",
@@ -2329,9 +2329,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 150.67,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1342.540670615529,
+      "arena_rating": 1342.8093025670241,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-4sgf",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt51codex": {
       "key": "gpt51codex",
@@ -2364,9 +2364,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1338.4500455730965,
+      "arena_rating": 1338.3195861805948,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-codex-ewux",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt51codexmax": {
       "key": "gpt51codexmax",
@@ -2392,7 +2392,7 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": "https://epoch.ai/models/gpt-5-1-codex-max",
       "epoch_url_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-1-codex-max",
@@ -2434,9 +2434,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1243.9615735653413,
+      "arena_rating": 1244.0085063374795,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-codex-mini-vv8b",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt52": {
       "key": "gpt52",
@@ -2469,9 +2469,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.36,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1418.9392907762729,
+      "arena_rating": 1418.9739559063164,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.2-q5ss",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt52codex": {
       "key": "gpt52codex",
@@ -2504,9 +2504,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1339.0672546007936,
+      "arena_rating": 1339.2522286563362,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.2-codex-0njg",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt53codex": {
       "key": "gpt53codex",
@@ -2539,9 +2539,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1406.438408025643,
+      "arena_rating": 1406.3734471761195,
       "arena_url": "https://arena.ai/leaderboard/code/webdev",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt53codexspark": {
       "key": "gpt53codexspark",
@@ -2567,9 +2567,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/openai/gpt-5-3-codex-spark",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -2609,9 +2609,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 157.68,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1398.7175118809655,
+      "arena_rating": 1398.563434293313,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.4-w35p",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt54mini": {
       "key": "gpt54mini",
@@ -2644,9 +2644,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 149.24,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1398.032153191902,
+      "arena_rating": 1397.948484677955,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.4-mini-high-8geb",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt54nano": {
       "key": "gpt54nano",
@@ -2749,9 +2749,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.15,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1512.6144610819485,
+      "arena_rating": 1512.3049203149521,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.5-xhigh-codex-harness-y5xo",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt55pro": {
       "key": "gpt55pro",
@@ -2820,9 +2820,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.63,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1519.5928140751896,
+      "arena_rating": 1519.4683161362836,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-luna-xhigh-codex-harness-zngb",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt56sol": {
       "key": "gpt56sol",
@@ -2855,9 +2855,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 162.89,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1615.5335980475984,
+      "arena_rating": 1615.5120960459394,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-sol-xhigh-codex-harness-t545",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt56terra": {
       "key": "gpt56terra",
@@ -2890,9 +2890,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.52,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1520.5594444230564,
+      "arena_rating": 1520.8047791393692,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-terra-xhigh-codex-harness-2681",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt5codex": {
       "key": "gpt5codex",
@@ -2995,9 +2995,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 168.02,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1750.736084245378,
+      "arena_rating": 1750.0475400079235,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.1-sol-max-0unn",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt62astra": {
       "key": "gpt62astra",
@@ -3030,9 +3030,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 171.07,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1776.8928274003706,
+      "arena_rating": 1780.198355122422,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.2-astra-max-fvbt",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt62sol": {
       "key": "gpt62sol",
@@ -3065,9 +3065,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 169.37,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1754.8361849468447,
+      "arena_rating": 1755.7421031171048,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.2-sol-max-wxno",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt63astra": {
       "key": "gpt63astra",
@@ -3100,9 +3100,9 @@
       "opencode_checked": "2026-12-12",
       "epoch_eci": 174.75,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1942.3626908070667,
+      "arena_rating": 1939.4544139714376,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.3-astra-max-4tlc",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt6astra": {
       "key": "gpt6astra",
@@ -3135,9 +3135,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 169.43,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1766.1277307431324,
+      "arena_rating": 1766.3970925360622,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-astra-max-5wbp",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt6luna": {
       "key": "gpt6luna",
@@ -3171,9 +3171,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.81,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1580.0551266971731,
+      "arena_rating": 1580.6938986445916,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-luna-max-frhk",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "gpt6sol": {
       "key": "gpt6sol",
@@ -3206,9 +3206,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 163.79,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1673.3765708861201,
+      "arena_rating": 1673.0915537990504,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-sol-max-gpig",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "grok45": {
       "key": "grok45",
@@ -3241,9 +3241,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.73,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1552.6049454244899,
+      "arena_rating": 1552.793704960547,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.5-vrie",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "grok46": {
       "key": "grok46",
@@ -3276,9 +3276,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 157.62,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1618.7190331171535,
+      "arena_rating": 1618.427115812965,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.6-high-908g",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "grok47": {
       "key": "grok47",
@@ -3312,9 +3312,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.23,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1640.4779651072183,
+      "arena_rating": 1639.265516598718,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.7-xhigh-5vjb",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "grokbuild01": {
       "key": "grokbuild01",
@@ -3340,7 +3340,7 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": "https://epoch.ai/models/grok-build-0-1",
       "epoch_url_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-build-0-1",
@@ -3377,14 +3377,14 @@
       "info_url": "https://artificialanalysis.ai/models/grok-code-fast-1",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/xai/grok-code-fast-1",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1165.9360228608605,
+      "arena_rating": 1166.0808168848962,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-code-fast-1-cseh",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "hungergfree": {
       "key": "hungergfree",
@@ -3447,14 +3447,14 @@
       "info_url": "https://artificialanalysis.ai/models/hy3",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy3",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1506.8810164826843,
+      "arena_rating": 1507.5571517740805,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-bjm5",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "hy3free": {
       "key": "hy3free",
@@ -3480,16 +3480,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy3",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1506.8810164826843,
+      "arena_rating": 1507.5571517740805,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-bjm5",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "hy3previewfree": {
       "key": "hy3previewfree",
@@ -3515,16 +3515,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy3-preview",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1359.1046869764932,
+      "arena_rating": 1357.7090009317276,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-preview-lvtn",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "hy4": {
       "key": "hy4",
@@ -3551,16 +3551,16 @@
       "last_changed": "2026-12-01",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy4",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.31,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1651.7501007738815,
+      "arena_rating": 1652.0241170914687,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-hebv",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "hy4flash": {
       "key": "hy4flash",
@@ -3593,9 +3593,9 @@
       "opencode_checked": "2026-11-30",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1575.6269791549455,
+      "arena_rating": 1576.2438240422844,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-flash-prm8",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "hy4flashfree": {
       "key": "hy4flashfree",
@@ -3621,16 +3621,16 @@
       "last_changed": "2026-11-30",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy4-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1575.6269791549455,
+      "arena_rating": 1576.2438240422844,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-flash-prm8",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "hy4preview": {
       "key": "hy4preview",
@@ -3656,16 +3656,16 @@
       "last_changed": "2026-12-07",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/tencent/hy4-preview",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1631.1073748854517,
+      "arena_rating": 1631.3696967139545,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-preview-yeke",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "icemancontributorfree": {
       "key": "icemancontributorfree",
@@ -3693,11 +3693,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -3728,11 +3728,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -3763,16 +3763,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/thinkingmachines/inkling-2-small",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.45,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1638.5989640297225,
+      "arena_rating": 1639.2731649103457,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/inkling-2-small-6u86",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "kimik2": {
       "key": "kimik2",
@@ -3800,7 +3800,7 @@
       "info_url": "https://artificialanalysis.ai/models/kimi-k2",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-0905",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 140.48,
@@ -3840,9 +3840,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 148.5,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1436.2692767888195,
+      "arena_rating": 1436.4619317849724,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.5-thinking-j8tq",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "kimik25free": {
       "key": "kimik25free",
@@ -3868,16 +3868,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/moonshotai/kimi-k2-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 148.5,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1436.2692767888195,
+      "arena_rating": 1436.4619317849724,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.5-thinking-j8tq",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "kimik26": {
       "key": "kimik26",
@@ -3910,9 +3910,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 151.51,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1508.9969464503902,
+      "arena_rating": 1508.554803933012,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.6-hhw1",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "kimik2thinking": {
       "key": "kimik2thinking",
@@ -3981,9 +3981,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.37,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1659.6403882033114,
+      "arena_rating": 1659.3684124053193,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3-max-3cti",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "kimik31pro": {
       "key": "kimik31pro",
@@ -4017,9 +4017,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 161.07,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1681.7060071480512,
+      "arena_rating": 1681.112656049685,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3.1-pro-max-0s1y",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "kimik31profast": {
       "key": "kimik31profast",
@@ -4053,9 +4053,9 @@
       "opencode_checked": "2026-12-19",
       "epoch_eci": 161.07,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1681.7060071480512,
+      "arena_rating": 1681.112656049685,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3.1-pro-max-0s1y",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "lagunas21free": {
       "key": "lagunas21free",
@@ -4081,9 +4081,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/poolside/laguna-s-2-1",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4116,11 +4116,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
-      "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
+      "opencode_url": "https://opencode.ai/data/inclusionai/ling-2-6-flash",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -4151,9 +4151,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/inclusionai/ling-3-0-flash-fin",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4186,9 +4186,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/inclusionai/ling-3-0-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4221,11 +4221,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
-      "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
+      "opencode_url": "https://opencode.ai/data/inclusionai/ling-3-0-tiny",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -4256,9 +4256,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/inclusionai/ling-3-1-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4291,11 +4291,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -4328,7 +4328,7 @@
       "info_url": "https://artificialanalysis.ai/models/longcat-2-0",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-0",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4361,9 +4361,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-0",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4396,9 +4396,9 @@
       "last_changed": "2026-12-01",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4432,9 +4432,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4468,9 +4468,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meituan/longcat-2-5-preview",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4503,16 +4503,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": "https://epoch.ai/models/mimo-v2-5",
       "epoch_url_checked": "2026-11-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1438.1882348378517,
+      "arena_rating": 1438.2259550843528,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-f8xh",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mimov25free": {
       "key": "mimov25free",
@@ -4538,16 +4538,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1438.1882348378517,
+      "arena_rating": 1438.2259550843528,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-f8xh",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mimov25pro": {
       "key": "mimov25pro",
@@ -4580,9 +4580,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1479.5538370057936,
+      "arena_rating": 1479.4156421852927,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-pro-kdrn",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mimov26flash": {
       "key": "mimov26flash",
@@ -4610,14 +4610,14 @@
       "info_url": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-6-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1635.9326498511575,
+      "arena_rating": 1635.5036070812862,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-flash-rvz2",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mimov26flashfree": {
       "key": "mimov26flashfree",
@@ -4643,16 +4643,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-6-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1635.9326498511575,
+      "arena_rating": 1635.5036070812862,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-flash-rvz2",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mimov26pro": {
       "key": "mimov26pro",
@@ -4685,9 +4685,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1625.6481473025442,
+      "arena_rating": 1624.1734784554687,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-pro-qjjx",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mimov2flashfree": {
       "key": "mimov2flashfree",
@@ -4713,16 +4713,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1331.69185543074,
+      "arena_rating": 1332.1376485802878,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2-flash-non-thinking-mbkv",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mimov2omnifree": {
       "key": "mimov2omnifree",
@@ -4748,9 +4748,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-omni",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4783,16 +4783,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/xiaomi/mimo-v2-pro",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1434.5508287108796,
+      "arena_rating": 1434.5614514154722,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2-pro-rgue",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm21": {
       "key": "minimaxm21",
@@ -4853,9 +4853,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m2-1",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -4895,9 +4895,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 145.67,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1386.0924532705874,
+      "arena_rating": 1386.2746011851516,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.5-p8c3",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm25free": {
       "key": "minimaxm25free",
@@ -4923,16 +4923,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m2-5",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 145.67,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1386.0924532705874,
+      "arena_rating": 1386.2746011851516,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.5-p8c3",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm27": {
       "key": "minimaxm27",
@@ -4966,9 +4966,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1398.3628325513325,
+      "arena_rating": 1398.3810430838585,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.7-0bmr",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm3": {
       "key": "minimaxm3",
@@ -5002,9 +5002,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 148.79,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1484.0572897714926,
+      "arena_rating": 1484.3208308540798,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3-k7d1",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm31flash": {
       "key": "minimaxm31flash",
@@ -5033,14 +5033,14 @@
       "info_url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3-1-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1581.4396186028605,
+      "arena_rating": 1581.3031938248673,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3.1-flash-vyg8",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm31flashfree": {
       "key": "minimaxm31flashfree",
@@ -5067,16 +5067,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3-1-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1581.4396186028605,
+      "arena_rating": 1581.3031938248673,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3.1-flash-vyg8",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm3free": {
       "key": "minimaxm3free",
@@ -5102,16 +5102,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/minimax/minimax-m3",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 148.79,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1484.0572897714926,
+      "arena_rating": 1484.3208308540798,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3-k7d1",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "minimaxm4": {
       "key": "minimaxm4",
@@ -5146,9 +5146,9 @@
       "opencode_checked": "2026-12-04",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1732.3936369218866,
+      "arena_rating": 1732.2402930843655,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m4-mzi8",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "mistrallarge4": {
       "key": "mistrallarge4",
@@ -5181,9 +5181,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 153.9,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1571.4003022918102,
+      "arena_rating": 1569.052720571031,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mistral-large-4-rfrl",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "museember10": {
       "key": "museember10",
@@ -5209,16 +5209,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-ember-1-0",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1582.4761703690313,
+      "arena_rating": 1582.6174498545602,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.0-max-x70x",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "museember11": {
       "key": "museember11",
@@ -5255,9 +5255,9 @@
       "opencode_checked": "2026-12-16",
       "epoch_eci": 160.23,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1651.6110350076603,
+      "arena_rating": 1651.9022486112017,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.1-max-bglv",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "museember11free": {
       "key": "museember11free",
@@ -5291,9 +5291,9 @@
       "opencode_checked": "2026-12-08",
       "epoch_eci": 160.23,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1651.6110350076603,
+      "arena_rating": 1651.9022486112017,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.1-max-bglv",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "musespark12": {
       "key": "musespark12",
@@ -5326,9 +5326,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.68,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1533.7209518845589,
+      "arena_rating": 1533.4620211089268,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "musespark12contributor": {
       "key": "musespark12contributor",
@@ -5356,16 +5356,16 @@
       "last_changed": "2026-12-16",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.68,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1533.7209518845589,
+      "arena_rating": 1533.4620211089268,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "musespark12contributorfree": {
       "key": "musespark12contributorfree",
@@ -5391,16 +5391,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-2",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.68,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1533.7209518845589,
+      "arena_rating": 1533.4620211089268,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "musespark13": {
       "key": "musespark13",
@@ -5433,9 +5433,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.15,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1651.351314929466,
+      "arena_rating": 1651.0095667260011,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "musespark13contributor": {
       "key": "musespark13contributor",
@@ -5463,16 +5463,16 @@
       "last_changed": "2026-12-16",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.15,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1651.351314929466,
+      "arena_rating": 1651.0095667260011,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "musespark13contributorfree": {
       "key": "musespark13contributorfree",
@@ -5498,16 +5498,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/meta/muse-spark-1-3",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.15,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1651.351314929466,
+      "arena_rating": 1651.0095667260011,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "musewonder10": {
       "key": "musewonder10",
@@ -5540,9 +5540,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 161.67,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1642.5350416890694,
+      "arena_rating": 1643.0708672225146,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-wonder-max-j0hb",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "nemotron35lightningfree": {
       "key": "nemotron35lightningfree",
@@ -5568,9 +5568,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-5-lightning",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -5638,9 +5638,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-5-super-vl-120b-a12b",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -5673,9 +5673,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-super-120b-a12b",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -5708,9 +5708,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/nvidia/nemotron-3-ultra-550b-a55b",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 146.83,
@@ -5743,9 +5743,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/cohere/north-mini-code-1-0",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -5778,11 +5778,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -5813,9 +5813,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-5-plus",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -5850,14 +5850,14 @@
       "info_url": "https://artificialanalysis.ai/models/qwen3-6-plus",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-6-plus",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1462.2567545627717,
+      "arena_rating": 1462.29433948909,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.6-plus-22tk",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "qwen36plusfree": {
       "key": "qwen36plusfree",
@@ -5883,16 +5883,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-6-plus",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1462.2567545627717,
+      "arena_rating": 1462.29433948909,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.6-plus-22tk",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "qwen37plus": {
       "key": "qwen37plus",
@@ -5954,9 +5954,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-8-flash",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -5992,14 +5992,14 @@
       "info_url": "https://artificialanalysis.ai/models/qwen3-8-max",
       "info_checked": "2026-11-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-8-max",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 155.65,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1671.166139693221,
+      "arena_rating": 1670.7757907190721,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.8-max-nre6",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "qwen38omniflash": {
       "key": "qwen38omniflash",
@@ -6060,16 +6060,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen3-coder-480b-a35b-instruct",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1274.4813942035537,
+      "arena_rating": 1274.3253862929723,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3-coder-480b-a35b-instruct-u57f",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "qwen4max": {
       "key": "qwen4max",
@@ -6096,15 +6096,15 @@
       "last_trend": "down",
       "info_url": "https://artificialanalysis.ai/models/qwen4-max",
       "info_checked": "2026-11-22",
-      "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url": "https://epoch.ai/models/qwen4-max",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/alibaba/qwen4-max",
       "opencode_checked": "2026-11-22",
       "epoch_eci": 159.55,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1738.1130139335396,
+      "arena_rating": 1736.5895623058218,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen4-max-xhigh-lm5r",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "qwen4maxfree": {
       "key": "qwen4maxfree",
@@ -6137,9 +6137,9 @@
       "opencode_checked": "2026-11-23",
       "epoch_eci": 159.55,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1738.1130139335396,
+      "arena_rating": 1736.5895623058218,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen4-max-xhigh-lm5r",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "ring261tfree": {
       "key": "ring261tfree",
@@ -6165,11 +6165,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
-      "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
+      "opencode_url": "https://opencode.ai/data/inclusionai/ring-2-6-1t",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -6235,11 +6235,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -6270,11 +6270,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -6349,9 +6349,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1580.32256459504,
+      "arena_rating": 1580.7068373404968,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/step-5-preview-high-wmq8",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "step5previewfree": {
       "key": "step5previewfree",
@@ -6378,16 +6378,16 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/stepfun/step-5-preview",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1580.32256459504,
+      "arena_rating": 1580.7068373404968,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/step-5-preview-high-wmq8",
-      "arena_checked": "2026-12-21"
+      "arena_checked": "2026-12-22"
     },
     "subqsavant14free": {
       "key": "subqsavant14free",
@@ -6453,11 +6453,11 @@
       "last_changed": "2026-12-18",
       "last_trend": "down",
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -6523,9 +6523,9 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": "https://opencode.ai/data/arcee-ai/trinity-large-preview",
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
@@ -6558,11 +6558,11 @@
       "last_changed": "2026-11-22",
       "last_trend": null,
       "info_url": null,
-      "info_checked": "2026-11-22",
+      "info_checked": "2026-12-22",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-22",
+      "epoch_url_checked": "2026-12-22",
       "opencode_url": null,
-      "opencode_checked": "2026-11-22",
+      "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
