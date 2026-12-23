@@ -920,7 +920,7 @@ def test_estimated_requests_request_bar_pair_markup() -> None:
     request_header = next(
         th for th in tables[-1].thead.find_all("th") if th.get_text() == "Est. req. / 5 hr"
     )
-    assert request_header["aria-label"] == "Estimated requests per five hours"
+    assert request_header["aria-label"] == "Est. req. / 5 hr, estimated requests per five hours"
     request_index = [th.get_text() for th in tables[-1].thead.find_all("th")].index(
         "Est. req. / 5 hr"
     )

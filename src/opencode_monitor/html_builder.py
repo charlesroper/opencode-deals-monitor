@@ -73,7 +73,8 @@ from .models import (
 RECENT_WINDOW_DAYS = 7
 
 # Shared by both model tables so screen readers get one Estimated requests label.
-_ESTIMATED_REQUESTS_ARIA_LABEL = "Estimated requests per five hours"
+# Starts with the visible header so the accessible name contains it (WCAG 2.5.3).
+_ESTIMATED_REQUESTS_ARIA_LABEL = "Est. req. / 5 hr, estimated requests per five hours"
 
 # Mobile PageSpeed Insights snapshot: 100 in all four categories.
 _PAGESPEED_URL = (

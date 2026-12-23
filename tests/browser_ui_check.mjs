@@ -289,7 +289,7 @@ try {
       'Footer must credit Arena.ai and Epoch AI under CC BY 4.0',
     );
     assert.equal(headerStats.estReqThHasAriaLabel, false, 'JS enhancement must move aria-label off th onto button');
-    assert.equal(headerStats.estReqBtnAriaLabel, 'Estimated requests per five hours');
+    assert.equal(headerStats.estReqBtnAriaLabel, 'Est. req. / 5 hr, estimated requests per five hours');
     assert.equal(headerStats.inactiveHaveAriaSort, false, 'Inactive headers must omit aria-sort');
     assert.equal(headerStats.goInitialDesc, true, 'Go monthly must start descending with active state classes');
     assert.equal(
@@ -530,7 +530,7 @@ try {
     );
     assert.equal(
       await sortAnnouncement(page),
-      'Sorted by Estimated requests per five hours, descending.',
+      'Sorted by Est. req. / 5 hr, estimated requests per five hours, descending.',
     );
     const requestSortDesc = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
       (cells) => cells.map((cell) => Number.parseFloat(cell.dataset.value)),
@@ -546,7 +546,7 @@ try {
     );
     assert.equal(
       await sortAnnouncement(page),
-      'Sorted by Estimated requests per five hours, ascending.',
+      'Sorted by Est. req. / 5 hr, estimated requests per five hours, ascending.',
     );
     const requestSort = await modelsTable.locator('tbody td.modelTable-cell--requests').evaluateAll(
       (cells) => cells.map((cell) => Number.parseFloat(cell.dataset.value)),
@@ -988,7 +988,7 @@ try {
       assert.ok(Math.abs(metrics.max - 112) < 0.5, `Request bar tracks must be 7rem: ${JSON.stringify(metrics)}`);
       assert.equal(metrics.header, 'Est. req. / 5 hr');
       assert.equal(metrics.headerLabel, null);
-      assert.equal(metrics.buttonLabel, 'Estimated requests per five hours');
+      assert.equal(metrics.buttonLabel, 'Est. req. / 5 hr, estimated requests per five hours');
       assert.equal(
         metrics.misalignedCount,
         0,
