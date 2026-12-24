@@ -1,44 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-29:d4f27b236a",
-    "timestamp": "2026-11-29T05:10:01Z",
-    "title": "4 changes",
-    "added": [],
-    "changed": [
-      {
-        "key": "gemini4argon",
-        "field": "input_cost_per_m",
-        "old": 2,
-        "new": 4
-      },
-      {
-        "key": "gemini4argon",
-        "field": "output_cost_per_m",
-        "old": 10,
-        "new": 20
-      },
-      {
-        "key": "gemini4carbon",
-        "field": "input_cost_per_m",
-        "old": 2,
-        "new": 4
-      },
-      {
-        "key": "gemini4carbon",
-        "field": "output_cost_per_m",
-        "old": 10,
-        "new": 20
-      }
-    ],
-    "removed": [],
-    "degraded": false,
-    "note": "",
-    "names": {
-      "gemini4argon": "Gemini 4 Argon",
-      "gemini4carbon": "Gemini 4 Carbon"
-    }
-  },
-  {
     "id": "urn:opencode-deals:2026-11-30:313e54855d",
     "timestamp": "2026-11-30T16:06:52Z",
     "title": "2 models started",
@@ -1383,5 +1344,33 @@
         ]
       }
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-24:a3e94e330b",
+    "timestamp": "2026-12-24T08:57:36Z",
+    "title": "2 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "hy4flash",
+        "field": "name",
+        "old": "Hy4 flash",
+        "new": "Hy4.1 flash"
+      },
+      {
+        "key": "hy4flashfree",
+        "field": "name",
+        "old": "Hy4 flash Free",
+        "new": "Hy4.1 flash Free"
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "hy4flash": "Hy4.1 flash",
+      "hy4flashfree": "Hy4.1 flash Free"
+    },
+    "starting_values": {}
   }
 ]
