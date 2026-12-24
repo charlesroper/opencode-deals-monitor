@@ -1,20 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-26:bd4db53951",
-    "timestamp": "2026-11-26T18:28:52Z",
-    "title": "1 model started",
-    "added": [
-      "seaglassalphafree"
-    ],
-    "changed": [],
-    "removed": [],
-    "degraded": false,
-    "note": "",
-    "names": {
-      "seaglassalphafree": "Seaglass Alpha Free"
-    }
-  },
-  {
     "id": "urn:opencode-deals:2026-11-29:d4f27b236a",
     "timestamp": "2026-11-29T05:10:01Z",
     "title": "4 changes",
@@ -1308,6 +1293,93 @@
         "is_deprecated": false,
         "badges": [
           "New"
+        ]
+      }
+    }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-24:6b000c8f77",
+    "timestamp": "2026-12-24T00:28:39Z",
+    "title": "2 models started, 6 changes",
+    "added": [
+      "subqsavant14",
+      "subqsavant15"
+    ],
+    "changed": [
+      {
+        "key": "subqsavant14free",
+        "field": "go_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "go_plus_allowance",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "go_estimated_requests_per_5h",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "∞",
+        "new": null
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "is_deprecated",
+        "old": false,
+        "new": true
+      },
+      {
+        "key": "subqsavant14free",
+        "field": "badges",
+        "old": [
+          "Limited regions",
+          "Limited time"
+        ],
+        "new": []
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "subqsavant14": "SubQ Savant 1.4",
+      "subqsavant15": "SubQ Savant 1.5",
+      "subqsavant14free": "SubQ Savant 1.4 Free"
+    },
+    "starting_values": {
+      "subqsavant14": {
+        "go_allowance": "$30",
+        "go_plus_allowance": "$120",
+        "go_estimated_requests_per_5h": "7,020",
+        "go_plus_estimated_requests_per_5h": "28,100",
+        "input_cost_per_m": 0.1,
+        "output_cost_per_m": 0.5,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": [
+          "Limited regions"
+        ]
+      },
+      "subqsavant15": {
+        "go_allowance": "$30",
+        "go_plus_allowance": "$120",
+        "go_estimated_requests_per_5h": "7,020",
+        "go_plus_estimated_requests_per_5h": "28,100",
+        "input_cost_per_m": 0.1,
+        "output_cost_per_m": 0.5,
+        "is_free": false,
+        "is_deprecated": false,
+        "badges": [
+          "New",
+          "Limited regions"
         ]
       }
     }
