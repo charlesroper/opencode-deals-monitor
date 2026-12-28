@@ -1,22 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-11-30:313e54855d",
-    "timestamp": "2026-11-30T16:06:52Z",
-    "title": "2 models started",
-    "added": [
-      "hy4flash",
-      "step5"
-    ],
-    "changed": [],
-    "removed": [],
-    "degraded": false,
-    "note": "",
-    "names": {
-      "hy4flash": "Hy4 flash",
-      "step5": "Step 5"
-    }
-  },
-  {
     "id": "urn:opencode-deals:2026-11-30:d5bd9c6025",
     "timestamp": "2026-11-30T17:15:06Z",
     "title": "14 changes",
@@ -1370,6 +1353,70 @@
     "names": {
       "hy4flash": "Hy4.1 flash",
       "hy4flashfree": "Hy4.1 flash Free"
+    },
+    "starting_values": {}
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-28:db279ab8be",
+    "timestamp": "2026-12-28T23:51:20Z",
+    "title": "8 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "subqsavant14",
+        "field": "go_allowance",
+        "old": "$30",
+        "new": "$60"
+      },
+      {
+        "key": "subqsavant14",
+        "field": "go_plus_allowance",
+        "old": "$120",
+        "new": "$240"
+      },
+      {
+        "key": "subqsavant14",
+        "field": "go_estimated_requests_per_5h",
+        "old": "7,020",
+        "new": "14,000"
+      },
+      {
+        "key": "subqsavant14",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "28,100",
+        "new": "56,100"
+      },
+      {
+        "key": "subqsavant15",
+        "field": "go_allowance",
+        "old": "$30",
+        "new": "$60"
+      },
+      {
+        "key": "subqsavant15",
+        "field": "go_plus_allowance",
+        "old": "$120",
+        "new": "$240"
+      },
+      {
+        "key": "subqsavant15",
+        "field": "go_estimated_requests_per_5h",
+        "old": "7,020",
+        "new": "14,000"
+      },
+      {
+        "key": "subqsavant15",
+        "field": "go_plus_estimated_requests_per_5h",
+        "old": "28,100",
+        "new": "56,100"
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "subqsavant14": "SubQ Savant 1.4",
+      "subqsavant15": "SubQ Savant 1.5"
     },
     "starting_values": {}
   }
