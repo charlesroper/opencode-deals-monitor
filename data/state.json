@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T21:17:12Z",
-  "console_html_verified_at": "2026-12-29T21:17:12Z",
+  "updated_at": "2026-12-30T09:28:55Z",
+  "console_html_verified_at": "2026-12-30T09:28:55Z",
   "console_html_degraded": false,
   "models": {
     "amazonergo10": {
@@ -72,9 +72,9 @@
       "opencode_checked": "2026-12-01",
       "epoch_eci": 151.05,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1438.5406760836943,
+      "arena_rating": 1438.4651697232216,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/beam-1.0-501b-a23b-1c5g",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "beamfree": {
       "key": "beamfree",
@@ -108,9 +108,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 151.05,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1438.5406760836943,
+      "arena_rating": 1438.4651697232216,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/beam-1.0-501b-a23b-1c5g",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "bigpickle": {
       "key": "bigpickle",
@@ -249,9 +249,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 163.77,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1625.349461340897,
+      "arena_rating": 1625.5026672268093,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5-high-91iq",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudefable51": {
       "key": "claudefable51",
@@ -284,9 +284,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 166.55,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1740.8550039259935,
+      "arena_rating": 1740.1760772261148,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5.1-max-qczo",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudefable52": {
       "key": "claudefable52",
@@ -319,9 +319,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 172.61,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1815.8565476850426,
+      "arena_rating": 1815.713841517955,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-fable-5.2-xhigh-dum1",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudehaiku45": {
       "key": "claudehaiku45",
@@ -354,9 +354,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 141.9,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1330.1275768933292,
+      "arena_rating": 1330.1381451568514,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-haiku-4.5-20251001-xnjx",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudehaiku55": {
       "key": "claudehaiku55",
@@ -390,9 +390,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.03,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1593.303898828185,
+      "arena_rating": 1593.2769661090363,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-haiku-5.5-high-ffz5",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus41": {
       "key": "claudeopus41",
@@ -425,9 +425,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 144.24,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1391.2613832088077,
+      "arena_rating": 1390.9468452128144,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.1-20250805-uref",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus45": {
       "key": "claudeopus45",
@@ -460,9 +460,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 151.15,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1494.1580233189782,
+      "arena_rating": 1494.4618547504379,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.5-high-32k-20251101-035v",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus46": {
       "key": "claudeopus46",
@@ -495,9 +495,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.05,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1536.6125527190545,
+      "arena_rating": 1536.7064647205916,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.6-eqod",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus47": {
       "key": "claudeopus47",
@@ -530,9 +530,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.99,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1555.580567035905,
+      "arena_rating": 1555.7607636149617,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.7-1d8o",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus48": {
       "key": "claudeopus48",
@@ -565,9 +565,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 159.69,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1536.787583341241,
+      "arena_rating": 1536.7159458433982,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-4.8-ho1v",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus5": {
       "key": "claudeopus5",
@@ -600,9 +600,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 164.52,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1691.948042258798,
+      "arena_rating": 1691.7512518036115,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5-max-lx8w",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus55": {
       "key": "claudeopus55",
@@ -635,9 +635,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 168.58,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1820.5007790962727,
+      "arena_rating": 1820.805185261784,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5.5-max-7pga",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudeopus56": {
       "key": "claudeopus56",
@@ -670,9 +670,9 @@
       "opencode_checked": "2026-12-21",
       "epoch_eci": 176.46,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1861.2233781260047,
-      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5.6-high-qen5",
-      "arena_checked": "2026-12-29"
+      "arena_rating": 1913.7769195311141,
+      "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-opus-5.6-max-zqjj",
+      "arena_checked": "2026-12-30"
     },
     "claudesonnet4": {
       "key": "claudesonnet4",
@@ -740,9 +740,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 147.14,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1393.6501948137704,
+      "arena_rating": 1393.593248005599,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-4.5-high-32k-20250929-990u",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudesonnet46": {
       "key": "claudesonnet46",
@@ -775,9 +775,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 151.94,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1522.3303197816408,
+      "arena_rating": 1522.300129290294,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-4.6-1n0d",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudesonnet5": {
       "key": "claudesonnet5",
@@ -810,9 +810,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.78,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1540.233377563913,
+      "arena_rating": 1540.2694868920867,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-5-high-m5c9",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudesonnet55": {
       "key": "claudesonnet55",
@@ -845,9 +845,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 166.08,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1769.566002229919,
+      "arena_rating": 1769.3537238167798,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/claude-sonnet-5.5-xhigh-2uqu",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "claudesonnet56": {
       "key": "claudesonnet56",
@@ -954,9 +954,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": 160.33,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1694.4935614902643,
+      "arena_rating": 1695.4944559914256,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "deepseekv41flashfast": {
       "key": "deepseekv41flashfast",
@@ -992,9 +992,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": 160.33,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1694.4935614902643,
+      "arena_rating": 1695.4944559914256,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "deepseekv41flashfree--deepseekv41flash1214": {
       "key": "deepseekv41flashfree--deepseekv41flash1214",
@@ -1027,9 +1027,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": 160.33,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1694.4935614902643,
+      "arena_rating": 1695.4944559914256,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "deepseekv41flashultrafast--deepseekv41flash1214": {
       "key": "deepseekv41flashultrafast--deepseekv41flash1214",
@@ -1062,9 +1062,9 @@
       "opencode_checked": "2026-12-15",
       "epoch_eci": 160.33,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1694.4935614902643,
+      "arena_rating": 1695.4944559914256,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4.1-flash-20261214-max-tp2u",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "deepseekv4flash": {
       "key": "deepseekv4flash",
@@ -1097,9 +1097,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.16,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1581.9333437742066,
+      "arena_rating": 1581.8621434009497,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-flash-high-kfrz",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "deepseekv4flashfree": {
       "key": "deepseekv4flashfree",
@@ -1132,9 +1132,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.16,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1581.9333437742066,
+      "arena_rating": 1581.8621434009497,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-flash-high-kfrz",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "deepseekv4flashvisionexp": {
       "key": "deepseekv4flashvisionexp",
@@ -1203,9 +1203,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 149.97,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1448.802060861,
+      "arena_rating": 1449.0205893801929,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/deepseek-v4-pro-r4yv",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "exofree": {
       "key": "exofree",
@@ -1378,9 +1378,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 155.85,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1446.6944803299652,
+      "arena_rating": 1446.67321629662,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.1-pro-preview-zvbq",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini35flash": {
       "key": "gemini35flash",
@@ -1413,9 +1413,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 155.05,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1499.6159062063089,
+      "arena_rating": 1499.6181374909374,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.5-flash-high-jnvx",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini35flashlite": {
       "key": "gemini35flashlite",
@@ -1448,9 +1448,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 145.67,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1435.2870538816096,
+      "arena_rating": 1435.2522136533044,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.5-flash-lite-4n6d",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini36flash": {
       "key": "gemini36flash",
@@ -1483,9 +1483,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.92,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1537.8283769485975,
+      "arena_rating": 1537.8881408350271,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.6-flash-high-4rs7",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini37flash": {
       "key": "gemini37flash",
@@ -1518,9 +1518,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.43,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1589.4105596874847,
+      "arena_rating": 1589.3101993068622,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.7-flash-high-b4rm",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini38flash": {
       "key": "gemini38flash",
@@ -1553,9 +1553,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.35,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1585.056715944514,
+      "arena_rating": 1585.2455470188793,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3.8-flash-high-7fs6",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini3flash": {
       "key": "gemini3flash",
@@ -1588,9 +1588,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 152.21,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1440.5995391777697,
+      "arena_rating": 1440.4189869851825,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3-flash-ty5n",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini3pro": {
       "key": "gemini3pro",
@@ -1623,9 +1623,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 152.72,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1441.5842454959807,
+      "arena_rating": 1441.5769174044797,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-3-pro-u3ne",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini4argon": {
       "key": "gemini4argon",
@@ -1659,9 +1659,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 166.6,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1684.0909655875766,
+      "arena_rating": 1684.073024905794,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-argon-high-r8ir",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini4argoncontributor": {
       "key": "gemini4argoncontributor",
@@ -1694,9 +1694,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 166.6,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1684.0909655875766,
+      "arena_rating": 1684.073024905794,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-argon-high-r8ir",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini4carbon": {
       "key": "gemini4carbon",
@@ -1729,9 +1729,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 169.82,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1758.660512790514,
+      "arena_rating": 1757.8797890636085,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-carbon-high-pzpi",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini4hydrogen": {
       "key": "gemini4hydrogen",
@@ -1764,9 +1764,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 165.76,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1697.154551590092,
+      "arena_rating": 1698.0064272393374,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-hydrogen-xhigh-wwg2",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gemini4neon": {
       "key": "gemini4neon",
@@ -1799,9 +1799,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 171.15,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1760.7527998521623,
+      "arena_rating": 1759.8506408797277,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-4-neon-xhigh-m0ck",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "geminihelium": {
       "key": "geminihelium",
@@ -1834,9 +1834,9 @@
       "opencode_checked": "2026-12-18",
       "epoch_eci": 167.0,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1754.5150265416637,
+      "arena_rating": 1754.3569497236663,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gemini-helium-xhigh-u26j",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm46": {
       "key": "glm46",
@@ -1869,9 +1869,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1341.8482802310878,
+      "arena_rating": 1341.8368314251081,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.6-9q52",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm47": {
       "key": "glm47",
@@ -1904,9 +1904,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 143.8,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1435.9183383519367,
+      "arena_rating": 1435.8894648050941,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.7-9bu1",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm47free": {
       "key": "glm47free",
@@ -1939,9 +1939,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 143.8,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1435.9183383519367,
+      "arena_rating": 1435.8894648050941,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-4.7-9bu1",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm5": {
       "key": "glm5",
@@ -1974,9 +1974,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 146.28,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1435.0051636969433,
+      "arena_rating": 1435.0131358999715,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5-37n9",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm51": {
       "key": "glm51",
@@ -2009,9 +2009,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 150.43,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1508.9606023566944,
+      "arena_rating": 1508.9088556514519,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.1-6wbq",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm52": {
       "key": "glm52",
@@ -2045,9 +2045,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 152.92,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1608.1957516514476,
+      "arena_rating": 1608.1213174657005,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.2-max-q66h",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm53": {
       "key": "glm53",
@@ -2081,9 +2081,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.76,
       "epoch_checked": "2026-12-28",
-      "arena_rating": 1620.2213321763143,
+      "arena_rating": 1619.9210002631494,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-max-5rxy",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm53fast": {
       "key": "glm53fast",
@@ -2119,9 +2119,9 @@
       "opencode_checked": "2026-12-19",
       "epoch_eci": 156.76,
       "epoch_checked": "2026-12-28",
-      "arena_rating": 1620.2213321763143,
+      "arena_rating": 1619.9210002631494,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-max-5rxy",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm53flash": {
       "key": "glm53flash",
@@ -2155,9 +2155,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 153.43,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1612.1917324401065,
+      "arena_rating": 1612.051867159256,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-flash-oya5",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm53flashfree": {
       "key": "glm53flashfree",
@@ -2190,9 +2190,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 153.43,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1612.1917324401065,
+      "arena_rating": 1612.051867159256,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.3-flash-oya5",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm54": {
       "key": "glm54",
@@ -2225,9 +2225,9 @@
       "opencode_checked": "2026-12-04",
       "epoch_eci": 157.48,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1694.1452641050032,
+      "arena_rating": 1693.2892769946175,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5.4-max-19ae",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "glm5free": {
       "key": "glm5free",
@@ -2260,9 +2260,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 146.28,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1435.0051636969433,
+      "arena_rating": 1435.0131358999715,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/glm-5-37n9",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt5": {
       "key": "gpt5",
@@ -2295,9 +2295,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 150.0,
       "epoch_checked": "2026-12-21",
-      "arena_rating": 1417.6717509115524,
+      "arena_rating": 1417.6820328903937,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5-medium-s70e",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt51": {
       "key": "gpt51",
@@ -2330,9 +2330,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 150.7,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1342.8406613857883,
+      "arena_rating": 1342.913844377672,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-4sgf",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt51codex": {
       "key": "gpt51codex",
@@ -2365,9 +2365,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1338.58542444084,
+      "arena_rating": 1338.54076251791,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-codex-ewux",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt51codexmax": {
       "key": "gpt51codexmax",
@@ -2435,9 +2435,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1244.0382528713799,
+      "arena_rating": 1244.0328929998404,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.1-codex-mini-vv8b",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt52": {
       "key": "gpt52",
@@ -2470,9 +2470,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.4,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1419.254159873503,
+      "arena_rating": 1419.254647280332,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.2-q5ss",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt52codex": {
       "key": "gpt52codex",
@@ -2505,9 +2505,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1339.2405493783845,
+      "arena_rating": 1339.4484907724961,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.2-codex-0njg",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt53codex": {
       "key": "gpt53codex",
@@ -2540,9 +2540,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1406.2382941146234,
+      "arena_rating": 1406.2466734828913,
       "arena_url": "https://arena.ai/leaderboard/code/webdev",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt53codexspark": {
       "key": "gpt53codexspark",
@@ -2610,9 +2610,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 157.78,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1398.5810641207713,
+      "arena_rating": 1398.5642521844102,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.4-w35p",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt54mini": {
       "key": "gpt54mini",
@@ -2645,9 +2645,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 149.23,
       "epoch_checked": "2026-12-23",
-      "arena_rating": 1398.0615821400793,
+      "arena_rating": 1398.0494848518497,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.4-mini-high-8geb",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt54nano": {
       "key": "gpt54nano",
@@ -2750,9 +2750,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.29,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1512.637465061155,
+      "arena_rating": 1512.6090215260442,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.5-xhigh-codex-harness-y5xo",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt55pro": {
       "key": "gpt55pro",
@@ -2821,9 +2821,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.7,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1519.8107598937238,
+      "arena_rating": 1519.7934553419987,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-luna-xhigh-codex-harness-zngb",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt56sol": {
       "key": "gpt56sol",
@@ -2856,9 +2856,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 163.09,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1615.6093747327368,
+      "arena_rating": 1615.46122008946,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-sol-xhigh-codex-harness-t545",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt56terra": {
       "key": "gpt56terra",
@@ -2891,9 +2891,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.61,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1520.9064757970632,
+      "arena_rating": 1520.9032165667543,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-5.6-terra-xhigh-codex-harness-2681",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt5codex": {
       "key": "gpt5codex",
@@ -2996,9 +2996,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 168.3,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1749.982194837045,
+      "arena_rating": 1750.232351332804,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.1-sol-max-0unn",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt62astra": {
       "key": "gpt62astra",
@@ -3031,9 +3031,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 171.47,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1778.4130575997742,
+      "arena_rating": 1778.390466066355,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.2-astra-max-fvbt",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt62sol": {
       "key": "gpt62sol",
@@ -3066,9 +3066,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 169.64,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1756.1644247518711,
+      "arena_rating": 1756.035296516391,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.2-sol-max-wxno",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt63astra": {
       "key": "gpt63astra",
@@ -3101,9 +3101,9 @@
       "opencode_checked": "2026-12-12",
       "epoch_eci": 174.5,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1936.0987387267041,
+      "arena_rating": 1932.9242269608799,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.3-astra-max-4tlc",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt6astra": {
       "key": "gpt6astra",
@@ -3136,9 +3136,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 169.69,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1765.7730524995086,
+      "arena_rating": 1765.8183743668142,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-astra-max-5wbp",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt6luna": {
       "key": "gpt6luna",
@@ -3172,9 +3172,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.89,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1580.9485998068535,
+      "arena_rating": 1580.71051001439,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-luna-max-frhk",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "gpt6sol": {
       "key": "gpt6sol",
@@ -3207,9 +3207,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 163.99,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1673.8558605694798,
+      "arena_rating": 1673.9465284187656,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/gpt-6-sol-max-gpig",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "grok45": {
       "key": "grok45",
@@ -3242,9 +3242,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.81,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1552.7738609701119,
+      "arena_rating": 1552.7065103381397,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.5-vrie",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "grok46": {
       "key": "grok46",
@@ -3277,9 +3277,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 157.78,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1618.7244270506185,
+      "arena_rating": 1618.5110608515242,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.6-high-908g",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "grok47": {
       "key": "grok47",
@@ -3315,9 +3315,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 156.37,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1641.3804670739028,
+      "arena_rating": 1641.1573291439677,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-4.7-xhigh-5vjb",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "grokbuild01": {
       "key": "grokbuild01",
@@ -3385,9 +3385,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1166.0049064339728,
+      "arena_rating": 1166.0723148017494,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/grok-code-fast-1-cseh",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "hungergfree": {
       "key": "hungergfree",
@@ -3455,9 +3455,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1508.3702165271352,
+      "arena_rating": 1508.3244030236774,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-bjm5",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "hy3free": {
       "key": "hy3free",
@@ -3490,9 +3490,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1508.3702165271352,
+      "arena_rating": 1508.3244030236774,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-bjm5",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "hy3previewfree": {
       "key": "hy3previewfree",
@@ -3525,9 +3525,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1357.8946961477416,
+      "arena_rating": 1358.4751416830213,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy3-preview-lvtn",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "hy4": {
       "key": "hy4",
@@ -3561,9 +3561,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 160.41,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1651.3371156402836,
+      "arena_rating": 1651.3056777475288,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-hebv",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "hy4flash": {
       "key": "hy4flash",
@@ -3596,9 +3596,9 @@
       "opencode_checked": "2026-12-24",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1583.7965489960384,
+      "arena_rating": 1584.7823492431728,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-flash-prm8",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "hy4flashfree": {
       "key": "hy4flashfree",
@@ -3631,9 +3631,9 @@
       "opencode_checked": "2026-12-24",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1583.7965489960384,
+      "arena_rating": 1584.7823492431728,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-flash-prm8",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "hy4preview": {
       "key": "hy4preview",
@@ -3666,9 +3666,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1630.701516435493,
+      "arena_rating": 1630.551077590865,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/hy4-preview-yeke",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "icemancontributorfree": {
       "key": "icemancontributorfree",
@@ -3773,9 +3773,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.35,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1639.4775434779767,
+      "arena_rating": 1639.5018840475293,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/inkling-2-small-6u86",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "kimik2": {
       "key": "kimik2",
@@ -3843,9 +3843,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 148.5,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1436.4173848501687,
+      "arena_rating": 1436.470815020949,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.5-thinking-j8tq",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "kimik25free": {
       "key": "kimik25free",
@@ -3878,9 +3878,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 148.5,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1436.4173848501687,
+      "arena_rating": 1436.470815020949,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.5-thinking-j8tq",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "kimik26": {
       "key": "kimik26",
@@ -3913,9 +3913,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 151.51,
       "epoch_checked": "2026-12-28",
-      "arena_rating": 1508.7386630529118,
+      "arena_rating": 1508.6589597602338,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k2.6-hhw1",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "kimik2thinking": {
       "key": "kimik2thinking",
@@ -3984,9 +3984,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.48,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1658.4515271694604,
+      "arena_rating": 1658.7131324534223,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3-max-3cti",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "kimik31pro": {
       "key": "kimik31pro",
@@ -4020,9 +4020,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 161.21,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1682.674685926113,
+      "arena_rating": 1681.7838208448422,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3.1-pro-max-0s1y",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "kimik31profast": {
       "key": "kimik31profast",
@@ -4058,9 +4058,9 @@
       "opencode_checked": "2026-12-19",
       "epoch_eci": 161.21,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1682.674685926113,
+      "arena_rating": 1681.7838208448422,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3.1-pro-max-0s1y",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "kimik32flash": {
       "key": "kimik32flash",
@@ -4095,9 +4095,9 @@
       "opencode_checked": "2026-12-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1773.373959762584,
+      "arena_rating": 1771.5151982452167,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/kimi-k3.2-flash-max-fgpl",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "lagunas21free": {
       "key": "lagunas21free",
@@ -4552,9 +4552,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1438.3548564193202,
+      "arena_rating": 1438.2812138331442,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-f8xh",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mimov25free": {
       "key": "mimov25free",
@@ -4587,9 +4587,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1438.3548564193202,
+      "arena_rating": 1438.2812138331442,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-f8xh",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mimov25pro": {
       "key": "mimov25pro",
@@ -4622,9 +4622,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1479.2329043986724,
+      "arena_rating": 1479.2134368796171,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.5-pro-kdrn",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mimov26flash": {
       "key": "mimov26flash",
@@ -4657,9 +4657,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1635.6540288822807,
+      "arena_rating": 1635.4617619406715,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-flash-rvz2",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mimov26flashfree": {
       "key": "mimov26flashfree",
@@ -4692,9 +4692,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1635.6540288822807,
+      "arena_rating": 1635.4617619406715,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-flash-rvz2",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mimov26pro": {
       "key": "mimov26pro",
@@ -4727,9 +4727,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.24,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1626.6462357438159,
+      "arena_rating": 1626.8617581098124,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2.6-pro-qjjx",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mimov2flashfree": {
       "key": "mimov2flashfree",
@@ -4762,9 +4762,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1332.5252204666535,
+      "arena_rating": 1332.6073306813355,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2-flash-non-thinking-mbkv",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mimov2omnifree": {
       "key": "mimov2omnifree",
@@ -4832,9 +4832,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1434.6882132855617,
+      "arena_rating": 1434.601652119016,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mimo-v2-pro-rgue",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm21": {
       "key": "minimaxm21",
@@ -4937,9 +4937,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 145.66,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1386.2099165559507,
+      "arena_rating": 1386.305604586115,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.5-p8c3",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm25free": {
       "key": "minimaxm25free",
@@ -4972,9 +4972,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 145.66,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1386.2099165559507,
+      "arena_rating": 1386.305604586115,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.5-p8c3",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm27": {
       "key": "minimaxm27",
@@ -5008,9 +5008,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1398.5608330001965,
+      "arena_rating": 1398.7236603591537,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m2.7-0bmr",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm3": {
       "key": "minimaxm3",
@@ -5044,9 +5044,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 149.27,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1484.3712248220604,
+      "arena_rating": 1484.3528701030773,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3-k7d1",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm31flash": {
       "key": "minimaxm31flash",
@@ -5080,9 +5080,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1581.833178706906,
+      "arena_rating": 1581.8160415805498,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3.1-flash-vyg8",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm31flashfree": {
       "key": "minimaxm31flashfree",
@@ -5116,9 +5116,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1581.833178706906,
+      "arena_rating": 1581.8160415805498,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3.1-flash-vyg8",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm3free": {
       "key": "minimaxm3free",
@@ -5151,9 +5151,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 149.27,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1484.3712248220604,
+      "arena_rating": 1484.3528701030773,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m3-k7d1",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "minimaxm4": {
       "key": "minimaxm4",
@@ -5186,9 +5186,9 @@
       "opencode_checked": "2026-12-04",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1734.7575018172497,
+      "arena_rating": 1734.6195355545415,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/minimax-m4-mzi8",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "mistrallarge4": {
       "key": "mistrallarge4",
@@ -5221,9 +5221,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 153.69,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1574.7121290775544,
+      "arena_rating": 1574.4524917401095,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/mistral-large-4-rfrl",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "museember10": {
       "key": "museember10",
@@ -5256,9 +5256,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1580.9454890616212,
+      "arena_rating": 1581.4501641382817,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.0-max-x70x",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "museember11": {
       "key": "museember11",
@@ -5295,9 +5295,9 @@
       "opencode_checked": "2026-12-16",
       "epoch_eci": 159.89,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1655.211985232786,
+      "arena_rating": 1655.6934350752758,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.1-max-bglv",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "museember11free": {
       "key": "museember11free",
@@ -5331,9 +5331,9 @@
       "opencode_checked": "2026-12-08",
       "epoch_eci": 159.89,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1655.211985232786,
+      "arena_rating": 1655.6934350752758,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.1-max-bglv",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "musespark12": {
       "key": "musespark12",
@@ -5366,9 +5366,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.76,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1533.7101385236306,
+      "arena_rating": 1533.4844976637482,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "musespark12contributor": {
       "key": "musespark12contributor",
@@ -5401,9 +5401,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.76,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1533.7101385236306,
+      "arena_rating": 1533.4844976637482,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "musespark12contributorfree": {
       "key": "musespark12contributorfree",
@@ -5436,9 +5436,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 154.76,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1533.7101385236306,
+      "arena_rating": 1533.4844976637482,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.2-xhigh-nk4s",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "musespark13": {
       "key": "musespark13",
@@ -5471,9 +5471,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.18,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1652.20832370689,
+      "arena_rating": 1651.6586654869952,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "musespark13contributor": {
       "key": "musespark13contributor",
@@ -5506,9 +5506,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.18,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1652.20832370689,
+      "arena_rating": 1651.6586654869952,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "musespark13contributorfree": {
       "key": "musespark13contributorfree",
@@ -5541,9 +5541,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 158.18,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1652.20832370689,
+      "arena_rating": 1651.6586654869952,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-spark-1.3-max-hxs3",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "musewonder10": {
       "key": "musewonder10",
@@ -5576,9 +5576,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 161.68,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1642.2925921711494,
+      "arena_rating": 1642.4087783751331,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/muse-wonder-max-j0hb",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "nemotron35lightningfree": {
       "key": "nemotron35lightningfree",
@@ -5891,9 +5891,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1462.5183125772865,
+      "arena_rating": 1462.3143139101953,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.6-plus-22tk",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "qwen36plusfree": {
       "key": "qwen36plusfree",
@@ -5926,9 +5926,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1462.5183125772865,
+      "arena_rating": 1462.3143139101953,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.6-plus-22tk",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "qwen37plus": {
       "key": "qwen37plus",
@@ -6033,9 +6033,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 155.59,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1670.6902697200612,
+      "arena_rating": 1670.470506349464,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3.8-max-nre6",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "qwen38omniflash": {
       "key": "qwen38omniflash",
@@ -6103,9 +6103,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1274.7897070394893,
+      "arena_rating": 1274.5987578200493,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen3-coder-480b-a35b-instruct-u57f",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "qwen4max": {
       "key": "qwen4max",
@@ -6138,9 +6138,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": 159.61,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1734.9418880490457,
+      "arena_rating": 1733.658264012466,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen4-max-xhigh-lm5r",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "qwen4maxfree": {
       "key": "qwen4maxfree",
@@ -6173,9 +6173,9 @@
       "opencode_checked": "2026-11-23",
       "epoch_eci": 159.61,
       "epoch_checked": "2026-12-29",
-      "arena_rating": 1734.9418880490457,
+      "arena_rating": 1733.658264012466,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/qwen4-max-xhigh-lm5r",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "ring261tfree": {
       "key": "ring261tfree",
@@ -6343,9 +6343,9 @@
       "info_url": "https://artificialanalysis.ai/models/step-5",
       "info_checked": "2026-11-30",
       "epoch_url": null,
-      "epoch_url_checked": "2026-11-30",
-      "opencode_url": null,
-      "opencode_checked": "2026-11-30",
+      "epoch_url_checked": "2026-12-30",
+      "opencode_url": "https://opencode.ai/data/stepfun/step-5",
+      "opencode_checked": "2026-12-30",
       "epoch_eci": null,
       "epoch_checked": null,
       "arena_rating": null,
@@ -6383,9 +6383,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1582.2532871375556,
+      "arena_rating": 1582.6670774399913,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/step-5-preview-high-wmq8",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "step5previewfree": {
       "key": "step5previewfree",
@@ -6419,9 +6419,9 @@
       "opencode_checked": "2026-11-22",
       "epoch_eci": null,
       "epoch_checked": null,
-      "arena_rating": 1582.2532871375556,
+      "arena_rating": 1582.6670774399913,
       "arena_url": "https://arena.ai/leaderboard/code/webdev/models/step-5-preview-high-wmq8",
-      "arena_checked": "2026-12-29"
+      "arena_checked": "2026-12-30"
     },
     "subqsavant14": {
       "key": "subqsavant14",
