@@ -1,20 +1,5 @@
 [
   {
-    "id": "urn:opencode-deals:2026-12-01:5a6041e475",
-    "timestamp": "2026-12-01T11:45:27Z",
-    "title": "1 model ended",
-    "added": [],
-    "changed": [],
-    "removed": [
-      "kimik27code"
-    ],
-    "degraded": false,
-    "note": "",
-    "names": {
-      "kimik27code": "Kimi K2.7 Code"
-    }
-  },
-  {
     "id": "urn:opencode-deals:2026-12-01:276425198f",
     "timestamp": "2026-12-01T22:24:02Z",
     "title": "1 model started, 10 changes",
@@ -1361,5 +1346,33 @@
         "badges": []
       }
     }
+  },
+  {
+    "id": "urn:opencode-deals:2026-12-31:4857544c3b",
+    "timestamp": "2026-12-31T09:33:06Z",
+    "title": "2 changes",
+    "added": [],
+    "changed": [
+      {
+        "key": "glm53fast",
+        "field": "is_deprecated",
+        "old": false,
+        "new": true
+      },
+      {
+        "key": "kimik31profast",
+        "field": "is_deprecated",
+        "old": false,
+        "new": true
+      }
+    ],
+    "removed": [],
+    "degraded": false,
+    "note": "",
+    "names": {
+      "glm53fast": "GLM-5.3 Fast",
+      "kimik31profast": "Kimi K3.1 Pro Fast"
+    },
+    "starting_values": {}
   }
 ]
